@@ -1,0 +1,180 @@
+{
+  "id": "library/units",
+  "category": "tools",
+  "replaces": "Unit converter",
+  "title": "Units",
+  "summary": "Pick a kind, type, read the answer: exact, lively, offline. No ads.",
+  "description": "**Units** converts length, weight, temperature and 15 more kinds of unit on one clear screen: pick a kind, type on the app's own keypad, read the answer. No ads, no account, no upgrades, and it works offline.\n\n### Clear\n- **Start with the kind**: large tiles for length, weight, temperature, volume, cooking and speed, each opening on the pair your region uses most (°F and °C, feet and inches against centimetres, pounds and kilograms, cups and millilitres), and 12 more kinds below.\n- **One sentence on the screen**: from a value in one unit, to the result in another. Tap a unit to pick another one; tap the arrows to swap the two.\n- **A keypad sized for your thumb**, with only the keys the kind needs: a minus for temperatures and angles, a key for the inches after the feet, powers of ten for lengths, times, data and energy.\n- **Favourites** (tap the star) and **your recent conversions** wait on the start screen, one row each.\n- **Search every unit** by name or symbol in English or Slovak: ft, stopa, kWh, lyžica.\n\n### Lively\n- **See the amount**: a thermometer with both scales, a measuring jug that fills, a dial for speed, weight, pressure and fuel use, a protractor for angles and a two-sided tape for the rest move to every value you type.\n- Digits roll as they change, the two units trade places when you swap, and screens glide into each other. With reduced motion on, everything simply changes in place.\n\n### Exact\n- Every factor is kept as an **exact fraction**, taken from NIST Special Publication 811 and the SI definitions: 1 inch is 2.54 cm exactly, and a value converted there and back comes back unchanged.\n- Results show plainly, rounded only on the screen to the **significant digits you choose** (3 to 15). The **i** beside a result shows the **exact value**, with the digits that repeat for ever, the fraction, π where it belongs, the formula and where the factor comes from.\n- **All units** shows the value in every unit of the kind at once; tap one to convert to it.\n- Very large and very small values as powers of ten (or not, as you like); numbers written as your phone writes them, or in a style you pick.\n\n### Complete\n- 18 kinds and over 200 units: length, weight, temperature (with absolute zero), volume, **cooking** (metric, US and imperial spoons and cups told apart, the US label cup, the Australian tablespoon, the Japanese cup), area, speed and **running pace**, time, **fuel use** (l/100 km against US and imperial mpg), **data size and data rate** (kB and KiB told apart), energy, power, pressure, angle, force, torque and frequency.\n- **Two-part values**: feet and inches, pounds and ounces, stones and pounds, hours and minutes, and pace as 5:30 per km.\n- Copy a result with one tap, where the phone allows it.\n\n### No currencies\nExchange rates change all day and need the internet, which Units never uses. Everything else works offline.\n\nIn English and Slovak, in light and dark, at large text sizes and sideways.",
+  "license": "GPL-3.0-or-later",
+  "tags": [
+    "unit converter",
+    "conversion",
+    "metric",
+    "imperial",
+    "cooking",
+    "temperature",
+    "fuel",
+    "data",
+    "offline",
+    "slovak"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-home-light.png",
+      "caption": "Start with the kind: large tiles, with your recent conversions above them",
+      "theme": "light",
+      "sha256": "0fa2e65521eeeee5fb94b2bca629d7e32480c7b9c0fab225012c0a90708b4a1b",
+      "size": 704724
+    },
+    {
+      "file": "screenshots/02-temperature-light.png",
+      "caption": "One sentence, from 212 °F to °C, with both scales on a thermometer that moves as you type",
+      "theme": "light",
+      "sha256": "21233222038c1c34057eefa5fe9c6061ec076949b404ff0ae1e808179240b28b",
+      "size": 388096
+    },
+    {
+      "file": "screenshots/03-details-light.png",
+      "caption": "The i beside a result: the exact value, the formula and its sources",
+      "theme": "light",
+      "sha256": "3a5b1c2027dbd125f8651f0833ced63906ac199b0332b5bcc91d4f8152a8de2e",
+      "size": 287330
+    },
+    {
+      "file": "screenshots/04-home-dark.png",
+      "caption": "In dark: the six everyday kinds first, more kinds below",
+      "theme": "dark",
+      "sha256": "bef836601c0516dd43abb057a7f2faf73c25d31ce3a7669fa4dffbb5423852ef",
+      "size": 748661
+    },
+    {
+      "file": "screenshots/05-temperature-dark.png",
+      "caption": "In dark: 212 °F is 100 °C, on the thermometer's two scales",
+      "theme": "dark",
+      "sha256": "344d5bd2bb57e37eb0e2bf7ec230d900551f0a63f85d5bc54d30a42ced8aa0b7",
+      "size": 420320
+    },
+    {
+      "file": "screenshots/06-all-units-dark.png",
+      "caption": "All units: the value in every unit of the kind; tap one to convert to it",
+      "theme": "dark",
+      "sha256": "2530bbbe6a1eddf0e8e471ef1e7837187c2df7091e33718fb8321144a695984f",
+      "size": 306004
+    },
+    {
+      "file": "screenshots/07-temperature-light-sk.png",
+      "caption": "In Slovak: Fahrenheit to Celsius on the same thermometer",
+      "theme": "light",
+      "sha256": "6aacc1cf90ccb7bab11e9f0164a2fd5cd2b90a4dfb74b1947191e30dda4c5dee",
+      "size": 389542
+    }
+  ],
+  "sampleData": {
+    "favorite": [
+      {
+        "id": "f1",
+        "category": "temperature",
+        "fromUnit": "c",
+        "toUnit": "f",
+        "position": 1
+      },
+      {
+        "id": "f2",
+        "category": "cooking",
+        "fromUnit": "cupus",
+        "toUnit": "ml",
+        "position": 2
+      },
+      {
+        "id": "f3",
+        "category": "data",
+        "fromUnit": "gb",
+        "toUnit": "gib",
+        "position": 3
+      },
+      {
+        "id": "f4",
+        "category": "pressure",
+        "fromUnit": "bar",
+        "toUnit": "psi",
+        "position": 4
+      }
+    ],
+    "recent": [
+      {
+        "id": "r1",
+        "category": "length",
+        "fromUnit": "ftin",
+        "toUnit": "cm",
+        "input": "5|11",
+        "usedAt": "2026-12-05T09:40:00Z"
+      },
+      {
+        "id": "r2",
+        "category": "fuel",
+        "fromUnit": "mpgus",
+        "toUnit": "l100",
+        "input": "34",
+        "usedAt": "2026-12-05T08:15:00Z"
+      },
+      {
+        "id": "r3",
+        "category": "mass",
+        "fromUnit": "kg",
+        "toUnit": "stlb",
+        "input": "72.5",
+        "usedAt": "2026-12-04T19:05:00Z"
+      },
+      {
+        "id": "r4",
+        "category": "speed",
+        "fromUnit": "pacekm",
+        "toUnit": "pacemi",
+        "input": "5|30",
+        "usedAt": "2026-12-04T07:30:00Z"
+      }
+    ]
+  },
+  "research": [
+    {
+      "source": "https://play.google.com/store/apps/details?id=kr.sira.unit",
+      "used_for": "A leading unit converter on Google Play (research of the app type): ads; the everyday kinds of unit, favourites and precision people expect"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.androidapps.unitconverter",
+      "used_for": "A leading unit converter (research of the app type): ads, and device IDs and approximate location shared for advertising in its data safety section"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=kr.aboy.unit",
+      "used_for": "The paid ad-free edition of a leading converter (research of the app type): the same functions behind a price"
+    },
+    {
+      "source": "https://mobile.softpedia.com/android/Unit-Converter-Android-Review-822.html",
+      "used_for": "Read through a search summary: a converter's breadth of kinds and people's complaint that it is confusing to use"
+    },
+    {
+      "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "used_for": "Conversion factors and which of them are exact (US government work); every printed factor is checked in dev/check-logic.mjs"
+    },
+    {
+      "source": "https://www.bipm.org/en/publications/si-brochure",
+      "used_for": "The SI units and prefixes and the units accepted for use with them: hectare, litre, tonne, astronomical unit, electronvolt"
+    },
+    {
+      "source": "https://physics.nist.gov/cuu/Units/binary.html",
+      "used_for": "Binary prefixes (KiB, MiB, GiB) told apart from the decimal ones"
+    },
+    {
+      "source": "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1",
+      "used_for": "Imperial units: the gallon in litres, the pint, the fluid ounce and the stone"
+    },
+    {
+      "source": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9",
+      "used_for": "The cup of 240 ml used on US nutrition labels"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Cooking_weights_and_measures",
+      "used_for": "Kitchen measures as facts: imperial spoons and cup from the imperial pint, the metric cup, the Australian tablespoon, the Japanese cup"
+    }
+  ]
+}
