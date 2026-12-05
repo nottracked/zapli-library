@@ -1,0 +1,114 @@
+{
+  "id": "library/decide",
+  "category": "entertainment",
+  "replaces": "decision wheel, dice roller and coin flip",
+  "title": "Decide",
+  "summary": "Spin a wheel, roll dice, flip a coin, draw numbers or names. Fair, no ads",
+  "description": "**Decide** lets chance settle it when nobody wants to: a wheel to spin, dice to roll, a coin to flip, a number to draw, and names to pick or split into teams. No ads, no account, nothing to unlock, and it works offline.\n\n**The wheel**\n\n- Flick the wheel with your finger or tap Spin. It turns like a heavy wheel, blurs at speed and slows into a tense last turn while the pointer clicks over its brass pegs (you hear it and, on phones that can, feel it); then the winner lifts out of the wheel with a burst of confetti. With many options, the one under the pointer shows below the wheel as it slows.\n- As many wheels as you like, ready to switch in one tap. Four come with the app: yes or no, what to eat, who goes first and chores.\n- Type or paste your options, one per line. Give an option more chance with ×2 at the end of its line or with the + and − buttons; the wheel shows every option's chance.\n- Draw an order: take each winner out and spin again, by hand or by itself. Tap an option in the list to leave it off the wheel for a while.\n- Four colour sets, and a count of how often each option won.\n\n**Dice, coin and numbers**\n\n- One to six 3D dice of 4, 6, 8, 10, 12 or 20 sides, thrown into a glazed tray: they tumble, bounce off the walls and each other and settle, each with its own click, while the sum counts up in big numbers. Add a number to the sum, and keep any die where it lies for the next roll.\n- A rose-gold coin that leaps from its dish, turns over in the air, lands and wobbles to rest, with a running count of heads and tails.\n- One number or up to twenty from any range, with or without repeats; the digits roll into place.\n\n**Names and teams**\n\n- Keep lists of names. Pick one or several (each name once until everyone had a turn, if you like), shuffle the list into an order, or split it into teams whose sizes differ by one at most. The names are dealt like cards.\n\n**Fair, and easy to read across a table**\n\n- Every result is drawn from the phone's secure random numbers before anything moves, and no option is ever a little more likely than its share. The wheel, the dice and the coin only show the result.\n- A tap skips any animation to its result. With less motion asked for in the phone's settings, results simply fade in.\n- Tap any result to show it as big as the screen allows.\n- Every result goes into a history, grouped by day, with the most frequent winners of each wheel. Share any result, or a wheel's whole list, as text.\n\n**Bring your lists along**\n\n- Paste a list from your notes or a spreadsheet: list marks and numbering are dropped, and a weight in a column of its own (after a comma, semicolon or tab) is read too.\n\nEnglish and Slovak, light and dark, large text and one-handed use. On a phone that cannot draw 3D, the dice and the coin are drawn flat.",
+  "license": "GPL-3.0-or-later",
+  "tags": [
+    "decision wheel",
+    "random picker",
+    "dice",
+    "coin flip",
+    "random number",
+    "team generator",
+    "draw names",
+    "offline",
+    "no ads"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-wheel-light.png",
+      "caption": "Flick or tap to spin; the winner lifts out of the wheel, with its chance and how often it won",
+      "theme": "light",
+      "sha256": "71d85c021b2c8dce371ef14f331383c73fce6766dd6b5b51d6f09e773096450f",
+      "size": 931444
+    },
+    {
+      "file": "screenshots/02-dice-light.png",
+      "caption": "3D dice thrown into a glazed tray, with the sum in big numbers",
+      "theme": "light",
+      "sha256": "c819d6af7559aac45dc49ca1b2aac64023e58f9d73f2d37057432878dff180b2",
+      "size": 688894
+    },
+    {
+      "file": "screenshots/03-coin-light.png",
+      "caption": "A rose-gold coin that flips, lands and wobbles to rest, with a running count",
+      "theme": "light",
+      "sha256": "df7b29bead299754f52cf065957079270c261005d035f2fde344f17f9d5d7eaa",
+      "size": 778695
+    },
+    {
+      "file": "screenshots/04-wheel-dark.png",
+      "caption": "The wheel in the dark look, with the winner lit",
+      "theme": "dark",
+      "sha256": "2edba00e7e922ff4ed9c19b99bfb644fa0707f789f0b765c8f4d416a9383fa8a",
+      "size": 862468
+    },
+    {
+      "file": "screenshots/05-dice-dark.png",
+      "caption": "The dice in the dark look; tap a die to keep it for the next roll",
+      "theme": "dark",
+      "sha256": "bbaeac84fe0810024c15ead104d0bc4609774549f0e51be17f1884cedaf204a9",
+      "size": 660108
+    },
+    {
+      "file": "screenshots/06-wheel-light-sk.png",
+      "caption": "In Slovak: the starter wheels follow the phone's language",
+      "theme": "light",
+      "sha256": "28f8b2c77097173434cb2ad6e407e91b22b3bb9c54c8107a115897f73ce261ef",
+      "size": 938888
+    }
+  ],
+  "migration": {
+    "formats": ["txt", "csv"],
+    "summary": "Takes a pasted list with one option or name per line, from notes or a spreadsheet; a weight column after a comma, semicolon or tab is read too.",
+    "samples": [
+      {
+        "file": "import-samples/options-plain.txt",
+        "about": "a list from a notes app, with dashes, numbering, bullets and a checkbox"
+      },
+      {
+        "file": "import-samples/options-weights.csv",
+        "about": "comma-separated with a heading row, a quoted option and weights"
+      },
+      { "file": "import-samples/options-semicolon.csv", "about": "semicolon-separated with a heading row and weights" },
+      { "file": "import-samples/names-list.txt", "about": "names one per line, with stray spaces and an empty line" }
+    ]
+  },
+  "research": [
+    {
+      "source": "https://appgoblin.info/apps/com.spinthewheeldecider",
+      "used_for": "What a leading decision wheel offers every day (custom wheels without limits, colours per label, premade wheels, sharing wheels and results, turning labels on and off) and that it carries ads and in-app purchases"
+    },
+    {
+      "source": "https://appgoblin.info/apps/es.treebit.decisionroulette",
+      "used_for": "The most installed app of the type: several saved wheels of 2 to 50 options, everything kept on the phone, and its ads and in-app purchases"
+    },
+    {
+      "source": "https://appgoblin.info/apps/com.komorebi.roulette",
+      "used_for": "Weighted odds, many slices a wheel, a remove-once-chosen mode, sound effects and dark mode, and the paid pack that removes its ads"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.spinthewheeldecider",
+      "used_for": "A leading app of the type on Google Play (from the library's research of the type): its ads, in-app purchases and the data it shares for advertising"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=es.treebit.decisionroulette",
+      "used_for": "A leading app of the type on Google Play (from the library's research of the type): its ads, in-app purchases and the data it shares for advertising"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.komorebi.roulette",
+      "used_for": "A leading app of the type on Google Play (from the library's research of the type): its ads and in-app purchases"
+    },
+    {
+      "source": "https://pickerwheel.com/",
+      "used_for": "The functions of a web picker wheel: normal, elimination and counting modes, weights, pasting many entries at once, spin length, sound on and off, a result to share, and team, yes-or-no and number pickers. None of the leaders publishes an export format; their lists come over by pasting"
+    },
+    {
+      "source": "https://apps.apple.com/app/id1617557953",
+      "used_for": "Read through a search summary: wheel apps of the type also offer dice and a finger chooser; others offer coin flips, random numbers, random groups and drawing without repeats"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <!-- Block Fit: a grid of white blocks with an L-shaped gap at the top right, faintly marked, and the yellow piece
+       that fits it held just above the gap. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#169A8D"/>
+      <stop offset="1" stop-color="#0B6A60"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" fill="url(#bg)"/>
+  <g fill="#FFF" fill-opacity="0.22">
+    <rect x="78" y="46" width="36" height="36" rx="10"/>
+    <rect x="122" y="46" width="36" height="36" rx="10"/>
+    <rect x="122" y="90" width="36" height="36" rx="10"/>
+  </g>
+  <g fill="#000" fill-opacity="0.2" transform="translate(0 8)">
+    <rect x="34" y="46" width="36" height="36" rx="10"/>
+    <rect x="34" y="90" width="36" height="36" rx="10"/>
+    <rect x="78" y="90" width="36" height="36" rx="10"/>
+    <rect x="34" y="134" width="36" height="36" rx="10"/>
+    <rect x="78" y="134" width="36" height="36" rx="10"/>
+    <rect x="122" y="134" width="36" height="36" rx="10"/>
+  </g>
+  <g fill="#CFE6E2">
+    <rect x="34" y="46" width="36" height="36" rx="10"/>
+    <rect x="34" y="90" width="36" height="36" rx="10"/>
+    <rect x="78" y="90" width="36" height="36" rx="10"/>
+    <rect x="34" y="134" width="36" height="36" rx="10"/>
+    <rect x="78" y="134" width="36" height="36" rx="10"/>
+    <rect x="122" y="134" width="36" height="36" rx="10"/>
+  </g>
+  <g fill="#FFF">
+    <rect x="34" y="46" width="36" height="31" rx="10"/>
+    <rect x="34" y="90" width="36" height="31" rx="10"/>
+    <rect x="78" y="90" width="36" height="31" rx="10"/>
+    <rect x="34" y="134" width="36" height="31" rx="10"/>
+    <rect x="78" y="134" width="36" height="31" rx="10"/>
+    <rect x="122" y="134" width="36" height="31" rx="10"/>
+  </g>
+  <g fill="#000" fill-opacity="0.2" transform="translate(0 8)">
+    <rect x="78" y="30" width="36" height="36" rx="10"/>
+    <rect x="122" y="30" width="36" height="36" rx="10"/>
+    <rect x="122" y="74" width="36" height="36" rx="10"/>
+  </g>
+  <g fill="#E3A514">
+    <rect x="78" y="30" width="36" height="36" rx="10"/>
+    <rect x="122" y="30" width="36" height="36" rx="10"/>
+    <rect x="122" y="74" width="36" height="36" rx="10"/>
+  </g>
+  <g fill="#FFC531">
+    <rect x="78" y="30" width="36" height="31" rx="10"/>
+    <rect x="122" y="30" width="36" height="31" rx="10"/>
+    <rect x="122" y="74" width="36" height="31" rx="10"/>
+  </g>
+</svg>

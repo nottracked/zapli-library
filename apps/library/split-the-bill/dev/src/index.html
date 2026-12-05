@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content="light dark" />
+        <title>Split the bill</title>
+        <link rel="icon" href="data:," />
+        <!-- build: manifest -->
+        <!-- build: style -->
+    </head>
+    <body>
+        <main id="main" tabindex="-1">
+            <div class="screen calc shell" aria-hidden="true">
+                <header class="topbar"><p class="topbar-title app-title">Split the bill</p></header>
+                <section class="hero">
+                    <div class="printer"></div>
+                    <div class="receipt-wrap">
+                        <div class="receipt paper">
+                            <span class="shell-line"></span>
+                            <span class="shell-box"></span>
+                            <span class="shell-line long"></span>
+                            <span class="shell-line"></span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <p id="shell-status" class="shell-status" role="status"></p>
+        </main>
+        <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+        <noscript><p class="loading">Split the bill needs JavaScript to run.</p></noscript>
+        <!-- build: script -->
+    </body>
+</html>

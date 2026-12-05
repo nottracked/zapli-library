@@ -1,0 +1,98 @@
+{
+  "id": "library/five-in-a-row",
+  "category": "game_board",
+  "replaces": "five in a row: a board game against the computer or a friend",
+  "title": "Five in a Row",
+  "summary": "Five stones in a row win: a computer at four strengths, two players, no ads",
+  "description": "**Five in a Row** is the old pencil-and-board game (in Slovakia, piškvorky): take turns placing stones, and the first unbroken line of five, across, down or diagonally, wins. Calm to look at, quick to start, and deep enough for years. No ads, no coins, no account.\n\n**Play the computer or a friend**\n\n- A computer opponent at four strengths, from Easy, which misses threats now and then, to Master, which looks deep and guards against wins by fours. It thinks off the main screen, so the board stays smooth, and always answers within a couple of seconds.\n- Two players on one phone: pass it across the table.\n- Choose who moves first, or take turns from game to game.\n\n**Boards, rules and openings**\n\n- 11 × 11 for a quick game, 15 × 15 classic, 19 × 19 roomy.\n- What wins: five or more (freestyle), exactly five, or renju, where Black must avoid two open threes, two fours and six in a row, with the forbidden points marked on the board.\n- Openings that even out the first move: a centre start with Black's second stone kept away, a long version, and swap, where one side places three stones and the other picks a colour.\n\n**Made for a phone**\n\n- Tap a point to see where your stone will go, then tap again or press Place: a slip of the finger never costs a game. One tap to place, if you prefer.\n- Pinch or use the zoom buttons on a big board; the board always fits the screen, upright or turned.\n- Unlimited Undo, a Hint when you are stuck, the last move marked and the winning line drawn.\n- The moves of every game listed, and the whole game replayed move by move, also finished games from your statistics.\n- Stones on a wood board with its grain in the light look, on polished slate in the dark one, or crosses and circles on squared paper.\n\n**Made to feel good**\n\n- Every stone is a lit, domed piece with its own shadow: it drops onto its point with a small bounce, a knock you hear and a short vibration you feel, and a ring spreads across the board.\n- Your next stone hovers over its point as a ghost until you place it. The computer's move arrives with a glance of light.\n- A win lights its five stones one after another, draws the line through them, shakes the board a little and sends sparks up; a loss or a draw ends quietly. A tap on the board finishes any of it at once.\n- Undo lifts stones off the board; replay lets you drag through the whole game and watch the stones land and lift.\n- Asking your phone for less motion keeps all of it still.\n\n**Puzzles**\n\n48 positions to win by fours: every move must make four in a row, so the other side has only one answer, until five. Each one is checked to have its win. A new daily puzzle every day, with a streak, and the solution when you want it.\n\n**Statistics**\n\nGames, wins, losses and draws for each strength, wins in a row, the best run, the quickest win and wins without help, plus two-player results and solved puzzles.\n\n**Easy to use**\n\n- The game saves after every move and carries on exactly where you left it.\n- Large text that never breaks a word, and labels for screen readers on every point and button.\n- Sounds and a short vibration, each with its own switch.\n- In English or Slovak, following your phone or chosen in Settings.\n\n**What it never does**\n\n- No ads, no in-app purchases, no coins and no waiting.\n- No account and no sign-in.\n- No internet access: it works offline and cannot connect anywhere.\n- No analytics or tracking of any kind.\n\nYour games, statistics and settings stay on your phone, in the app's own data.",
+  "license": "GPL-3.0-or-later",
+  "tags": [
+    "five in a row",
+    "board game",
+    "two players",
+    "computer opponent",
+    "renju",
+    "puzzles",
+    "daily puzzle",
+    "offline",
+    "no ads"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-home-light.png",
+      "caption": "The start screen plays a short game by itself and lights up the winning five",
+      "theme": "light",
+      "sha256": "b7fde5737f0f1413b04fb40401094557fd5732baaa8b49afa19e20f37a549f9a",
+      "size": 825361
+    },
+    {
+      "file": "screenshots/02-home-dark.png",
+      "caption": "Dark mode: a slate board, your game ready to continue, the computer at four strengths",
+      "theme": "dark",
+      "sha256": "46abfc8aea8155a4c388fcdc7f26df815132954c1cf8cd60ee4c8ff14ccff995",
+      "size": 810566
+    },
+    {
+      "file": "screenshots/03-puzzle-light.png",
+      "caption": "A daily puzzle: win by fours, every move a four in a row, then make five",
+      "theme": "light",
+      "sha256": "9b0728a012ad9f89edf7edc8ab68e02a4b858bbe5e84f897f3e8537cc362dab4",
+      "size": 1143463
+    },
+    {
+      "file": "screenshots/04-play-light.png",
+      "caption": "Against the computer: tap a point to see where your stone goes, then place it; Undo and Hint are one tap away",
+      "theme": "light",
+      "sha256": "1213ad07a70d790db174de736a8fa5611946cb83eff4d82f939ee354a98339ce",
+      "size": 1076260
+    },
+    {
+      "file": "screenshots/05-home-slovak-light.png",
+      "caption": "In English or Slovak, following your phone or chosen in Settings",
+      "theme": "light",
+      "sha256": "6db27fefbf42ddf5e9b74146eb89dc67924404dadd0ef44c5add0fa5fb4c2eb0",
+      "size": 809243
+    },
+    {
+      "file": "screenshots/06-settings-dark.png",
+      "caption": "Stones on a board or crosses and circles on paper, point names, move numbers, sound and vibration",
+      "theme": "dark",
+      "sha256": "f985a37b5b3eceed6a2986d6e72e105d3f3b3a76a73e901b51b7383b62b788f0",
+      "size": 178175
+    }
+  ],
+  "research": [
+    {
+      "source": "https://en.wikipedia.org/wiki/Gomoku",
+      "used_for": "The rules in our own words: freestyle and exactly-five wins, renju's limits for Black (two threes, two fours, overlines), board sizes, and the Pro, Long Pro and swap openings"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.ansangha.drgomoku",
+      "used_for": "The most installed game of the type on Google Play (from the library's research of the type): its ads and the data it shares for advertising"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.popoko.gomokukr",
+      "used_for": "A leading game of the type (from the library's research of the type): its ads and in-app purchase"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=uk.co.aifactory.gomokufree",
+      "used_for": "A leading game of the type (from the library's research of the type): its ads"
+    },
+    {
+      "source": "https://www.aifactory.co.uk/AIF_Games_Gomoku.htm",
+      "used_for": "What a leading game of the type offers: several board sizes, many computer opponents, a two-player mode and a paid version"
+    },
+    {
+      "source": "https://apps.apple.com/us/app/-/id6758171468",
+      "used_for": "Read through a search summary: board sizes of 13, 15 and 19, many strength levels, hints, standard and renju rules, statistics and game history"
+    },
+    {
+      "source": "https://apps.apple.com/us/app/-/id517535062",
+      "used_for": "Read through a search summary: 15 × 15 and 19 × 19 boards and unlimited undo"
+    },
+    {
+      "source": "https://apps.apple.com/us/app/-/id1081747498",
+      "used_for": "Read through a search summary: 15 strength levels, hints and saved statistics; others of the type limit undo to three moves"
+    }
+  ]
+}

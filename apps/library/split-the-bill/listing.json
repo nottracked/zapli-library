@@ -1,0 +1,162 @@
+{
+  "id": "library/split-the-bill",
+  "category": "finance",
+  "replaces": "Tip and bill-splitting calculator",
+  "title": "Split the bill",
+  "summary": "Tip and who pays what for a whole table: even, by shares or by dishes.",
+  "description": "**Split the bill** works out the tip and who pays what, for two people or a table of twenty, on one calm screen. No ads, no account, no upgrades.\n\n### The usual bill in three taps\n- **Type the amount** on the app's own number pad (no keyboard popping up), **tap a tip**, **tap + for each person**: what each pays shows at once, in big type.\n- Tip buttons in percent, or a tip of your own as a percentage or an amount, on the amount before or after tax.\n- **Round up** each person's share or the whole total to 0.10, 0.50, 1, 5 or 10, and see what the tip really comes to.\n- Add several receipts on the pad with +.\n\n### A bill you can see\n- The bill is a paper receipt that prints as you type; when you are done it tears into one strip per person, as long as their share, and each strip slides to its owner.\n- Digits roll to their new value, the tip is fed onto the receipt as a strip of its own, and an extra cent drops onto whoever pays it as a coin.\n- Soft key clicks and a light buzz under your finger, a paper tear and a coin's tink, all of which you can switch off. With reduced motion on, everything simply shows.\n\n### Uneven splits\n- **By shares:** someone pays for two? Give them two shares.\n- **By amounts:** type what each person had; whoever has no amount shares the rest.\n- **By items:** add what was ordered and tap who had each dish. A shared bottle is split between those who drank it; a dish nobody is ticked for is shared by everyone.\n- Tax already in the bill or added on top, and a service charge.\n\n### Made for the table\n- **Who owes what** as a big card to show everyone, or as text to send to the group.\n- **One person paid?** Tap their name and see who pays them back how much.\n- Exact money maths in whole cents: the parts always add up to the total, and when a cent cannot be split evenly, the app shows who pays it.\n- Remembers the first names you type and the tip you used last.\n- A **history** of saved bills with names and dates. Use one again for the same group.\n\n### Your phone's way\n- The currency and the way numbers are written come from your phone, and you can change both; currencies with 0, 2 or 3 decimals.\n- First settings that suit where you live: a small tip and a rounded total in Slovakia and Czechia, a tip before tax in the United States, no tip where tipping is not usual. Change them any time.\n- In English and Slovak, in light and dark, readable at large text sizes and turned sideways.\n\n### What it never does\n- No ads, no tracking, no analytics, no account and no sign-up.\n- It cannot connect to the internet. Nothing leaves your phone unless you share a bill.\n- Your saved bills and names stay in the app and in Zapli's backup of your apps.",
+  "license": "GPL-3.0-or-later",
+  "tags": ["tip", "split bill", "restaurant", "group", "calculator", "rounding", "money", "offline", "slovak"],
+  "screenshots": [
+    {
+      "file": "screenshots/01-bill-light.png",
+      "caption": "The bill as a printed receipt, torn into one paper strip per person with their share",
+      "theme": "light",
+      "sha256": "01449c3e7f341467ff47120252ed72a33cbd9b785e05c9d89eb9c61428562ffd",
+      "size": 412360
+    },
+    {
+      "file": "screenshots/02-number-pad-light.png",
+      "caption": "The app's own number pad, ready for the amount on the bill",
+      "theme": "light",
+      "sha256": "e93f5ba9ac567fdda3ad2f4e75f7b36f9ffa831dc95a99615b99749160093fd7",
+      "size": 298553
+    },
+    {
+      "file": "screenshots/03-table-light.png",
+      "caption": "Who owes what, big enough to show the whole table",
+      "theme": "light",
+      "sha256": "fb5a13da416ed6e45a91df57e7c3271a7e4521cefcb72d105f1b04c9b9d219de",
+      "size": 440428
+    },
+    {
+      "file": "screenshots/04-bill-dark.png",
+      "caption": "In dark: the total, the tip and what each of the four pays",
+      "theme": "dark",
+      "sha256": "2e00a6de6ad111f2799c3af48aaaebeb711df9a790b55d467ebf45fd220ba38d",
+      "size": 368332
+    },
+    {
+      "file": "screenshots/05-number-pad-dark.png",
+      "caption": "In dark: the number pad, the tip buttons and the people at the table",
+      "theme": "dark",
+      "sha256": "441e203edef15a38cb56df2445e0155d0b99b40c202c6e23246a59f46bc84a24",
+      "size": 270715
+    },
+    {
+      "file": "screenshots/06-bill-light-sk.png",
+      "caption": "In Slovak, with amounts written the way the phone writes them",
+      "theme": "light",
+      "sha256": "cc2b3ce43ba7213dd7b249b5d6de48514df1f7ff9573b3d1f70a875cc74cd426",
+      "size": 426255
+    }
+  ],
+  "sampleData": {
+    "bill": [
+      {
+        "id": "b1",
+        "name": "Pizza night",
+        "date": "2026-12-04",
+        "currency": "EUR",
+        "total": "96.000",
+        "people": 4,
+        "details": "{\"v\":1,\"draft\":{\"v\":1,\"currency\":\"EUR\",\"amount\":\"86.40\",\"tipKind\":\"percent\",\"tipRate\":10000,\"tipCustom\":false,\"tipText\":\"\",\"tipOn\":\"afterTax\",\"taxKind\":\"none\",\"taxText\":\"\",\"taxIncluded\":true,\"serviceKind\":\"none\",\"serviceText\":\"\",\"rounding\":\"total\",\"step\":\"1\",\"split\":\"even\",\"people\":[{\"id\":\"p1\",\"name\":\"Ana\",\"shares\":1,\"amount\":\"\"},{\"id\":\"p2\",\"name\":\"Boris\",\"shares\":1,\"amount\":\"\"},{\"id\":\"p3\",\"name\":\"Clara\",\"shares\":1,\"amount\":\"\"},{\"id\":\"p4\",\"name\":\"Dano\",\"shares\":1,\"amount\":\"\"}],\"items\":[],\"payer\":\"p1\",\"name\":\"Pizza night\"},\"digits\":2,\"total\":9600,\"tip\":960,\"parts\":[{\"id\":\"p1\",\"name\":\"Ana\",\"pays\":2400},{\"id\":\"p2\",\"name\":\"Boris\",\"pays\":2400},{\"id\":\"p3\",\"name\":\"Clara\",\"pays\":2400},{\"id\":\"p4\",\"name\":\"Dano\",\"pays\":2400}]}"
+      },
+      {
+        "id": "b2",
+        "name": "Lunch by the lake",
+        "date": "2026-11-28",
+        "currency": "EUR",
+        "total": "55.000",
+        "people": 3,
+        "details": "{\"v\":1,\"draft\":{\"v\":1,\"currency\":\"EUR\",\"amount\":\"\",\"tipKind\":\"percent\",\"tipRate\":10000,\"tipCustom\":false,\"tipText\":\"\",\"tipOn\":\"afterTax\",\"taxKind\":\"none\",\"taxText\":\"\",\"taxIncluded\":true,\"serviceKind\":\"none\",\"serviceText\":\"\",\"rounding\":\"each\",\"step\":\"0.5\",\"split\":\"items\",\"people\":[{\"id\":\"p1\",\"name\":\"Ana\",\"shares\":1,\"amount\":\"\"},{\"id\":\"p2\",\"name\":\"Boris\",\"shares\":1,\"amount\":\"\"},{\"id\":\"p3\",\"name\":\"Clara\",\"shares\":1,\"amount\":\"\"}],\"items\":[{\"id\":\"i1\",\"name\":\"Garlic soup\",\"price\":\"4.20\",\"who\":[\"p1\"]},{\"id\":\"i2\",\"name\":\"Trout with potatoes\",\"price\":\"13.90\",\"who\":[\"p2\"]},{\"id\":\"i3\",\"name\":\"Mushroom risotto\",\"price\":\"10.50\",\"who\":[\"p3\"]},{\"id\":\"i4\",\"name\":\"Bottle of white wine\",\"price\":\"18.00\",\"who\":[\"p1\",\"p2\",\"p3\"]},{\"id\":\"i5\",\"name\":\"Bread basket\",\"price\":\"3.00\",\"who\":[]}],\"payer\":null,\"name\":\"Lunch by the lake\"},\"digits\":2,\"total\":5500,\"tip\":540,\"parts\":[{\"id\":\"p1\",\"name\":\"Ana\",\"pays\":1250},{\"id\":\"p2\",\"name\":\"Boris\",\"pays\":2300},{\"id\":\"p3\",\"name\":\"Clara\",\"pays\":1950}]}"
+      },
+      {
+        "id": "b3",
+        "name": "Birthday dinner",
+        "date": "2026-11-14",
+        "currency": "EUR",
+        "total": "236.060",
+        "people": 4,
+        "details": "{\"v\":1,\"draft\":{\"v\":1,\"currency\":\"EUR\",\"amount\":\"214.60\",\"tipKind\":\"percent\",\"tipRate\":10000,\"tipCustom\":false,\"tipText\":\"\",\"tipOn\":\"afterTax\",\"taxKind\":\"none\",\"taxText\":\"\",\"taxIncluded\":true,\"serviceKind\":\"none\",\"serviceText\":\"\",\"rounding\":\"none\",\"step\":\"1\",\"split\":\"shares\",\"people\":[{\"id\":\"p1\",\"name\":\"Eva\",\"shares\":2,\"amount\":\"\"},{\"id\":\"p2\",\"name\":\"Filip\",\"shares\":1,\"amount\":\"\"},{\"id\":\"p3\",\"name\":\"Dano\",\"shares\":2,\"amount\":\"\"},{\"id\":\"p4\",\"name\":\"Clara\",\"shares\":1,\"amount\":\"\"}],\"items\":[],\"payer\":null,\"name\":\"Birthday dinner\"},\"digits\":2,\"total\":23606,\"tip\":2146,\"parts\":[{\"id\":\"p1\",\"name\":\"Eva\",\"pays\":7869},{\"id\":\"p2\",\"name\":\"Filip\",\"pays\":3934},{\"id\":\"p3\",\"name\":\"Dano\",\"pays\":7869},{\"id\":\"p4\",\"name\":\"Clara\",\"pays\":3934}]}"
+      },
+      {
+        "id": "b4",
+        "name": "Coffee and cake",
+        "date": "2026-11-02",
+        "currency": "EUR",
+        "total": "25.000",
+        "people": 3,
+        "details": "{\"v\":1,\"draft\":{\"v\":1,\"currency\":\"EUR\",\"amount\":\"23.70\",\"tipKind\":\"percent\",\"tipRate\":5000,\"tipCustom\":false,\"tipText\":\"\",\"tipOn\":\"afterTax\",\"taxKind\":\"none\",\"taxText\":\"\",\"taxIncluded\":true,\"serviceKind\":\"none\",\"serviceText\":\"\",\"rounding\":\"total\",\"step\":\"1\",\"split\":\"even\",\"people\":[{\"id\":\"p1\",\"name\":\"\",\"shares\":1,\"amount\":\"\"},{\"id\":\"p2\",\"name\":\"\",\"shares\":1,\"amount\":\"\"},{\"id\":\"p3\",\"name\":\"\",\"shares\":1,\"amount\":\"\"}],\"items\":[],\"payer\":null,\"name\":\"Coffee and cake\"},\"digits\":2,\"total\":2500,\"tip\":130,\"parts\":[{\"id\":\"p1\",\"name\":\"Person 1\",\"pays\":834},{\"id\":\"p2\",\"name\":\"Person 2\",\"pays\":833},{\"id\":\"p3\",\"name\":\"Person 3\",\"pays\":833}]}"
+      }
+    ],
+    "person": [
+      {
+        "id": "n1",
+        "name": "Ana",
+        "uses": 9,
+        "lastUsed": "2026-12-04"
+      },
+      {
+        "id": "n2",
+        "name": "Boris",
+        "uses": 7,
+        "lastUsed": "2026-12-04"
+      },
+      {
+        "id": "n3",
+        "name": "Clara",
+        "uses": 6,
+        "lastUsed": "2026-12-04"
+      },
+      {
+        "id": "n4",
+        "name": "Dano",
+        "uses": 4,
+        "lastUsed": "2026-12-04"
+      },
+      {
+        "id": "n5",
+        "name": "Eva",
+        "uses": 3,
+        "lastUsed": "2026-11-14"
+      },
+      {
+        "id": "n6",
+        "name": "Filip",
+        "uses": 2,
+        "lastUsed": "2026-11-14"
+      }
+    ]
+  },
+  "research": [
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.handyapps.tipnsplit",
+      "used_for": "A leading tip and split app: ads and a paid upgrade; it keeps no history to export (research of the app type)"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.skollabs.tipcalc",
+      "used_for": "A leading tip calculator: ads, and data shared for advertising in its data safety section (research of the app type)"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.alliumsystems.tipcalculator",
+      "used_for": "A smaller leading tip calculator: the everyday functions (tip presets, people, per person)"
+    },
+    {
+      "source": "https://apps.apple.com/us/app/tip-splits/id6740415844",
+      "used_for": "Rounding each share up to a whole number and how it changes the tip; prices per person for uneven bills"
+    },
+    {
+      "source": "https://apps.apple.com/us/app/splitip/id6757296925",
+      "used_for": "Items per person with tax and tip shared in proportion"
+    },
+    {
+      "source": "https://apps.apple.com/be/app/splittip-pro/id6746974894",
+      "used_for": "Splitting evenly, by custom amounts and by items"
+    },
+    {
+      "source": "https://www.pearson.com/channels/it-IT/calculators/tip-calculator",
+      "used_for": "Tipping on the amount before tax or on the total, as a choice"
+    }
+  ]
+}

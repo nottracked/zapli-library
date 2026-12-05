@@ -1,0 +1,75 @@
+{
+  "id": "library/bubbles",
+  "category": "game_arcade",
+  "replaces": "aim-and-pop game: match three bubbles of a colour",
+  "title": "Bubbles",
+  "summary": "Aim, bank off the walls, pop three of a colour: 60 levels, daily, endless",
+  "description": "**Bubbles** is a calm, polished aim-and-pop game: glass bubbles hang from the ceiling, you shoot one at a time, and three or more of a colour pop. Whatever then hangs from nothing falls. No ads, no coins, no lives, no waiting, no account.\n\n**Aiming that does what you see**\n\n- Touch above the launcher and the bubble points at your finger. The dotted aim line shows the whole path, bounces off the side walls included, and a faint circle shows exactly where the bubble will stop. Lift your finger to shoot; slide back below the launcher to cancel.\n- Fine aim for precise shots: touch below the launcher and drag sideways. The aim turns slowly and your finger never covers the line. A tap there never shoots, and neither does a tap on a button.\n- The next bubble waits beside the launcher: tap it to swap the two.\n\n**60 levels in five worlds, a daily level and endless play**\n\n- Dawn, Lagoon, Meadow, Dusk and Aurora, each harder than the one before: more rows, more colours in smaller patches, and a ceiling that comes down after shots that pop nothing. Every level is checked to be clearable with the shots it gives.\n- Up to three stars a level for the shots you have to spare. Try again at once, as often as you like; after two tries you may skip a level, or open every level in Settings.\n- A new daily level every day, the same for everyone, gentle on Monday and harder toward Sunday. A calendar shows the days you cleared, and you can play any day of the last two months.\n- Endless play: a new row comes down every few shots, sooner with each wave, with more colours joining in.\n\n**Special bubbles, used sparingly**\n\n- Pebbles never pop but fall when cut loose; sparks burst and take their neighbours with them.\n- Popping and dropping bubbles fills the ring around the launcher. A full ring brings a prism, which takes the colour it touches, or a ripple, which pops everything around where it lands.\n\n**Made to feel good**\n\n- Five living worlds behind the bubbles: hills at sunrise, an underwater lagoon with light falling through the water, a meadow with fireflies at night, mountains at dusk under the moon, and the northern lights over snowy peaks. They drift slowly, lean with your aim and brighten as you pop, by day in light mode and by night in dark mode.\n- Bubbles of glass, with light gathered inside them. Groups pop nearest first in a burst of droplets that shakes the bubbles around them; clusters cut loose tumble, knock off the walls and bounce before they burst; a big shot slows time for a beat and sends a sweep of light across the field.\n- Clear a level and the shots you saved leap out of the launcher and rain down, then the stars land one by one, each with its own chime, while your score counts up. A tap shows it all at once.\n- Every sound is made as you play, and the vibration grows with the pop, with its own switch.\n- The motion rests when you do: the worlds move for a few seconds after a touch, then the screen holds still and draws nothing. Calm effects, or the phone's setting for less motion, keep everything still.\n- Every colour carries its own mark (a dot, a triangle, a square, a diamond, a cross or a ring), so colours tell apart without colour vision. The marks can be turned off.\n- Light and dark, large text that never breaks a word, labels for screen readers, and play upright or sideways.\n- The game saves itself when you leave, turn the phone or switch apps, and resumes exactly where you were.\n- Statistics: stars, bubbles popped and dropped, the biggest drop, the longest run, the daily streak and the endless record.\n- In English or Slovak, following your phone or chosen in Settings.\n\n**What it never does**\n\n- No ads, no in-app purchases, no boosters to buy, no lives or energy and no waiting.\n- No account and no sign-in.\n- No internet access: the game works offline and cannot connect anywhere.\n- No analytics or tracking of any kind.\n\nYour progress, statistics and settings stay on your phone, in the app's own data.",
+  "license": "GPL-3.0-or-later",
+  "tags": [
+    "bubbles",
+    "arcade",
+    "aim and shoot",
+    "match three",
+    "levels",
+    "daily challenge",
+    "endless",
+    "colour blind",
+    "offline",
+    "no ads"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-home-light.png",
+      "caption": "The world you are up to, alive on the start screen: the next level is one tap away",
+      "theme": "light",
+      "sha256": "ed8599e6066f2a547663c345e06c83736c8366dd104e18bd8142beef770c723c",
+      "size": 952234
+    },
+    {
+      "file": "screenshots/02-play-light.png",
+      "caption": "Glass bubbles over hills at sunrise: touch above the launcher to aim, lift your finger to shoot",
+      "theme": "light",
+      "sha256": "cdfddcc66b09252400f3f4b0e628ada175cdb8d26b0ebf2eb325caccf0757c0d",
+      "size": 1089406
+    },
+    {
+      "file": "screenshots/03-play-dark.png",
+      "caption": "By night in dark mode, with the next bubble waiting beside the launcher",
+      "theme": "dark",
+      "sha256": "e902c1ab4523c5d1743fa09f0813eaa7635cf70f1d25a72e274438227ef21229",
+      "size": 1129907
+    },
+    {
+      "file": "screenshots/04-levels-dark.png",
+      "caption": "Five worlds of twelve levels, three stars each, every one open to retry at once",
+      "theme": "dark",
+      "sha256": "535c23dd5b5fdf4ea0cf32ad995d247861779b2d70417793efbeb7e50e6b3b27",
+      "size": 696341
+    },
+    {
+      "file": "screenshots/05-home-slovak-light.png",
+      "caption": "In English or Slovak, following your phone or chosen in Settings",
+      "theme": "light",
+      "sha256": "f6692be0bce2c5a3cdcd0260b38ada24a4abb55e1d6eeaec9695f0df8eed7c9a",
+      "size": 947763
+    },
+    {
+      "file": "screenshots/06-settings-light.png",
+      "caption": "Sound, vibration, the full aim line and colour marks each have a switch; calm effects keep the screen still",
+      "theme": "light",
+      "sha256": "6e6638f8d5b1af729211b41561dd729780619a7276fee11e52813b72484cf5dc",
+      "size": 232060
+    }
+  ],
+  "research": [
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.sgn.pandapop.gp",
+      "used_for": "A leading game of the type on Google Play (from the library research of the type): its ads, in-app purchases and data shared for advertising; its characters and boosters are what this app avoids"
+    },
+    {
+      "source": "https://gamebrain.co/game/bubble-champion",
+      "used_for": "Read through a search summary: players' complaints about the type, mostly full-screen ads and freezes, then aiming that feels inaccurate and colours that look alike, which the exact aim line, fine aim and colour marks answer"
+    }
+  ]
+}

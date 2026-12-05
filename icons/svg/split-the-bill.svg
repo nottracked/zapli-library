@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <!-- Split the bill: a receipt cut into three strips, one for each person, each with its own gold share. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D2542A"/>
+      <stop offset="1" stop-color="#A13812"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" fill="url(#bg)"/>
+  <g fill="#000" fill-opacity="0.2">
+    <path d="M43 60 Q43 52 51 52 H73 V158 L65.5 150 L58 158 L50.5 150 L43 158 Z"/>
+    <path d="M81 42 H111 V148 L103.5 140 L96 148 L88.5 140 L81 148 Z"/>
+    <path d="M119 56 H141 Q149 56 149 64 V162 L141.5 154 L134 162 L126.5 154 L119 162 Z"/>
+  </g>
+  <g fill="#FFF">
+    <path d="M43 52 Q43 44 51 44 H73 V150 L65.5 142 L58 150 L50.5 142 L43 150 Z"/>
+    <path d="M81 34 H111 V140 L103.5 132 L96 140 L88.5 132 L81 140 Z"/>
+    <path d="M119 48 H141 Q149 48 149 56 V154 L141.5 146 L134 154 L126.5 146 L119 154 Z"/>
+  </g>
+  <g fill="#B4441C">
+    <rect x="50" y="60" width="16" height="8" rx="4"/>
+    <rect x="50" y="76" width="11" height="8" rx="4"/>
+    <rect x="88" y="50" width="16" height="8" rx="4"/>
+    <rect x="88" y="66" width="11" height="8" rx="4"/>
+    <rect x="126" y="64" width="16" height="8" rx="4"/>
+    <rect x="126" y="80" width="11" height="8" rx="4"/>
+  </g>
+  <g fill="#F2AC14">
+    <rect x="49" y="108" width="18" height="14" rx="7"/>
+    <rect x="87" y="98" width="18" height="14" rx="7"/>
+    <rect x="125" y="112" width="18" height="14" rx="7"/>
+  </g>
+</svg>
