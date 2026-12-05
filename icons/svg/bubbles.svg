@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1872B5"/>
+      <stop offset="1" stop-color="#0E558C"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" fill="url(#bg)"/>
+  <g fill="#000" fill-opacity="0.2" transform="translate(0 8)">
+    <circle cx="50" cy="56" r="23"/>
+    <circle cx="96" cy="56" r="23"/>
+    <circle cx="142" cy="56" r="23"/>
+    <circle cx="73" cy="96" r="23"/>
+    <circle cx="119" cy="96" r="23"/>
+    <circle cx="96" cy="152" r="21"/>
+  </g>
+  <g fill="#D3E0F0">
+    <circle cx="50" cy="56" r="23"/>
+    <circle cx="96" cy="56" r="23"/>
+    <circle cx="142" cy="56" r="23"/>
+    <circle cx="73" cy="96" r="23"/>
+    <circle cx="119" cy="96" r="23"/>
+  </g>
+  <g fill="#FFF">
+    <circle cx="48" cy="53" r="20"/>
+    <circle cx="94" cy="53" r="20"/>
+    <circle cx="140" cy="53" r="20"/>
+    <circle cx="71" cy="93" r="20"/>
+    <circle cx="117" cy="93" r="20"/>
+  </g>
+  <g fill="#1872B5" fill-opacity="0.35">
+    <circle cx="96" cy="127" r="4"/>
+  </g>
+  <circle cx="96" cy="152" r="21" fill="#FFC531"/>
+  <circle cx="89" cy="145" r="7" fill="#FFF" fill-opacity="0.75"/>
+  <circle cx="96" cy="124" r="4.5" fill="#FFC531" fill-opacity="0.5"/>
+  <path d="M152 116 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z" fill="#FFC531"/>
+</svg>
