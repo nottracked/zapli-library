@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <!-- Five in a Row: a wooden board with its edge showing, lit from the upper left; five domed black stones in a diagonal line, a gold stroke through them, two white stones beside. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#178A95"/>
+      <stop offset="1" stop-color="#0B5C64"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2D7A4"/>
+      <stop offset="0.5" stop-color="#E4C084"/>
+      <stop offset="1" stop-color="#D3AA6B"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9C6D3A"/>
+      <stop offset="1" stop-color="#6A4520"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="0.3" cy="0.28" r="0.75">
+      <stop offset="0" stop-color="#FFF6E2" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b" cx="0.36" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#6C7581"/>
+      <stop offset="0.38" stop-color="#2C3239"/>
+      <stop offset="1" stop-color="#07080A"/>
+    </radialGradient>
+    <radialGradient id="w" cx="0.36" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#F0F1EF"/>
+      <stop offset="1" stop-color="#B9BEC3"/>
+    </radialGradient>
+  </defs>
+  <rect width="192" height="192" fill="url(#bg)"/>
+  <!-- The board: its hard shadow, its darker edge and its lit top face with a few broad bands of grain. -->
+  <rect x="28" y="42" width="136" height="132" rx="20" fill="#000" fill-opacity="0.2"/>
+  <rect x="28" y="34" width="136" height="132" rx="20" fill="url(#side)"/>
+  <rect x="28" y="24" width="136" height="132" rx="20" fill="url(#top)"/>
+  <g fill="none" stroke="#A8743A" stroke-linecap="round">
+    <path stroke-width="7" stroke-opacity="0.16" d="M34 48C66 42 92 54 122 47S150 44 158 46"/>
+    <path stroke-width="5" stroke-opacity="0.14" d="M34 77C60 71 84 83 112 77S146 72 158 75"/>
+    <path stroke-width="8" stroke-opacity="0.15" d="M34 106C58 100 90 112 118 105S148 101 158 104"/>
+    <path stroke-width="5" stroke-opacity="0.13" d="M34 133C64 127 88 139 116 132S148 129 158 131"/>
+  </g>
+  <rect x="28" y="24" width="136" height="132" rx="20" fill="url(#pool)"/>
+  <path fill="none" stroke="#3E2A12" stroke-opacity="0.6" stroke-width="2.5" d="M44 30V150M70 30V150M96 30V150M122 30V150M148 30V150M36 38H156M36 64H156M36 90H156M36 116H156M36 142H156"/>
+  <!-- Stones: a soft shadow down and to the right of each, a dome lit from the upper left. -->
+  <g fill="#2A1A08" fill-opacity="0.32">
+    <ellipse cx="72" cy="68" rx="12.5" ry="11.5"/>
+    <ellipse cx="124" cy="120" rx="12.5" ry="11.5"/>
+    <ellipse cx="46" cy="146" rx="12.5" ry="11.5"/>
+    <ellipse cx="72" cy="120" rx="12.5" ry="11.5"/>
+    <ellipse cx="98" cy="94" rx="12.5" ry="11.5"/>
+    <ellipse cx="124" cy="68" rx="12.5" ry="11.5"/>
+    <ellipse cx="150" cy="42" rx="12.5" ry="11.5"/>
+  </g>
+  <g fill="url(#w)">
+    <circle cx="70" cy="64" r="12.5"/>
+    <circle cx="122" cy="116" r="12.5"/>
+  </g>
+  <g fill="url(#b)">
+    <circle cx="44" cy="142" r="12.5"/>
+    <circle cx="70" cy="116" r="12.5"/>
+    <circle cx="96" cy="90" r="12.5"/>
+    <circle cx="122" cy="64" r="12.5"/>
+    <circle cx="148" cy="38" r="12.5"/>
+  </g>
+  <g fill="#FFFFFF" fill-opacity="0.3">
+    <ellipse cx="39.5" cy="137" rx="4.5" ry="3.2"/>
+    <ellipse cx="65.5" cy="111" rx="4.5" ry="3.2"/>
+    <ellipse cx="91.5" cy="85" rx="4.5" ry="3.2"/>
+    <ellipse cx="117.5" cy="59" rx="4.5" ry="3.2"/>
+    <ellipse cx="143.5" cy="33" rx="4.5" ry="3.2"/>
+  </g>
+  <!-- The win: a gold stroke through the five, with a darker rim so it reads on the wood. -->
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#5A3A0E" stroke-opacity="0.45" stroke-width="13" d="M44 142L148 38"/>
+    <path stroke="#F6B62A" stroke-width="8" d="M44 142L148 38"/>
+    <path stroke="#FFE6A0" stroke-width="2.5" d="M46 138L144 40"/>
+  </g>
+</svg>
