@@ -11,6 +11,7 @@ node dev/check-i18n.mjs    # English and Slovak texts complete, alike and all us
 node dev/check-page.mjs    # every id the code looks up is in index.html, the version, saving to Zapli's store and back
 node dev/check-motion.mjs  # every effect ends on the board the game decided, calm and a tap's skip stop them, names
 node dev/check-history.mjs # Back: the start screen is always the first entry, Back in a game opens its menu each time
+node dev/check-press.mjs   # a tap turns a piece where it lies, a move or a resting finger lifts it, a tap never places
 ```
 
 `check-motion.mjs` runs the drawing code on a stand-in canvas that records what is drawn: after a clear of two lines,
@@ -60,7 +61,9 @@ After a change to any file of `package/`, run `zapli library inventory apps/libr
   - `hero.mjs`: the start screen's scene, the daily card's thumbnail of today's board and the result card's burst.
 - `package/js/audio/sound.mjs`: every sound, synthesised with Web Audio; a sound can start a moment ahead, so it lands
   with what moves.
-- `package/js/ui/`: the texts (`strings.mjs`), the saved values with their checks (`progress.mjs`) and the page's
+- `package/js/ui/`: the texts (`strings.mjs`), the saved values with their checks (`progress.mjs`), what a press on a
+  piece in the tray means (`press.mjs`: with turning on, a tap turns the piece where it lies, and it leaves the tray
+  only when the finger moves or rests on it) and the page's
   history (`backstack.mjs`: the start screen is always the first entry, a game the one after it, added by the tap that
   starts it; Back in a game steps to the start screen's entry with the game still on screen and its menu open, and
   closing the menu steps forward again, so the page never adds an entry without a tap).

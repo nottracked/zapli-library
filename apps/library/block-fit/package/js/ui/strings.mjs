@@ -44,7 +44,7 @@ export const STRINGS = {
     chipChain: "In a row ×{n}",
     chipChainAria: "Clears in a row, times {n}. Moves left to clear again: {left}.",
     firstHint: "Drag a piece onto the board. Fill a row or a column to clear it.",
-    tapHint: "Drag the piece onto the board. To turn pieces with a tap, switch on Turn pieces in Settings.",
+
     refitHint: "Nothing fitted, so you got pieces that do.",
     pieceAria: "Piece {n}: {name}, {blocks}, {colour}. {state}",
     pieceFits: "Fits on the board.",
@@ -281,7 +281,7 @@ export const STRINGS = {
     chipChain: "Séria ×{n}",
     chipChainAria: "Séria čistení, krát {n}. Ťahy na ďalšie čistenie: {left}.",
     firstHint: "Potiahni dielik na plochu. Plný riadok alebo stĺpec zmizne.",
-    tapHint: "Dielik potiahni na plochu. Ak ich chceš otáčať ťuknutím, zapni v nastaveniach Otáčanie dielikov.",
+
     refitHint: "Nič sa nezmestilo, tak dostávaš dieliky, ktoré sa zmestia.",
     pieceAria: "Dielik {n}: {name}, {blocks}, {colour}. {state}",
     pieceFits: "Zmestí sa na plochu.",
