@@ -4,7 +4,7 @@
     "id": "library/bubbles",
     "kind": "web",
     "name": "Bubbles",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "icon": "sports_esports",
     "category": "game_arcade",
     "ageRating": "everyone",
@@ -70,7 +70,7 @@
         "sha256": "b4f852f274a241c4a0a675543ff2de350f8e8d29ef8c6d5f4b0436c07bd562f5",
         "size": 6816
       },
-      "js/main.mjs": { "sha256": "818908bc885bda6db0fbae36e6ee4450e16429b14cb017310ac95fe1296c543d", "size": 72090 },
+      "js/main.mjs": { "sha256": "afdd82f3ee59c59a5ec9ab8dd2936671f68ce982999fde6ed576552ca904e20d", "size": 72445 },
       "js/render/backdrop.mjs": {
         "sha256": "496b2476d28975f0805954b596f2eabc79dfcbbcbd75cbba87837fbab955d08e",
         "size": 23740
@@ -94,6 +94,10 @@
       "js/ui/progress.mjs": {
         "sha256": "e01d0f908f79ae58ee620218cf93c61f2c6f97db7dd8c398b6938c47a2e2a617",
         "size": 6433
+      },
+      "js/ui/steady.mjs": {
+        "sha256": "2f134cc5e8f9275210a0e093531b94bb00ed02623c601c08782c513dd6fdc5ca",
+        "size": 2451
       },
       "js/ui/strings.mjs": {
         "sha256": "f465a6c2a32354299dbb465780b1388a6e200cad443783f89c9b4c3a43036b09",

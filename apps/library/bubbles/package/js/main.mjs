@@ -38,9 +38,10 @@ import { SCENES } from "./render/backdrop.mjs";
 import { paintBubble, COLOURS } from "./render/sprites.mjs";
 import { createSound } from "./audio/sound.mjs";
 import { AMBIENT_MS, ambientRate, STAR_AT, COUNT_FROM, countAt } from "./ui/motion.mjs";
+import { createSteady } from "./ui/steady.mjs";
 
 /** The app's version, as in manifest.json (dev/check-page.mjs holds them together). */
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -1053,6 +1054,8 @@ const playArea = $("screen-play");
 const offLimits = (e) =>
   Boolean(e.target && typeof e.target.closest === "function" && e.target.closest(".hud, #btn-swap"));
 const aim = { active: false, mode: "point", pointer: null, cancel: false, startX: 0, startAngle: 0, moved: false };
+/** The aim as the finger held it: a shot flies along the line the player saw, not where the lifting finger slid. */
+const steady = createSteady();
 let hover = false;
 let keyAimUntil = 0;
 const keys = new Set();
@@ -1118,6 +1121,7 @@ playArea.addEventListener("pointerdown", (e) => {
     aim.startX = e.clientX;
     aim.startAngle = session.angle;
   }
+  steady.start(e.timeStamp, session.angle);
   session.hintDone = true;
   try {
     playArea.setPointerCapture(e.pointerId);
@@ -1154,6 +1158,7 @@ playArea.addEventListener("pointermove", (e) => {
     if (Math.abs(dx) > 3) aim.moved = true;
     session.angle = H.clampAngle(aim.startAngle - dx * FINE);
   }
+  steady.add(e.timeStamp, session.angle);
 });
 
 function endPointer(e) {
@@ -1163,8 +1168,10 @@ function endPointer(e) {
   aim.active = false;
   aim.pointer = null;
   aim.cancel = false;
-  if (fire) shoot();
-  else updateHint();
+  if (fire) {
+    session.angle = steady.settle(e.timeStamp) ?? session.angle;
+    shoot();
+  } else updateHint();
 }
 playArea.addEventListener("pointerup", endPointer);
 playArea.addEventListener("pointercancel", endPointer);
