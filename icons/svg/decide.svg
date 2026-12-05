@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <!-- Decide: a white wheel of six slices, three in berry, with a dark hub and a yellow pointer above it. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C8306A"/>
+      <stop offset="1" stop-color="#A51F55"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" fill="url(#bg)"/>
+  <g fill="#000" fill-opacity="0.2">
+    <circle cx="96" cy="116" r="62"/>
+    <path d="M82 32 H110 Q118 32 113.5 39 L100 62 Q96 68 92 62 L78.5 39 Q74 32 82 32 Z"/>
+  </g>
+  <circle cx="96" cy="108" r="62" fill="#FFF"/>
+  <g fill="#C8306A">
+    <path d="M96 108 L65 54.31 A62 62 0 0 1 127 54.31 Z"/>
+    <path d="M96 108 L158 108 A62 62 0 0 1 127 161.69 Z"/>
+    <path d="M96 108 L65 161.69 A62 62 0 0 1 34 108 Z"/>
+  </g>
+  <circle cx="96" cy="108" r="15" fill="#1E2433"/>
+  <circle cx="96" cy="108" r="6" fill="#FFF"/>
+  <path d="M82 24 H110 Q118 24 113.5 31 L100 54 Q96 60 92 54 L78.5 31 Q74 24 82 24 Z" fill="#FFC531"/>
+</svg>

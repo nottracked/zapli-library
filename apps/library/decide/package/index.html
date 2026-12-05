@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#f8f3f1" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#15121a" media="(prefers-color-scheme: dark)" />
+        <title>Decide</title>
+        <link rel="stylesheet" href="css/app.css" />
+        <script
+            async
+            id="lib-three"
+            src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+            integrity="sha256-FwxnifQyF8lrMXD0tC+v4TXef3zUhJekIY+XV+4dSfo="
+            crossorigin="anonymous"
+        ></script>
+        <script type="module" src="js/main.mjs"></script>
+    </head>
+    <body>
+        <svg class="sprite" aria-hidden="true">
+            <symbol id="i-wheel" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18" />
+                <circle class="fill" cx="12" cy="12" r="2.2" />
+            </symbol>
+            <symbol id="i-dice" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="3.5" />
+                <circle class="fill" cx="8.5" cy="8.5" r="1.4" />
+                <circle class="fill" cx="12" cy="12" r="1.4" />
+                <circle class="fill" cx="15.5" cy="15.5" r="1.4" />
+            </symbol>
+            <symbol id="i-coin" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <circle cx="12" cy="12" r="5" />
+            </symbol>
+            <symbol id="i-number" viewBox="0 0 24 24">
+                <path d="M9.5 4 7.5 20M16.5 4l-2 16M5 9h15M4 15h15" />
+            </symbol>
+            <symbol id="i-names" viewBox="0 0 24 24">
+                <circle cx="9" cy="8.5" r="3" />
+                <path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" />
+                <circle cx="16.5" cy="9.5" r="2.5" />
+                <path d="M15.5 14.2c2.6-.3 4.6 1.3 5 4.3" />
+            </symbol>
+            <symbol id="i-history" viewBox="0 0 24 24">
+                <path d="M4 12a8 8 0 1 0 2.4-5.7" />
+                <path d="M4 4.5V8h3.5" />
+                <path d="M12 8v4.5l3 2" />
+            </symbol>
+            <symbol id="i-settings" viewBox="0 0 24 24">
+                <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+                <circle cx="15" cy="7" r="2" />
+                <circle cx="9" cy="17" r="2" />
+            </symbol>
+            <symbol id="i-help" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" />
+                <path d="M12 17.2v.1" />
+            </symbol>
+            <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
+            <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+            <symbol id="i-edit" viewBox="0 0 24 24">
+                <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+                <path d="m13.5 6.5 4 4" />
+            </symbol>
+            <symbol id="i-share" viewBox="0 0 24 24">
+                <circle cx="6" cy="12" r="2.5" />
+                <circle cx="17" cy="6" r="2.5" />
+                <circle cx="17" cy="18" r="2.5" />
+                <path d="m8.2 10.8 6.6-3.6M8.2 13.2l6.6 3.6" />
+            </symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+            <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+            <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+            <symbol id="i-trash" viewBox="0 0 24 24">
+                <path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13" />
+            </symbol>
+            <symbol id="i-out" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M8 12h8" />
+            </symbol>
+            <symbol id="i-restore" viewBox="0 0 24 24">
+                <path d="M20 12a8 8 0 1 1-2.4-5.7" />
+                <path d="M20 4.5V8h-3.5" />
+            </symbol>
+            <symbol id="i-expand" viewBox="0 0 24 24">
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+            </symbol>
+            <symbol id="i-lock" viewBox="0 0 24 24">
+                <rect x="5" y="11" width="14" height="9.5" rx="2.5" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+            </symbol>
+            <symbol id="i-copy" viewBox="0 0 24 24">
+                <rect x="8" y="8" width="12" height="12" rx="2.5" />
+                <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+            </symbol>
+        </svg>
+        <div id="tz-probe" aria-hidden="true">M</div>
+
+        <!-- The wheel -->
+        <section id="screen-wheel" class="screen tool" aria-labelledby="wheel-name">
+            <header class="bar">
+                <button id="btn-wheels" class="bar-pick" type="button" aria-haspopup="dialog">
+                    <span id="wheel-name" class="bar-pick-text"></span>
+                    <svg class="ico small"><use href="#i-down" /></svg>
+                </button>
+                <span class="bar-fill"></span>
+                <button id="btn-edit-wheel" class="icon-btn" type="button" data-t-label="editWheel">
+                    <svg class="ico"><use href="#i-edit" /></svg>
+                </button>
+                <button class="icon-btn js-history" type="button" data-t-label="historyTitle">
+                    <svg class="ico"><use href="#i-history" /></svg>
+                </button>
+                <button class="icon-btn js-settings" type="button" data-t-label="settingsTitle">
+                    <svg class="ico"><use href="#i-settings" /></svg>
+                </button>
+            </header>
+            <div class="tool-body wheel-body">
+                <div id="wheel-stage" class="wheel-stage">
+                    <canvas id="wheel" class="wheel-canvas" role="img"></canvas>
+                </div>
+                <div class="tool-side">
+                    <div id="first-line" class="first-line" hidden>
+                        <p data-t="firstLine">Flick the wheel or tap Spin. Tap the wheel's name for more wheels.</p>
+                        <button id="btn-first-help" class="link" type="button" data-t="howItWorks">How it works</button>
+                    </div>
+                    <div id="wheel-result" class="result" aria-live="polite">
+                        <p id="wheel-live" class="wheel-live" aria-hidden="true" hidden></p>
+                        <button id="wheel-result-main" class="result-main" type="button">
+                            <span id="wheel-swatch" class="swatch" aria-hidden="true"></span>
+                            <span id="wheel-result-text" class="result-text"></span>
+                        </button>
+                        <p id="wheel-result-sub" class="result-sub"></p>
+                        <div id="wheel-result-actions" class="result-actions" hidden>
+                            <button id="btn-take-out" class="chip-btn" type="button">
+                                <svg class="ico small"><use href="#i-out" /></svg>
+                                <span data-t="takeOut">Take it out</span>
+                            </button>
+                            <button id="btn-wheel-share" class="chip-btn" type="button">
+                                <svg class="ico small"><use href="#i-share" /></svg>
+                                <span data-t="share">Share</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="drawn" class="drawn" hidden>
+                        <div class="row-head">
+                            <h3 data-t="drawnTitle">Drawn so far</h3>
+                            <button id="btn-put-back" class="link" type="button" data-t="putBack">Put all back</button>
+                        </div>
+                        <ol id="drawn-list" class="drawn-list"></ol>
+                    </div>
+                    <div class="row-head">
+                        <h3 id="legend-title" data-t="optionsTitle">Options</h3>
+                        <button id="btn-reset-tally" class="link" type="button" data-t="resetTally" hidden>
+                            Clear the count
+                        </button>
+                    </div>
+                    <p class="note" data-t="legendHint">Tap an option to take it off the wheel for now.</p>
+                    <ul id="legend" class="legend"></ul>
+                </div>
+            </div>
+            <div class="dock">
+                <button id="btn-spin" class="cta" type="button">
+                    <svg class="ico"><use href="#i-wheel" /></svg>
+                    <span id="spin-label" data-t="spin">Spin</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Dice -->
+        <section id="screen-dice" class="screen tool" aria-labelledby="dice-title" hidden>
+            <header class="bar">
+                <h1 id="dice-title" class="bar-title" data-t="tabDice">Dice</h1>
+                <span class="bar-fill"></span>
+                <button class="icon-btn js-history" type="button" data-t-label="historyTitle">
+                    <svg class="ico"><use href="#i-history" /></svg>
+                </button>
+                <button class="icon-btn js-settings" type="button" data-t-label="settingsTitle">
+                    <svg class="ico"><use href="#i-settings" /></svg>
+                </button>
+            </header>
+            <div class="tool-body">
+                <div class="tool-main">
+                    <div id="dice-stage" class="dice-stage">
+                        <div id="dice-3d" class="gl-host" aria-hidden="true"></div>
+                        <div id="dice-tray" class="dice-tray"></div>
+                    </div>
+                    <div id="dice-box" class="big-result" aria-live="polite">
+                        <button id="dice-sum" class="big-number" type="button"></button>
+                        <p id="dice-sub" class="result-sub"></p>
+                    </div>
+                </div>
+                <div class="tool-side">
+                    <p id="dice-hint" class="note center" data-t="diceHint">Tap a die to keep it for the next roll.</p>
+                    <div class="field-row">
+                        <span class="field-label" data-t="diceCount">Dice</span>
+                        <div class="stepper">
+                            <button id="dice-less" class="step-btn" type="button" data-t-label="diceLess">
+                                <svg class="ico"><use href="#i-minus" /></svg>
+                            </button>
+                            <output id="dice-count" class="step-value"></output>
+                            <button id="dice-more" class="step-btn" type="button" data-t-label="diceMore">
+                                <svg class="ico"><use href="#i-plus" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <fieldset class="field-block">
+                        <legend class="field-label" data-t="diceSides">Sides</legend>
+                        <div id="dice-sides" class="chips"></div>
+                    </fieldset>
+                    <div class="field-row">
+                        <span class="field-label" data-t="diceAdd">Add to the sum</span>
+                        <div class="stepper">
+                            <button id="add-less" class="step-btn" type="button" data-t-label="addLess">
+                                <svg class="ico"><use href="#i-minus" /></svg>
+                            </button>
+                            <output id="dice-add" class="step-value"></output>
+                            <button id="add-more" class="step-btn" type="button" data-t-label="addMore">
+                                <svg class="ico"><use href="#i-plus" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="dice-recent" class="note"></p>
+                </div>
+            </div>
+            <div class="dock">
+                <button id="btn-roll" class="cta" type="button">
+                    <svg class="ico"><use href="#i-dice" /></svg>
+                    <span data-t="roll">Roll</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Coin -->
+        <section id="screen-coin" class="screen tool" aria-labelledby="coin-title" hidden>
+            <header class="bar">
+                <h1 id="coin-title" class="bar-title" data-t="tabCoin">Coin</h1>
+                <span class="bar-fill"></span>
+                <button class="icon-btn js-history" type="button" data-t-label="historyTitle">
+                    <svg class="ico"><use href="#i-history" /></svg>
+                </button>
+                <button class="icon-btn js-settings" type="button" data-t-label="settingsTitle">
+                    <svg class="ico"><use href="#i-settings" /></svg>
+                </button>
+            </header>
+            <div class="tool-body">
+                <div class="tool-main">
+                    <div id="coin-stage" class="coin-stage">
+                        <div id="coin-3d" class="gl-host" aria-hidden="true"></div>
+                    <button id="coin" class="coin" type="button" data-t-label="flip">
+                        <span id="coin-inner" class="coin-inner">
+                            <span class="coin-face heads" aria-hidden="true">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="rim" cx="50" cy="50" r="46" />
+                                    <circle class="ring" cx="50" cy="50" r="38" />
+                                    <path
+                                        class="mark"
+                                        d="M50 22 56.5 38.5 74 36 63 50l11 14-17.5-2.5L50 78l-6.5-16.5L26 64l11-14-11-14 17.5 2.5Z"
+                                    />
+                                </svg>
+                            </span>
+                            <span class="coin-face tails" aria-hidden="true">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="rim" cx="50" cy="50" r="46" />
+                                    <circle class="ring" cx="50" cy="50" r="38" />
+                                    <path class="mark" d="M50 76V40M50 58c-10 0-17-7-17-18 10 0 17 7 17 18Z" />
+                                    <path class="mark" d="M50 50c8 0 14-6 14-15-8 0-14 6-14 15Z" />
+                                </svg>
+                            </span>
+                        </span>
+                    </button>
+                    </div>
+                    <div class="big-result" aria-live="polite">
+                        <button id="coin-result" class="big-word" type="button"></button>
+                        <p id="coin-sub" class="result-sub"></p>
+                    </div>
+                </div>
+                <div class="tool-side">
+                    <div class="tally">
+                        <div class="tally-item">
+                            <span class="tally-label" data-t="heads">Heads</span>
+                            <span id="tally-heads" class="tally-num">0</span>
+                        </div>
+                        <div class="tally-item">
+                            <span class="tally-label" data-t="tails">Tails</span>
+                            <span id="tally-tails" class="tally-num">0</span>
+                        </div>
+                    </div>
+                    <p id="coin-streak" class="note center"></p>
+                    <button id="btn-coin-reset" class="link center" type="button" data-t="resetCount">
+                        Start the count again
+                    </button>
+                </div>
+            </div>
+            <div class="dock">
+                <button id="btn-flip" class="cta" type="button">
+                    <svg class="ico"><use href="#i-coin" /></svg>
+                    <span data-t="flip">Flip</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- A number -->
+        <section id="screen-number" class="screen tool" aria-labelledby="number-title" hidden>
+            <header class="bar">
+                <h1 id="number-title" class="bar-title" data-t="tabNumber">Number</h1>
+                <span class="bar-fill"></span>
+                <button class="icon-btn js-history" type="button" data-t-label="historyTitle">
+                    <svg class="ico"><use href="#i-history" /></svg>
+                </button>
+                <button class="icon-btn js-settings" type="button" data-t-label="settingsTitle">
+                    <svg class="ico"><use href="#i-settings" /></svg>
+                </button>
+            </header>
+            <div class="tool-body">
+                <div class="tool-main">
+                    <div id="number-box" class="big-result" aria-live="polite">
+                        <button id="number-result" class="big-number" type="button"></button>
+                        <p id="number-sub" class="result-sub"></p>
+                    </div>
+                </div>
+                <div class="tool-side">
+                    <div class="range">
+                        <label class="range-field">
+                            <span class="field-label" data-t="from">From</span>
+                            <input id="num-min" class="num-input" type="number" inputmode="numeric" step="1" />
+                        </label>
+                        <span class="range-dash" aria-hidden="true">–</span>
+                        <label class="range-field">
+                            <span class="field-label" data-t="to">To</span>
+                            <input id="num-max" class="num-input" type="number" inputmode="numeric" step="1" />
+                        </label>
+                    </div>
+                    <div id="num-presets" class="chips"></div>
+                    <div class="field-row">
+                        <span class="field-label" data-t="howMany">How many</span>
+                        <div class="stepper">
+                            <button id="num-less" class="step-btn" type="button" data-t-label="fewer">
+                                <svg class="ico"><use href="#i-minus" /></svg>
+                            </button>
+                            <output id="num-count" class="step-value"></output>
+                            <button id="num-more" class="step-btn" type="button" data-t-label="more">
+                                <svg class="ico"><use href="#i-plus" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <label class="opt">
+                        <span class="opt-text"><span class="opt-title" data-t="noRepeats">No number twice</span></span>
+                        <input id="num-unique" class="switch" type="checkbox" data-t-label="noRepeats" />
+                    </label>
+                </div>
+            </div>
+            <div class="dock">
+                <button id="btn-draw-number" class="cta" type="button">
+                    <svg class="ico"><use href="#i-number" /></svg>
+                    <span data-t="drawNumber">Draw</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Names: pick, order and teams -->
+        <section id="screen-names" class="screen tool" aria-labelledby="names-title" hidden>
+            <header class="bar">
+                <h1 id="names-title" class="bar-title" data-t="tabNames">Names</h1>
+                <span class="bar-fill"></span>
+                <button class="icon-btn js-history" type="button" data-t-label="historyTitle">
+                    <svg class="ico"><use href="#i-history" /></svg>
+                </button>
+                <button class="icon-btn js-settings" type="button" data-t-label="settingsTitle">
+                    <svg class="ico"><use href="#i-settings" /></svg>
+                </button>
+            </header>
+            <div id="names-body" class="tool-body names-body">
+                <div class="tool-side">
+                    <button id="btn-lists" class="list-card" type="button" aria-haspopup="dialog">
+                        <span class="list-card-text">
+                            <span id="list-name" class="list-card-title"></span>
+                            <span id="list-sub" class="list-card-sub"></span>
+                        </span>
+                        <svg class="ico"><use href="#i-down" /></svg>
+                    </button>
+                    <div id="names-modes" class="seg" role="radiogroup" data-t-label="namesMode">
+                        <label class="seg-item">
+                            <input type="radio" name="namesMode" value="pick" data-t-label="modePick" />
+                            <span data-t="modePick">Pick</span>
+                        </label>
+                        <label class="seg-item">
+                            <input type="radio" name="namesMode" value="order" data-t-label="modeOrder" />
+                            <span data-t="modeOrder">Order</span>
+                        </label>
+                        <label class="seg-item">
+                            <input type="radio" name="namesMode" value="teams" data-t-label="modeTeams" />
+                            <span data-t="modeTeams">Teams</span>
+                        </label>
+                    </div>
+                    <div id="mode-pick" class="mode-box">
+                        <div class="field-row">
+                            <span class="field-label" data-t="howMany">How many</span>
+                            <div class="stepper">
+                                <button id="pick-less" class="step-btn" type="button" data-t-label="fewer">
+                                    <svg class="ico"><use href="#i-minus" /></svg>
+                                </button>
+                                <output id="pick-count" class="step-value"></output>
+                                <button id="pick-more" class="step-btn" type="button" data-t-label="more">
+                                    <svg class="ico"><use href="#i-plus" /></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <label class="opt">
+                            <span class="opt-text">
+                                <span class="opt-title" data-t="hat">Each name once</span>
+                                <span class="note" data-t="hatAbout">Names already picked wait until everyone's turn came.</span>
+                            </span>
+                            <input id="pick-hat" class="switch" type="checkbox" data-t-label="hat" />
+                        </label>
+                        <p id="hat-line" class="note" hidden>
+                            <span id="hat-text"></span>
+                            <button id="btn-hat-reset" class="link" type="button" data-t="putBack">Put all back</button>
+                        </p>
+                    </div>
+                    <div id="mode-teams" class="mode-box" hidden>
+                        <div class="seg small" role="radiogroup" data-t-label="teamsBy">
+                            <label class="seg-item">
+                                <input type="radio" name="teamsBy" value="count" data-t-label="teamsByCount" />
+                                <span data-t="teamsByCount">Number of teams</span>
+                            </label>
+                            <label class="seg-item">
+                                <input type="radio" name="teamsBy" value="size" data-t-label="teamsBySize" />
+                                <span data-t="teamsBySize">People per team</span>
+                            </label>
+                        </div>
+                        <div class="field-row">
+                            <span id="teams-label" class="field-label"></span>
+                            <div class="stepper">
+                                <button id="teams-less" class="step-btn" type="button" data-t-label="fewer">
+                                    <svg class="ico"><use href="#i-minus" /></svg>
+                                </button>
+                                <output id="teams-count" class="step-value"></output>
+                                <button id="teams-more" class="step-btn" type="button" data-t-label="more">
+                                    <svg class="ico"><use href="#i-plus" /></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tool-main names-main">
+                    <div id="names-empty" class="empty names-empty" hidden>
+                        <svg class="hat-art" viewBox="0 0 240 176" aria-hidden="true" focusable="false">
+                            <defs>
+                                <linearGradient id="hat-side" x1="0" x2="1" y1="0" y2="0">
+                                    <stop offset="0" stop-color="#26112c" />
+                                    <stop offset="0.42" stop-color="#5e3766" />
+                                    <stop offset="1" stop-color="#211026" />
+                                </linearGradient>
+                                <linearGradient id="slip-paper" x1="0" x2="0" y1="0" y2="1">
+                                    <stop offset="0" stop-color="#fffdf8" />
+                                    <stop offset="1" stop-color="#f1e3d9" />
+                                </linearGradient>
+                            </defs>
+                            <ellipse class="hat-shadow" cx="120" cy="162" rx="72" ry="9" />
+                            <g class="hat">
+                                <ellipse cx="120" cy="92" rx="68" ry="18" fill="#3b2142" />
+                                <ellipse cx="120" cy="92" rx="52" ry="11" fill="#12071a" />
+                                <g transform="translate(95 99) rotate(-17)">
+                                    <g class="slip slip-a">
+                                        <rect x="-20" y="-66" width="40" height="70" rx="6" fill="url(#slip-paper)" stroke="rgba(60,20,45,0.16)" />
+                                        <path class="scrib" d="M-11 -52 h22" />
+                                        <path class="scrib soft" d="M-11 -41 h13" />
+                                    </g>
+                                </g>
+                                <g transform="translate(146 99) rotate(15)">
+                                    <g class="slip slip-c">
+                                        <rect x="-20" y="-62" width="40" height="66" rx="6" fill="url(#slip-paper)" stroke="rgba(60,20,45,0.16)" />
+                                        <path class="scrib" d="M-11 -48 h18" />
+                                        <path class="scrib soft" d="M-11 -37 h22" />
+                                    </g>
+                                </g>
+                                <g transform="translate(121 97) rotate(3)">
+                                    <g class="slip slip-b">
+                                        <rect x="-22" y="-84" width="44" height="88" rx="6" fill="url(#slip-paper)" stroke="rgba(60,20,45,0.16)" />
+                                        <path class="scrib" d="M-12 -68 h24" />
+                                        <path class="scrib soft" d="M-12 -57 h16" />
+                                    </g>
+                                </g>
+                                <path d="M68 92 A52 11 0 0 0 172 92 L162 150 Q120 164 78 150 Z" fill="url(#hat-side)" />
+                                <path class="hat-band" d="M70.4 106 Q120 117 169.6 106 L167.2 120 Q120 131 72.8 120 Z" />
+                                <path d="M52 92 A68 18 0 0 0 188 92 L172 92 A52 11 0 0 1 68 92 Z" fill="#4a2a52" />
+                                <path d="M60 100 Q120 117 180 100" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="2" stroke-linecap="round" />
+                            </g>
+                            <g transform="translate(52 50)">
+                                <path class="spark" d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2 Z" fill="#f2b84b" />
+                            </g>
+                            <g transform="translate(190 34)">
+                                <path class="spark spark-2 hat-band" d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" />
+                            </g>
+                            <g transform="translate(182 72)">
+                                <path class="spark spark-3" d="M0 -5 L1.3 -1.3 L5 0 L1.3 1.3 L0 5 L-1.3 1.3 L-5 0 L-1.3 -1.3 Z" fill="#f2b84b" />
+                            </g>
+                        </svg>
+                        <h2 class="names-empty-title" data-t="namesEmptyTitle">Who's in?</h2>
+                        <p data-t="namesEmpty">Add everyone's names once. Then pick one, shuffle the order or make fair teams.</p>
+                    </div>
+                    <div id="names-result" class="names-result" aria-live="polite"></div>
+                    <div id="names-actions" class="result-actions center" hidden>
+                        <button id="btn-names-big" class="chip-btn" type="button">
+                            <svg class="ico small"><use href="#i-expand" /></svg>
+                            <span data-t="showBig">Show big</span>
+                        </button>
+                        <button id="btn-names-share" class="chip-btn" type="button">
+                            <svg class="ico small"><use href="#i-share" /></svg>
+                            <span data-t="share">Share</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="dock">
+                <button id="btn-names-go" class="cta" type="button">
+                    <svg class="ico"><use href="#i-names" /></svg>
+                    <span id="names-go-label"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- History -->
+        <section id="screen-history" class="screen" aria-labelledby="history-title" hidden>
+            <header class="bar">
+                <button id="btn-history-back" class="icon-btn" type="button" data-t-label="back">
+                    <svg class="ico"><use href="#i-back" /></svg>
+                </button>
+                <h1 id="history-title" class="bar-title" data-t="historyTitle">History</h1>
+                <span class="bar-fill"></span>
+                <button id="btn-history-clear" class="icon-btn" type="button" data-t-label="clearHistory">
+                    <svg class="ico"><use href="#i-trash" /></svg>
+                </button>
+            </header>
+            <div id="history-filters" class="chips scroll-x pad"></div>
+            <div class="history-scroll">
+                <div id="history-empty" class="empty" hidden>
+                    <svg class="ico huge" aria-hidden="true"><use href="#i-history" /></svg>
+                    <p data-t="historyEmpty">Nothing here yet. Every result lands here, newest first.</p>
+                </div>
+                <div id="history-summary" class="summary" hidden></div>
+                <div id="history-list"></div>
+            </div>
+        </section>
+
+        <nav id="tabs" class="tabs" data-t-label="toolsNav">
+            <button id="tab-wheel" class="tab" type="button" data-tab="wheel">
+                <svg class="ico"><use href="#i-wheel" /></svg>
+                <span class="tab-label" data-t="tabWheel">Wheel</span>
+            </button>
+            <button id="tab-dice" class="tab" type="button" data-tab="dice">
+                <svg class="ico"><use href="#i-dice" /></svg>
+                <span class="tab-label" data-t="tabDice">Dice</span>
+            </button>
+            <button id="tab-coin" class="tab" type="button" data-tab="coin">
+                <svg class="ico"><use href="#i-coin" /></svg>
+                <span class="tab-label" data-t="tabCoin">Coin</span>
+            </button>
+            <button id="tab-number" class="tab" type="button" data-tab="number">
+                <svg class="ico"><use href="#i-number" /></svg>
+                <span class="tab-label" data-t="tabNumber">Number</span>
+            </button>
+            <button id="tab-names" class="tab" type="button" data-tab="names">
+                <svg class="ico"><use href="#i-names" /></svg>
+                <span class="tab-label" data-t="tabNames">Names</span>
+            </button>
+        </nav>
+
+        <div id="snack" class="snack" role="status" hidden>
+            <span id="snack-text" class="snack-text"></span>
+            <button id="snack-undo" class="snack-btn" type="button" data-t="undo">Undo</button>
+        </div>
+
+        <!-- The saved wheels -->
+        <dialog id="dlg-wheels" class="sheet" aria-labelledby="wheels-title">
+            <div class="sheet-head">
+                <h2 id="wheels-title" data-t="wheelsTitle">Your wheels</h2>
+                <button id="btn-wheels-close" class="icon-btn" type="button" data-t-label="close">
+                    <svg class="ico"><use href="#i-close" /></svg>
+                </button>
+            </div>
+            <div class="sheet-body">
+                <ul id="wheel-list" class="pick-list"></ul>
+            </div>
+            <div class="sheet-foot">
+                <button id="btn-new-wheel" class="btn primary" type="button">
+                    <svg class="ico"><use href="#i-plus" /></svg>
+                    <span data-t="newWheel">New wheel</span>
+                </button>
+            </div>
+        </dialog>
+
+        <!-- One wheel's options -->
+        <dialog id="dlg-editor" class="sheet tall" aria-labelledby="editor-title">
+            <div class="sheet-head">
+                <h2 id="editor-title"></h2>
+                <button id="btn-editor-close" class="icon-btn" type="button" data-t-label="done">
+                    <svg class="ico"><use href="#i-check" /></svg>
+                </button>
+            </div>
+            <div class="sheet-body">
+                <label class="field">
+                    <span class="field-label" data-t="wheelNameLabel">Name of the wheel</span>
+                    <input id="ed-name" class="text-input" type="text" maxlength="40" autocomplete="off" autocapitalize="sentences" />
+                </label>
+                <label class="field">
+                    <span class="field-label" data-t="optionsLabel">Options, one per line</span>
+                    <textarea id="ed-options" class="text-area" rows="7" autocapitalize="sentences" spellcheck="false"></textarea>
+                </label>
+                <p class="note" data-t="weightHint">
+                    Paste a whole list at once. To give an option more chance, add ×2 (or *2) at the end of its line,
+                    or use the buttons below.
+                </p>
+                <p id="ed-dropped" class="note warn" hidden></p>
+                <div class="row-head">
+                    <h3 data-t="chancesTitle">Chances</h3>
+                    <span id="ed-count" class="note"></span>
+                </div>
+                <ul id="ed-preview" class="ed-preview"></ul>
+                <fieldset class="field-block">
+                    <legend class="field-label" data-t="coloursLabel">Colours</legend>
+                    <div id="ed-palettes" class="palettes"></div>
+                </fieldset>
+                <label class="opt">
+                    <span class="opt-text">
+                        <span class="opt-title" data-t="autoRemove">Take out each winner</span>
+                        <span class="note" data-t="autoRemoveAbout">For drawing an order: every spin lands on someone new.</span>
+                    </span>
+                    <input id="ed-auto" class="switch" type="checkbox" data-t-label="autoRemove" />
+                </label>
+                <div class="ed-tools">
+                    <button id="btn-ed-share" class="chip-btn" type="button">
+                        <svg class="ico small"><use href="#i-share" /></svg>
+                        <span data-t="shareWheel">Share the list</span>
+                    </button>
+                    <button id="btn-ed-copy" class="chip-btn" type="button">
+                        <svg class="ico small"><use href="#i-copy" /></svg>
+                        <span data-t="duplicate">Duplicate</span>
+                    </button>
+                    <button id="btn-ed-delete" class="chip-btn danger" type="button">
+                        <svg class="ico small"><use href="#i-trash" /></svg>
+                        <span data-t="deleteWheel">Delete the wheel</span>
+                    </button>
+                </div>
+            </div>
+        </dialog>
+
+        <!-- The name lists -->
+        <dialog id="dlg-lists" class="sheet tall" aria-labelledby="lists-title">
+            <div class="sheet-head">
+                <h2 id="lists-title" data-t="listsTitle">Names</h2>
+                <button id="btn-lists-close" class="icon-btn" type="button" data-t-label="done">
+                    <svg class="ico"><use href="#i-check" /></svg>
+                </button>
+            </div>
+            <div class="sheet-body">
+                <div id="list-tabs" class="chips scroll-x"></div>
+                <label class="field">
+                    <span class="field-label" data-t="listNameLabel">Name of the list</span>
+                    <input id="li-name" class="text-input" type="text" maxlength="40" autocomplete="off" autocapitalize="sentences" />
+                </label>
+                <label class="field">
+                    <span class="field-label" data-t="namesLabel">Names, one per line</span>
+                    <textarea id="li-names" class="text-area" rows="9" autocapitalize="words" spellcheck="false"></textarea>
+                </label>
+                <p id="li-count" class="note"></p>
+                <div class="ed-tools">
+                    <button id="btn-li-new" class="chip-btn" type="button">
+                        <svg class="ico small"><use href="#i-plus" /></svg>
+                        <span data-t="newList">New list</span>
+                    </button>
+                    <button id="btn-li-from-wheel" class="chip-btn" type="button">
+                        <svg class="ico small"><use href="#i-wheel" /></svg>
+                        <span data-t="fromWheel">Copy from the wheel</span>
+                    </button>
+                    <button id="btn-li-delete" class="chip-btn danger" type="button">
+                        <svg class="ico small"><use href="#i-trash" /></svg>
+                        <span data-t="deleteList">Delete the list</span>
+                    </button>
+                </div>
+            </div>
+        </dialog>
+
+        <!-- A result in big letters, to show across a table -->
+        <dialog id="dlg-big" class="big" aria-labelledby="big-text">
+            <button id="btn-big-close" class="icon-btn big-close" type="button" data-t-label="close">
+                <svg class="ico"><use href="#i-close" /></svg>
+            </button>
+            <p id="big-title" class="big-title"></p>
+            <p id="big-text" class="big-text"></p>
+        </dialog>
+
+        <!-- Text to copy where the phone has no share sheet -->
+        <dialog id="dlg-share" class="card" aria-labelledby="share-title">
+            <div class="dlg-head"><h2 id="share-title" data-t="shareTitle">Share</h2></div>
+            <div class="dlg-body">
+                <p class="note" data-t="shareCopyHelp">Select the text and copy it.</p>
+                <textarea id="share-text" class="text-area" rows="6" readonly data-t-label="shareTitle"></textarea>
+            </div>
+            <div class="dlg-foot">
+                <button id="btn-share-close" class="btn primary" type="button" data-t="close">Close</button>
+            </div>
+        </dialog>
+
+        <!-- Settings -->
+        <dialog id="dlg-settings" class="sheet" aria-labelledby="settings-title">
+            <div class="sheet-head">
+                <h2 id="settings-title" data-t="settingsTitle">Settings</h2>
+                <button id="btn-settings-close" class="icon-btn" type="button" data-t-label="close">
+                    <svg class="ico"><use href="#i-close" /></svg>
+                </button>
+            </div>
+            <div class="sheet-body">
+                <fieldset class="choices">
+                    <legend data-t="setSpin">Spin length</legend>
+                    <label class="choice">
+                        <input type="radio" name="spin" value="short" data-t-label="spinShort" />
+                        <span class="choice-title" data-t="spinShort">Short</span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="spin" value="normal" data-t-label="spinNormal" />
+                        <span class="choice-title" data-t="spinNormal">Normal</span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="spin" value="long" data-t-label="spinLong" />
+                        <span class="choice-title" data-t="spinLong">Long</span>
+                    </label>
+                </fieldset>
+                <fieldset class="choices">
+                    <legend data-t="setFeel">Sound and touch</legend>
+                    <label class="opt">
+                        <span class="opt-text"><span class="opt-title" data-t="setSound">Sounds</span></span>
+                        <input id="set-sound" class="switch" type="checkbox" data-t-label="setSound" />
+                    </label>
+                    <label class="opt">
+                        <span class="opt-text"><span class="opt-title" data-t="setVibration">Vibration</span></span>
+                        <input id="set-vibration" class="switch" type="checkbox" data-t-label="setVibration" />
+                    </label>
+                    <label id="opt-shake" class="opt" hidden>
+                        <span class="opt-text">
+                            <span class="opt-title" data-t="setShake">Shake to roll the dice</span>
+                        </span>
+                        <input id="set-shake" class="switch" type="checkbox" data-t-label="setShake" />
+                    </label>
+                </fieldset>
+                <fieldset class="choices">
+                    <legend data-t="setLook">Look</legend>
+                    <label class="choice">
+                        <input type="radio" name="theme" value="device" data-t-label="themeDevice" />
+                        <span class="choice-title" data-t="themeDevice">Like the phone</span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="theme" value="light" data-t-label="themeLight" />
+                        <span class="choice-title" data-t="themeLight">Light</span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="theme" value="dark" data-t-label="themeDark" />
+                        <span class="choice-title" data-t="themeDark">Dark</span>
+                    </label>
+                </fieldset>
+                <fieldset class="choices">
+                    <legend data-t="setLanguage">Language</legend>
+                    <label class="choice">
+                        <input type="radio" name="ui" value="auto" data-t-label="langPhone" />
+                        <span class="choice-title" data-t="langPhone">Like the phone</span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="ui" value="en" data-t-label="langEn" />
+                        <span class="choice-title" data-t="langEn">English</span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="ui" value="sk" data-t-label="langSk" />
+                        <span class="choice-title" data-t="langSk">Slovenčina</span>
+                    </label>
+                </fieldset>
+                <button id="btn-settings-help" class="btn wide" type="button">
+                    <svg class="ico"><use href="#i-help" /></svg>
+                    <span data-t="howItWorks">How it works</span>
+                </button>
+                <p id="version" class="version"></p>
+            </div>
+        </dialog>
+
+        <!-- How it works -->
+        <dialog id="dlg-help" class="sheet" aria-labelledby="help-title">
+            <div class="sheet-head">
+                <h2 id="help-title" data-t="howItWorks">How it works</h2>
+                <button id="btn-help-close" class="icon-btn" type="button" data-t-label="close">
+                    <svg class="ico"><use href="#i-close" /></svg>
+                </button>
+            </div>
+            <div class="sheet-body help">
+                <p class="lead" data-t="helpLead"></p>
+                <h3 data-t="tabWheel">Wheel</h3>
+                <p data-t="helpWheel"></p>
+                <p data-t="helpWheelOrder"></p>
+                <h3 data-t="helpOthersTitle">Dice, coin and numbers</h3>
+                <p data-t="helpOthers"></p>
+                <h3 data-t="tabNames">Names</h3>
+                <p data-t="helpNames"></p>
+                <h3 data-t="helpFairTitle">Fair chance</h3>
+                <p data-t="helpFair"></p>
+                <h3 data-t="helpDataTitle">Your lists</h3>
+                <p data-t="helpData"></p>
+            </div>
+        </dialog>
+    </body>
+</html>
