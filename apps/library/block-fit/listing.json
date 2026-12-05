@@ -1,0 +1,90 @@
+{
+  "id": "library/block-fit",
+  "category": "game_puzzle",
+  "replaces": "block placement puzzle: fill rows and columns on a grid",
+  "title": "Block Fit",
+  "summary": "Drag blocks onto a grid and clear full lines: fair pieces, undo, daily challenge",
+  "description": "**Block Fit** is a calm block puzzle: drag pieces onto a square grid, fill a whole row or column and it clears. No ads, no coins, no lives, no boosters to buy, no timers and no account.\n\n**Play that feels right**\n\n- A 10 × 10 board, or 8 × 8 for a quick game. Three pieces at a time from the game's own set of seventeen shapes.\n- The piece you drag rides above your finger, so your thumb never hides it. Its shadow shows exactly where it will land and lights up the rows and columns it would clear.\n- A drop a little off still lands in the nearest place it fits; a drop where it does not fit sends the piece back to the tray.\n- Clear several lines at once, or clear again within three moves, and the points multiply. Clearing the whole board earns a bonus.\n- The game ends only when none of your pieces fits, and it tells you so.\n\n**Made to feel good**\n\n- Blocks with depth and a soft light of their own on a board you could touch, in a light and a dark look.\n- A piece lifts out of the tray, leans as you swing it and lands with a click you hear and feel. One that does not fit springs back.\n- Full lines fill with light from where your piece landed and break apart; several lines at once or a run of clears hit harder, and a clean board gets a moment of its own.\n- A tap skips any effect, and calm effects (or your phone's reduced motion) keep everything still.\n\n**What makes it different**\n\n- **A fair dealer:** every set of three pieces can be placed in full, in some order, on the board as it is. You never get a hopeless hand; a game ends only by where the pieces went.\n- **Undo** your last move, any time, as often as you like, even after the last piece did not fit.\n- **Turn pieces** if you like: switch it on and a tap turns a piece. Best scores with turning are kept apart.\n- **A daily challenge** with a calendar: a set board, a fixed run of pieces and a target, the starred blocks or a number of lines. Every challenge is checked to be solvable, and three stars go to a solution as short as the best one found.\n- **Relaxed mode** never ends: when nothing fits, you get pieces that do.\n- **Patterns on blocks** for telling colours apart without hue, and calm effects with nothing moving.\n\n**And the rest**\n\n- Best scores for each board, statistics with a chart of your last games, daily streaks.\n- Your game is saved after every move and waits for you when you come back.\n- Light and dark, large text, a keyboard can play it, sound and vibration you can switch off.\n- English and Slovak. Everything stays on your phone.",
+  "license": "GPL-3.0-or-later",
+  "screenshots": [
+    {
+      "file": "screenshots/01-home-light.png",
+      "caption": "Drag pieces onto the grid; a full row or column clears, as the start screen's picture shows",
+      "theme": "light",
+      "sha256": "08041b9735da004741ede82f6edda789cffdc5e0564649a385acf14147b0eb04",
+      "size": 728677
+    },
+    {
+      "file": "screenshots/02-home-dark.png",
+      "caption": "Dark mode: carry on where you left off, or pick the quick small board",
+      "theme": "dark",
+      "sha256": "2039424c51ce0be582b52a00453be41675fae9f928dbc369d19da8e078bed98f",
+      "size": 710913
+    },
+    {
+      "file": "screenshots/03-daily-light.png",
+      "caption": "A daily challenge on a patterned board: clear the lines it asks for with the pieces it gives",
+      "theme": "light",
+      "sha256": "d61f3881be30958d5f8761bebd42108dcf6031a1f3796d8c731bc87c657098be",
+      "size": 726656
+    },
+    {
+      "file": "screenshots/04-daily-dark.png",
+      "caption": "The same challenge by night, with the pieces to drag waiting in the tray",
+      "theme": "dark",
+      "sha256": "5f1da6a5d83a2bcd6af9615cfd904df8e18817ad019fa8ad8d9d696e98a2ac5f",
+      "size": 757084
+    },
+    {
+      "file": "screenshots/05-home-slovak-light.png",
+      "caption": "In English or Slovak, following your phone or chosen in Settings",
+      "theme": "light",
+      "sha256": "3f36b5f1544df1ea1ae6c46deb9b7866c1a1929f12dfe1f392423e26140cc591",
+      "size": 729916
+    },
+    {
+      "file": "screenshots/06-settings-dark.png",
+      "caption": "Sound, vibration, turning pieces and patterns on blocks each have a switch; calm effects keep the screen still",
+      "theme": "dark",
+      "sha256": "394fa75e1a923a3fa021ad2b1dcbe7b40d2de6fb31dfb38232533e926a6a89ac",
+      "size": 264719
+    }
+  ],
+  "tags": [
+    "block puzzle",
+    "puzzle",
+    "grid",
+    "blocks",
+    "daily challenge",
+    "relaxing",
+    "colour blind",
+    "offline",
+    "no ads"
+  ],
+  "research": [
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.block.juggle",
+      "used_for": "The most installed game of the type on Google Play (from the library's research of the type): its ads, in-app purchases and data shared for advertising"
+    },
+    {
+      "source": "https://appgoblin.info/apps/com.block.juggle",
+      "used_for": "What the leading game of the type offers: an 8 × 8 board, rows and columns that clear, combos for several clears, high scores and daily puzzles; and the ad networks, attribution and analytics kits it carries"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.dxm.nopuzzle",
+      "used_for": "Another leading game of the type on Google Play (from the library's research of the type): its ads and data shared for advertising"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=game.puzzle.blockpuzzle",
+      "used_for": "A third leading game of the type on Google Play (from the library's research of the type): its ads"
+    },
+    {
+      "source": "https://apps.apple.com/us/app/id6467187653",
+      "used_for": "A store listing of the type: 10 × 10 and 8 × 8 boards, turning pieces sold as a power-up, daily challenges and endless modes, ads and a paid removal of ads; turning and both sizes are free here"
+    },
+    {
+      "source": "https://marlvel.ai/apps/block-puzzle-classic-style/reviews",
+      "used_for": "Read through a search summary: reviews that complain of ads after every game and of piece sets that cannot be used, which looks rigged to players; the fair dealer answers it"
+    }
+  ]
+}
