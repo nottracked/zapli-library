@@ -1,0 +1,2420 @@
+/* Split the bill: the look of every screen. Colours come from Zapli's theme tokens (made from the app's paprika red),
+   with the same values written out for a plain browser; light and dark follow the phone. Sizes are in rem, so the
+   phone's text size scales everything; big amounts are capped by the screen's width and shrink to fit.
+   The picture: a warm table mat with a little receipt printer; the bill is printed paper (zigzag torn edges, faint
+   thermal lines, a monospaced print), it tears into paper strips, one per person, and people are glossy tokens in
+   their own colours. Shadows are drawn once (no filters on moving parts where it can be helped). */
+
+:root {
+    color-scheme: light dark;
+    --primary: var(--zapli-color-primary, #a23a12);
+    --on-primary: var(--zapli-color-on-primary, #ffffff);
+    --container: var(--zapli-color-primary-container, #ffdbcf);
+    --on-container: var(--zapli-color-on-primary-container, #380d00);
+    --surface: var(--zapli-color-surface, #fff8f6);
+    --on-surface: var(--zapli-color-on-surface, #231917);
+    --variant: var(--zapli-color-surface-variant, #f5ded6);
+    --outline: var(--zapli-color-outline, #85736e);
+    --error: var(--zapli-color-error, #ba1a1a);
+    --on-error: var(--zapli-color-on-error, #ffffff);
+    --card: color-mix(in srgb, var(--variant) 42%, var(--surface));
+    --raised: var(--surface);
+    --muted: color-mix(in srgb, var(--on-surface) 72%, var(--surface));
+    --line: color-mix(in srgb, var(--outline) 30%, var(--surface));
+    --tonal: color-mix(in srgb, var(--primary) 14%, var(--surface));
+    --radius: var(--zapli-radius-l, 1.5rem);
+    --radius-s: var(--zapli-radius-m, 0.875rem);
+    --touch: var(--zapli-touch-target, 48px);
+    --font: var(--zapli-font-family, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+    --dock-h: 0px;
+    --paper: #fffdf8;
+    --ink: #2b201c;
+    --ink-soft: color-mix(in srgb, var(--ink) 64%, var(--paper));
+    --ink-line: color-mix(in srgb, var(--ink) 28%, transparent);
+    --accent-ink: #8f2f0c;
+    --thermal: rgb(120 90 70 / 0.03);
+    --printer-top: #4d3f3a;
+    --printer-bottom: #221a17;
+    --mat-1: color-mix(in srgb, var(--container) 55%, #ffffff);
+    --mat-2: var(--container);
+    --mat-3: color-mix(in srgb, var(--container) 78%, var(--primary));
+    --shade: rgb(110 40 10 / 0.24);
+    --deep-1: #b8461c;
+    --deep-2: #7a2408;
+    --gold-1: #fff3c4;
+    --gold-2: #f2b628;
+    --gold-3: #b07a0c;
+    --key-top: #ffffff;
+    --key-bottom: color-mix(in srgb, var(--variant) 45%, var(--surface));
+    --key-lip: color-mix(in srgb, var(--variant) 55%, var(--outline));
+    --mono: ui-monospace, "Roboto Mono", "Droid Sans Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: var(--zapli-color-primary, #ffb59d);
+        --on-primary: var(--zapli-color-on-primary, #5d1900);
+        --container: var(--zapli-color-primary-container, #7e2b0a);
+        --on-container: var(--zapli-color-on-primary-container, #ffdbcf);
+        --surface: var(--zapli-color-surface, #1a110f);
+        --on-surface: var(--zapli-color-on-surface, #f1dfda);
+        --variant: var(--zapli-color-surface-variant, #53433f);
+        --outline: var(--zapli-color-outline, #a08c87);
+        --error: var(--zapli-color-error, #ffb4ab);
+        --on-error: var(--zapli-color-on-error, #690005);
+        --card: color-mix(in srgb, var(--variant) 38%, var(--surface));
+        --raised: color-mix(in srgb, var(--variant) 22%, var(--surface));
+        --tonal: color-mix(in srgb, var(--primary) 18%, var(--surface));
+        --paper: #302724;
+        --ink: #f6e9e2;
+        --accent-ink: #ffb59d;
+        --thermal: rgb(255 255 255 / 0.022);
+        --printer-top: #2c2421;
+        --printer-bottom: #0b0807;
+        --mat-1: color-mix(in srgb, var(--container) 58%, var(--surface));
+        --mat-2: color-mix(in srgb, var(--container) 42%, var(--surface));
+        --mat-3: color-mix(in srgb, var(--container) 26%, var(--surface));
+        --shade: rgb(0 0 0 / 0.5);
+        --deep-1: #8c3313;
+        --deep-2: #3f1404;
+        --key-top: color-mix(in srgb, var(--variant) 58%, var(--surface));
+        --key-bottom: color-mix(in srgb, var(--variant) 36%, var(--surface));
+        --key-lip: #0d0908;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 4rem;
+    scroll-padding-bottom: calc(var(--dock-h) + 1rem);
+}
+
+body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--on-surface);
+    font: 1rem/1.45 var(--font);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    -webkit-tap-highlight-color: transparent;
+    overflow-wrap: break-word;
+    hyphens: none;
+}
+
+main:focus {
+    outline: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.probe {
+    position: absolute;
+    visibility: hidden;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.loading {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* The first screen, drawn from the page itself before its code runs: the app's name over an empty receipt. */
+.shell .receipt {
+    min-height: 10rem;
+}
+
+.shell-line {
+    display: block;
+    width: 40%;
+    height: 0.75rem;
+    margin: 0.25rem 0 0.75rem;
+    border-radius: 0.375rem;
+    background: var(--ink-line);
+}
+
+.shell-line.long {
+    width: 75%;
+}
+
+.shell-box {
+    display: block;
+    height: 4.25rem;
+    margin-bottom: 0.875rem;
+    border: 2px dashed var(--ink-line);
+    border-radius: var(--radius-s);
+}
+
+.shell-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.screen {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+}
+
+.help {
+    color: var(--muted);
+    font-size: 0.875rem;
+    margin: 0.375rem 0 0;
+}
+
+/* ---------------------------------------------------------------- the bar on top */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 3.5rem;
+    margin: 0 -0.5rem;
+    padding: 0.25rem 0.25rem;
+    background: var(--surface);
+}
+
+.topbar-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0 0.5rem;
+    font-size: 1.375rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.app-title {
+    color: var(--primary);
+    letter-spacing: -0.01em;
+}
+
+.topbar-actions {
+    display: flex;
+    flex: none;
+}
+
+/* ---------------------------------------------------------------- buttons and chips */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--touch);
+    padding: 0.25rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.btn.filled {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.btn.tonal {
+    background: var(--tonal);
+    color: var(--on-surface);
+}
+
+.btn.outlined {
+    background: transparent;
+    border: 1px solid var(--outline);
+    color: var(--primary);
+}
+
+.btn.text {
+    background: transparent;
+    color: var(--primary);
+    padding: 0.25rem 0.75rem;
+}
+
+.btn.icon {
+    width: var(--touch);
+    min-width: var(--touch);
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+}
+
+.btn.danger {
+    background: var(--error);
+    color: var(--on-error);
+}
+
+.danger-text,
+.btn.danger-text {
+    color: var(--error);
+}
+
+.btn:disabled,
+.chip:disabled {
+    opacity: 0.38;
+    cursor: default;
+}
+
+.btn:not(:disabled):active,
+.chip:active,
+.key:not(:disabled):active {
+    filter: brightness(0.92);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+}
+
+.chips-lead {
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0.75rem 0 0;
+}
+
+.chips .chips-lead {
+    margin: 0 0.25rem 0 0;
+}
+
+/* Chips are small raised tiles: pressed, they sink; chosen, they glow in the app's red. */
+.chip {
+    min-height: var(--touch);
+    min-width: var(--touch);
+    padding: 0.25rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: linear-gradient(180deg, var(--raised), color-mix(in srgb, var(--variant) 22%, var(--raised)));
+    color: var(--on-surface);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    box-shadow:
+        0 1px 0 var(--line),
+        0 0.125rem 0.25rem -0.125rem rgb(0 0 0 / 0.18);
+    transition:
+        transform 90ms ease-out,
+        box-shadow 90ms ease-out;
+}
+
+.chip:not(:disabled):active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow: 0 0 0 var(--line);
+}
+
+.chip.on {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 86%, #ffffff), var(--primary));
+    border-color: var(--primary);
+    color: var(--on-primary);
+    box-shadow:
+        0 0.25rem 0.625rem -0.25rem color-mix(in srgb, var(--primary) 70%, transparent),
+        inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+
+/* The tip buttons share the row, and wrap to more rows at large text sizes. */
+.region-tip .chips[role="group"] .chip {
+    flex: 1 0 auto;
+    padding: 0.25rem 0.625rem;
+}
+
+.chip,
+.btn {
+    overflow-wrap: normal;
+    max-width: 100%;
+}
+
+.fit-in {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.segmented {
+    display: flex;
+    gap: 0.25rem;
+}
+
+/* ---------------------------------------------------------------- paper, tokens, rolling digits */
+
+/* Printed paper: faint thermal lines, a monospaced print, and a zigzag torn edge at the bottom. The edge is part of
+   the paper's own background (teeth in the paper's colour, clear gaps between them), not a mask, so a number rolling
+   on the paper never makes the whole receipt draw again. */
+.paper {
+    --zz: 0.4375rem;
+    background:
+        conic-gradient(from -45deg at 50% 100%, var(--paper) 90deg, #0000 0) bottom / calc(var(--zz) * 2) var(--zz)
+            repeat-x,
+        repeating-linear-gradient(0deg, transparent 0 2px, var(--thermal) 2px 3px) top / 100% calc(100% - var(--zz))
+            no-repeat,
+        linear-gradient(180deg, rgb(0 0 0 / 0.06), transparent 1.5rem) top / 100% calc(100% - var(--zz)) no-repeat,
+        linear-gradient(var(--paper) 0 0) top / 100% calc(100% - var(--zz) + 1px) no-repeat;
+    color: var(--ink);
+}
+
+/* A person: a glossy disc in their own colour with their initial (or number). It answers a tap with a squash. */
+.token {
+    --t: 2.375rem;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--t);
+    height: var(--t);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 34% 28%,
+        hsl(var(--hue) 95% 84%) 0,
+        hsl(var(--hue) 72% 50%) 45%,
+        hsl(var(--hue) 62% 33%) 100%
+    );
+    color: #ffffff;
+    font-size: calc(var(--t) * 0.44);
+    font-weight: 850;
+    line-height: 1;
+    text-shadow: 0 1px 1px hsl(var(--hue) 70% 16% / 0.75);
+    box-shadow:
+        inset 0 -0.1875rem 0.25rem hsl(var(--hue) 70% 18% / 0.35),
+        inset 0 0.125rem 0.125rem rgb(255 255 255 / 0.42),
+        0 0.1875rem 0.375rem rgb(0 0 0 / 0.28);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.token.big {
+    --t: 3.25rem;
+}
+
+.token.small {
+    --t: 2rem;
+}
+
+.token.mini {
+    --t: 1.875rem;
+}
+
+.token.tiny {
+    --t: 1.375rem;
+}
+
+.token.more {
+    background: var(--card);
+    color: var(--on-surface);
+    text-shadow: none;
+    font-size: 0.75rem;
+}
+
+/* A rolling number: each changed character slides in from below (the number grew) or above (it shrank), while
+   the old one, drawn by ::after, leaves the other way; the ticker clips both to the line. */
+.ticker {
+    display: inline-block;
+    clip-path: inset(0 -0.3em);
+}
+
+.roll {
+    position: relative;
+    display: inline-block;
+    animation: roll-up 0.5s cubic-bezier(0.2, 1.25, 0.4, 1) calc(var(--d, 0ms) + var(--i, 0) * 34ms) both;
+}
+
+.roll::after {
+    content: attr(data-from);
+    position: absolute;
+    left: 0;
+    top: -100%;
+}
+
+.roll.down {
+    animation-name: roll-down;
+}
+
+.roll.down::after {
+    top: 100%;
+}
+
+@keyframes roll-up {
+    from {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes roll-down {
+    from {
+        transform: translateY(-100%);
+    }
+}
+
+/* ---------------------------------------------------------------- the bill and the result */
+
+/* The table mat the printer stands on. */
+.hero {
+    position: relative;
+    isolation: isolate;
+    margin: 0.25rem 0 0.75rem;
+    padding: 0.625rem 0.625rem 1rem;
+    border-radius: var(--radius);
+    background:
+        radial-gradient(130% 70% at 50% 0%, var(--mat-1), transparent 72%),
+        linear-gradient(180deg, var(--mat-2), var(--mat-3));
+    color: var(--on-container);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.3),
+        inset 0 -1rem 1.5rem -1.25rem rgb(0 0 0 / 0.25);
+}
+
+/* The printer's mouth: a dark rounded bar with a slot the paper comes out of, and a light that is amber while the
+   bill is being typed. */
+.printer {
+    position: relative;
+    z-index: 3;
+    height: 1.125rem;
+    border-radius: 0.75rem 0.75rem 0.5rem 0.5rem;
+    background: linear-gradient(180deg, var(--printer-top), var(--printer-bottom));
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.18),
+        0 0.25rem 0.5rem rgb(0 0 0 / 0.3);
+}
+
+.printer::after {
+    content: "";
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 0.1875rem;
+    height: 0.1875rem;
+    border-radius: 2px;
+    background: #000000;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.printer::before {
+    content: "";
+    position: absolute;
+    right: 0.875rem;
+    top: 0.25rem;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    border-radius: 50%;
+    background: #7fdc95;
+    box-shadow: 0 0 0.375rem #7fdc95;
+}
+
+.hero.printing .printer::before {
+    background: #ffb547;
+    box-shadow: 0 0 0.5rem #ffb547;
+}
+
+.receipt-wrap {
+    position: relative;
+    z-index: 2;
+    margin: -0.5rem 0.625rem 0;
+}
+
+/* The paper's shadow on the mat, drawn once behind it. */
+.receipt-wrap::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 1rem 0.375rem 0.625rem;
+    border-radius: 0.5rem;
+    box-shadow:
+        0 0.75rem 1.25rem var(--shade),
+        0 0.125rem 0.375rem var(--shade);
+}
+
+.receipt {
+    position: relative;
+    padding: 0.875rem 0.875rem calc(0.75rem + var(--zz));
+}
+
+/* The amount and its currency on one line of the receipt. */
+.amount-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.amount-row .hero-amount {
+    flex: 1 1 10rem;
+    width: auto;
+    min-width: 0;
+    margin-top: 0;
+}
+
+.amount-row .currency-chip {
+    flex: none;
+}
+
+.receipt .hero-label {
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8125rem;
+    opacity: 1;
+}
+
+.receipt .currency-chip {
+    border-color: var(--ink-line);
+}
+
+.receipt-hint {
+    margin: 0.75rem 0 0;
+    color: var(--ink-soft);
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* The receipt's lines: label, a dotted leader, the amount. */
+.rlines {
+    margin: 0.625rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.rline {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.125rem 0;
+}
+
+.rline-label {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+}
+
+.rline-label::after {
+    content: "";
+    flex: 1 1 1.5rem;
+    min-width: 0.75rem;
+    border-bottom: 2px dotted var(--ink-line);
+}
+
+.rline-amount {
+    margin: 0;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rline.total {
+    margin-top: 0.375rem;
+    padding-top: 0.5rem;
+    border-top: 2px dashed var(--ink-line);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.rline.total .rline-amount {
+    font-weight: 850;
+}
+
+/* The tip, its own little strip stuck onto the receipt, fed in again whenever another tip is chosen. */
+.tip-strip {
+    --t: 0.3125rem;
+    position: relative;
+    margin: 0.25rem -0.375rem;
+    padding: 0.375rem calc(0.5rem + var(--t));
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--primary) 16%, var(--paper)),
+        color-mix(in srgb, var(--primary) 27%, var(--paper))
+    );
+    color: color-mix(in srgb, var(--accent-ink) 78%, var(--ink));
+    font-weight: 750;
+    rotate: -0.7deg;
+    -webkit-mask:
+        linear-gradient(#000 0 0) center / calc(100% - 2 * var(--t) + 2px) 100% no-repeat,
+        conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) left / var(--t) calc(var(--t) * 2) repeat-y,
+        conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) right / var(--t) calc(var(--t) * 2) repeat-y;
+    mask:
+        linear-gradient(#000 0 0) center / calc(100% - 2 * var(--t) + 2px) 100% no-repeat,
+        conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) left / var(--t) calc(var(--t) * 2) repeat-y,
+        conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) right / var(--t) calc(var(--t) * 2) repeat-y;
+}
+
+.tip-strip .rline-label::after {
+    border-bottom-color: color-mix(in srgb, var(--accent-ink) 35%, transparent);
+}
+
+.fine-print {
+    margin: 0.375rem 0 0;
+    color: var(--ink-soft);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+/* A rubber stamp on the paper once the bill is saved (and the date on a saved one). */
+.stamp {
+    position: absolute;
+    right: 0.875rem;
+    top: 3.5rem;
+    z-index: 2;
+    padding: 0.25rem 0.625rem;
+    border: 0.1875rem double currentColor;
+    border-radius: 0.5rem;
+    color: color-mix(in srgb, var(--accent-ink) 82%, transparent);
+    font: 800 1.125rem/1.15 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    rotate: -11deg;
+    opacity: 0.88;
+    pointer-events: none;
+}
+
+.stamp.dated {
+    top: 0.75rem;
+    font-size: 0.875rem;
+}
+
+/* The strips the bill tears into: they hang from under the receipt, each as long as its share, with its owner's
+   token holding the bottom end. */
+.strips {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: -1rem 1.125rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.strips.many {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+}
+
+.strip-col {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    max-width: 5.5rem;
+}
+
+.strips.many .strip-col {
+    flex: 1 1 3.5rem;
+    max-width: 4.25rem;
+}
+
+/* A strip draws its own paper and shadow behind its amount (no mask, no filter), so a strip that tears off and
+   swings is only moved, never drawn again. */
+.strip {
+    --zz: 0.3125rem;
+    position: relative;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    height: calc(2.5rem + var(--k, 1) * 3.5rem);
+    padding: calc(var(--zz) + 0.5rem) 0.25rem calc(var(--zz) + 0.625rem);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    transform-origin: 50% 0;
+}
+
+.strip::before,
+.strip::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+}
+
+/* The shadow: a soft box under the paper, inside the teeth, so the gaps between them stay clear. */
+.strip::before {
+    inset: var(--zz) 0.125rem;
+    border-radius: 2px;
+    box-shadow: 0 0.1875rem 0.25rem var(--shade);
+}
+
+/* The paper: teeth at both ends in the paper's colour, and between them thermal lines and a faint curl at the sides. */
+.strip::after {
+    inset: 0;
+    background:
+        conic-gradient(from 135deg at 50% 0, var(--paper) 90deg, #0000 0) top / calc(var(--zz) * 2) var(--zz) repeat-x,
+        conic-gradient(from -45deg at 50% 100%, var(--paper) 90deg, #0000 0) bottom / calc(var(--zz) * 2) var(--zz)
+            repeat-x,
+        repeating-linear-gradient(0deg, transparent 0 2px, var(--thermal) 2px 3px) center / 100%
+            calc(100% - 2 * var(--zz)) no-repeat,
+        linear-gradient(90deg, rgb(0 0 0 / 0.05), transparent 18%, transparent 82%, rgb(0 0 0 / 0.05)) center / 100%
+            calc(100% - 2 * var(--zz)) no-repeat,
+        linear-gradient(var(--paper) 0 0) center / 100% calc(100% - 2 * var(--zz) + 2px) no-repeat;
+}
+
+.strip-amount {
+    align-self: stretch;
+    overflow: hidden;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.strips.many .strip {
+    font-size: 0.75rem;
+}
+
+/* The extra cent: a gold coin lying on the strip of whoever pays it. */
+.coin {
+    position: absolute;
+    top: 1.3125rem;
+    left: 50%;
+    z-index: 1;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: -0.75rem;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.9) 0 8%, transparent 22%),
+        radial-gradient(circle at 40% 35%, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+    box-shadow:
+        inset 0 0 0 0.1875rem rgb(176 122 12 / 0.35),
+        inset 0 0 0 0.25rem rgb(255 240 190 / 0.35),
+        0 0.1875rem 0.3125rem rgb(0 0 0 / 0.35);
+}
+
+/* Scraps of paper thrown off at the tear (only while the strips come down; invisible at rest). */
+.shred-row {
+    position: absolute;
+    inset: 1rem 0 auto;
+    height: 0;
+    pointer-events: none;
+}
+
+.shred {
+    position: absolute;
+    left: var(--x);
+    top: 0;
+    width: 0.4375rem;
+    height: 0.625rem;
+    border-radius: 1px;
+    background: var(--paper);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+    opacity: 0;
+}
+
+.shred:nth-child(3n) {
+    width: 0.625rem;
+    height: 0.3125rem;
+}
+
+.strip-col .token {
+    margin-top: -0.75rem;
+}
+
+.strip-name {
+    max-width: 100%;
+    margin-top: 0.25rem;
+    overflow: hidden;
+    color: var(--on-container);
+    font-size: 0.8125rem;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Unnamed people are their number on the token; their name is there for screen readers only. */
+.strip-name.quiet {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.hero-label {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    opacity: 0.86;
+}
+
+.currency-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: var(--touch);
+    padding: 0 0.625rem 0 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--on-container) 35%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font-weight: 700;
+}
+
+.currency-symbol {
+    opacity: 0.8;
+}
+
+.hero-amount {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 4.25rem;
+    margin-top: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border: 2px dashed var(--ink-line);
+    border-radius: var(--radius-s);
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+    color: var(--ink);
+    font-size: min(2.75rem, 11vw);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-align: left;
+}
+
+.hero-amount.editing {
+    border-style: solid;
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 6%, var(--paper));
+}
+
+.hero-amount.blank:not(.editing) .hero-amount-text {
+    opacity: 0.45;
+}
+
+.caret {
+    flex: none;
+    width: 3px;
+    height: 1em;
+    margin-left: 3px;
+    border-radius: 2px;
+    background: var(--primary);
+    animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.hero-sum {
+    margin: 0.25rem 0 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* "Each pays" and the amount on one line when they fit. */
+.hero-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    margin-top: 0.625rem;
+}
+
+.hero-result .each-label {
+    flex: none;
+}
+
+.hero-result .hero-each {
+    flex: 1 1 8rem;
+    min-width: 0;
+}
+
+.hero-result .hero-sub {
+    flex: 1 1 100%;
+}
+
+.hero.printing .hero-each {
+    font-size: min(2.5rem, 10vw);
+}
+
+.hero-result:empty {
+    display: none;
+}
+
+.receipt .each-label {
+    color: var(--ink-soft);
+}
+
+.hero-each {
+    margin: 0.125rem 0 0;
+    color: var(--accent-ink);
+    font-size: min(3.25rem, 13vw);
+    font-weight: 850;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    transform-origin: 0 100%;
+}
+
+.hero-each.range {
+    font-size: min(2.25rem, 9vw);
+    white-space: normal;
+}
+
+.hero-sub {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.hero-hint {
+    margin: 0;
+    font-weight: 600;
+}
+
+.hero-lines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 1rem;
+    margin: 0.375rem 0 0;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0.25rem 0;
+}
+
+/* The table button takes its label's width: when that and the Share and Save tiles do not fit on one line (large
+   text, a longer language), the tiles move to a line of their own and the button's label is never squeezed. */
+.hero-actions .btn {
+    flex: 1 1 auto;
+}
+
+/* Share and Save stand beside the table button as small labelled tiles. */
+.hero-actions .btn.tonal {
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 0;
+    min-width: 4.25rem;
+    padding: 0.1875rem 0.625rem;
+    border-radius: var(--radius-s);
+    font-size: 0.75rem;
+}
+
+.hero-actions .btn.tonal .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.hero-actions .btn.filled:first-child {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 84%, #ffffff), var(--primary));
+    box-shadow:
+        0 0.375rem 0.875rem -0.375rem color-mix(in srgb, var(--primary) 80%, #000000),
+        inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+.hero .btn.tonal {
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    color: var(--ink);
+    box-shadow: 0 0.125rem 0.375rem -0.125rem var(--shade);
+}
+
+/* ---------------------------------------------------------------- rows of the calculator */
+
+.region-tip,
+.region-people,
+.region-round,
+.region-split {
+    padding: 0.5rem 0 0.625rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.region-tip:empty,
+.region-owes:empty {
+    display: none;
+}
+
+.row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    min-height: var(--touch);
+}
+
+.row-title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 750;
+}
+
+.row-value {
+    color: var(--muted);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The people as a little stack of tokens beside the count. */
+.token-stack {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    min-width: 0;
+    padding-left: 0.25rem;
+}
+
+.token-stack .token {
+    box-shadow:
+        0 0 0 2px var(--surface),
+        inset 0 0.125rem 0.125rem rgb(255 255 255 / 0.42),
+        0 0.125rem 0.25rem rgb(0 0 0 / 0.25);
+}
+
+.token-stack .token + .token {
+    margin-left: -0.5rem;
+}
+
+.sub-title {
+    margin: 1rem 0 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: var(--card);
+}
+
+.stepper .step-btn {
+    background: var(--raised);
+}
+
+.stepper.small {
+    background: transparent;
+    padding: 0;
+}
+
+.count {
+    min-width: 2.5ch;
+    text-align: center;
+    font-size: 1.375rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.stepper.small .count {
+    font-size: 1.125rem;
+}
+
+.custom-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.field {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    min-height: var(--touch);
+    min-width: 6.5rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-s);
+    background: var(--raised);
+    color: var(--on-surface);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.field.hint {
+    border-style: dashed;
+    color: var(--muted);
+    font-weight: 550;
+    white-space: normal;
+}
+
+.field.editing {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary);
+}
+
+/* ---------------------------------------------------------------- people and items */
+
+.names {
+    margin: 0.25rem 0;
+}
+
+.names-summary,
+.extras-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--touch);
+    list-style: none;
+    cursor: pointer;
+}
+
+.names-summary {
+    color: var(--primary);
+    font-weight: 650;
+}
+
+.names-summary::-webkit-details-marker,
+.extras-summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] > summary .chevron {
+    transform: rotate(180deg);
+}
+
+.people-list,
+.items {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.person {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    padding: 0.375rem 0.25rem 0.375rem 0.5rem;
+    border-radius: var(--radius-s);
+    background: var(--card);
+}
+
+
+.person-main {
+    display: flex;
+    flex: 1 1 7rem;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.name-input {
+    width: 100%;
+    min-height: var(--touch);
+    padding: 0 0.25rem;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    font-weight: 650;
+}
+
+.name-input:focus {
+    outline: none;
+    border-bottom: 2px solid var(--primary);
+}
+
+.name-input::placeholder {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.person-pays {
+    padding: 0.125rem 0.25rem 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.remove {
+    color: var(--muted);
+}
+
+.list-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+}
+
+.suggest .chips {
+    margin-top: 0.25rem;
+}
+
+.item {
+    padding: 0.5rem 0.25rem 0.75rem 0.75rem;
+    border-radius: var(--radius-s);
+    background: var(--card);
+}
+
+.item-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.item-top .name-input {
+    flex: 1 1 6rem;
+    width: auto;
+    min-width: 0;
+}
+
+.item .chips {
+    margin: 0.5rem 0 0;
+}
+
+.item .help {
+    margin-top: 0.375rem;
+}
+
+/* A dish as a bar cut into one piece per person who had it; everyone's pieces, faint, while nobody is ticked. */
+.share-bar {
+    display: flex;
+    gap: 2px;
+    height: 1.5rem;
+    margin: 0.625rem 0.5rem 0 0;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: var(--line);
+}
+
+.share-seg {
+    display: grid;
+    place-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, hsl(var(--hue) 75% 60%), hsl(var(--hue) 62% 42%));
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+    transform-origin: 0 50%;
+}
+
+.share-bar.everyone .share-seg {
+    opacity: 0.42;
+}
+
+.share-seg-text {
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- who owes what */
+
+.card {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem 1rem;
+    border-radius: var(--radius);
+    background:
+        repeating-linear-gradient(0deg, transparent 0 2px, var(--thermal) 2px 3px),
+        var(--paper);
+    color: var(--ink);
+    box-shadow:
+        0 0 0 1px var(--line),
+        0 0.375rem 0.875rem -0.5rem var(--shade);
+}
+
+/* The bill's own paper slips on the bill screen end in a torn edge. */
+.owes.card,
+.extras.card {
+    --zz: 0.375rem;
+    padding-bottom: calc(1rem + var(--zz));
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: none;
+    background:
+        conic-gradient(from -45deg at 50% 100%, var(--paper) 90deg, #0000 0) bottom / calc(var(--zz) * 2) var(--zz)
+            repeat-x,
+        repeating-linear-gradient(0deg, transparent 0 2px, var(--thermal) 2px 3px) top / 100% calc(100% - var(--zz))
+            no-repeat,
+        linear-gradient(var(--paper) 0 0) top / 100% calc(100% - var(--zz) + 1px) no-repeat;
+}
+
+.card .help,
+.card .chips-lead {
+    color: var(--ink-soft);
+}
+
+.owes-list {
+    margin: 0.25rem 0 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.owes-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.375rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.owes-row:last-child {
+    border-bottom: 0;
+}
+
+.owes-row.own {
+    color: var(--muted);
+}
+
+.owes-name {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.375rem;
+    min-width: 0;
+    font-weight: 650;
+}
+
+.owes-arrow {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--muted);
+}
+
+.owes-flow {
+    display: inline-flex;
+    color: var(--primary);
+}
+
+.owes-amount {
+    font-size: 1.25rem;
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.penny {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--tonal);
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.owes-lead,
+.owes-back {
+    margin: 0.5rem 0;
+    font-weight: 650;
+}
+
+.note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-s);
+    background: var(--tonal);
+    font-size: 0.9375rem;
+}
+
+.note .icon {
+    color: var(--primary);
+}
+
+/* ---------------------------------------------------------------- tax, service and the lines of the bill */
+
+.extras {
+    padding-top: 0.25rem;
+}
+
+.extras-summary {
+    justify-content: space-between;
+}
+
+.extras-title {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.extras-title .help {
+    margin: 0;
+}
+
+.lines {
+    margin: 1.25rem 0 0;
+}
+
+.line-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding: 0.375rem 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.line-row dt {
+    min-width: 0;
+}
+
+.line-row dd {
+    margin: 0 0 0 auto;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.line-row.total {
+    border-bottom: 0;
+    font-size: 1.125rem;
+    font-weight: 850;
+}
+
+/* ---------------------------------------------------------------- the number pad */
+
+.pad-space {
+    height: 0;
+}
+
+.pad-on .pad-space {
+    height: calc(var(--dock-h) + 0.5rem);
+}
+
+/* The pad is the printer's keyboard: it rises from the bottom; its line is a little paper window; its keys are
+   keycaps with a lip that sink when pressed. */
+.pad {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    padding: 0.5rem calc(0.75rem + env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom))
+        calc(0.75rem + env(safe-area-inset-left));
+    border-top: 1px solid var(--line);
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--variant) 38%, var(--surface)), var(--surface) 70%);
+    box-shadow:
+        0 -10px 28px rgb(0 0 0 / 0.16),
+        inset 0 1px 0 rgb(255 255 255 / 0.4);
+    animation: pad-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes pad-in {
+    from {
+        translate: 0 100%;
+    }
+}
+
+.pad-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0.125rem 0 0.625rem;
+    padding: 0.3125rem 0.75rem;
+    border-radius: 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow:
+        inset 0 1px 0.25rem rgb(0 0 0 / 0.18),
+        0 1px 0 rgb(255 255 255 / 0.4);
+}
+
+.pad-label {
+    min-width: 0;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.pad-value {
+    max-width: 62%;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem 0.4375rem;
+    padding-bottom: 0.1875rem;
+}
+
+.key {
+    --lip: var(--key-lip);
+    display: grid;
+    place-items: center;
+    min-height: max(48px, 3.25rem);
+    border: 0;
+    border-radius: var(--radius-s);
+    background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+    color: var(--on-surface);
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    box-shadow:
+        0 0.1875rem 0 var(--lip),
+        0 0.375rem 0.75rem -0.375rem rgb(0 0 0 / 0.45),
+        inset 0 1px 0 rgb(255 255 255 / 0.5);
+    transition:
+        transform 70ms ease-out,
+        box-shadow 70ms ease-out;
+    touch-action: manipulation;
+}
+
+.key:not(:disabled):active {
+    transform: translateY(0.1875rem);
+    box-shadow:
+        0 0 0 var(--lip),
+        0 0.125rem 0.25rem -0.125rem rgb(0 0 0 / 0.45),
+        inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+.key.op {
+    --lip: color-mix(in srgb, var(--primary) 40%, var(--key-lip));
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--primary) 12%, var(--key-top)),
+        color-mix(in srgb, var(--primary) 22%, var(--key-bottom))
+    );
+    color: var(--primary);
+}
+
+.key.done {
+    --lip: color-mix(in srgb, var(--primary) 58%, #000000);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 82%, #ffffff), var(--primary));
+    color: var(--on-primary);
+}
+
+.key:disabled {
+    opacity: 0.32;
+    cursor: default;
+}
+
+.key .icon {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.big-text .key {
+    min-height: 56px;
+    font-size: 1.25rem;
+}
+
+.big-text .pad-head {
+    flex-wrap: wrap;
+}
+
+.big-text .pad-value {
+    max-width: 100%;
+    margin-left: auto;
+    font-size: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+    .pad {
+        left: 50%;
+        max-width: 30rem;
+        transform: translateX(-50%);
+    }
+}
+
+/* Turned sideways on a phone: the bill on the left, the pad on the right, side by side. */
+@media (orientation: landscape) and (max-height: 34rem) {
+    .calc.pad-on {
+        max-width: none;
+        margin-right: 46%;
+    }
+
+    .pad-on .pad-space {
+        height: 0;
+    }
+
+    .pad {
+        top: 0;
+        left: auto;
+        right: 0;
+        width: 46%;
+        max-width: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow-y: auto;
+        transform: none;
+        border-top: 0;
+        border-left: 1px solid var(--line);
+        border-radius: 0;
+        padding-top: calc(0.5rem + env(safe-area-inset-top));
+    }
+
+    .key,
+    .big-text .key {
+        min-height: 48px;
+        font-size: 1.25rem;
+    }
+
+    .big-list {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 2rem;
+    }
+}
+
+/* ---------------------------------------------------------------- the message bar */
+
+.snackbar {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom) + var(--dock-h));
+    z-index: 40;
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 0.125rem 0.125rem 0.125rem 1rem;
+    border-radius: var(--radius-s);
+    background: var(--on-surface);
+    color: var(--surface);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+    /* A tap on the message's text reaches what lies under it (and ends the message); only its buttons take taps. */
+    pointer-events: none;
+}
+
+.snackbar button {
+    pointer-events: auto;
+}
+
+.snackbar.on {
+    display: flex;
+}
+
+dialog .snackbar {
+    position: sticky;
+    left: auto;
+    right: auto;
+    bottom: 0.5rem;
+    margin: 0 1rem 0.5rem;
+}
+
+.snack-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.625rem 0;
+}
+
+.snack-action {
+    min-height: var(--touch);
+    padding: 0 0.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--container);
+    font-weight: 800;
+}
+
+.snack-close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--touch);
+    height: var(--touch);
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+
+/* ---------------------------------------------------------------- dialogs and sheets */
+
+.dialog {
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--on-surface);
+}
+
+.dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
+}
+
+.dialog.sheet {
+    width: 100%;
+    max-width: 36rem;
+    max-height: calc(100dvh - 1.5rem - env(safe-area-inset-top));
+    margin: auto auto 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.dialog-body {
+    padding: 1.25rem 1.25rem 0.75rem;
+}
+
+.ask-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    line-height: 1.25;
+}
+
+.ask-body {
+    margin: 0 0 0.75rem;
+}
+
+.ask-buttons {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.5rem 0 0.25rem;
+    background: var(--surface);
+}
+
+.field-label {
+    display: block;
+    margin: 0.875rem 0 0.375rem;
+    font-weight: 650;
+}
+
+.text-input {
+    width: 100%;
+    min-height: var(--touch);
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--outline);
+    border-radius: var(--radius-s);
+    background: var(--raised);
+}
+
+.text-input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 0;
+}
+
+.pick-list {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pick-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: transparent;
+    text-align: left;
+}
+
+.pick-row.on {
+    background: var(--container);
+    color: var(--on-container);
+}
+
+.pick-symbol {
+    display: grid;
+    place-items: center;
+    flex: none;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.25rem;
+    border-radius: 1.25rem;
+    background: var(--card);
+    font-weight: 750;
+}
+
+.pick-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pick-code {
+    font-weight: 750;
+}
+
+.pick-name {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.pick-row.on .pick-name {
+    color: inherit;
+}
+
+.share-text {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--card);
+    font-size: 0.9375rem;
+    resize: vertical;
+}
+
+/* ---------------------------------------------------------------- the table card */
+
+/* A deep red card with white type, readable across a table; light falls on it from the top left. */
+.big-card {
+    position: relative;
+    margin: 0.5rem 0 1.5rem;
+    padding: 1.25rem;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background:
+        radial-gradient(120% 70% at 15% 0%, rgb(255 255 255 / 0.2), transparent 60%),
+        linear-gradient(160deg, var(--deep-1), var(--deep-2));
+    color: #ffffff;
+    box-shadow:
+        0 1.25rem 2rem -1.25rem rgb(70 15 0 / 0.6),
+        inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+
+.big-lead {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 750;
+}
+
+.pic-wrap {
+    margin: 0 -0.5rem 0.25rem;
+}
+
+.money-pic {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 17rem;
+    overflow: visible;
+}
+
+.pic-arrow {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.6);
+    stroke-width: 2.5;
+    stroke-dasharray: 1 6;
+    stroke-linecap: round;
+}
+
+.pic-head {
+    fill: rgb(255 255 255 / 0.8);
+}
+
+.pic-shadow {
+    fill: rgb(0 0 0 / 0.28);
+}
+
+.pic-letter {
+    fill: #ffffff;
+    font-family: var(--font);
+    font-weight: 850;
+    text-anchor: middle;
+}
+
+.pic-name {
+    fill: rgb(255 255 255 / 0.92);
+    font-family: var(--font);
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+.pic-coin {
+    opacity: 0;
+}
+
+.pic-coin-ring {
+    fill: none;
+    stroke: #a8700a;
+    stroke-width: 1.3;
+}
+
+.pic-coin-glint {
+    fill: rgb(255 255 255 / 0.85);
+}
+
+.line-up {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* Columns may be narrower than an amount's text: the amount shrinks to fit instead of widening the column. */
+.big-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.big-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.big-row:last-child {
+    border-bottom: 0;
+}
+
+.big-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 1.5rem;
+    font-weight: 750;
+}
+
+.big-amount {
+    max-width: 62%;
+    overflow: hidden;
+    font-size: min(2.25rem, 9vw);
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.huge-amount {
+    margin: 0;
+    overflow: hidden;
+    font-size: min(4.5rem, 18vw);
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.big-sub {
+    margin: 0.25rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 650;
+}
+
+.big-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 1rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 2px dashed rgb(255 255 255 / 0.3);
+    font-family: var(--mono);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.big-text .big-row {
+    flex-wrap: wrap;
+}
+
+.big-text .big-amount {
+    max-width: 100%;
+    margin-left: auto;
+}
+
+/* At large text sizes the strips stay short and wrap to more rows. */
+.big-text .strips {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+}
+
+.big-text .strip-col {
+    flex: 1 1 calc(50% - 0.5rem);
+    max-width: none;
+}
+
+.big-text .strip {
+    height: calc(2.5rem + var(--k, 1) * 1.75rem);
+}
+
+/* "Each pays" above its amount, which gets the whole width. */
+.big-text .hero-result {
+    display: block;
+}
+
+.big-text .token-stack {
+    display: none;
+}
+
+.big-text .stamp {
+    top: 4.5rem;
+    font-size: 0.875rem;
+}
+
+/* ---------------------------------------------------------------- history */
+
+/* Saved bills: a pile of receipts by month, each a paper slip with a torn edge, lying a little askew. */
+.month-title {
+    margin: 1.5rem 0 0.625rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.bill-list {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0 0.25rem;
+    list-style: none;
+}
+
+/* A saved bill's slip, a little askew, with its shadow as a soft box under the paper (inside the torn edge). */
+.slip {
+    position: relative;
+    isolation: isolate;
+    rotate: -0.6deg;
+}
+
+.slip::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0.125rem 0.375rem;
+    border-radius: 0.375rem 0.375rem 0 0;
+    box-shadow: 0 0.25rem 0.3125rem var(--shade);
+}
+
+.slip:nth-child(2n) {
+    rotate: 0.5deg;
+}
+
+.slip:nth-child(3n) {
+    rotate: -0.2deg;
+}
+
+.bill-row {
+    --zz: 0.375rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 4rem;
+    padding: 0.75rem 0.5rem calc(0.75rem + var(--zz)) 1rem;
+    border: 0;
+    border-radius: 0.375rem 0.375rem 0 0;
+    background:
+        conic-gradient(from -45deg at 50% 100%, var(--paper) 90deg, #0000 0) bottom / calc(var(--zz) * 2) var(--zz)
+            repeat-x,
+        repeating-linear-gradient(0deg, transparent 0 2px, var(--thermal) 2px 3px) top / 100% calc(100% - var(--zz))
+            no-repeat,
+        linear-gradient(180deg, rgb(0 0 0 / 0.04), transparent 1rem) top / 100% calc(100% - var(--zz)) no-repeat,
+        linear-gradient(var(--paper) 0 0) top / 100% calc(100% - var(--zz) + 1px) no-repeat;
+    color: var(--ink);
+    text-align: left;
+}
+
+.bill-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.bill-name {
+    font-weight: 750;
+}
+
+.bill-sub {
+    color: var(--ink-soft);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+}
+
+.bill-total {
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: 1.0625rem;
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.row-chevron {
+    color: var(--muted);
+}
+
+.big-text .bill-row {
+    flex-wrap: wrap;
+}
+
+.big-text .bill-total {
+    margin-left: auto;
+}
+
+.hero.saved {
+    padding-top: 1rem;
+}
+
+.hero.saved .receipt-wrap {
+    margin-top: 0;
+}
+
+.hero.saved .hero-each {
+    margin-top: 0.5rem;
+}
+
+.hero.saved .hero-actions {
+    margin-top: 1rem;
+}
+
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+.empty h2,
+.empty p {
+    margin: 0;
+}
+
+.empty p {
+    color: var(--muted);
+    max-width: 26rem;
+}
+
+.empty .btn {
+    margin-top: 0.75rem;
+}
+
+.empty-pile {
+    width: 7.5rem;
+    height: 6rem;
+}
+
+.pile-shadow {
+    fill: var(--shade);
+}
+
+.pile-base {
+    fill: var(--printer-bottom);
+}
+
+.pile-spike {
+    stroke: var(--outline);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.pile-paper {
+    fill: var(--paper);
+    stroke: var(--line);
+    stroke-width: 1.5;
+    rotate: -6deg;
+    transform-origin: 60px 56px;
+}
+
+.pile-ink {
+    stroke: var(--primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    rotate: -6deg;
+    transform-origin: 60px 56px;
+}
+
+/* ---------------------------------------------------------------- settings */
+
+.set .btn {
+    margin-top: 0.75rem;
+}
+
+.set-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 3.5rem;
+    margin-top: 0.5rem;
+    padding: 0.25rem 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+}
+
+.row-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.row-title-sm {
+    font-weight: 650;
+}
+
+.row-help {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+/* A switch row is one button: the whole row toggles, and the track at its end shows the state. */
+.switch-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: var(--touch);
+    margin: 0;
+    padding: 0.5rem 0;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: transparent;
+    text-align: left;
+}
+
+.switch {
+    position: relative;
+    flex: none;
+    width: 3.25rem;
+    height: 2rem;
+    border: 2px solid var(--outline);
+    border-radius: 999px;
+    background: var(--variant);
+}
+
+.switch::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.25rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: var(--outline);
+    transform: translateY(-50%);
+    transition: left 0.15s;
+}
+
+.switch-row[aria-checked="true"] .switch {
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+.switch-row[aria-checked="true"] .switch::after {
+    left: calc(100% - 1.5rem);
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--on-primary);
+}
+
+.name-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.name-row {
+    display: flex;
+    align-items: center;
+    padding-left: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--raised);
+}
+
+.name-text {
+    font-weight: 600;
+}
+
+.about {
+    padding: 0.5rem 0.25rem 0;
+    text-align: center;
+}
+
+.version {
+    margin: 0.75rem 0 1.5rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
