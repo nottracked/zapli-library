@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <!-- Checkers: a corner of a walnut board on crimson, lit from the upper left; a dark piece has jumped a light one along a gold arc, and a light king stands crowned beside it. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B42D42"/>
+      <stop offset="1" stop-color="#6E1525"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7A4A2C"/>
+      <stop offset="1" stop-color="#43261A"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="0.3" cy="0.25" r="0.8">
+      <stop offset="0" stop-color="#FFF6E2" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dark" cx="0.36" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#7A716C"/>
+      <stop offset="0.45" stop-color="#2A2524"/>
+      <stop offset="1" stop-color="#0F0C0C"/>
+    </radialGradient>
+    <radialGradient id="light" cx="0.36" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#EFE3C8"/>
+      <stop offset="1" stop-color="#B9A47F"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF0B8"/>
+      <stop offset="0.5" stop-color="#E3B14B"/>
+      <stop offset="1" stop-color="#9A6A12"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" fill="url(#bg)"/>
+  <!-- The board: its shadow, its frame and its squares. -->
+  <rect x="24" y="34" width="144" height="140" rx="18" fill="#000" fill-opacity="0.25"/>
+  <rect x="24" y="24" width="144" height="144" rx="18" fill="url(#frame)"/>
+  <rect x="34" y="34" width="124" height="124" fill="#E8CEA0"/>
+  <g fill="#704228">
+    <rect x="65" y="34" width="31" height="31"/>
+    <rect x="127" y="34" width="31" height="31"/>
+    <rect x="34" y="65" width="31" height="31"/>
+    <rect x="96" y="65" width="31" height="31"/>
+    <rect x="65" y="96" width="31" height="31"/>
+    <rect x="127" y="96" width="31" height="31"/>
+    <rect x="34" y="127" width="31" height="31"/>
+    <rect x="96" y="127" width="31" height="31"/>
+  </g>
+  <rect x="24" y="24" width="144" height="144" rx="18" fill="url(#pool)"/>
+  <!-- The jump: a gold arc from the lower left to the upper right over the piece taken. -->
+  <path d="M50 142 Q 70 92 111 80" fill="none" stroke="#F2C25A" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>
+  <g opacity="0.45">
+    <ellipse cx="83" cy="115" rx="12" ry="5" fill="#2A1A08" fill-opacity="0.35"/>
+    <circle cx="80" cy="111" r="11.5" fill="url(#light)"/>
+  </g>
+  <!-- The dark piece that jumped, and a light king crowned in gold. -->
+  <ellipse cx="116" cy="89" rx="15" ry="6" fill="#2A1A08" fill-opacity="0.4"/>
+  <circle cx="111" cy="80" r="14" fill="url(#dark)"/>
+  <circle cx="111" cy="80" r="8.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.6"/>
+  <ellipse cx="148" cy="151" rx="15" ry="6" fill="#2A1A08" fill-opacity="0.4"/>
+  <circle cx="142" cy="146" r="14" fill="url(#light)"/>
+  <circle cx="142" cy="139" r="14" fill="url(#light)"/>
+  <path d="M133 143 132 133 137.5 137 142 129.5 146.5 137 152 133 151 143Z" fill="url(#gold)"/>
+</svg>

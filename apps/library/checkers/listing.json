@@ -1,0 +1,107 @@
+{
+  "id": "library/checkers",
+  "category": "game_board",
+  "replaces": "checkers and draughts against the computer or a friend",
+  "title": "Checkers",
+  "summary": "English checkers, dáma and international draughts on a lit 3D board, no ads",
+  "description": "**Checkers** is the old game of jumps and kings on a lit 3D board: tap a piece, tap where it goes, and watch it arc over the pieces it takes while they tumble into the tray beside the board. Three rule sets, a computer at four strengths, two players on one phone, practice positions, and nothing to buy. No ads, no coins, no account.\n\n**Three rule sets, chosen for each game**\n\n- English checkers: 8 × 8, men move and capture forwards, kings step one square, dark starts.\n- Dáma, as played in the Czech Republic and Slovakia: 8 × 8, flying kings that cross the board, and when a king can capture, a king must.\n- International draughts: 10 × 10, men capture backwards too, and the capture that takes the most pieces is compulsory.\n- Each set's rules are explained in plain words, in English and Slovak, and followed exactly: compulsory captures, long jumps, crowning, and the draws by repetition and by many moves without a capture.\n\n**Play the computer or a friend**\n\n- Four strengths, from a Beginner that answers at once and often slips to an Expert that searches as deep as two seconds allow. It thinks off the main screen, so the board stays smooth.\n- Two players on one phone: across the table, with the board staying put and the far player's name and messages turned to face them, or passing the phone, with the board turning quickly to the player to move.\n- Choose your colour or take turns from game to game; the rules say who moves first.\n\n**Made to be fair and friendly**\n\n- When a move is not allowed, the game says why: a capture elsewhere is compulsory, a king's capture comes first, a longer capture must be taken. Tap Why? to read the rule and see the pieces that must move.\n- Undo and Redo without limit (against the computer, your move and its answer together), a hint on request, and the squares a piece can reach marked as you choose.\n- In a long capture, tap each landing square or just the last one.\n- The moves listed in each set's notation, offering a draw or resigning, and every finished game replayed move by move, also from your statistics.\n- The game is saved after every move, even halfway through a capture, and carries on exactly where you left it.\n\n**Made to feel good**\n\n- Turned pieces with a lacquered top and a knurled rim on a walnut, green marble or slate board, in ebony and ivory, ruby and pearl, or jade and amber.\n- A jump crouches, arcs and lands with weight; each piece it takes is knocked up, tumbles and drops into the tray with a rattle; the camera leans in on the last jump.\n- A new king gets its crown: a second piece drops onto it, bounces, and a ring of light rises with a chime and a short vibration.\n- A tap finishes any motion at once. Without 3D, or when your phone asks for less motion, a flat, calm board shows the same game.\n\n**Practice**\n\n18 positions from games the computer played against itself, six for each rule set, in which exactly one move wins pieces. Find it, then finish the capture against the computer's best defence. Each one is proved by the game's own search.\n\n**Statistics**\n\nWins, losses, draws and the best run for each rule set and strength, two-player results, solved practice positions and recent games to replay.\n\n**What it never does**\n\n- No ads, no in-app purchases and no coins.\n- No account and no sign-in.\n- No internet access: it works offline and cannot connect anywhere.\n- No analytics or tracking of any kind.\n\nIn English or Slovak, following your phone or chosen in Settings. Your games, statistics and settings stay on your phone, in the app's own data.",
+  "license": "GPL-3.0-or-later",
+  "tags": [
+    "checkers",
+    "draughts",
+    "dama",
+    "international draughts",
+    "board game",
+    "two players",
+    "computer opponent",
+    "practice",
+    "offline",
+    "no ads"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-play-light.png",
+      "caption": "Two players across the table on the lit 3D board; the far player's card faces them",
+      "theme": "light",
+      "sha256": "198344aa7058363c3a27b1ad5e65e529190f3d566de0abffa8c28f7524686dc4",
+      "size": 763070
+    },
+    {
+      "file": "screenshots/02-crowning-light.png",
+      "caption": "A triple jump that ends on the far row: the captured pieces lie in the tray and the new king is crowned",
+      "theme": "light",
+      "sha256": "8e978a2a638f71e7fec8fc9523bf035f9fb41caf629e3fd2002c8eff465d6a2a",
+      "size": 845591
+    },
+    {
+      "file": "screenshots/03-home-dark.png",
+      "caption": "The start screen in dark: your game ready to continue, the computer, two players and practice",
+      "theme": "dark",
+      "sha256": "f8cdb4d92ae88341c87fbff798d221c05dc56d1132850e7d2e4bccd66abab617",
+      "size": 480905
+    },
+    {
+      "file": "screenshots/04-international-dark.png",
+      "caption": "International draughts on 10 × 10, here on the flat board for phones set to less motion",
+      "theme": "dark",
+      "sha256": "a9e86494f23d7b5b1e71e84e5076498c20bece08973d49ca9678f8244b3709c5",
+      "size": 1156998
+    },
+    {
+      "file": "screenshots/05-practice-light.png",
+      "caption": "Practice: in each position exactly one move wins pieces, proved by the game's own search",
+      "theme": "light",
+      "sha256": "3be7bc9f1a913d0ac6a4f15ce8cf84c81dab6d837ffce5b0cfea13f7727f54eb",
+      "size": 684395
+    },
+    {
+      "file": "screenshots/06-home-slovak-light.png",
+      "caption": "In English or Slovak, following your phone or chosen in Settings",
+      "theme": "light",
+      "sha256": "b46277d79fb9814b67573ff0c81c360530218e2ee57db57fd6ed69dc41ab1945",
+      "size": 586007
+    }
+  ],
+  "research": [
+    {
+      "source": "https://en.wikipedia.org/wiki/English_draughts",
+      "used_for": "The English rules in our own words: dark moves first, men move and capture forwards only, kings one square, a free choice of capture, crowning ends the move. The article leaves draws to agreement; the app's 40 moves each without a capture or a man moving is its own mechanical reading of the tournament draw claim"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/International_draughts",
+      "used_for": "The international rules: light moves first, men capture backwards, the most pieces must be taken, crowning only at the end of a move, the third repetition, 25 king moves each without a capture, 16 moves each in three-against-one endings, a lone king against a lone king drawn at once. The 5-move limit for two pieces against a lone king is the federation's rule as the app reads it"
+    },
+    {
+      "source": "https://en.wikipedia.org/wiki/Czech_draughts",
+      "used_for": "Dáma: flying kings, compulsory capture, a king's capture first, pieces removed after the whole capture"
+    },
+    {
+      "source": "https://kam.mff.cuni.cz/~fiala/osobni/pravidla/damac.pdf",
+      "used_for": "Dáma in Czech: men move forwards only, a king's capture has priority, a capture once begun is finished, a free choice between captures of different lengths"
+    },
+    {
+      "source": "https://www.ikulecnik.cz/user/related_files/pravidla_d__ma.pdf",
+      "used_for": "A copy of the Czech encyclopedia's summary of the Czech federation's dáma rules: 12 pieces each, no piece jumped twice, a draw when no further capture is possible with careful play (the app counts that as 30 moves each without a capture or a man moving, or the third repetition)"
+    },
+    {
+      "source": "https://oeis.org/A133046",
+      "used_for": "The published move counts from the English start position that the rules check compares with"
+    },
+    {
+      "source": "https://damforum.nl/viewtopic.php?p=96911",
+      "used_for": "The published move counts from the international start position that the rules check compares with"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.gamovation.quickcheckers",
+      "used_for": "A leading game of the type (from the library's research of the type): its ads, in-app purchases and the data it shares for advertising"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=pl.lukok.draughts",
+      "used_for": "The most installed game of the type on Google Play (from the library's research of the type): several national rule sets, ads and in-app purchases"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.optimesoftware.checkers.free",
+      "used_for": "A leading game of the type (from the library's research of the type): its ads"
+    }
+  ]
+}
