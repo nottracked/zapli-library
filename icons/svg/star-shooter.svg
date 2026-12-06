@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#062C3E"/>
+      <stop offset="1" stop-color="#0E6A78"/>
+    </linearGradient>
+    <radialGradient id="neb" cx="0.3" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#5FF2FF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5FF2FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#C9DCEA"/>
+      <stop offset="1" stop-color="#6E8AA0"/>
+    </linearGradient>
+    <radialGradient id="flame" cx="0.5" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.4" stop-color="#5FF2FF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#5FF2FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="192" height="192" fill="url(#bg)"/>
+  <rect width="192" height="192" fill="url(#neb)"/>
+  <g fill="#FFFFFF" fill-opacity="0.7">
+    <circle cx="34" cy="40" r="2"/>
+    <circle cx="150" cy="30" r="1.6"/>
+    <circle cx="160" cy="96" r="2.2"/>
+    <circle cx="28" cy="120" r="1.6"/>
+    <circle cx="120" cy="150" r="1.4"/>
+  </g>
+  <circle cx="128" cy="52" r="10" fill="#2A0A1C" fill-opacity="0.8"/>
+  <circle cx="128" cy="52" r="8" fill="#FF3D8B"/>
+  <circle cx="128" cy="52" r="4" fill="#FFFFFF"/>
+  <circle cx="62" cy="62" r="7" fill="#2A0A1C" fill-opacity="0.8"/>
+  <circle cx="62" cy="62" r="5.5" fill="#FF3D8B"/>
+  <circle cx="62" cy="62" r="2.6" fill="#FFFFFF"/>
+  <g fill="#BFF7FF">
+    <rect x="86" y="44" width="5" height="18" rx="2.5"/>
+    <rect x="101" y="44" width="5" height="18" rx="2.5"/>
+    <rect x="86" y="18" width="5" height="16" rx="2.5" fill-opacity="0.6"/>
+    <rect x="101" y="18" width="5" height="16" rx="2.5" fill-opacity="0.6"/>
+  </g>
+  <ellipse cx="96" cy="160" rx="14" ry="26" fill="url(#flame)"/>
+  <path d="M86 104 C66 114 58 130 62 148 L82 136 Z M106 104 C126 114 134 130 130 148 L110 136 Z" fill="#1E7A86"/>
+  <path d="M96 66 C110 82 114 112 108 142 L84 142 C78 112 82 82 96 66 Z" fill="url(#hull)"/>
+  <ellipse cx="96" cy="100" rx="6" ry="13" fill="#5FF2FF"/>
+  <ellipse cx="94" cy="95" rx="2.2" ry="5" fill="#FFFFFF" fill-opacity="0.8"/>
+  <circle cx="96" cy="138" r="5" fill="#FFCF6B"/>
+</svg>

@@ -334,7 +334,7 @@ const filmDrag = (slot, row, col, w, h) => `window.__fd = (() => {
   const ev = (type, x, y) => st.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerId: 7, pointerType: "touch", bubbles: true, isPrimary: true, button: 0 }));
   const x0 = ts.left + ts.width / 2;
   const y0 = ts.top + ts.height / 2;
-  return { down: () => ev("pointerdown", x0, y0), move: (f) => ev("pointermove", x0 + (tx - x0) * f, y0 + (ty - y0) * f), up: () => ev("pointerup", tx, ty) };
+  return { down: () => ev("pointerdown", x0, y0), move: (f) => ev("pointermove", x0 + (tx - x0) * f, y0 + (ty - y0) * f), up: () => ev("pointerup", tx, ty), upHere: () => ev("pointerup", x0, y0) };
 })(); true`;
 
 const saved = (key, g) => ({ saved: { [key]: { game: G.snapshot(g), counted: false } } });
@@ -489,6 +489,30 @@ async function dragFilm(p, name, slot, row, col, w, h, frames) {
 }
 
 const FILMS = [
+  [
+    // A tap with turning on: the piece turns where it lies and is never drawn as picked up.
+    "film-tap-turn",
+    { width: 412, height: 915, clock: true, extra: { settings: { turning: true } } },
+    async (p) => {
+      await p.open("#/play/relaxed/8");
+      await at(p, 900);
+      let k = 0;
+      const shot = (label) => p.shot(`film-tap-turn/${String(++k).padStart(2, "0")}-${label}`);
+      await shot("before");
+      for (const slot of [0, 1, 2]) {
+        await p.evaluate(filmDrag(slot, 0, 0, 1, 1));
+        await p.evaluate("__fd.down(); true");
+        await at(p, 60);
+        await p.evaluate("__fd.upHere(); true");
+        await at(p, 16);
+        await shot(`slot${slot}-let-go-16ms`);
+        await at(p, 90);
+        await shot(`slot${slot}-turning-106ms`);
+        await at(p, 200);
+        await shot(`slot${slot}-turned-306ms`);
+      }
+    },
+  ],
   [
     "film-lift-land",
     { width: 412, height: 915, clock: true, extra: saved("classic10", showcase()) },

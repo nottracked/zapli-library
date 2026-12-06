@@ -1,0 +1,89 @@
+{
+  "id": "library/air-hockey",
+  "category": "game_arcade",
+  "replaces": "air hockey: two players on one phone, or the computer",
+  "title": "Air Hockey",
+  "summary": "A real-feeling air hockey table for two on one phone, or against the computer",
+  "description": "**Air Hockey** is the arcade table in your hand: frosted ice, heavy enamel mallets and a puck that glides on air and slams into the goal. No ads, no coins, no account, nothing to unlock.\n\n**Two players, one phone**\n\n- Lay the phone flat between you. Each of you touches your own half and both mallets move at once; the far player's name, score and result face them.\n- Either player can pause; Back pauses too, and a match you leave waits for you on the start screen.\n\n**Against the computer**\n\n- Four strengths, from Easy to Expert. The computer reacts like a person, a moment late and no faster than its level allows: it defends its goal, strikes back, and can be beaten, best off the side walls.\n\n**Physics that feel like a real table**\n\n- The puck has almost no friction and loses a little speed at every wall. Your mallet is heavy: swing it through the puck for a hard shot, hold it still to block.\n- Every contact is worked out exactly, so even the fastest shot never passes through a mallet or a wall, and the table's air never lets the puck rest out of reach.\n\n**Matches**\n\n- First to a target (3 to 15 goals), a timed match with sudden death on a draw, or free practice at an open goal that sends the puck back to you.\n- Four tables, all free: Frost (the plain one), Brass posts (four posts to bank shots off), Comeback (narrow goals that widen for whoever trails) and Two pucks.\n\n**The goal**\n\n- The table jolts, ice sprays from the goal mouth, the goal's lamp lights and the score card flips; then the goal plays again in slow motion. A tap skips it, replays can be switched off, and calm effects follow the phone's reduced motion.\n\n**Yours**\n\n- Statistics: wins and losses by strength, streaks, goals, your fastest shot in km/h, the longest rally and time played.\n- A big mallet for the player at the bottom (handy for children), a left-handed layout, sound and vibration switches, light and dark, English and Slovak.\n- Everything stays on your phone.",
+  "license": "GPL-3.0-or-later",
+  "tags": [
+    "air hockey",
+    "arcade",
+    "two players",
+    "one phone",
+    "physics",
+    "table game",
+    "offline",
+    "no ads"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-home-light.png",
+      "caption": "Who plays, the match and the table on one screen; Play starts it in one tap",
+      "theme": "light",
+      "sha256": "bd2576bc4da6c70039184967c2a686aed72a357018e12358f39f7a9a5916f819",
+      "size": 749881
+    },
+    {
+      "file": "screenshots/02-two-players-dark.png",
+      "caption": "Two players on one phone, each with a half; the far player's score faces them",
+      "theme": "dark",
+      "sha256": "27b0bd422b88e3224739a6566a04ca68a3dcf436fb31872183fe852b880e3f6c",
+      "size": 1581330
+    },
+    {
+      "file": "screenshots/03-goal-dark.png",
+      "caption": "A goal: ice sprays from the goal mouth, the lamp lights and the score card flips",
+      "theme": "dark",
+      "sha256": "7bf87005bb5c6b0135f7d82d25cab07a6ecc5ac52689d607e4eb9502e0801025",
+      "size": 657604
+    },
+    {
+      "file": "screenshots/04-shot-dark.png",
+      "caption": "A hard shot: the puck leaves a trail of light on its way to the goal",
+      "theme": "dark",
+      "sha256": "bd9e4b31a1b9b612837de25bb4e6262df7d058ef74e18811ff846ae33d8130f5",
+      "size": 772658
+    },
+    {
+      "file": "screenshots/05-stats-light.png",
+      "caption": "Wins and losses by strength, streaks, your fastest shot and matches by table",
+      "theme": "light",
+      "sha256": "a683c20acf2c1c93e52b60ea5cd38ac51b8cca240535baa33f2a7c4d3cb41017",
+      "size": 193803
+    },
+    {
+      "file": "screenshots/06-timed-slovak-light.png",
+      "caption": "Timed matches with sudden death and a second table with brass posts, here in Slovak",
+      "theme": "light",
+      "sha256": "e62a1a27826765b0e155550f83da85ba45dc736625124de7d045232c4cb4e1f7",
+      "size": 575963
+    }
+  ],
+  "research": [
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.mobirix.airhockey",
+      "used_for": "The most installed game of the type on Google Play (from the library's research of the type): its ads, in-app purchases and data shared for advertising"
+    },
+    {
+      "source": "https://play.google.com/store/apps/details?id=uk.co.marstin.airhockey",
+      "used_for": "Another leading game of the type on Google Play (from the library's research of the type): its ads and data shared for advertising"
+    },
+    {
+      "source": "https://mpreview.itch.io/air-hockey-classic-2-player",
+      "used_for": "Read through a search summary: what a game of the type offers, three computer levels and two players on one device"
+    },
+    {
+      "source": "https://apps.apple.com/app/id881874469",
+      "used_for": "Read through a search summary: four computer levels plus two players on one device, and the best score kept for each level"
+    },
+    {
+      "source": "https://apps.apple.com/us/app/-/id1535374629",
+      "used_for": "Read through a search summary: a goal count to win that the player sets, and a playing clock"
+    },
+    {
+      "source": "https://www.androidheadlines.com/2014/04/sponsored-game-review-air-hockey-3d.html",
+      "used_for": "Read through a search summary: a review praising two players in the same room and varied computer strengths, and saying that two players fit better on a larger screen"
+    }
+  ]
+}

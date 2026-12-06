@@ -6,6 +6,7 @@ on Node 22, from the app's folder (`apps/library/bubbles/`):
 ```sh
 node dev/check-hex.mjs     # the grid's neighbours, finding a cell, a shot's path with its bounces, 4,000 random landings
 node dev/check-rules.mjs   # matching, falling, pebbles, sparks, prisms, ripples, ceiling, endless rows, win, loss, saving
+node dev/check-aim.mjs     # a shot flies along the line the player saw: a finger rolling as it lifts never turns it
 node dev/check-levels.mjs  # every level and a year of daily levels cleared by the bot (--quick: 60 days, --verbose)
 node dev/check-i18n.mjs    # English and Slovak texts complete, alike and all used, the manifest's purposes in both
 node dev/check-page.mjs    # ids, the version, saving to Zapli's store and back, every control's name, and the draw

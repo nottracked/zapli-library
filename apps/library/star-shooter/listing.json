@@ -1,0 +1,79 @@
+{
+  "id": "library/star-shooter",
+  "category": "game_arcade",
+  "replaces": "vertical space shooter with waves and bosses",
+  "title": "Star Shooter",
+  "summary": "A vertical shooter in a sea of light: five sectors, bosses, endless and daily",
+  "description": "**Star Shooter** is a vertical shooter for one thumb, set in the void sea: glowing schools, drifting jellies, reefs of crystal and the bones of something vast. No ads, no energy to wait for, no coins to buy, no account.\n\n**One thumb**\n\n- Drag anywhere to fly. The ship moves with your finger and keeps above it, so your thumb never hides it. Sensitivity from 1× to 2×, and a left-handed layout.\n- It fires by itself. Only the small bright dot at its centre can be hit; a larger, clearer hit marker is one switch away.\n- When the round button glows, tap it: the tide turns every enemy shot to light and points.\n\n**Five sectors and their great creatures**\n\n- Each sector has its own waves, creatures, flight patterns and hazards: drifting crystal rocks, lanes of light that warn before they burn, currents that tug at your ship.\n- Each ends with a great creature that changes how it moves and fires as it weakens, losing parts as it goes, and breaks apart in a chain of bursts at the end.\n- Then endless play with ever busier waves and a great creature after every eight, and a daily run that is the same for everyone on the same day.\n\n**Weapons and upgrades**\n\n- Four weapons (a straight needle, a widening fan, a steady lance, homing seekers) that rise to level 5 within a run, plus wards, wisps that fly beside you, mending and charge.\n- Shards from every run buy lasting upgrades in the hangar: hull, a lodestone, a faster tide, a warm start, spare wards, an escort wisp, more shards. Never with money, never behind a wait.\n\n**Fair by design**\n\n- Enemy shots never start close to you, are drawn on top of everything with a dark edge, and every volley is announced by a glow. Walls of shots always leave a gap.\n- Three difficulties. The game's own checks prove that every hit a bot takes could have been dodged.\n\n**Yours to keep**\n\n- Pause at any time; a run is saved when you leave and waits for you. Best scores for every mode and difficulty, statistics, and an almanac that fills in as you meet each creature.\n- Calm effects for less motion, sound and vibration each with a switch, light or dark menus, large text, English and Slovak. Works offline.",
+  "license": "GPL-3.0-or-later",
+  "tags": [
+    "shooter",
+    "arcade",
+    "vertical shooter",
+    "bosses",
+    "upgrades",
+    "daily challenge",
+    "endless",
+    "one thumb",
+    "offline",
+    "no ads"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-home-light.png",
+      "caption": "The start screen's living scene, with the run, daily run and endless play one tap away",
+      "theme": "light",
+      "sha256": "f1d3108a0259c9ea8eaabe53ada905ad3769a4d12a2cbd01bb39e505a3c784ac",
+      "size": 1079280
+    },
+    {
+      "file": "screenshots/02-boss-dark.png",
+      "caption": "The Bellmother, great creature of the Glimmer Shallows, with her health at the top and shots you can read",
+      "theme": "dark",
+      "sha256": "3c515f9b4317f47b41101cc635d37c9942c5ccadf26416feec16b483ce301f6e",
+      "size": 787217
+    },
+    {
+      "file": "screenshots/03-play-wave.png",
+      "caption": "The Lantern Trench: veil rays dive in formation, with the tide button in reach of your thumb",
+      "theme": "light",
+      "sha256": "0a3cf3529d832cd6cad361771fb318a035cbc20624fad02de247c8673cdb9aeb",
+      "size": 699710
+    },
+    {
+      "file": "screenshots/04-break-dark.png",
+      "caption": "A great creature breaks apart in rings of light and a rain of shards",
+      "theme": "dark",
+      "sha256": "27bfe986b5adda2b4521743f2fb831a886a4052dff23b35d7354b28f39cac420",
+      "size": 1043558
+    },
+    {
+      "file": "screenshots/05-sectors-light.png",
+      "caption": "Five sectors, each with its own sea and great creature; start at any you have reached",
+      "theme": "light",
+      "sha256": "8f2011b7f220e8d298672a0d40f9669311dd7f2efa0f4310b858df5028d5b281",
+      "size": 910274
+    },
+    {
+      "file": "screenshots/06-hangar-dark.png",
+      "caption": "The hangar: lasting upgrades bought with shards from play, never with money",
+      "theme": "dark",
+      "sha256": "3220dc8c9ff32e5fc2c8d44f3ef038178b0a5134d1bb6dfee85ed8780e2803a4",
+      "size": 869626
+    }
+  ],
+  "research": [
+    {
+      "source": "https://play.google.com/store/apps/details?id=com.game.space.shooter2",
+      "used_for": "A leading game of the type on Google Play (from the library research of the type): its ads, in-app purchases and data shared for advertising; its ships, enemies and formations are what this app avoids"
+    },
+    {
+      "source": "https://gamebrain.co/game/galaxy-attack-shooting-game",
+      "used_for": "Read through a search summary: players' complaints about the type, mostly energy limits that force waiting or paying, ads after every round and pay-to-win upgrades, which shards from play and a hangar without waits answer"
+    },
+    {
+      "source": "https://grand-screen.com/games/space-shooter-galaxy-attack/reviews/",
+      "used_for": "Read through a search summary: players asking for more variety and fairer difficulty, which the sectors' own creatures, three difficulties and proven-avoidable hits answer"
+    }
+  ]
+}

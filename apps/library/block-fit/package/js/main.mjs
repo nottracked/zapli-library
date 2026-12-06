@@ -11,9 +11,10 @@
 //
 // Dragging: a touch on a piece in the tray lifts it above the finger, so the thumb never covers it; its shadow on the
 // board shows where it lands and which lines would clear, and a drop up to three quarters of a cell off still lands
-// in the nearest place it fits. Let go where it does not fit and it flies back to the tray. A tap on a piece turns it
-// when turning is on. With a keyboard: Tab to a piece, Enter picks it, the arrows move it, Enter drops it, R turns it,
-// Escape puts it back, Ctrl+Z undoes.
+// in the nearest place it fits. Let go where it does not fit and it flies back to the tray. When turning is on, a tap
+// turns a piece where it lies: the piece leaves the tray only once the finger moves or rests on it (js/ui/press.mjs).
+// With a keyboard: Tab to a piece, Enter picks it, the arrows move it, Enter drops it, R turns it, Escape puts it
+// back, Ctrl+Z undoes.
 //
 // Saved values (Zapli's own store, with a copy in localStorage; js/core/store.mjs): settings, best (scores by size),
 // stats, daily (results by date), saved (a game in progress for each mode and size, and the day's challenge).
@@ -25,6 +26,7 @@ import { hashText } from "./core/rng.mjs";
 import { STRINGS } from "./ui/strings.mjs";
 import { createBackstack } from "./ui/backstack.mjs";
 import * as P from "./ui/progress.mjs";
+import { HOLD_MS, MOVE_PX, liftsAtOnce, release } from "./ui/press.mjs";
 import * as G from "./game/game.mjs";
 import { SIZES, CHAIN_WINDOW, MAX_CHAIN, CLEAN_BONUS, linePoints } from "./game/board.mjs";
 import { pieceInfo } from "./game/pieces.mjs";
@@ -36,7 +38,7 @@ import { countUp, countTime } from "./render/motion.mjs";
 import { createSound } from "./audio/sound.mjs";
 
 /** The app's version, as in manifest.json (dev/check-page.mjs holds them together). */
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -751,7 +753,7 @@ function updateHud() {
       : `${sizeText(g.n)}${turning}`;
   }
   if (score.to !== g.score) setScore(g.score, false);
-  $("btn-undo").disabled = !g.undo || Boolean(session.drag);
+  $("btn-undo").disabled = !g.undo || Boolean(held());
   // The strip: the daily target, the pieces left and the run of clears.
   const tgt = $("chip-target");
   const left = $("chip-left");
@@ -837,6 +839,20 @@ function previewFor(slot, r, c, ok) {
   return { cells, colour: info.colour, ok, lines: ok ? G.previewLines(g, slot, r, c) : null };
 }
 
+/** The pressed piece once it has left the tray, else null (a press that may still be a tap holds nothing). */
+function held() {
+  return session && session.drag && session.drag.up ? session.drag : null;
+}
+
+/** The pressed piece leaves the tray and follows the finger from here on. */
+function raise(d) {
+  if (!session || session.drag !== d || d.up) return;
+  d.up = true;
+  sound.play("pick");
+  updateDrag();
+  updateHud();
+}
+
 function updateDrag() {
   const d = session.drag;
   const g = session.g;
@@ -887,13 +903,15 @@ stage.addEventListener("pointerdown", (e) => {
     x0: p.x,
     y0: p.y,
     moved: false,
+    up: false,
+    timer: 0,
     t0: performance.now(),
     mouse: e.pointerType === "mouse",
     lift: Math.max(renderer.geo.cell * 1.25, 40),
   };
-  sound.play("pick");
-  updateDrag();
-  updateHud();
+  const d = session.drag;
+  if (liftsAtOnce(session.g.turning)) raise(d);
+  else d.timer = window.setTimeout(() => raise(d), HOLD_MS);
 });
 
 stage.addEventListener("pointermove", (e) => {
@@ -902,29 +920,37 @@ stage.addEventListener("pointermove", (e) => {
   const p = toStage(e);
   d.x = p.x;
   d.y = p.y;
-  if (Math.hypot(p.x - d.x0, p.y - d.y0) > 8) d.moved = true;
-  updateDrag();
+  if (Math.hypot(p.x - d.x0, p.y - d.y0) > MOVE_PX) d.moved = true;
+  if (d.up) updateDrag();
+  else if (d.moved) raise(d);
 });
 
 function finishDrag(e, commit) {
   const d = session && session.drag;
   if (!d || e.pointerId !== d.id) return;
   sound.unlock();
+  window.clearTimeout(d.timer);
   session.drag = null;
   session.preview = null;
-  const quick = performance.now() - d.t0 < 350;
-  if (!d.moved && quick) {
-    // A tap: turn the piece when turning is on, else a word on how to move it.
+  const act = release({
+    up: d.up,
+    moved: d.moved,
+    heldMs: performance.now() - d.t0,
+    fits: Boolean(d.target),
+    commit,
+  });
+  if (act === "turn") {
+    // A tap on a piece that never left the tray: it turns where it lies (a piece with one way round stays).
     if (G.turnPiece(session.g, d.slot)) {
       sound.play("turn");
       buzz("light");
       renderer.turned(d.slot, performance.now());
       refreshFits();
       saveSession();
-    } else if (!session.g.turning) hint(t("tapHint"));
-  } else if (commit && d.target) {
+    }
+  } else if (act === "place") {
     doPlace(d.slot, d.target.r, d.target.c);
-  } else {
+  } else if (act === "back") {
     const piece = session.g.hand[d.slot];
     renderer.flyBack(d.slot, piece, d.px, d.py, 1, performance.now());
     const { x, y, size } = renderer.geo;
@@ -1407,20 +1433,21 @@ function frame(now) {
   frameAsked = false;
   if (route.name !== "play" || !session) return;
   const counting = tickScore(now);
-  if (needsDraw || renderer.busy() || session.drag) paint(now);
-  if (renderer.busy() || session.drag) requestDraw();
+  if (needsDraw || renderer.busy() || held()) paint(now);
+  if (renderer.busy() || held()) requestDraw();
   else if (counting) askFrame();
 }
 
 /** Draws the board, the tray, the piece in hand and the effects at the time `now`. */
 function paint(now) {
   needsDraw = false;
+  const d = held();
   renderer.draw({
     g: session.g,
     fits: session.fits,
     preview: session.preview,
-    drag: session.drag ? { slot: session.drag.slot, px: session.drag.px, py: session.drag.py } : null,
-    hidden: session.drag ? session.drag.slot : -1,
+    drag: d ? { slot: d.slot, px: d.px, py: d.py } : null,
+    hidden: d ? d.slot : -1,
     kbd: session.kbd,
     now,
   });

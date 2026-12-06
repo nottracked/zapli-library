@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#f3ece2" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#14100f" media="(prefers-color-scheme: dark)" />
+        <title>Checkers</title>
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="css/app.css" />
+        <script
+            async
+            id="lib-three"
+            src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+            integrity="sha256-FwxnifQyF8lrMXD0tC+v4TXef3zUhJekIY+XV+4dSfo="
+            crossorigin="anonymous"
+        ></script>
+        <script type="module" src="js/main.mjs"></script>
+    </head>
+    <body>
+        <svg class="sprite" aria-hidden="true">
+            <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
+            <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+            <symbol id="i-help" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" />
+                <path d="M12 17.2v.1" />
+            </symbol>
+            <symbol id="i-stats" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" /></symbol>
+            <symbol id="i-settings" viewBox="0 0 24 24">
+                <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+                <circle cx="15" cy="7" r="2" />
+                <circle cx="9" cy="17" r="2" />
+            </symbol>
+            <symbol id="i-cpu" viewBox="0 0 24 24">
+                <rect x="6" y="6" width="12" height="12" rx="2.5" />
+                <circle class="fill" cx="10" cy="11" r="1.3" />
+                <circle class="fill" cx="14" cy="11" r="1.3" />
+                <path d="M10 14.5h4M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
+            </symbol>
+            <symbol id="i-people" viewBox="0 0 24 24">
+                <circle cx="9" cy="8.5" r="3" />
+                <path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" />
+                <circle cx="16.5" cy="9.5" r="2.4" />
+                <path d="M16 14.2c2.4 0 4.2 1.6 4.6 4.3" />
+            </symbol>
+            <symbol id="i-target" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <circle cx="12" cy="12" r="4.5" />
+                <circle class="fill" cx="12" cy="12" r="1.4" />
+            </symbol>
+            <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.1M4.5 12h.1M4.5 18h.1" /></symbol>
+            <symbol id="i-more" viewBox="0 0 24 24">
+                <circle class="fill" cx="12" cy="5.5" r="1.7" />
+                <circle class="fill" cx="12" cy="12" r="1.7" />
+                <circle class="fill" cx="12" cy="18.5" r="1.7" />
+            </symbol>
+            <symbol id="i-undo" viewBox="0 0 24 24">
+                <path d="M9 7 4.5 11.5 9 16" />
+                <path d="M5 11.5h9a5 5 0 0 1 0 10h-2" />
+            </symbol>
+            <symbol id="i-redo" viewBox="0 0 24 24">
+                <path d="m15 7 4.5 4.5L15 16" />
+                <path d="M19 11.5h-9a5 5 0 0 0 0 10h2" />
+            </symbol>
+            <symbol id="i-bulb" viewBox="0 0 24 24">
+                <path d="M9 17.5h6M10 21h4" />
+                <path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2v.2h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" />
+            </symbol>
+            <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" /></symbol>
+            <symbol id="i-hands" viewBox="0 0 24 24">
+                <path d="M3 12.5 7 9l3 1.5 3-2 4 1.5 4 3" />
+                <path d="m7 9-3 5 5 5 2-1 2 1.5 2-1.5 2 .5 3-4" />
+            </symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+            <symbol id="i-book" viewBox="0 0 24 24">
+                <path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0Z" />
+                <path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0Z" />
+            </symbol>
+            <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18h16M5 15 4 7l5 4 3-6 3 6 5-4-1 8Z" /></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+            <symbol id="i-first" viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7" /></symbol>
+            <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
+            <symbol id="i-play" viewBox="0 0 24 24"><path class="fill" d="M8 5.5v13l10.5-6.5z" /></symbol>
+            <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></symbol>
+            <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+            <symbol id="i-last" viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7" /></symbol>
+            <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+        </svg>
+        <div id="tz-probe" aria-hidden="true">M</div>
+
+        <!-- The start screen -->
+        <section id="screen-home" class="screen" aria-labelledby="home-title">
+            <header class="bar">
+                <h1 id="home-title" class="bar-title" data-t="appName">Checkers</h1>
+                <span class="bar-fill"></span>
+                <button id="btn-help" class="icon-btn" type="button" data-t-label="helpTitle">
+                    <svg class="ico"><use href="#i-help" /></svg>
+                </button>
+                <button id="btn-stats" class="icon-btn" type="button" data-t-label="statsTitle">
+                    <svg class="ico"><use href="#i-stats" /></svg>
+                </button>
+                <button id="btn-settings" class="icon-btn" type="button" data-t-label="settingsTitle">
+                    <svg class="ico"><use href="#i-settings" /></svg>
+                </button>
+            </header>
+            <div class="home-scroll">
+                <div class="hero" aria-hidden="true">
+                    <svg class="hero-art" viewBox="0 0 320 176">
+                        <defs>
+                            <linearGradient id="h-frame" x1="0" y1="0" x2="0" y2="1">
+                                <stop class="hf0" offset="0" />
+                                <stop class="hf1" offset="1" />
+                            </linearGradient>
+                            <radialGradient id="h-dark" cx="0.36" cy="0.32" r="0.75">
+                                <stop class="hd0" offset="0" />
+                                <stop class="hd1" offset="0.45" />
+                                <stop class="hd2" offset="1" />
+                            </radialGradient>
+                            <radialGradient id="h-light" cx="0.36" cy="0.32" r="0.75">
+                                <stop class="hl0" offset="0" />
+                                <stop class="hl1" offset="0.5" />
+                                <stop class="hl2" offset="1" />
+                            </radialGradient>
+                            <linearGradient id="h-gold" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#fff0b8" />
+                                <stop offset="0.5" stop-color="#e3b14b" />
+                                <stop offset="1" stop-color="#9a6a12" />
+                            </linearGradient>
+                        </defs>
+                        <rect class="h-board" x="22" y="10" width="276" height="156" rx="14" fill="url(#h-frame)" />
+                        <g class="h-squares">
+                            <rect x="34" y="22" width="36" height="33" />
+                            <rect x="106" y="22" width="36" height="33" />
+                            <rect x="178" y="22" width="36" height="33" />
+                            <rect x="250" y="22" width="36" height="33" />
+                            <rect x="70" y="55" width="36" height="33" />
+                            <rect x="142" y="55" width="36" height="33" />
+                            <rect x="214" y="55" width="36" height="33" />
+                            <rect x="34" y="88" width="36" height="33" />
+                            <rect x="106" y="88" width="36" height="33" />
+                            <rect x="178" y="88" width="36" height="33" />
+                            <rect x="250" y="88" width="36" height="33" />
+                            <rect x="70" y="121" width="36" height="33" />
+                            <rect x="142" y="121" width="36" height="33" />
+                            <rect x="214" y="121" width="36" height="33" />
+                        </g>
+                        <g class="h-lights">
+                            <rect x="70" y="22" width="36" height="33" />
+                            <rect x="142" y="22" width="36" height="33" />
+                            <rect x="214" y="22" width="36" height="33" />
+                            <rect x="34" y="55" width="36" height="33" />
+                            <rect x="106" y="55" width="36" height="33" />
+                            <rect x="178" y="55" width="36" height="33" />
+                            <rect x="250" y="55" width="36" height="33" />
+                            <rect x="70" y="88" width="36" height="33" />
+                            <rect x="142" y="88" width="36" height="33" />
+                            <rect x="214" y="88" width="36" height="33" />
+                            <rect x="34" y="121" width="36" height="33" />
+                            <rect x="106" y="121" width="36" height="33" />
+                            <rect x="178" y="121" width="36" height="33" />
+                            <rect x="250" y="121" width="36" height="33" />
+                        </g>
+                        <path class="h-arc" d="M88 140 Q 108 92 124 104 Q 142 58 160 71 Q 178 20 196 38" />
+                        <g class="h-taken">
+                            <ellipse class="h-shadow" cx="126" cy="108" rx="14" ry="6" />
+                            <circle class="h-piece-l" cx="124" cy="104" r="13" fill="url(#h-light)" />
+                        </g>
+                        <g class="h-taken h-taken-2">
+                            <ellipse class="h-shadow" cx="162" cy="75" rx="14" ry="6" />
+                            <circle class="h-piece-l" cx="160" cy="71" r="13" fill="url(#h-light)" />
+                        </g>
+                        <g class="h-jumper">
+                            <ellipse class="h-shadow" cx="200" cy="44" rx="15" ry="6" />
+                            <circle class="h-piece-d" cx="196" cy="38" r="14" fill="url(#h-dark)" />
+                            <circle class="h-ring" cx="196" cy="38" r="8.5" />
+                        </g>
+                        <g class="h-king">
+                            <ellipse class="h-shadow" cx="236" cy="142" rx="15" ry="6" />
+                            <circle class="h-piece-l" cx="232" cy="139" r="14" fill="url(#h-light)" />
+                            <circle class="h-piece-l" cx="232" cy="134" r="14" fill="url(#h-light)" />
+                            <path d="M224 138 223 130 228 133 232 127 236 133 241 130 240 138Z" fill="url(#h-gold)" />
+                        </g>
+                        <g class="h-rest">
+                            <ellipse class="h-shadow" cx="56" cy="74" rx="15" ry="6" />
+                            <circle class="h-piece-d" cx="52" cy="71" r="14" fill="url(#h-dark)" />
+                            <circle class="h-ring" cx="52" cy="71" r="8.5" />
+                            <ellipse class="h-shadow" cx="272" cy="108" rx="15" ry="6" />
+                            <circle class="h-piece-l" cx="268" cy="104" r="14" fill="url(#h-light)" />
+                        </g>
+                    </svg>
+                </div>
+                <p class="tagline" data-t="tagline">Jump, capture and crown.</p>
+                <div id="first-line" class="first-line" hidden>
+                    <p data-t="firstLine">New to the game?</p>
+                    <button id="btn-first-help" class="link" type="button" data-t="firstHelp">How to play</button>
+                </div>
+
+                <button id="btn-continue" class="resume" type="button" hidden>
+                    <svg class="ico"><use href="#i-play" /></svg>
+                    <span class="resume-text">
+                        <span class="resume-title" data-t="continueTitle">Continue your game</span>
+                        <span id="continue-sub" class="resume-sub"></span>
+                    </span>
+                    <svg class="ico chev"><use href="#i-chev" /></svg>
+                </button>
+
+                <button id="btn-play" class="cta" type="button">
+                    <svg class="ico"><use href="#i-cpu" /></svg>
+                    <span class="cta-text">
+                        <span class="cta-title" data-t="playComputer">Play the computer</span>
+                        <span id="play-sub" class="cta-sub"></span>
+                    </span>
+                </button>
+                <button id="btn-options" class="link center" type="button" data-t="gameOptions">Game options</button>
+
+                <div class="modes">
+                    <button id="btn-duo" class="mode" type="button">
+                        <span class="mode-ico"><svg class="ico"><use href="#i-people" /></svg></span>
+                        <span class="mode-text">
+                            <span class="mode-title" data-t="playDuo">Two players</span>
+                            <span class="mode-sub" data-t="duoSub">One phone</span>
+                        </span>
+                    </button>
+                    <button id="btn-practice" class="mode" type="button">
+                        <span class="mode-ico practice"><svg class="ico"><use href="#i-target" /></svg></span>
+                        <span class="mode-text">
+                            <span class="mode-title" data-t="practice">Practice</span>
+                            <span id="practice-sub" class="mode-sub"></span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice positions -->
+        <section id="screen-practice" class="screen" aria-labelledby="practice-title" hidden>
+            <header class="bar">
+                <button id="btn-practice-back" class="icon-btn" type="button" data-t-label="back">
+                    <svg class="ico"><use href="#i-back" /></svg>
+                </button>
+                <h2 id="practice-title" class="bar-title" data-t="practiceTitle">Practice</h2>
+            </header>
+            <div class="practice-scroll">
+                <p class="muted" data-t="practiceAbout"></p>
+                <div id="practice-list"></div>
+            </div>
+        </section>
+
+        <!-- The game -->
+        <section id="screen-play" class="screen play" aria-labelledby="play-heading" hidden>
+            <header class="bar play-bar">
+                <button id="btn-play-back" class="icon-btn" type="button" data-t-label="back">
+                    <svg class="ico"><use href="#i-back" /></svg>
+                </button>
+                <div class="bar-text">
+                    <h2 id="play-heading" class="bar-title small-title"></h2>
+                    <span id="play-detail" class="bar-sub"></span>
+                </div>
+                <button id="btn-moves" class="icon-btn" type="button" data-t-label="movesTitle">
+                    <svg class="ico"><use href="#i-list" /></svg>
+                </button>
+                <button id="btn-menu" class="icon-btn" type="button" data-t-label="gameMenu">
+                    <svg class="ico"><use href="#i-more" /></svg>
+                </button>
+            </header>
+            <div id="players" class="players">
+                <div id="side-top" class="side">
+                    <span id="side-top-piece" class="piece" aria-hidden="true"></span>
+                    <span class="side-text">
+                        <span id="side-top-name" class="side-name"></span>
+                        <span id="side-top-state" class="side-state"></span>
+                    </span>
+                </div>
+                <div id="side-bottom" class="side">
+                    <span id="side-bottom-piece" class="piece" aria-hidden="true"></span>
+                    <span class="side-text">
+                        <span id="side-bottom-name" class="side-name"></span>
+                        <span id="side-bottom-state" class="side-state"></span>
+                    </span>
+                </div>
+            </div>
+            <div id="status-row" class="status-row">
+                <p id="status" class="status" aria-live="polite"></p>
+                <button id="btn-why" class="chip-btn" type="button" data-t="whyButton" hidden>Why?</button>
+            </div>
+            <div id="board-wrap" class="board-wrap">
+                <div id="cells" class="cells" role="group" data-t-label="boardLabel"></div>
+            </div>
+            <div id="players-near" class="players solo near" hidden></div>
+            <div id="replay-bar" class="replay" hidden>
+                <div class="replay-row scrub-row">
+                    <input id="rp-scrub" class="scrub" type="range" min="0" max="0" step="1" value="0" data-t-label="rpScrub" />
+                </div>
+                <div class="replay-row">
+                    <button id="btn-rp-first" class="icon-btn" type="button" data-t-label="rpFirst">
+                        <svg class="ico"><use href="#i-first" /></svg>
+                    </button>
+                    <button id="btn-rp-prev" class="icon-btn" type="button" data-t-label="rpPrev">
+                        <svg class="ico"><use href="#i-prev" /></svg>
+                    </button>
+                    <button id="btn-rp-play" class="icon-btn" type="button" data-t-label="rpPlay">
+                        <svg class="ico"><use id="rp-play-icon" href="#i-play" /></svg>
+                    </button>
+                    <button id="btn-rp-next" class="icon-btn" type="button" data-t-label="rpNext">
+                        <svg class="ico"><use href="#i-next" /></svg>
+                    </button>
+                    <button id="btn-rp-last" class="icon-btn" type="button" data-t-label="rpLast">
+                        <svg class="ico"><use href="#i-last" /></svg>
+                    </button>
+                </div>
+                <div class="replay-row">
+                    <span id="rp-pos" class="rp-pos" aria-live="polite"></span>
+                    <button id="btn-rp-done" class="btn" type="button" data-t="replayDone">Done</button>
+                </div>
+            </div>
+            <div id="controls" class="controls">
+                <button id="btn-undo" class="btn ctl" type="button">
+                    <svg class="ico"><use href="#i-undo" /></svg>
+                    <span data-t="undo">Undo</span>
+                </button>
+                <button id="btn-redo" class="btn ctl" type="button">
+                    <svg class="ico"><use href="#i-redo" /></svg>
+                    <span data-t="redo">Redo</span>
+                </button>
+                <button id="btn-hint" class="btn ctl" type="button">
+                    <svg class="ico"><use href="#i-bulb" /></svg>
+                    <span data-t="hint">Hint</span>
+                </button>
+                <button id="btn-solution" class="btn ctl" type="button" hidden>
+                    <svg class="ico"><use href="#i-check" /></svg>
+                    <span data-t="showSolution">Show the solution</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- A new game -->
+        <dialog id="dlg-new" class="sheet" aria-labelledby="new-title">
+            <div class="sheet-head">
+                <h2 id="new-title" data-t="newGame">New game</h2>
+                <button id="btn-new-close" class="icon-btn" type="button" data-t-label="close">
+                    <svg class="ico"><use href="#i-close" /></svg>
+                </button>
+            </div>
+            <div class="sheet-body">
+                <fieldset class="choices">
+                    <legend data-t="opponent">Opponent</legend>
+                    <label class="choice">
+                        <input type="radio" name="opp" value="ai" data-t-aria="oppComputer" />
+                        <span class="choice-text" aria-hidden="true"><span id="t-opp-ai" class="choice-title" data-t="oppComputer">The computer</span></span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="opp" value="duo" data-t-aria="oppDuo" />
+                        <span class="choice-text" aria-hidden="true"><span id="t-opp-duo" class="choice-title" data-t="oppDuo">Two players</span></span>
+                    </label>
+                </fieldset>
+                <fieldset class="choices">
+                    <legend data-t="rulesTitle">Rules</legend>
+                    <label class="choice">
+                        <input type="radio" name="rules" value="english" data-t-aria="rule_english" aria-describedby="d-rules-english" />
+                        <span class="choice-text" aria-hidden="true">
+                            <span id="t-rules-english" class="choice-title" data-t="rule_english">English checkers</span>
+                            <span id="d-rules-english" class="choice-about" data-t="rule_englishAbout"></span>
+                        </span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="rules" value="dama" data-t-aria="rule_dama" aria-describedby="d-rules-dama" />
+                        <span class="choice-text" aria-hidden="true">
+                            <span id="t-rules-dama" class="choice-title" data-t="rule_dama">Dáma</span>
+                            <span id="d-rules-dama" class="choice-about" data-t="rule_damaAbout"></span>
+                        </span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="rules" value="international" data-t-aria="rule_international" aria-describedby="d-rules-international" />
+                        <span class="choice-text" aria-hidden="true">
+                            <span id="t-rules-international" class="choice-title" data-t="rule_international">International draughts</span>
+                            <span id="d-rules-international" class="choice-about" data-t="rule_internationalAbout"></span>
+                        </span>
+                    </label>
+                </fieldset>
+                <fieldset id="f-level" class="choices">
+                    <legend data-t="strength">Strength</legend>
+                    <label class="choice">
+                        <input type="radio" name="level" value="0" data-t-aria="level0" aria-describedby="d-level-0" />
+                        <span class="choice-text" aria-hidden="true">
+                            <span id="t-level-0" class="choice-title" data-t="level0">Beginner</span>
+                            <span id="d-level-0" class="choice-about" data-t="level0About"></span>
+                        </span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="level" value="1" data-t-aria="level1" aria-describedby="d-level-1" />
+                        <span class="choice-text" aria-hidden="true">
+                            <span id="t-level-1" class="choice-title" data-t="level1">Casual</span>
+                            <span id="d-level-1" class="choice-about" data-t="level1About"></span>
+                        </span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="level" value="2" data-t-aria="level2" aria-describedby="d-level-2" />
+                        <span class="choice-text" aria-hidden="true">
+                            <span id="t-level-2" class="choice-title" data-t="level2">Strong</span>
+                            <span id="d-level-2" class="choice-about" data-t="level2About"></span>
+                        </span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="level" value="3" data-t-aria="level3" aria-describedby="d-level-3" />
+                        <span class="choice-text" aria-hidden="true">
+                            <span id="t-level-3" class="choice-title" data-t="level3">Expert</span>
+                            <span id="d-level-3" class="choice-about" data-t="level3About"></span>
+                        </span>
+                    </label>
+                </fieldset>
+                <fieldset id="f-side" class="choices">
+                    <legend data-t="youPlay">You play</legend>
+                    <label class="choice">
+                        <input type="radio" name="side" value="dark" data-t-aria="sideDark" />
+                        <span class="choice-text" aria-hidden="true"><span id="t-side-dark" class="choice-title" data-t="sideDark">Dark</span></span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="side" value="light" data-t-aria="sideLight" />
+                        <span class="choice-text" aria-hidden="true"><span id="t-side-light" class="choice-title" data-t="sideLight">Light</span></span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="side" value="alternate" data-t-aria="sideAlternate" />
+                        <span class="choice-text" aria-hidden="true"><span id="t-side-alternate" class="choice-title" data-t="sideAlternate">Take turns</span></span>
+                    </label>
+                    <p id="first-note" class="note"></p>
+                </fieldset>
+                <fieldset id="f-seat" class="choices" hidden>
+                    <legend data-t="seatTitle">Where you sit</legend>
+                    <label class="choice">
+                        <input type="radio" name="seat" value="across" data-t-aria="seatAcross" aria-describedby="d-seat-across" />
+                        <span class="choice-text" aria-hidden="true">
+                            <span id="t-seat-across" class="choice-title" data-t="seatAcross">Across the table</span>
+                            <span id="d-seat-across" class="choice-about" data-t="seatAcrossAbout"></span>
+                        </span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="seat" value="pass" data-t-aria="seatPass" aria-describedby="d-seat-pass" />
+                        <span class="choice-text" aria-hidden="true">
+                            <span id="t-seat-pass" class="choice-title" data-t="seatPass">Passing the phone</span>
+                            <span id="d-seat-pass" class="choice-about" data-t="seatPassAbout"></span>
+                        </span>
+                    </label>
+                </fieldset>
+            </div>
+            <div class="sheet-foot">
+                <button id="btn-start" class="btn primary big" type="button" data-t="start">Start</button>
+            </div>
+        </dialog>
+
+        <!-- The game's menu -->
+        <dialog id="dlg-menu" class="sheet" aria-labelledby="menu-title">
+            <div class="sheet-head">
+                <h2 id="menu-title" data-t="gameMenu">Game menu</h2>
+                <button id="btn-menu-close" class="icon-btn" type="button" data-t-label="close">
+                    <svg class="ico"><use href="#i-close" /></svg>
+                </button>
+            </div>
+            <div class="sheet-body menu-list">
+                <button id="btn-menu-draw" class="menu-item" type="button">
+                    <svg class="ico"><use href="#i-hands" /></svg>
+                    <span data-t="offerDraw">Offer a draw</span>
+                </button>
+                <button id="btn-menu-resign" class="menu-item" type="button">
+                    <svg class="ico"><use href="#i-flag" /></svg>
+                    <span data-t="resign">Resign</span>
+                </button>
+                <button id="btn-menu-new" class="menu-item" type="button">
+                    <svg class="ico"><use href="#i-plus" /></svg>
+                    <span data-t="newGame">New game</span>
+                </button>
+                <button id="btn-menu-rules" class="menu-item" type="button">
+                    <svg class="ico"><use href="#i-book" /></svg>
+                    <span data-t="rulesOfGame">The rules of this game</span>
+                </button>
+            </div>
+        </dialog>
+
+        <!-- The end of a game -->
+        <dialog id="dlg-result" class="card" aria-labelledby="result-title">
+            <div class="dlg-head">
+                <span id="result-badge" class="result-badge" aria-hidden="true"></span>
+                <h2 id="result-title"></h2>
+            </div>
+            <div class="dlg-body">
+                <p id="result-text"></p>
+                <ul id="result-figures" class="figures"></ul>
+            </div>
+            <div class="dlg-foot stack">
+                <button id="btn-again" class="btn primary big" type="button" data-t="again">Play again</button>
+                <div class="row">
+                    <button id="btn-review" class="btn" type="button" data-t="replayGame">Replay the game</button>
+                    <button id="btn-result-close" class="btn" type="button" data-t="lookAtBoard">Look at the board</button>
+                </div>
+            </div>
+        </dialog>
+
+        <!-- The moves of the game -->
+        <dialog id="dlg-moves" class="sheet" aria-labelledby="moves-title">
+            <div class="sheet-head">
+                <h2 id="moves-title" data-t="movesTitle">Moves</h2>
+                <button id="btn-moves-close" class="icon-btn" type="button" data-t-label="close">
+                    <svg class="ico"><use href="#i-close" /></svg>
+                </button>
+            </div>
+            <div class="sheet-body">
+                <p id="moves-empty" class="muted" data-t="movesEmpty" hidden>No moves yet.</p>
+                <ol id="move-list" class="move-list"></ol>
+            </div>
+            <div class="sheet-foot">
+                <button id="btn-replay" class="btn" type="button" data-t="replayFromStart">Replay from the start</button>
+            </div>
+        </dialog>
+
+        <!-- Why a move is refused -->
+        <dialog id="dlg-why" class="card" aria-labelledby="why-title">
+            <div class="dlg-head"><h2 id="why-title" data-t="whyTitle">Why that move is not allowed</h2></div>
+            <div class="dlg-body">
+                <p id="why-text" class="lead"></p>
+                <p id="why-rule"></p>
+            </div>
+            <div class="dlg-foot">
+                <button id="btn-why-close" class="btn" type="button" data-t="close">Close</button>
+                <button id="btn-why-show" class="btn primary" type="button" data-t="whyShow">Show me</button>
+            </div>
+        </dialog>
+
+        <!-- Statistics -->
+        <dialog id="dlg-stats" class="sheet" aria-labelledby="stats-title">
+            <div class="sheet-head">
+                <h2 id="stats-title" data-t="statsTitle">Statistics</h2>
+                <button id="btn-stats-close" class="icon-btn" type="button" data-t-label="close">
+                    <svg class="ico"><use href="#i-close" /></svg>
+                </button>
+            </div>
+            <div class="sheet-body">
+                <div id="stats-sets"></div>
+                <h3 data-t="statsPractice">Practice</h3>
+                <p id="stats-practice" class="muted"></p>
+                <h3 data-t="recentGames">Recent games</h3>
+                <p id="recent-empty" class="muted" data-t="recentEmpty" hidden></p>
+                <ul id="recent-list" class="recent"></ul>
+                <button id="btn-reset-stats" class="btn danger" type="button" data-t="resetStats">Reset statistics</button>
+            </div>
+        </dialog>
+
+        <!-- Settings -->
+        <dialog id="dlg-settings" class="sheet" aria-labelledby="settings-title">
+            <div class="sheet-head">
+                <h2 id="settings-title" data-t="settingsTitle">Settings</h2>
+                <button id="btn-settings-close" class="icon-btn" type="button" data-t-label="close">
+                    <svg class="ico"><use href="#i-close" /></svg>
+                </button>
+            </div>
+            <div class="sheet-body">
+                <fieldset class="choices compact">
+                    <legend data-t="setBoard">Board</legend>
+                    <label class="choice swatch-row">
+                        <input type="radio" name="board" value="walnut" data-t-aria="board_walnut" />
+                        <span class="swatch board-walnut" aria-hidden="true"></span>
+                        <span class="choice-text" aria-hidden="true"><span id="t-board-walnut" class="choice-title" data-t="board_walnut">Walnut</span></span>
+                    </label>
+                    <label class="choice swatch-row">
+                        <input type="radio" name="board" value="marble" data-t-aria="board_marble" />
+                        <span class="swatch board-marble" aria-hidden="true"></span>
+                        <span class="choice-text" aria-hidden="true"><span id="t-board-marble" class="choice-title" data-t="board_marble">Green marble</span></span>
+                    </label>
+                    <label class="choice swatch-row">
+                        <input type="radio" name="board" value="slate" data-t-aria="board_slate" />
+                        <span class="swatch board-slate" aria-hidden="true"></span>
+                        <span class="choice-text" aria-hidden="true"><span id="t-board-slate" class="choice-title" data-t="board_slate">Slate</span></span>
+                    </label>
+                </fieldset>
+                <fieldset class="choices compact">
+                    <legend data-t="setPieces">Pieces</legend>
+                    <label class="choice swatch-row">
+                        <input type="radio" name="pieces" value="ebony" data-t-aria="pieces_ebony" />
+                        <span class="swatch pieces-ebony" aria-hidden="true"></span>
+                        <span class="choice-text" aria-hidden="true"><span id="t-pieces-ebony" class="choice-title" data-t="pieces_ebony">Ebony and ivory</span></span>
+                    </label>
+                    <label class="choice swatch-row">
+                        <input type="radio" name="pieces" value="ruby" data-t-aria="pieces_ruby" />
+                        <span class="swatch pieces-ruby" aria-hidden="true"></span>
+                        <span class="choice-text" aria-hidden="true"><span id="t-pieces-ruby" class="choice-title" data-t="pieces_ruby">Ruby and pearl</span></span>
+                    </label>
+                    <label class="choice swatch-row">
+                        <input type="radio" name="pieces" value="jade" data-t-aria="pieces_jade" />
+                        <span class="swatch pieces-jade" aria-hidden="true"></span>
+                        <span class="choice-text" aria-hidden="true"><span id="t-pieces-jade" class="choice-title" data-t="pieces_jade">Jade and amber</span></span>
+                    </label>
+                </fieldset>
+                <fieldset class="choices compact">
+                    <legend data-t="setPlaying">Playing</legend>
+                    <label class="opt">
+                        <input id="set-3d" class="switch" type="checkbox" role="switch" data-t-aria="set3d" aria-describedby="d-set-3d" />
+                        <span class="opt-text" aria-hidden="true">
+                            <span id="t-set-3d" class="opt-title" data-t="set3d">3D board</span>
+                            <span id="d-set-3d" class="note"></span>
+                        </span>
+                    </label>
+                    <label class="opt">
+                        <input id="set-marks" class="switch" type="checkbox" role="switch" data-t-aria="setMarks" />
+                        <span class="opt-text" aria-hidden="true"><span id="t-set-marks" class="opt-title" data-t="setMarks">Show where pieces can go</span></span>
+                    </label>
+                    <label class="opt">
+                        <input id="set-turn" class="switch" type="checkbox" role="switch" data-t-aria="setTurn" aria-describedby="d-set-turn" />
+                        <span class="opt-text" aria-hidden="true">
+                            <span id="t-set-turn" class="opt-title" data-t="setTurn">Turn the board for each player</span>
+                            <span id="d-set-turn" class="note" data-t="setTurnAbout"></span>
+                        </span>
+                    </label>
+                    <label class="opt">
+                        <input id="set-sound" class="switch" type="checkbox" role="switch" data-t-aria="setSound" />
+                        <span class="opt-text" aria-hidden="true"><span id="t-set-sound" class="opt-title" data-t="setSound">Sounds</span></span>
+                    </label>
+                    <label class="opt">
+                        <input id="set-vibration" class="switch" type="checkbox" role="switch" data-t-aria="setVibration" />
+                        <span class="opt-text" aria-hidden="true"><span id="t-set-vibration" class="opt-title" data-t="setVibration">Vibration</span></span>
+                    </label>
+                </fieldset>
+                <fieldset class="choices compact">
+                    <legend data-t="setLook">Theme</legend>
+                    <label class="choice">
+                        <input type="radio" name="theme" value="device" data-t-aria="themeDevice" />
+                        <span class="choice-text" aria-hidden="true"><span id="t-theme-device" class="choice-title" data-t="themeDevice">Device</span></span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="theme" value="light" data-t-aria="themeLight" />
+                        <span class="choice-text" aria-hidden="true"><span id="t-theme-light" class="choice-title" data-t="themeLight">Light</span></span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="theme" value="dark" data-t-aria="themeDark" />
+                        <span class="choice-text" aria-hidden="true"><span id="t-theme-dark" class="choice-title" data-t="themeDark">Dark</span></span>
+                    </label>
+                </fieldset>
+                <fieldset class="choices compact">
+                    <legend data-t="setLanguage">Language</legend>
+                    <label class="choice">
+                        <input type="radio" name="ui" value="auto" data-t-aria="langPhone" />
+                        <span class="choice-text" aria-hidden="true"><span id="t-ui-auto" class="choice-title" data-t="langPhone">Phone</span></span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="ui" value="en" data-t-aria="langEn" />
+                        <span class="choice-text" aria-hidden="true"><span id="t-ui-en" class="choice-title" data-t="langEn">English</span></span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="ui" value="sk" data-t-aria="langSk" />
+                        <span class="choice-text" aria-hidden="true"><span id="t-ui-sk" class="choice-title" data-t="langSk">Slovenčina</span></span>
+                    </label>
+                </fieldset>
+                <p id="version" class="version"></p>
+            </div>
+        </dialog>
+
+        <!-- How to play -->
+        <dialog id="dlg-help" class="sheet" aria-labelledby="help-title">
+            <div class="sheet-head">
+                <h2 id="help-title" data-t="helpTitle">How to play</h2>
+                <button id="btn-help-close" class="icon-btn" type="button" data-t-label="close">
+                    <svg class="ico"><use href="#i-close" /></svg>
+                </button>
+            </div>
+            <div class="sheet-body help">
+                <p class="lead" data-t="helpGoal"></p>
+                <p data-t="helpMove"></p>
+                <p data-t="helpCapture"></p>
+                <p data-t="helpLongCapture"></p>
+                <p data-t="helpKing"></p>
+                <p data-t="helpUndo"></p>
+                <h3 id="help-sets" data-t="helpSetsTitle">The three rule sets</h3>
+                <p id="help-english" data-t="helpEnglish"></p>
+                <p id="help-dama" data-t="helpDama"></p>
+                <p id="help-international" data-t="helpInternational"></p>
+                <h3 data-t="helpDrawsTitle">Draws</h3>
+                <p data-t="helpDraws"></p>
+                <h3 data-t="helpPracticeTitle">Practice</h3>
+                <p data-t="helpPractice"></p>
+            </div>
+        </dialog>
+
+        <!-- A question -->
+        <dialog id="dlg-confirm" class="card" aria-labelledby="confirm-title">
+            <div class="dlg-head"><h2 id="confirm-title"></h2></div>
+            <div class="dlg-body"><p id="confirm-body"></p></div>
+            <div class="dlg-foot">
+                <button id="confirm-no" class="btn" type="button" data-t="cancel">Cancel</button>
+                <button id="confirm-yes" class="btn primary" type="button"></button>
+            </div>
+        </dialog>
+    </body>
+</html>

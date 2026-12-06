@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#eaf4f6" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#050a16" media="(prefers-color-scheme: dark)" />
+        <title>Star Shooter</title>
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="css/app.css" />
+        <script type="module" src="js/main.mjs"></script>
+    </head>
+    <body>
+        <svg class="sprite" aria-hidden="true">
+            <symbol id="i-stats" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" /></symbol>
+            <symbol id="i-settings" viewBox="0 0 24 24">
+                <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+                <circle cx="15" cy="7" r="2" />
+                <circle cx="9" cy="17" r="2" />
+            </symbol>
+            <symbol id="i-help" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" />
+                <path d="M12 17.2v.1" />
+            </symbol>
+            <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></symbol>
+            <symbol id="i-play" viewBox="0 0 24 24">
+                <path fill="currentColor" stroke="none" d="M8 5.5v13l10.5-6.5z" />
+            </symbol>
+            <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
+            <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                    d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"
+                />
+            </symbol>
+            <symbol id="i-loop" viewBox="0 0 24 24">
+                <path
+                    d="M7.5 8.5C4.5 8.5 3 10.2 3 12s1.5 3.5 4.5 3.5c3.5 0 5.5-7 9-7 3 0 4.5 1.7 4.5 3.5s-1.5 3.5-4.5 3.5c-3.5 0-5.5-7-9-7z"
+                />
+            </symbol>
+            <symbol id="i-map" viewBox="0 0 24 24">
+                <path d="M4 6.5 9 4l6 2.5L20 4v13.5L15 20l-6-2.5L4 20z" />
+                <path d="M9 4v13.5M15 6.5V20" />
+            </symbol>
+            <symbol id="i-ship" viewBox="0 0 24 24">
+                <path d="M12 3c2.5 2.4 3.4 7 2.8 12H9.2C8.6 10 9.5 5.4 12 3z" />
+                <path d="M9.4 11 5.5 15l.5 3 3.4-2.4M14.6 11l3.9 4-.5 3-3.4-2.4M10.5 18.5 12 21l1.5-2.5" />
+            </symbol>
+            <symbol id="i-book" viewBox="0 0 24 24">
+                <path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z" />
+                <path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19" />
+            </symbol>
+            <symbol id="i-restart" viewBox="0 0 24 24">
+                <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" />
+                <path d="M4.5 4.5v4h4" />
+            </symbol>
+            <symbol id="i-wave" viewBox="0 0 24 24">
+                <path d="M3 14c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4 2.5 2 3 2" />
+                <path d="M3 18.5c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 1.5 3 1.5" opacity=".55" />
+            </symbol>
+        </svg>
+        <span id="tz-probe" aria-hidden="true">M</span>
+
+        <!-- Start screen -->
+        <section class="screen home" id="screen-home" aria-labelledby="home-title" hidden>
+            <header class="bar">
+                <span class="bar-fill"></span>
+                <button type="button" class="icon-btn" id="btn-stats" data-t-label="statistics">
+                    <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
+                </button>
+                <button type="button" class="icon-btn" id="btn-settings" data-t-label="settings">
+                    <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
+                </button>
+                <button type="button" class="icon-btn" id="btn-help" data-t-label="howToPlay">
+                    <svg class="ico" aria-hidden="true"><use href="#i-help" /></svg>
+                </button>
+            </header>
+            <div class="scroll home-scroll">
+                <div class="hero">
+                    <canvas id="hero" aria-hidden="true"></canvas>
+                    <div class="hero-text">
+                        <h1 id="home-title" data-t="appName">Star Shooter</h1>
+                        <p class="tagline" data-t="tagline"></p>
+                    </div>
+                </div>
+                <button type="button" class="cta" id="btn-play">
+                    <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>
+                    <span class="cta-text"
+                        ><span class="cta-title" id="play-title">Start a run</span
+                        ><span class="cta-sub" id="play-sub"></span
+                    ></span>
+                </button>
+                <fieldset class="diff">
+                    <legend data-t="difficulty">Difficulty</legend>
+                    <div class="seg">
+                        <label
+                            ><input type="radio" name="diff" value="easy" data-t-aria="diff_easy" aria-label="Easy" /><span
+                                data-t="diff_easy"
+                                aria-hidden="true"
+                                >Easy</span
+                            ></label
+                        >
+                        <label
+                            ><input
+                                type="radio"
+                                name="diff"
+                                value="normal"
+                                data-t-aria="diff_normal"
+                                aria-label="Normal" /><span data-t="diff_normal" aria-hidden="true">Normal</span></label
+                        >
+                        <label
+                            ><input type="radio" name="diff" value="hard" data-t-aria="diff_hard" aria-label="Hard" /><span
+                                data-t="diff_hard"
+                                aria-hidden="true"
+                                >Hard</span
+                            ></label
+                        >
+                    </div>
+                </fieldset>
+                <div class="modes">
+                    <button type="button" class="mode daily" id="btn-daily">
+                        <span class="mode-ico" aria-hidden="true"
+                            ><svg class="ico"><use href="#i-sun" /></svg
+                        ></span>
+                        <span class="mode-title" data-t="daily">Daily run</span>
+                        <span class="mode-sub" id="daily-date"></span>
+                        <span class="mode-state" id="daily-state"></span>
+                    </button>
+                    <button type="button" class="mode endless" id="btn-endless">
+                        <span class="mode-ico" aria-hidden="true"
+                            ><svg class="ico"><use href="#i-loop" /></svg
+                        ></span>
+                        <span class="mode-title" data-t="endless">Endless</span>
+                        <span class="mode-sub" id="endless-sub"></span>
+                    </button>
+                </div>
+                <div class="rows">
+                    <button type="button" class="row" id="btn-sectors">
+                        <span class="mode-ico" aria-hidden="true"
+                            ><svg class="ico"><use href="#i-map" /></svg
+                        ></span>
+                        <span class="row-text"
+                            ><span class="mode-title" data-t="sectors">Sectors</span
+                            ><span class="mode-sub" id="sectors-sub"></span
+                        ></span>
+                        <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
+                    </button>
+                    <button type="button" class="row" id="btn-hangar">
+                        <span class="mode-ico" aria-hidden="true"
+                            ><svg class="ico"><use href="#i-ship" /></svg
+                        ></span>
+                        <span class="row-text"
+                            ><span class="mode-title" data-t="hangar">Hangar</span
+                            ><span class="mode-sub" id="hangar-sub"></span
+                        ></span>
+                        <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
+                    </button>
+                    <button type="button" class="row" id="btn-almanac">
+                        <span class="mode-ico" aria-hidden="true"
+                            ><svg class="ico"><use href="#i-book" /></svg
+                        ></span>
+                        <span class="row-text"
+                            ><span class="mode-title" data-t="almanac">Almanac</span
+                            ><span class="mode-sub" id="almanac-sub"></span
+                        ></span>
+                        <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
+                    </button>
+                </div>
+                <p class="notice" id="home-notice" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- Sectors -->
+        <section class="screen sub" id="screen-sectors" aria-labelledby="sectors-title" hidden>
+            <header class="bar">
+                <button type="button" class="icon-btn" id="btn-sectors-back" data-t-label="back">
+                    <svg class="ico" aria-hidden="true"><use href="#i-back" /></svg>
+                </button>
+                <h2 class="bar-title" id="sectors-title" data-t="sectors">Sectors</h2>
+                <span class="bar-fill"></span>
+            </header>
+            <div class="scroll">
+                <p class="lead muted" data-t="sectorsNote"></p>
+                <div class="sector-list" id="sector-list"></div>
+            </div>
+        </section>
+
+        <!-- Hangar -->
+        <section class="screen sub" id="screen-hangar" aria-labelledby="hangar-title" hidden>
+            <header class="bar">
+                <button type="button" class="icon-btn" id="btn-hangar-back" data-t-label="back">
+                    <svg class="ico" aria-hidden="true"><use href="#i-back" /></svg>
+                </button>
+                <h2 class="bar-title" id="hangar-title" data-t="hangar">Hangar</h2>
+                <span class="bar-fill"></span>
+                <span class="chip bank" id="hangar-bank"></span>
+            </header>
+            <div class="scroll">
+                <canvas class="hangar-art" id="hangar-art" aria-hidden="true"></canvas>
+                <p class="notice" role="status" aria-live="polite">
+                    <span id="hangar-notice-text"></span>
+                    <button type="button" class="link" id="btn-undo" data-t="undo" hidden>Undo</button>
+                </p>
+                <ul class="upgrades" id="upgrade-list"></ul>
+                <p class="muted" data-t="hangarNote"></p>
+            </div>
+        </section>
+
+        <!-- Almanac -->
+        <section class="screen sub" id="screen-almanac" aria-labelledby="almanac-title" hidden>
+            <header class="bar">
+                <button type="button" class="icon-btn" id="btn-almanac-back" data-t-label="back">
+                    <svg class="ico" aria-hidden="true"><use href="#i-back" /></svg>
+                </button>
+                <h2 class="bar-title" id="almanac-title" data-t="almanac">Almanac</h2>
+                <span class="bar-fill"></span>
+                <span class="chip" id="almanac-count"></span>
+            </header>
+            <div class="scroll">
+                <p class="lead muted" data-t="almanacNote"></p>
+                <div id="almanac-list"></div>
+            </div>
+        </section>
+
+        <!-- Play -->
+        <section class="screen play" id="screen-play" aria-label="Star Shooter" hidden>
+            <div class="stage" id="stage">
+                <canvas id="field" aria-hidden="true"></canvas>
+                <header class="hud" id="hud">
+                    <button type="button" class="icon-btn hud-btn" id="btn-pause" data-t-label="pause">
+                        <svg class="ico" aria-hidden="true"><use href="#i-pause" /></svg>
+                    </button>
+                    <div class="hud-mid">
+                        <span class="hud-score" id="hud-score" aria-live="off">0</span>
+                        <span class="hud-sector" id="hud-sector"></span>
+                    </div>
+                    <span class="hud-mult" id="hud-mult" hidden></span>
+                    <div class="hud-right">
+                        <span class="hull" id="hud-hull" role="img"></span>
+                        <span class="hud-weapon" id="hud-weapon"></span>
+                    </div>
+                </header>
+                <div class="boss-bar" id="boss-bar" hidden>
+                    <span class="boss-name" id="boss-name"></span>
+                    <span class="boss-track" aria-hidden="true"><span class="boss-fill" id="boss-fill"></span></span>
+                </div>
+                <div class="banner" id="banner" hidden>
+                    <p class="banner-title" id="banner-title"></p>
+                    <p class="banner-sub" id="banner-sub"></p>
+                </div>
+                <button type="button" class="tide-btn" id="btn-tide" data-t-label="tide">
+                    <svg class="ico" aria-hidden="true"><use href="#i-wave" /></svg>
+                </button>
+            </div>
+            <p class="sr-only" id="play-sr" aria-live="polite"></p>
+        </section>
+
+        <!-- Pause -->
+        <dialog id="dlg-pause" class="card" aria-labelledby="pause-title">
+            <div class="dlg-head">
+                <h2 id="pause-title" data-t="paused">Paused</h2>
+                <p class="muted" id="pause-sub"></p>
+            </div>
+            <div class="dlg-body">
+                <div class="toggles">
+                    <label class="opt compact"
+                        ><span class="opt-title" data-t="sound">Sound</span
+                        ><input type="checkbox" class="switch" id="pause-sound" data-t-aria="sound" aria-label="Sound"
+                    /></label>
+                    <label class="opt compact" id="pause-vibration-row"
+                        ><span class="opt-title" data-t="vibration">Vibration</span
+                        ><input
+                            type="checkbox"
+                            class="switch"
+                            id="pause-vibration"
+                            data-t-aria="vibration"
+                            aria-label="Vibration"
+                    /></label>
+                </div>
+                <p class="muted small" data-t="pauseNote"></p>
+            </div>
+            <div class="dlg-foot stack">
+                <button type="button" class="btn primary big" id="pause-resume">
+                    <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg
+                    ><span data-t="resumeBtn">Resume</span>
+                </button>
+                <div class="row2">
+                    <button type="button" class="btn" id="pause-restart">
+                        <svg class="ico" aria-hidden="true"><use href="#i-restart" /></svg
+                        ><span data-t="restart">Restart</span>
+                    </button>
+                    <button type="button" class="btn" id="pause-leave"><span data-t="saveLeave">Save and leave</span></button>
+                </div>
+            </div>
+        </dialog>
+
+        <!-- The end of a sector or a run -->
+        <dialog id="dlg-result" class="card result" aria-labelledby="result-title">
+            <div class="dlg-head">
+                <h2 id="result-title"></h2>
+                <p class="badge" id="result-best" hidden></p>
+            </div>
+            <div class="dlg-body">
+                <dl class="figures" id="result-figures"></dl>
+                <p class="muted" id="result-note"></p>
+            </div>
+            <div class="dlg-foot stack">
+                <button type="button" class="btn primary big" id="result-main"></button>
+                <div class="row2">
+                    <button type="button" class="btn" id="result-second"></button>
+                    <button type="button" class="btn" id="result-third"></button>
+                </div>
+            </div>
+        </dialog>
+
+        <!-- Statistics -->
+        <dialog id="dlg-stats" class="sheet" aria-labelledby="stats-title">
+            <div class="sheet-head">
+                <h2 id="stats-title" data-t="statistics">Statistics</h2>
+                <button type="button" class="btn primary" id="stats-done" data-t="done">Done</button>
+            </div>
+            <div class="sheet-body">
+                <dl class="stats" id="stats-list"></dl>
+                <h3 data-t="bestScores">Best scores</h3>
+                <dl class="stats" id="best-list"></dl>
+                <p class="muted" data-t="statsNote"></p>
+            </div>
+        </dialog>
+
+        <!-- An almanac entry -->
+        <dialog id="dlg-entry" class="sheet" aria-labelledby="entry-title">
+            <div class="sheet-head">
+                <h2 id="entry-title"></h2>
+                <button type="button" class="btn primary" id="entry-done" data-t="done">Done</button>
+            </div>
+            <div class="sheet-body">
+                <canvas class="entry-art" id="entry-art" aria-hidden="true"></canvas>
+                <p id="entry-body"></p>
+                <dl class="stats" id="entry-figs"></dl>
+            </div>
+        </dialog>
+
+        <!-- Settings -->
+        <dialog id="dlg-settings" class="sheet" aria-labelledby="settings-title">
+            <div class="sheet-head">
+                <h2 id="settings-title" data-t="settings">Settings</h2>
+                <button type="button" class="btn primary" id="settings-done" data-t="done">Done</button>
+            </div>
+            <div class="sheet-body">
+                <label class="opt"
+                    ><span class="opt-text"
+                        ><span class="opt-title" data-t="sound">Sound</span
+                        ><span class="note" data-t="soundNote"></span></span
+                    ><input type="checkbox" class="switch" id="opt-sound" data-t-aria="sound" aria-label="Sound"
+                /></label>
+                <label class="opt" id="opt-vibration-row"
+                    ><span class="opt-text"
+                        ><span class="opt-title" data-t="vibration">Vibration</span
+                        ><span class="note" data-t="vibrationNote"></span></span
+                    ><input
+                        type="checkbox"
+                        class="switch"
+                        id="opt-vibration"
+                        data-t-aria="vibration"
+                        aria-label="Vibration"
+                /></label>
+                <label class="opt"
+                    ><span class="opt-text"
+                        ><span class="opt-title" data-t="left">Left-handed</span
+                        ><span class="note" data-t="leftNote"></span></span
+                    ><input type="checkbox" class="switch" id="opt-left" data-t-aria="left" aria-label="Left-handed"
+                /></label>
+                <fieldset>
+                    <legend data-t="sens">Sensitivity</legend>
+                    <div class="seg">
+                        <label
+                            ><input type="radio" name="sens" value="1" data-t-aria="sens1" aria-label="1×" /><span
+                                data-t="sens1"
+                                aria-hidden="true"
+                                >1×</span
+                            ></label
+                        >
+                        <label
+                            ><input type="radio" name="sens" value="1.3" data-t-aria="sens13" aria-label="1.3×" /><span
+                                data-t="sens13"
+                                aria-hidden="true"
+                                >1.3×</span
+                            ></label
+                        >
+                        <label
+                            ><input type="radio" name="sens" value="1.6" data-t-aria="sens16" aria-label="1.6×" /><span
+                                data-t="sens16"
+                                aria-hidden="true"
+                                >1.6×</span
+                            ></label
+                        >
+                        <label
+                            ><input type="radio" name="sens" value="2" data-t-aria="sens2" aria-label="2×" /><span
+                                data-t="sens2"
+                                aria-hidden="true"
+                                >2×</span
+                            ></label
+                        >
+                    </div>
+                    <p class="note" data-t="sensNote"></p>
+                </fieldset>
+                <label class="opt"
+                    ><span class="opt-text"
+                        ><span class="opt-title" data-t="marker">Large hit marker</span
+                        ><span class="note" data-t="markerNote"></span></span
+                    ><input
+                        type="checkbox"
+                        class="switch"
+                        id="opt-marker"
+                        data-t-aria="marker"
+                        aria-label="Large hit marker"
+                /></label>
+                <fieldset>
+                    <legend data-t="effects">Effects</legend>
+                    <div class="seg">
+                        <label
+                            ><input
+                                type="radio"
+                                name="effects"
+                                value="auto"
+                                data-t-aria="effectsAuto"
+                                aria-label="Like the phone" /><span data-t="effectsAuto" aria-hidden="true"
+                                >Like the phone</span
+                            ></label
+                        >
+                        <label
+                            ><input type="radio" name="effects" value="full" data-t-aria="effectsFull" aria-label="Full" /><span
+                                data-t="effectsFull"
+                                aria-hidden="true"
+                                >Full</span
+                            ></label
+                        >
+                        <label
+                            ><input type="radio" name="effects" value="calm" data-t-aria="effectsCalm" aria-label="Calm" /><span
+                                data-t="effectsCalm"
+                                aria-hidden="true"
+                                >Calm</span
+                            ></label
+                        >
+                    </div>
+                    <p class="note" data-t="effectsNote"></p>
+                </fieldset>
+                <label class="opt"
+                    ><span class="opt-text"
+                        ><span class="opt-title" data-t="openAll">Open every sector</span
+                        ><span class="note" data-t="openAllNote"></span></span
+                    ><input
+                        type="checkbox"
+                        class="switch"
+                        id="opt-open"
+                        data-t-aria="openAll"
+                        aria-label="Open every sector"
+                /></label>
+                <fieldset>
+                    <legend data-t="theme">Light or dark</legend>
+                    <div class="seg">
+                        <label
+                            ><input
+                                type="radio"
+                                name="theme"
+                                value="device"
+                                data-t-aria="themeDevice"
+                                aria-label="Like the phone" /><span data-t="themeDevice" aria-hidden="true"
+                                >Like the phone</span
+                            ></label
+                        >
+                        <label
+                            ><input type="radio" name="theme" value="light" data-t-aria="themeLight" aria-label="Light" /><span
+                                data-t="themeLight"
+                                aria-hidden="true"
+                                >Light</span
+                            ></label
+                        >
+                        <label
+                            ><input type="radio" name="theme" value="dark" data-t-aria="themeDark" aria-label="Dark" /><span
+                                data-t="themeDark"
+                                aria-hidden="true"
+                                >Dark</span
+                            ></label
+                        >
+                    </div>
+                    <p class="note" data-t="themeNote"></p>
+                </fieldset>
+                <fieldset>
+                    <legend data-t="language">Language</legend>
+                    <div class="seg">
+                        <label
+                            ><input type="radio" name="ui" value="auto" data-t-aria="langAuto" aria-label="Automatic" /><span
+                                data-t="langAuto"
+                                aria-hidden="true"
+                                >Automatic</span
+                            ></label
+                        >
+                        <label
+                            ><input type="radio" name="ui" value="sk" lang="sk" aria-label="Slovenčina" /><span
+                                lang="sk"
+                                aria-hidden="true"
+                                >Slovenčina</span
+                            ></label
+                        >
+                        <label
+                            ><input type="radio" name="ui" value="en" lang="en" aria-label="English" /><span
+                                lang="en"
+                                aria-hidden="true"
+                                >English</span
+                            ></label
+                        >
+                    </div>
+                </fieldset>
+                <div class="danger-zone">
+                    <button type="button" class="btn danger" id="btn-reset" data-t="reset">Erase progress</button>
+                    <p class="note" data-t="resetNote"></p>
+                </div>
+                <p class="muted" data-t="storageNote"></p>
+                <p class="version" id="version-line"></p>
+            </div>
+        </dialog>
+
+        <!-- How to play -->
+        <dialog id="dlg-help" class="sheet" aria-labelledby="help-title">
+            <div class="sheet-head">
+                <h2 id="help-title" data-t="howToPlay">How to play</h2>
+                <button type="button" class="btn primary" id="help-done" data-t="done">Done</button>
+            </div>
+            <div class="sheet-body">
+                <section class="tldr" aria-labelledby="tldr-title">
+                    <h3 id="tldr-title" data-t="tldrTitle">In 15 seconds</h3>
+                    <ul>
+                        <li data-t="tldr1"></li>
+                        <li data-t="tldr2"></li>
+                        <li data-t="tldr3"></li>
+                        <li data-t="tldr4"></li>
+                        <li class="tip" data-t="tldr5"></li>
+                    </ul>
+                </section>
+                <h3 class="details" data-t="helpDetails">The details</h3>
+                <h4 data-t="helpMove"></h4>
+                <p data-t="helpMove1"></p>
+                <h4 data-t="helpFire"></h4>
+                <p data-t="helpFire1"></p>
+                <h4 data-t="helpTide"></h4>
+                <p data-t="helpTide1"></p>
+                <h4 data-t="helpHull"></h4>
+                <p data-t="helpHull1"></p>
+                <h4 data-t="helpBosses"></h4>
+                <p data-t="helpBosses1"></p>
+                <h4 data-t="helpModes"></h4>
+                <p data-t="helpModes1"></p>
+                <h4 data-t="helpFair"></h4>
+                <p data-t="helpFair1"></p>
+                <h4 data-t="helpScore"></h4>
+                <p data-t="helpScore1"></p>
+                <p class="muted" data-t="storageNote"></p>
+            </div>
+        </dialog>
+
+        <!-- A question before something that cannot be undone -->
+        <dialog id="dlg-confirm" class="card" aria-labelledby="confirm-title">
+            <div class="dlg-head"><h2 id="confirm-title"></h2></div>
+            <div class="dlg-body"><p id="confirm-body"></p></div>
+            <div class="dlg-foot">
+                <button type="button" class="btn" id="confirm-no" data-t="cancel">Cancel</button>
+                <button type="button" class="btn primary" id="confirm-yes"></button>
+            </div>
+        </dialog>
+    </body>
+</html>
