@@ -186,10 +186,51 @@ export function move(g, d) {
   return step(g);
 }
 
+/** The direction of a turn to the snake's left (-1) or right (+1), relative to where it will face. */
+export function relativeDir(g, side) {
+  const ref = queuedDir(g);
+  return side < 0 ? leftOf(ref) : rightOf(ref);
+}
+
 /** A turn to the snake's left (-1) or right (+1), relative to where it will face. */
 export function turnRelative(g, side) {
-  const ref = queuedDir(g);
-  return turn(g, side < 0 ? leftOf(ref) : rightOf(ref));
+  return turn(g, relativeDir(g, side));
+}
+
+/**
+ * Takes the step just taken again with a turn of the player's snake that came early in it, as if the turn had come
+ * just before the step: the game goes back to `before` (its snapshot from just before that step), the snake turns
+ * from the cell its head was leaving, and every computer snake makes the same move it made. `shown` is what that
+ * step reported. Only a step in which the snake went straight on with no turn waiting is taken again, and only when
+ * the step taken again still reports all that was shown and the snake can go that way: it does not crash, need the
+ * grace step, pass through itself, or jump over an edge or through a portal. A turn the way the snake went or back
+ * into its neck is no turn. Changes the game and returns the events the step adds to what was shown, or returns null
+ * and changes nothing.
+ */
+export function retake(g, before, shown, d) {
+  const s = player(g);
+  if (!before || g.over || g.cfg.turnBased || !s.alive || s.queue.length || before.tick !== g.tick - 1) return null;
+  const b = before.snakes[0];
+  if (!b.alive || b.held || b.queue.length || b.moved !== s.moved || s.body[1] !== b.body[0]) return null;
+  if (!(d >= 0 && d < 4) || d === s.moved || d === opposite(s.moved)) return null;
+  const keep = g.snakes.map((o) => (o.id !== 0 && before.snakes[o.id].alive ? o.dir : -1));
+  const alt = restoreGame(g.cfg, before);
+  player(alt).queue = [d];
+  const ev = step(alt, keep);
+  const me = player(alt);
+  if (!me.alive || me.held || (alt.over && !alt.won)) return null;
+  const left = ev.map((e) => JSON.stringify(e));
+  for (const e of shown) {
+    const i = left.indexOf(JSON.stringify(e));
+    if (i < 0) return null;
+    left[i] = null;
+  }
+  const added = ev.filter((e, i) => left[i] !== null);
+  if (added.some((e) => e.id === 0 && (e.t === "phase" || e.t === "wrap" || e.t === "portal"))) return null;
+  const k = g.k;
+  for (const key of Object.keys(g)) if (key !== "cfg") delete g[key];
+  Object.assign(g, alt, { k });
+  return added;
 }
 
 // ---- what stands where
@@ -264,8 +305,11 @@ function fillFood(g, ev) {
 
 // ---- the step
 
-/** Moves the game on by one step and returns its events. */
-export function step(g) {
+/**
+ * Moves the game on by one step and returns its events. `keep` (for a step taken again) gives each computer snake
+ * the move it made the first time; it still decides, so its plans and the game's randomness go on as they did.
+ */
+export function step(g, keep) {
   const ev = (g.events = []);
   if (g.over) return ev;
   const ms = stepMs(g);
@@ -284,7 +328,10 @@ export function step(g) {
     s.prev = s.body.slice();
     let d;
     if (s.id === 0) d = s.queue.length ? s.queue.shift() : s.dir;
-    else d = botDir(g, s);
+    else {
+      d = botDir(g, s);
+      if (keep && keep[s.id] >= 0) d = keep[s.id];
+    }
     if (d === opposite(s.moved)) d = s.moved;
     s.dir = d;
     s.target = nextCell(g, s.body[0], d);

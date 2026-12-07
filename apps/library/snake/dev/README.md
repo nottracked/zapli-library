@@ -25,6 +25,9 @@ node dev/check-motion.mjs   # the body between cells, every effect ending on wha
                             # effects, the result's count, no endless CSS animation
 node dev/check-history.mjs  # Back: the start screen is the first entry, Back pauses a game and resumes it, no entry
                             # added without a tap
+node dev/check-controls.mjs # scripted finger paths (drift, a thumb's arc, a curl, a wobble, Ls, a zigzag, diagonals,
+                            # flicks, a slip) at 60 and 120 Hz in Classic and the arena: the turns the game takes;
+                            # early turns at every moment of a step (--verbose prints each path)
 ```
 
 `node dev/make-data.mjs` writes `package/js/game/data.mjs`: the salt of each Journey level that its bot completes,
@@ -47,13 +50,17 @@ After a change to any file of `package/`, run `zapli library inventory apps/libr
   - `levels.mjs`: Journey's eight chapters, each level built from its number and salt;
   - `modes.mjs`: Classic, Rush, Arena, Puzzle, the daily challenge and the practice boards as game definitions;
   - `clock.mjs`: the clock of a real-time game (frame time in, steps out), which holds a resumed run until the
-    player's first swipe, tap or key;
+    player's first swipe, tap or key, and takes the player's turns: one that comes in the first third of a step is
+    taken from the cell the head is leaving (`engine.mjs` takes the step again with it), the rest wait for the next
+    step;
   - `progress.mjs`: settings, records, statistics, missions, rank, achievements and looks;
   - `data.mjs`: written by `dev/make-data.mjs`.
 - `package/js/render/`: `renderer.mjs` draws a game (the board, the things on it, the snakes as smooth lit bodies,
   the effects the game's events start); `palette.mjs` holds the skins and board themes.
 - `package/js/audio/sound.mjs`: every sound, synthesised with Web Audio.
-- `package/js/ui/`: texts (`strings.mjs`), the history (`backstack.mjs`) and the timing of motion (`motion.mjs`).
+- `package/js/ui/`: texts (`strings.mjs`), the history (`backstack.mjs`), the timing of motion (`motion.mjs`) and the
+  swipe reader (`swipe.mjs`: one turn per swipe once the finger has gone 20 px clearly along one axis; only a clear
+  bend of 32 px across turns again, so drift, a thumb's arc or a curl as it lifts never turn twice).
 - `package/js/core/`: shared with the library's other games: repeatable randomness, dates, texts in two languages and
   saved values in Zapli's store with a local copy.
 - `package/js/main.mjs`: the page: screens, the game loop, controls, results, settings and the app's life cycle.
