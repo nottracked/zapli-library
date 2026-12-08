@@ -9,46 +9,46 @@
   "tags": ["tip", "split bill", "restaurant", "group", "calculator", "rounding", "money", "offline", "slovak"],
   "screenshots": [
     {
-      "file": "screenshots/01-bill-light.png",
+      "file": "screenshots/01-bill-light.webp",
       "caption": "The bill as a printed receipt, torn into one paper strip per person with their share",
       "theme": "light",
-      "sha256": "01449c3e7f341467ff47120252ed72a33cbd9b785e05c9d89eb9c61428562ffd",
-      "size": 412360
+      "sha256": "e68658d04e7cc016bf4d348a13e84603c2b61996439106c8f70ee2dde8e109fc",
+      "size": 77320
     },
     {
-      "file": "screenshots/02-number-pad-light.png",
+      "file": "screenshots/02-number-pad-light.webp",
       "caption": "The app's own number pad, ready for the amount on the bill",
       "theme": "light",
-      "sha256": "e93f5ba9ac567fdda3ad2f4e75f7b36f9ffa831dc95a99615b99749160093fd7",
-      "size": 298553
+      "sha256": "81692d6a3e8f2ac40a0ab4fa58df5f92cdf8d3af0f208064dd38f45828c8804f",
+      "size": 53886
     },
     {
-      "file": "screenshots/03-table-light.png",
+      "file": "screenshots/03-table-light.webp",
       "caption": "Who owes what, big enough to show the whole table",
       "theme": "light",
-      "sha256": "fb5a13da416ed6e45a91df57e7c3271a7e4521cefcb72d105f1b04c9b9d219de",
-      "size": 440428
+      "sha256": "1a6bbccafb68174d3d77fb360a0c9e84aa3dd37073efdd8adaae060b9372ec81",
+      "size": 37840
     },
     {
-      "file": "screenshots/04-bill-dark.png",
+      "file": "screenshots/04-bill-dark.webp",
       "caption": "In dark: the total, the tip and what each of the four pays",
       "theme": "dark",
-      "sha256": "2e00a6de6ad111f2799c3af48aaaebeb711df9a790b55d467ebf45fd220ba38d",
-      "size": 368332
+      "sha256": "19d8992753c6dd26edf645eaf592b0d7f2eaf4d25e93f6a837760f8c798cae9a",
+      "size": 67968
     },
     {
-      "file": "screenshots/05-number-pad-dark.png",
+      "file": "screenshots/05-number-pad-dark.webp",
       "caption": "In dark: the number pad, the tip buttons and the people at the table",
       "theme": "dark",
-      "sha256": "441e203edef15a38cb56df2445e0155d0b99b40c202c6e23246a59f46bc84a24",
-      "size": 270715
+      "sha256": "3a06aa949296e67c48b21d7471c9545537a92ee07bccfab4baafed797f47a099",
+      "size": 50426
     },
     {
-      "file": "screenshots/06-bill-light-sk.png",
+      "file": "screenshots/06-bill-light-sk.webp",
       "caption": "In Slovak, with amounts written the way the phone writes them",
       "theme": "light",
-      "sha256": "cc2b3ce43ba7213dd7b249b5d6de48514df1f7ff9573b3d1f70a875cc74cd426",
-      "size": 426255
+      "sha256": "6e3e3b7bb8329858242ca62e3b3284b35c3a8a5db4497a1f9063ff1e3649e8ce",
+      "size": 80102
     }
   ],
   "sampleData": {

@@ -20,46 +20,46 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-play-light.png",
+      "file": "screenshots/01-play-light.webp",
       "caption": "Two players across the table on the lit 3D board; the far player's card faces them",
       "theme": "light",
-      "sha256": "198344aa7058363c3a27b1ad5e65e529190f3d566de0abffa8c28f7524686dc4",
-      "size": 763070
+      "sha256": "dec7d3f2f837c65e810dbbe81dadb32ff205785a5a454280b3ebe19875ef73fc",
+      "size": 59812
     },
     {
-      "file": "screenshots/02-crowning-light.png",
+      "file": "screenshots/02-crowning-light.webp",
       "caption": "A triple jump that ends on the far row: the captured pieces lie in the tray and the new king is crowned",
       "theme": "light",
-      "sha256": "8e978a2a638f71e7fec8fc9523bf035f9fb41caf629e3fd2002c8eff465d6a2a",
-      "size": 845591
+      "sha256": "f1018d6cff767a08f7cf0a509c992266b8749946b7b33b43353bb8aba6546e45",
+      "size": 58342
     },
     {
-      "file": "screenshots/03-home-dark.png",
+      "file": "screenshots/03-home-dark.webp",
       "caption": "The start screen in dark: your game ready to continue, the computer, two players and practice",
       "theme": "dark",
-      "sha256": "f8cdb4d92ae88341c87fbff798d221c05dc56d1132850e7d2e4bccd66abab617",
-      "size": 480905
+      "sha256": "1f9feb2010dbced0bca36daa439567ffd9a5079475530bac1e4e507ba8b2524c",
+      "size": 55780
     },
     {
-      "file": "screenshots/04-international-dark.png",
+      "file": "screenshots/04-international-dark.webp",
       "caption": "International draughts on 10 × 10, here on the flat board for phones set to less motion",
       "theme": "dark",
-      "sha256": "a9e86494f23d7b5b1e71e84e5076498c20bece08973d49ca9678f8244b3709c5",
-      "size": 1156998
+      "sha256": "d8d975047d736f0f2ba490d2a53fb5dbe61b6ba2db45cd1cd9ebc46b8f48c74c",
+      "size": 68334
     },
     {
-      "file": "screenshots/05-practice-light.png",
+      "file": "screenshots/05-practice-light.webp",
       "caption": "Practice: in each position exactly one move wins pieces, proved by the game's own search",
       "theme": "light",
-      "sha256": "3be7bc9f1a913d0ac6a4f15ce8cf84c81dab6d837ffce5b0cfea13f7727f54eb",
-      "size": 684395
+      "sha256": "5333d9aa6cf41e481867b791c0327b76bcae61440da235dc747657eb6afdd157",
+      "size": 84962
     },
     {
-      "file": "screenshots/06-home-slovak-light.png",
+      "file": "screenshots/06-home-slovak-light.webp",
       "caption": "In English or Slovak, following your phone or chosen in Settings",
       "theme": "light",
-      "sha256": "b46277d79fb9814b67573ff0c81c360530218e2ee57db57fd6ed69dc41ab1945",
-      "size": 586007
+      "sha256": "16699aef3cfb06730b844f49efe2c7520a1b73926eedaab03a63e43755c8f47e",
+      "size": 62912
     }
   ],
   "research": [

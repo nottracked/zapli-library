@@ -8,46 +8,46 @@
   "license": "GPL-3.0-or-later",
   "screenshots": [
     {
-      "file": "screenshots/01-home-light.png",
+      "file": "screenshots/01-home-light.webp",
       "caption": "Drag pieces onto the grid; a full row or column clears, as the start screen's picture shows",
       "theme": "light",
-      "sha256": "08041b9735da004741ede82f6edda789cffdc5e0564649a385acf14147b0eb04",
-      "size": 728677
+      "sha256": "2673d31563639f337fdc6b819048f3c067517157c71a0601446f8af79a16c05e",
+      "size": 76474
     },
     {
-      "file": "screenshots/02-home-dark.png",
+      "file": "screenshots/02-home-dark.webp",
       "caption": "Dark mode: carry on where you left off, or pick the quick small board",
       "theme": "dark",
-      "sha256": "2039424c51ce0be582b52a00453be41675fae9f928dbc369d19da8e078bed98f",
-      "size": 710913
+      "sha256": "4d0b1a1afb2a1e9baa8e1ee0382e24e3d1ccc8248b5406e9420d443fafd6cf06",
+      "size": 69346
     },
     {
-      "file": "screenshots/03-daily-light.png",
+      "file": "screenshots/03-daily-light.webp",
       "caption": "A daily challenge on a patterned board: clear the lines it asks for with the pieces it gives",
       "theme": "light",
-      "sha256": "d61f3881be30958d5f8761bebd42108dcf6031a1f3796d8c731bc87c657098be",
-      "size": 726656
+      "sha256": "a7c4b07c9bed2b4695dc00a78222588cf438e14bfa307680eb191b0a5b3efd14",
+      "size": 48268
     },
     {
-      "file": "screenshots/04-daily-dark.png",
+      "file": "screenshots/04-daily-dark.webp",
       "caption": "The same challenge by night, with the pieces to drag waiting in the tray",
       "theme": "dark",
-      "sha256": "5f1da6a5d83a2bcd6af9615cfd904df8e18817ad019fa8ad8d9d696e98a2ac5f",
-      "size": 757084
+      "sha256": "e9b7d48830b96e0dc765e4aaf5919e72f204f601681439bf3aa9bcf64a331df7",
+      "size": 48908
     },
     {
-      "file": "screenshots/05-home-slovak-light.png",
+      "file": "screenshots/05-home-slovak-light.webp",
       "caption": "In English or Slovak, following your phone or chosen in Settings",
       "theme": "light",
-      "sha256": "3f36b5f1544df1ea1ae6c46deb9b7866c1a1929f12dfe1f392423e26140cc591",
-      "size": 729916
+      "sha256": "fd261fed2a4c3cac350a0904d114423a191af7459334d84eb9e07f32c60613d6",
+      "size": 74618
     },
     {
-      "file": "screenshots/06-settings-dark.png",
+      "file": "screenshots/06-settings-dark.webp",
       "caption": "Sound, vibration, turning pieces and patterns on blocks each have a switch; calm effects keep the screen still",
       "theme": "dark",
-      "sha256": "394fa75e1a923a3fa021ad2b1dcbe7b40d2de6fb31dfb38232533e926a6a89ac",
-      "size": 264719
+      "sha256": "0c236ea626750f60468a313a7f04267fd180e4d89def58c6c4e47bf9988cf83a",
+      "size": 78338
     }
   ],
   "tags": [

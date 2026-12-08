@@ -19,46 +19,46 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-wheel-light.png",
+      "file": "screenshots/01-wheel-light.webp",
       "caption": "Flick or tap to spin; the winner lifts out of the wheel, with its chance and how often it won",
       "theme": "light",
-      "sha256": "71d85c021b2c8dce371ef14f331383c73fce6766dd6b5b51d6f09e773096450f",
-      "size": 931444
+      "sha256": "27b8ca3989b901448accb3b936b0fcf6b831f390cf27334cc7e2314daafeac90",
+      "size": 65798
     },
     {
-      "file": "screenshots/02-dice-light.png",
+      "file": "screenshots/02-dice-light.webp",
       "caption": "3D dice thrown into a glazed tray, with the sum in big numbers",
       "theme": "light",
-      "sha256": "c819d6af7559aac45dc49ca1b2aac64023e58f9d73f2d37057432878dff180b2",
-      "size": 688894
+      "sha256": "df9689822c17b53696e2823f2fc0c2224ddc3b0a81f0cda83d7f0891d1c11c21",
+      "size": 50048
     },
     {
-      "file": "screenshots/03-coin-light.png",
+      "file": "screenshots/03-coin-light.webp",
       "caption": "A rose-gold coin that flips, lands and wobbles to rest, with a running count",
       "theme": "light",
-      "sha256": "df7b29bead299754f52cf065957079270c261005d035f2fde344f17f9d5d7eaa",
-      "size": 778695
+      "sha256": "45db3652518936b16cce2264553f7d998af8be9ec9d621dc5ce8046c336c13e9",
+      "size": 51684
     },
     {
-      "file": "screenshots/04-wheel-dark.png",
+      "file": "screenshots/04-wheel-dark.webp",
       "caption": "The wheel in the dark look, with the winner lit",
       "theme": "dark",
-      "sha256": "2edba00e7e922ff4ed9c19b99bfb644fa0707f789f0b765c8f4d416a9383fa8a",
-      "size": 862468
+      "sha256": "7fba41d54dac1382c49b618aa251c1d70fbddd9ee615acdc48259fea38db3ba8",
+      "size": 60918
     },
     {
-      "file": "screenshots/05-dice-dark.png",
+      "file": "screenshots/05-dice-dark.webp",
       "caption": "The dice in the dark look; tap a die to keep it for the next roll",
       "theme": "dark",
-      "sha256": "bbaeac84fe0810024c15ead104d0bc4609774549f0e51be17f1884cedaf204a9",
-      "size": 660108
+      "sha256": "6a128eaa268c0700ae7d5eba1e47a3458dedfc4147c31c1843a3fbec9863c669",
+      "size": 45092
     },
     {
-      "file": "screenshots/06-wheel-light-sk.png",
+      "file": "screenshots/06-wheel-light-sk.webp",
       "caption": "In Slovak: the starter wheels follow the phone's language",
       "theme": "light",
-      "sha256": "28f8b2c77097173434cb2ad6e407e91b22b3bb9c54c8107a115897f73ce261ef",
-      "size": 938888
+      "sha256": "e93854eaf1ece192f59dffb33ddbf3a2ce90b4939802690cc85a0604eacd3cc5",
+      "size": 70498
     }
   ],
   "migration": {

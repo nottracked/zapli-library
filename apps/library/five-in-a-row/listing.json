@@ -19,46 +19,46 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-home-light.png",
+      "file": "screenshots/01-home-light.webp",
       "caption": "The start screen plays a short game by itself and lights up the winning five",
       "theme": "light",
-      "sha256": "b7fde5737f0f1413b04fb40401094557fd5732baaa8b49afa19e20f37a549f9a",
-      "size": 825361
+      "sha256": "506e04f0b3a8a87110e5dbcb214edff3c15dd58565f28620b186b63ba7d1e1fe",
+      "size": 83350
     },
     {
-      "file": "screenshots/02-home-dark.png",
+      "file": "screenshots/02-home-dark.webp",
       "caption": "Dark mode: a slate board, your game ready to continue, the computer at four strengths",
       "theme": "dark",
-      "sha256": "46abfc8aea8155a4c388fcdc7f26df815132954c1cf8cd60ee4c8ff14ccff995",
-      "size": 810566
+      "sha256": "f1c9cf70f0dfd860bb5e1a553779feea31c8ef91cb17e66b4664acab624a4486",
+      "size": 67186
     },
     {
-      "file": "screenshots/03-puzzle-light.png",
+      "file": "screenshots/03-puzzle-light.webp",
       "caption": "A daily puzzle: win by fours, every move a four in a row, then make five",
       "theme": "light",
-      "sha256": "9b0728a012ad9f89edf7edc8ab68e02a4b858bbe5e84f897f3e8537cc362dab4",
-      "size": 1143463
+      "sha256": "a1985777a740d9f03577f21111c3b1fbac4968ab1a245647e4226f63e6511d7b",
+      "size": 85018
     },
     {
-      "file": "screenshots/04-play-light.png",
+      "file": "screenshots/04-play-light.webp",
       "caption": "Against the computer: tap a point to see where your stone goes, then place it; Undo and Hint are one tap away",
       "theme": "light",
-      "sha256": "1213ad07a70d790db174de736a8fa5611946cb83eff4d82f939ee354a98339ce",
-      "size": 1076260
+      "sha256": "689453808d8fa8c39b9d1f0ac927372cac2b8645715f2102e48fb0369cf0e530",
+      "size": 69978
     },
     {
-      "file": "screenshots/05-home-slovak-light.png",
+      "file": "screenshots/05-home-slovak-light.webp",
       "caption": "In English or Slovak, following your phone or chosen in Settings",
       "theme": "light",
-      "sha256": "6db27fefbf42ddf5e9b74146eb89dc67924404dadd0ef44c5add0fa5fb4c2eb0",
-      "size": 809243
+      "sha256": "67cab1fedf907e15a36925f70ad2a578ffe4fe7b6627321c579a3782871f4242",
+      "size": 78748
     },
     {
-      "file": "screenshots/06-settings-dark.png",
+      "file": "screenshots/06-settings-dark.webp",
       "caption": "Stones on a board or crosses and circles on paper, point names, move numbers, sound and vibration",
       "theme": "dark",
-      "sha256": "f985a37b5b3eceed6a2986d6e72e105d3f3b3a76a73e901b51b7383b62b788f0",
-      "size": 178175
+      "sha256": "7e743a1988ac1550f175f993ca7ff0cbde8cf4cb8fc6166b8ec3930d686509cb",
+      "size": 62854
     }
   ],
   "research": [

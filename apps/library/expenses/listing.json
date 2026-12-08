@@ -9,60 +9,60 @@
   "tags": ["expenses", "budget", "income", "accounts", "subscriptions", "money", "csv", "offline", "slovak", "widget"],
   "screenshots": [
     {
-      "file": "screenshots/01-home-light.png",
+      "file": "screenshots/01-home-light.webp",
       "caption": "Home: what is safe to spend today, the month so far, the balance of all accounts and quick add",
       "theme": "light",
-      "sha256": "d21f044596e5599a74b774544599268a1d9647f3402ee66053def52b5ca2ded1",
-      "size": 203145
+      "sha256": "dc1ed65d330293277c5a11a4170e3c9688df608b8ed56fc89d7df39b15c7b805",
+      "size": 63194
     },
     {
-      "file": "screenshots/02-stats-light.png",
+      "file": "screenshots/02-stats-light.webp",
       "caption": "Stats by month or year: spent, income and where the money went",
       "theme": "light",
-      "sha256": "c2ad68ad455302bd7fbd9a0f488b99b5b30e0c781646fc0d65edfa3fc662ad7b",
-      "size": 146884
+      "sha256": "44f1da0c0814b88b5ddf64995a79c4c529670380f7ba81f8b42f8d89e28aa250",
+      "size": 49616
     },
     {
-      "file": "screenshots/03-subscriptions-light.png",
+      "file": "screenshots/03-subscriptions-light.webp",
       "caption": "The subscription finder: payments that repeat, with their monthly and yearly cost",
       "theme": "light",
-      "sha256": "44ea74c46adc20beccd8835d87779cb27619a589d3be3c97bc1b12a2d39cc3e5",
-      "size": 275987
+      "sha256": "127313f1e38c73ebd7c9633d392dd1ed6866689e079d046d3748edb708cb786d",
+      "size": 89436
     },
     {
-      "file": "screenshots/04-entries-light.png",
+      "file": "screenshots/04-entries-light.webp",
       "caption": "Every entry by day, with search and filters",
       "theme": "light",
-      "sha256": "2081ccb780d3fbdf0df8e6692ede934d2acb667c8235820fcf277443a6601fd7",
-      "size": 247369
+      "sha256": "3dde0b7548900b3676eb4b3f739b2372a4f7f77ae2ef16708dfce842302bc827",
+      "size": 71604
     },
     {
-      "file": "screenshots/05-budgets-light.png",
+      "file": "screenshots/05-budgets-light.webp",
       "caption": "A monthly budget and one for each category",
       "theme": "light",
-      "sha256": "c37b46e9468faf98ac3761ee45e750a186b22fe74b2e88ea69abc53683838b61",
-      "size": 186949
+      "sha256": "1c0a16a4e537f7ad83ae6a94b5b97353d308cc97f5c5b83f6bd21cd1e3ac818f",
+      "size": 56196
     },
     {
-      "file": "screenshots/06-accounts-light.png",
+      "file": "screenshots/06-accounts-light.webp",
       "caption": "Accounts with their balances, and transfers between them",
       "theme": "light",
-      "sha256": "bb335314d98006e9b4ae00c45e4067b76c0a30425f5f734a4596cdf33839e3ad",
-      "size": 158370
+      "sha256": "159a1203baa85f4188d0103d016438966b4a6d3ad93eee4f17e6353e5917869f",
+      "size": 52132
     },
     {
-      "file": "screenshots/07-calendar-light.png",
+      "file": "screenshots/07-calendar-light.webp",
       "caption": "The month as a calendar: what each day cost",
       "theme": "light",
-      "sha256": "4302adace2a02ba27288101c218c80b57545a9b643e9f0d00747caf2f32c2d06",
-      "size": 118588
+      "sha256": "0c1fb3284aa349fd3a1ef7b0cbea25ddcddbf40373e3676b0f264ffd5667b039",
+      "size": 35606
     },
     {
-      "file": "screenshots/08-add-light.png",
+      "file": "screenshots/08-add-light.webp",
       "caption": "Add an entry on the calculator keypad: category, date and account, and Save right under the keys",
       "theme": "light",
-      "sha256": "6df9a332b82ee4f9b25dbf96750ef5e502e74f1b31afaed130076974c4f8c5c1",
-      "size": 181801
+      "sha256": "99e9cdd435fe9529ec7035336a630fcf9b6312ecfff0707cc37c0824b0bfe9dd",
+      "size": 56726
     }
   ],
   "sampleData": {

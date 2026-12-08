@@ -19,39 +19,39 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-overview-light.png",
+      "file": "screenshots/01-overview-light.webp",
       "caption": "Latest reading with its category, plus 7- and 30-day, morning and evening averages",
       "theme": "light",
-      "sha256": "7323773a9e122ebc5879ece721b16f9060b47b0035e0cd075bdfbd44f1f75d4f",
-      "size": 223540
+      "sha256": "8f0ed3f61746b64917766f93156c530fc4ac7a188252ba3a2c40f9004ad86db1",
+      "size": 78336
     },
     {
-      "file": "screenshots/02-reading-detail-light.png",
+      "file": "screenshots/02-reading-detail-light.webp",
       "caption": "Each reading with pulse pressure, mean arterial pressure, arm, position and context",
       "theme": "light",
-      "sha256": "cd83e451e78a9120f60b1567c534a7d05afd91aa7f99baaa12c25fe5710eddc2",
-      "size": 136825
+      "sha256": "08d71f17021ab148060e5f47fc5364d283e42eee02f0ffb4b509930251e9481a",
+      "size": 46198
     },
     {
-      "file": "screenshots/03-trends-light.png",
+      "file": "screenshots/03-trends-light.webp",
       "caption": "Daily blood pressure and pulse averages over 30 days",
       "theme": "light",
-      "sha256": "d91c5fe4d6f5c1ee287f4c53be0b2c1dc9a51e0cc1409be3beb7ad55d3eb074e",
-      "size": 159993
+      "sha256": "d0c0a906e38f426467c1c5caef48702626e6030de9a7e1cc74e6e0f2740288e9",
+      "size": 56626
     },
     {
-      "file": "screenshots/04-report-light.png",
+      "file": "screenshots/04-report-light.webp",
       "caption": "A report for your doctor covering 7, 30 or 90 days or a year",
       "theme": "light",
-      "sha256": "d60cd2c35f08720b455fe7ebd31a45b3cc7f945fa7ab87473f563ebcd5d8cb56",
-      "size": 223529
+      "sha256": "82855ca99d772f30b9f037c5bb097bdc1d7c8548feeca5e084e9c001f374fdb6",
+      "size": 76734
     },
     {
-      "file": "screenshots/05-overview-dark.png",
+      "file": "screenshots/05-overview-dark.webp",
       "caption": "The overview in the dark theme",
       "theme": "dark",
-      "sha256": "b3aa98bebf34a2fd7c028bc16a70b32b0b3cf985be1702b85ab05dd0edcdecfb",
-      "size": 225367
+      "sha256": "b419d4b76ca949ce85d834b10cb5fb516e024f87cee663564f5fce5c0893137e",
+      "size": 77918
     }
   ],
   "sampleData": {

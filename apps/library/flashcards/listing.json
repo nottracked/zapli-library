@@ -19,39 +19,39 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-decks-light.png",
+      "file": "screenshots/01-decks-light.webp",
       "caption": "Your decks with what's due and new today",
       "theme": "light",
-      "sha256": "4fd44ab39d0dcd803276a303fc27983d595f9deb4880cc0d9725abf367b7af5c",
-      "size": 125937
+      "sha256": "efd137b4c0b1c2f589a06fbbe6081b36b7368fe45414d1c52699062b8e28ebed",
+      "size": 37126
     },
     {
-      "file": "screenshots/02-deck-light.png",
+      "file": "screenshots/02-deck-light.webp",
       "caption": "A deck: due and new cards, a daily reminder and all its cards",
       "theme": "light",
-      "sha256": "6c10fa868f9c2d02aa0c82703e50c55423dd215e3e0324c14f6027ade78ea84f",
-      "size": 215819
+      "sha256": "d560557c19b4e54e29dbeb822f81747743b0a66079c11cfbeeff165bcbbff84e",
+      "size": 64470
     },
     {
-      "file": "screenshots/03-study-light.png",
+      "file": "screenshots/03-study-light.webp",
       "caption": "Study with spaced repetition: Again, Hard, Good, Easy",
       "theme": "light",
-      "sha256": "a10643c551e55fb69b5aa7ee2b1256df4532f9f4cefcac655bf4385beed64d0b",
-      "size": 125768
+      "sha256": "543939a6b1db50d5bb32e79e55a029455c23f6d71bd8af04f9f0a831fee448b8",
+      "size": 40600
     },
     {
-      "file": "screenshots/04-stats-light.png",
+      "file": "screenshots/04-stats-light.webp",
       "caption": "Streak, cards answered, recall rate and answers over 30 days",
       "theme": "light",
-      "sha256": "18a347fc5f5c595893d62cead97b77067faa84db43702a847c11b0c076651734",
-      "size": 157067
+      "sha256": "ad56736edc648d891e4da615d8bb0a9b13ff657d132d74671908e2027b9e011a",
+      "size": 49594
     },
     {
-      "file": "screenshots/05-study-dark.png",
+      "file": "screenshots/05-study-dark.webp",
       "caption": "Studying in the dark theme",
       "theme": "dark",
-      "sha256": "aadaa2c63d1ffce6215f41414a2ee8ab4054bea5c3fdb982711a362f9bc349fb",
-      "size": 103011
+      "sha256": "770acb432b356f91da9cc96519d9edbe089734330e09320d9b6012807ce64559",
+      "size": 31578
     }
   ],
   "sampleData": {

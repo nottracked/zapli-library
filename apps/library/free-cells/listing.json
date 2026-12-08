@@ -20,25 +20,25 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-deal-light.png",
+      "file": "screenshots/01-deal-light.webp",
       "caption": "A numbered deal with big cards; the green light says it can be won",
       "theme": "light",
-      "sha256": "5bc4887274bf34d103257974e94fc8af0e0d889675b5a9e8d6b7e94fa697d834",
-      "size": 426698
+      "sha256": "95a73cfb41cc568320d08bb6cf2e74bb880d2e3532855e5a7f128a222d0eb9de",
+      "size": 77024
     },
     {
-      "file": "screenshots/02-hint-light.png",
+      "file": "screenshots/02-hint-light.webp",
       "caption": "An honest hint: always a move from a real winning path",
       "theme": "light",
-      "sha256": "4af6075b3ad9625e20f387655033f69a7d4974b35a50e02ec3c1bc854b525273",
-      "size": 415074
+      "sha256": "e4a9b01cddf80285e7230fe932fe7e6a37a8ae0ade44964b93bd6c409b89c5b0",
+      "size": 84042
     },
     {
-      "file": "screenshots/03-not-winnable-light.png",
+      "file": "screenshots/03-not-winnable-light.webp",
       "caption": "When the game can no longer be won, one tap goes back to where it could",
       "theme": "light",
-      "sha256": "ab2316ea4d380379950965cb46396d6a00caa472df4eb0601d1b7e66a81697c3",
-      "size": 380534
+      "sha256": "47a0170bf5ce5e25d5cd6f5f4737eb6373cfa14d68ad28f135e19d0599edd6da",
+      "size": 93422
     }
   ],
   "research": [

@@ -9,32 +9,32 @@
   "tags": ["water", "hydration", "drink reminder", "habit", "health", "widget", "offline", "slovak"],
   "screenshots": [
     {
-      "file": "screenshots/01-today-light.png",
+      "file": "screenshots/01-today-light.webp",
       "caption": "Today’s progress toward your goal, with one-tap quick adds",
       "theme": "light",
-      "sha256": "1db9c8a20681fc3ba1f8968b92297a99dadd0a6d40c7b15a3dc3bafc3c68adc0",
-      "size": 198082
+      "sha256": "d64a588ea5ed56f5363163bc7ae61d7fe16f7ce23cd8947cf56e6accb9c14ea0",
+      "size": 64252
     },
     {
-      "file": "screenshots/02-log-light.png",
+      "file": "screenshots/02-log-light.webp",
       "caption": "Every drink, grouped by day",
       "theme": "light",
-      "sha256": "f0984c3289bb20c5f2006e0045c8bbdd4295e308028fe0cc5eb5e04e41553525",
-      "size": 179812
+      "sha256": "bb9e5ad0bf8fe5a092f1aa3c3d6d2b973cdfe08805821d1b03ed113116529f69",
+      "size": 51232
     },
     {
-      "file": "screenshots/03-history-light.png",
+      "file": "screenshots/03-history-light.webp",
       "caption": "Goal streak, 7-day average and daily totals",
       "theme": "light",
-      "sha256": "935e846eb693aef1aefb28dbed8f001652dc46b64191d15ee1f6ccc49dfb5c01",
-      "size": 165616
+      "sha256": "7a1b1c33d017d949455c75e1d9404ee0c4d811c36189a52b5c8b9fe4f6fef673",
+      "size": 52090
     },
     {
-      "file": "screenshots/04-today-dark.png",
+      "file": "screenshots/04-today-dark.webp",
       "caption": "Today in the dark theme",
       "theme": "dark",
-      "sha256": "4e492093eb0b4db2f9d6346d9d8f2502590aea2fd51e10db659bc5e035a0bacc",
-      "size": 200430
+      "sha256": "c6f019c1b4cf2f9022eac9ffdc80e62740a47f820d416262007f99d434570b5d",
+      "size": 62234
     }
   ],
   "sampleData": {

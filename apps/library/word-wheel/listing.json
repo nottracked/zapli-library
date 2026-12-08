@@ -19,25 +19,25 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-wheel-light.png",
+      "file": "screenshots/01-wheel-light.webp",
       "caption": "Swipe or tap the letters to fill the crossword; delete and check sit beside your word, shuffle is in the middle",
       "theme": "light",
-      "sha256": "787c5643dee48f8325a700bc494beea252e7e44324cb48a42c1aaffb7cf67579",
-      "size": 296582
+      "sha256": "dd5a10961d6afeeeae3ed93b9de12ec1664f209f0d89ffe2d5194a2b00d518e9",
+      "size": 53722
     },
     {
-      "file": "screenshots/02-slovak-light.png",
+      "file": "screenshots/02-slovak-light.webp",
       "caption": "Pick the word language: real Slovak words, with letters such as Š on the wheel",
       "theme": "light",
-      "sha256": "1f39d099fef03b5b9c6662f07bc713a03e93c31d0bfd149273b36a28851d8d3c",
-      "size": 404763
+      "sha256": "7846b1cdd7600a815fa0bf9294fff729bf7e6f1b3f72617193a586699098b735",
+      "size": 47338
     },
     {
-      "file": "screenshots/03-calendar-light.png",
+      "file": "screenshots/03-calendar-light.webp",
       "caption": "A new daily wheel every day, and every past one still to play",
       "theme": "light",
-      "sha256": "e1d45c21c8360ce9eb20cc433854d8e2aa4efc4f465e6d71469dedb28b060521",
-      "size": 217942
+      "sha256": "b2c2269efc7d9ea8a1677e18bed66b350cb0708cfe3edea201553854b0c774ab",
+      "size": 58900
     }
   ],
   "research": [

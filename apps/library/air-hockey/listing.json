@@ -9,46 +9,46 @@
   "tags": ["air hockey", "arcade", "two players", "one phone", "physics", "table game", "offline", "no ads"],
   "screenshots": [
     {
-      "file": "screenshots/01-home-light.png",
+      "file": "screenshots/01-home-light.webp",
       "caption": "Who plays, the match and the table on one screen; Play starts it in one tap",
       "theme": "light",
-      "sha256": "bd2576bc4da6c70039184967c2a686aed72a357018e12358f39f7a9a5916f819",
-      "size": 749881
+      "sha256": "6ec4622dfacf75cc354bc117b36588c10054fc45990e891c48eb8266772725f1",
+      "size": 71250
     },
     {
-      "file": "screenshots/02-two-players-dark.png",
+      "file": "screenshots/02-two-players-dark.webp",
       "caption": "Two players on one phone, each with a half; the far player's score faces them",
       "theme": "dark",
-      "sha256": "27b0bd422b88e3224739a6566a04ca68a3dcf436fb31872183fe852b880e3f6c",
-      "size": 1581330
+      "sha256": "20bea2ef628d10cb7b6d44ccaa1d50b05c9a0f9fb5a7490a4e9d9d8d34ff4894",
+      "size": 40720
     },
     {
-      "file": "screenshots/03-goal-dark.png",
+      "file": "screenshots/03-goal-dark.webp",
       "caption": "A goal: ice sprays from the goal mouth, the lamp lights and the score card flips",
       "theme": "dark",
-      "sha256": "7bf87005bb5c6b0135f7d82d25cab07a6ecc5ac52689d607e4eb9502e0801025",
-      "size": 657604
+      "sha256": "b136239dfc9bd240c669e71f757ae56cb48073495008849b52fc6b19d2245054",
+      "size": 43244
     },
     {
-      "file": "screenshots/04-shot-dark.png",
+      "file": "screenshots/04-shot-dark.webp",
       "caption": "A hard shot: the puck leaves a trail of light on its way to the goal",
       "theme": "dark",
-      "sha256": "bd9e4b31a1b9b612837de25bb4e6262df7d058ef74e18811ff846ae33d8130f5",
-      "size": 772658
+      "sha256": "9a39c84cbe56f3963ad203fd8cdc2145c95e55b7db5946309fc98f6fd7724e1d",
+      "size": 43698
     },
     {
-      "file": "screenshots/05-stats-light.png",
+      "file": "screenshots/05-stats-light.webp",
       "caption": "Wins and losses by strength, streaks, your fastest shot and matches by table",
       "theme": "light",
-      "sha256": "a683c20acf2c1c93e52b60ea5cd38ac51b8cca240535baa33f2a7c4d3cb41017",
-      "size": 193803
+      "sha256": "54c1dd56d47da9e13721d9db790e2c0fe7cf11d6a3eede15c42612ae0eab04f5",
+      "size": 58956
     },
     {
-      "file": "screenshots/06-timed-slovak-light.png",
+      "file": "screenshots/06-timed-slovak-light.webp",
       "caption": "Timed matches with sudden death and a second table with brass posts, here in Slovak",
       "theme": "light",
-      "sha256": "e62a1a27826765b0e155550f83da85ba45dc736625124de7d045232c4cb4e1f7",
-      "size": 575963
+      "sha256": "4d9e0df127bf99489532c12d72c009669d0ab48f3a16c24028a1d9ef3f716d7d",
+      "size": 83076
     }
   ],
   "research": [
