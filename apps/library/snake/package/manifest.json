@@ -4,7 +4,7 @@
     "id": "library/snake",
     "kind": "web",
     "name": "Snake",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "icon": "sports_esports",
     "category": "game_arcade",
     "ageRating": "everyone",
@@ -64,16 +64,16 @@
         "size": 10017
       },
       "js/game/clock.mjs": {
-        "sha256": "6de517c91deb2354835259e13e405fef94acd8c33bc28f119e3785eccff6a2b6",
-        "size": 1544
+        "sha256": "6a5cecb9c322dd3fb09807dc0789608696eba58e56a2d3b879ba2f438128391a",
+        "size": 3223
       },
       "js/game/data.mjs": {
         "sha256": "01726803e07015dcbf303324afdc162e43d38fc07dd46e541243cad244743718",
         "size": 6493
       },
       "js/game/engine.mjs": {
-        "sha256": "c9f60af89b3006549fcfcc48050070e938924081cbf2c997752cece51809a0c5",
-        "size": 22816
+        "sha256": "5a20df17481cc1c3bfdd4b91d542f20f46f2adec8a95dbdb484a35e60f4620f6",
+        "size": 25248
       },
       "js/game/levels.mjs": {
         "sha256": "aeb80adbd0d49e83679ee6963106b3f5fb19de2de736ae462121edf43c68ea6a",
@@ -87,14 +87,14 @@
         "sha256": "46e99a3d1c7286dea0ded243c8a98ee5781f22d668508e535da11032c4ed6c75",
         "size": 14131
       },
-      "js/main.mjs": { "sha256": "57622547e7593b6b20f42b4323d02fab95284a54dfe1ac0bf121dd661508faa4", "size": 63522 },
+      "js/main.mjs": { "sha256": "a3dad8067cceff0d2e304ba736ff10e478e443bd812a90aeef6d6eeeead61c28", "size": 63494 },
       "js/render/palette.mjs": {
         "sha256": "3f4f961123ba11119bf7a3b07ced05747d90bc776605b2c2742a47c686e1c827",
         "size": 6078
       },
       "js/render/renderer.mjs": {
-        "sha256": "c9eb27dc256c2050d15687b3c58f817ac93362582de4fbc86fa61da9846665dd",
-        "size": 57628
+        "sha256": "e3068258b1c9c9f58169fdfcc07e4b735feb32ad7417267d6cb0ef3062d99f36",
+        "size": 59158
       },
       "js/ui/backstack.mjs": {
         "sha256": "1168cef37e650c84e282b8a6c18258282ecb3a6f64aac65c89bee71ff20ee8b8",
@@ -107,7 +107,8 @@
       "js/ui/strings.mjs": {
         "sha256": "ceee395dd0d99059f77bd3557b6b336012c0f5b0add21566b63622bf373f41da",
         "size": 35591
-      }
+      },
+      "js/ui/swipe.mjs": { "sha256": "2a6a01a6cda57cb90cc6520c669c46e21bba08f4f99a81d0f640fa2b82f8b053", "size": 2825 }
     }
   }
 }

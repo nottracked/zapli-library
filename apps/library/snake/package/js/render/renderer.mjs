@@ -28,9 +28,12 @@ const centre = (w, c) => [(c % w) + 0.5, ((c / w) | 0) + 0.5];
 
 /**
  * The points of a snake's body from head to tail in board units, as one or more pieces (a body that crosses an edge
- * or goes through a portal is drawn as two pieces). `f` is how far the current step has gone (0 to 1).
+ * or goes through a portal is drawn as two pieces). `f` is how far the current step has gone (0 to 1). `swing` is an
+ * early turn in this step ({ from: the way the head was going, at: how far the step had gone }): the head was drawn
+ * going `from` until then, so it swings round from there to its new way by the end of the step, at the same distance
+ * from the cell it is leaving, and never jumps.
  */
-export function bodyPieces(g, s, f) {
+export function bodyPieces(g, s, f, swing) {
   const w = g.cfg.w;
   const cur = s.body;
   const prev = s.prev && s.prev.length ? s.prev : cur;
@@ -45,7 +48,13 @@ export function bodyPieces(g, s, f) {
     const [c0x, c0y] = centre(w, cur[0]);
     const [c1x, c1y] = centre(w, cur[1]);
     if (dirInto(g, cur[1], cur[0]) === d && Math.abs(c0x - c1x) + Math.abs(c0y - c1y) === 1) {
-      piece.push([c1x + vx * f, c1y + vy * f]);
+      if (swing && (swing.from + 1) % 2 === d % 2 && swing.at < 1) {
+        // Quick at first and settling at the end, so it leaves the step at the pace of the next.
+        const k = Math.min(1, Math.max(0, (f - swing.at) / (1 - swing.at)));
+        const a = (Math.PI / 2) * (1 - (1 - k) * (1 - k));
+        const [ux, uy] = vec(swing.from);
+        piece.push([c1x + (ux * Math.cos(a) + vx * Math.sin(a)) * f, c1y + (uy * Math.cos(a) + vy * Math.sin(a)) * f]);
+      } else piece.push([c1x + vx * f, c1y + vy * f]);
     } else {
       pieces.push([
         [c0x - vx * (1 - f), c0y - vy * (1 - f)],
@@ -189,6 +198,8 @@ export function createRenderer(canvas, opts = {}) {
   const sprites = new Map();
   let graceAt = -10;
   let pulled = [];
+  let swing = null; // an early turn in the current step: { id, tick, from, at }
+  const swingOf = (g, s) => (swing && swing.id === s.id && swing.tick === g.tick ? swing : null);
 
   function theme() {
     return BOARD_LOOK[look.board][look.dark ? "dark" : "light"];
@@ -236,6 +247,7 @@ export function createRenderer(canvas, opts = {}) {
     morselColour.clear();
     cam.ready = false;
     shake = 0;
+    swing = null;
     fit();
   }
 
@@ -371,7 +383,8 @@ export function createRenderer(canvas, opts = {}) {
 
   /** Starts the effects of one step's events. */
   let words = {};
-  function sync(g, events, texts) {
+  /** What a step decided: its events start their effects. `again` (a step taken again) leaves no second trail. */
+  function sync(g, events, texts, again) {
     if (g !== game) return;
     if (texts) words = texts;
     const calm = look.calm;
@@ -417,7 +430,7 @@ export function createRenderer(canvas, opts = {}) {
       }
     }
     // Trails: a little something left where the tail was.
-    if (!calm && look.trail !== "none") {
+    if (!again && !calm && look.trail !== "none") {
       const me = g.snakes[0];
       if (me.alive && me.prev && me.prev.length) trail(me.prev[me.prev.length - 1]);
     }
@@ -680,7 +693,7 @@ export function createRenderer(canvas, opts = {}) {
 
     // The camera: the whole board, or in the arena a window that follows the player's head.
     if (viewW) {
-      const sm = me.alive ? samples(bodyPieces(g, me, f)) : null;
+      const sm = me.alive ? samples(bodyPieces(g, me, f, swingOf(g, me))) : null;
       const hx = sm && sm.length ? sm[0].x : cam.x;
       const hy = sm && sm.length ? sm[0].y : cam.y;
       const halfW = cssW / cell / 2;
@@ -965,7 +978,7 @@ export function createRenderer(canvas, opts = {}) {
   // ---- the snake
 
   function drawSnake(g, s, f) {
-    const pieces = bodyPieces(g, s, s.held ? 1 : f);
+    const pieces = bodyPieces(g, s, s.held ? 1 : f, swingOf(g, s));
     const sm = samples(pieces);
     if (!sm.length) return;
     const sk = skinOf(s);
@@ -1484,6 +1497,15 @@ export function createRenderer(canvas, opts = {}) {
     setGame,
     setLook,
     sync,
+    /**
+     * An early turn (the clock's turn): the step was taken again with it. Its new events start their effects, and
+     * the player's head swings round from where it was drawn until the step ends.
+     */
+    retake(g, events, texts, turn) {
+      if (g !== game) return;
+      swing = { id: 0, tick: g.tick, from: turn.from, at: turn.at };
+      sync(g, events, texts, true);
+    },
     draw,
     /** Ends every effect at once (a tap, or calm effects). */
     skip() {

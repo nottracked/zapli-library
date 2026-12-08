@@ -12,7 +12,12 @@
 //  - saving and resuming mid-game in every mode goes on exactly as the game would have;
 //  - a resumed run waits for the player: in every real-time mode no time passes and nothing moves (the countdown,
 //    pick-ups, effects, rivals, stones) between the hold and the first input, which then moves the snake at once from
-//    where it held, and the game goes on exactly as it would have without the pause.
+//    where it held, and the game goes on exactly as it would have without the pause;
+//  - early turns: a turn in the first third of a step is taken from the cell the head is still leaving (the step is
+//    taken again with it), one cell sooner than a turn that waits; it gives exactly the game in which the turn came
+//    just before that step; never into the neck, never when the step ran a waiting turn, showed something (a bite)
+//    or when taking it again would crash or need the grace step; the computer snakes make the same moves and nothing
+//    already shown is shown twice; a held run never takes one; storms of early turns never fold the snake.
 // Run: node dev/check-rules.mjs
 
 import * as E from "../package/js/game/engine.mjs";
@@ -584,6 +589,252 @@ function withPickup(kind, extra = {}) {
     proved++;
   }
   check(proved === 7, `the hold is proved in ${proved} real-time games, expected 7`);
+}
+
+// ---- early turns
+{
+  const C = await import("../package/js/game/clock.mjs");
+  const frame = 1000 / 60;
+  const run = (g, c, ms, onStep = () => {}) => C.advance(c, g, ms, onStep);
+  const me = (g) => E.player(g);
+  const ready = typeof C.turn === "function" && typeof E.retake === "function";
+  check(ready, "no early turns: the clock has no turn() or the engine no retake()");
+  if (ready) {
+    {
+      const g = E.createGame(mk());
+      const c = C.createClock();
+      run(g, c, 100 + frame);
+      check(head(g) === at(5, 4) && g.tick === 1, "one step up");
+      const r = C.turn(c, g, 1);
+      check(
+        r && r.events && head(g) === at(6, 5) && me(g).body[1] === at(5, 5) && me(g).moved === 1 && !me(g).queue.length,
+        `a turn early in a step turns from the cell the head is leaving (head ${head(g)})`,
+      );
+      check(
+        r && r.from === 0 && Math.abs(r.at - frame / 100) < 1e-9,
+        "the early turn says where the head was going and when",
+      );
+      check(g.tick === 1 && Math.abs(c.acc - frame) < 1e-9, "an early turn takes no extra step and no time");
+      const r2 = C.turn(c, g, 0);
+      check(
+        r2 === true && head(g) === at(6, 5) && E.queuedDir(g) === 0,
+        "a second turn in the same step waits for the next",
+      );
+      run(g, c, 100);
+      check(head(g) === at(6, 4), "and runs on the next step");
+    }
+    {
+      const g = E.createGame(mk());
+      const c = C.createClock();
+      run(g, c, 140);
+      check(C.turn(c, g, 1) === true && head(g) === at(5, 4) && E.queuedDir(g) === 1, "a turn late in a step waits");
+      run(g, c, 60);
+      check(head(g) === at(6, 4), "and turns from the next cell");
+    }
+    {
+      const g = E.createGame(mk());
+      const c = C.createClock();
+      run(g, c, 100 + frame);
+      const was = JSON.stringify(E.snapshot(g));
+      check(
+        C.turn(c, g, 2) === false && C.turn(c, g, 0) === false && JSON.stringify(E.snapshot(g)) === was,
+        "an early turn back into the neck or the way the snake goes does nothing",
+      );
+    }
+    for (const grace of [false, true]) {
+      // Up along the left wall: a turn left from the cell it is leaving would run into the wall.
+      const g = E.createGame(mk({ grace, snake: { body: [at(0, 5), at(0, 6), at(0, 7)], dir: 0 } }));
+      const c = C.createClock();
+      run(g, c, 100 + frame);
+      const r = C.turn(c, g, 3);
+      check(
+        r === true && me(g).alive && !me(g).held && head(g) === at(0, 4) && E.queuedDir(g) === 3,
+        `grace ${grace}: an early turn that would crash is not taken early, it waits`,
+      );
+    }
+    {
+      // Into its own body: the snake goes up beside its own coil.
+      const g = E.createGame(
+        mk({ snake: { body: [at(5, 5), at(5, 6), at(6, 6), at(6, 5), at(6, 4), at(6, 3)], dir: 0 } }),
+      );
+      const c = C.createClock();
+      run(g, c, 100 + frame);
+      check(
+        C.turn(c, g, 1) === true && me(g).alive && head(g) === at(5, 4),
+        "an early turn into the snake's own body waits",
+      );
+    }
+    {
+      const g = E.createGame(mk());
+      const c = C.createClock();
+      E.turn(g, 1);
+      run(g, c, 100 + frame);
+      check(head(g) === at(6, 5), "the waiting turn ran");
+      check(
+        C.turn(c, g, 0) === true && head(g) === at(6, 5) && E.queuedDir(g) === 0,
+        "after a step that ran a turn, a turn waits",
+      );
+    }
+    {
+      const g = E.createGame(mk({ food: { count: 0, fixed: [{ cell: at(5, 4), kind: "plum" }] } }));
+      const c = C.createClock();
+      run(g, c, 100 + frame);
+      check(g.eaten === 1, "the plum was eaten");
+      check(
+        C.turn(c, g, 1) === true && g.eaten === 1 && head(g) === at(5, 4),
+        "a step in which the snake ate is never taken back",
+      );
+    }
+    {
+      const g = E.createGame(mk({ food: { count: 0, fixed: [{ cell: at(6, 5), kind: "plum" }] } }));
+      const c = C.createClock();
+      run(g, c, 100 + frame);
+      const r = C.turn(c, g, 1);
+      check(
+        r &&
+          r.events &&
+          r.events.some((e) => e.t === "eat" && e.cell === at(6, 5)) &&
+          g.eaten === 1 &&
+          head(g) === at(6, 5),
+        "an early turn onto food eats it, and says so",
+      );
+    }
+    {
+      const g = E.createGame(mk());
+      const c = C.createClock();
+      run(g, c, 100 + frame);
+      C.hold(c);
+      check(C.turn(c, g, 1) === true && head(g) === at(5, 4), "a held run never takes a step again");
+      C.release(c, g);
+      check(C.turn(c, g, 3) === false || head(g) === at(5, 4), "nor straight after it goes on");
+    }
+    {
+      const g = E.createGame(puzzleCfg(PUZZLES[3]));
+      const before = E.snapshot(g);
+      E.move(g, E.queuedDir(g));
+      check(E.retake(g, before, [], 1) === null, "a puzzle (one move per swipe) never takes a move again");
+    }
+    // The same game as if the turn had come just before the step, step for step afterwards.
+    for (const [name, cfg] of [
+      ["classic", classicCfg({ size: "medium", edges: "wrap", speed: "steady", extras: true }, 21)],
+      ["journey", buildLevel(27).cfg],
+      ["rush", rushCfg(22)],
+    ]) {
+      const g = E.createGame(cfg);
+      let twin = E.createGame(cfg);
+      const c = C.createClock();
+      let twinBefore = null;
+      let early = 0;
+      const mirror = () => {
+        twinBefore = E.snapshot(twin);
+        E.step(twin);
+      };
+      for (let i = 0; i < 2400 && !g.over && early < 12; i++) {
+        let stepped = false;
+        run(g, c, frame, () => {
+          stepped = true;
+          mirror();
+        });
+        if (g.over || !stepped || c.acc >= E.stepMs(g) / 3) continue;
+        const s = me(g);
+        const want = autoDir(g, s);
+        if (want === s.dir) continue;
+        const r = C.turn(c, g, want);
+        if (r && r.events) {
+          early++;
+          twin = E.restoreGame(cfg, twinBefore);
+          E.turn(twin, want);
+          E.step(twin);
+        } else if (r) E.turn(twin, want);
+      }
+      for (let i = 0; i < 300 && !g.over; i++) {
+        const d = autoDir(g, me(g));
+        if (d !== E.queuedDir(g)) {
+          E.turn(g, d);
+          E.turn(twin, d);
+        }
+        E.step(g);
+        E.step(twin);
+      }
+      check(early >= 3, `${name}: only ${early} early turns were taken`);
+      check(
+        JSON.stringify(E.snapshot(g)) === JSON.stringify(E.snapshot(twin)),
+        `${name}: a game with early turns differs from the game in which the turns came just before their steps`,
+      );
+    }
+    // The arena: the computer snakes make the same moves, and nothing already shown comes again.
+    {
+      const cfg = arenaCfg(31);
+      const g = E.createGame(cfg);
+      const c = C.createClock();
+      let taken = 0;
+      let refused = 0;
+      let shown = [];
+      for (let i = 0; i < 9000 && !g.over && taken < 25; i++) {
+        let stepped = false;
+        run(g, c, frame, (ev) => {
+          stepped = true;
+          shown = ev.map((e) => JSON.stringify(e));
+        });
+        if (g.over || !stepped || c.acc >= E.stepMs(g) / 3) continue;
+        const s = me(g);
+        // Try an early turn on a copy, so the run itself goes on with its autopilot.
+        const copy = E.restoreGame(cfg, JSON.parse(JSON.stringify(E.snapshot(g))));
+        const cc = JSON.parse(JSON.stringify(c));
+        for (const d of [(s.moved + 1) % 4, (s.moved + 3) % 4]) {
+          const r = C.turn(cc, copy, d);
+          if (!(r && r.events)) {
+            if (r === true) refused++;
+            continue;
+          }
+          taken++;
+          // A computer snake the new head cuts off dies where it stood; every other one made the move it made.
+          const moved = (x) =>
+            JSON.stringify(x.snakes.slice(1).map((o, i) => (copy.snakes[i + 1].alive ? o.body : null)));
+          check(moved(copy) === moved(g), "an early turn moved a computer snake differently");
+          check(
+            !r.events.some((e) => shown.includes(JSON.stringify(e))),
+            "an early turn shows again what its step showed",
+          );
+          check(
+            copy.snakes[0].body[1] === s.body[1] && copy.snakes[0].moved === d && copy.snakes[0].alive,
+            "the head turned from the cell it was leaving",
+          );
+          break;
+        }
+        const d = autoDir(g, s);
+        if (d !== E.queuedDir(g)) E.turn(g, d);
+      }
+      check(taken >= 20 && refused >= 1, `the arena: ${taken} early turns taken, ${refused} refused`);
+    }
+    // Storms of early and late turns never fold the snake onto its neck.
+    {
+      const rng = makeRng(9);
+      let folds = 0;
+      let early = 0;
+      for (let trial = 0; trial < 200; trial++) {
+        const g = E.createGame(mk({ wrap: true, grace: rng() < 0.5 }));
+        const c = C.createClock();
+        for (let i = 0; i < 400 && !g.over; i++) {
+          if (rng() < 0.3) {
+            const s = me(g);
+            const neck = s.body[1];
+            const r = C.turn(c, g, Math.floor(rng() * 4));
+            if (r && r.events) {
+              early++;
+              if (s.alive && s.body[0] === neck) folds++;
+            }
+          }
+          const s = me(g);
+          const neck = s.body[1];
+          let stepped = false;
+          run(g, c, frame * (0.5 + rng()), () => (stepped = true));
+          if (stepped && s.alive && s.body[0] === neck) folds++;
+        }
+      }
+      check(folds === 0 && early > 200, `early turns folded the snake ${folds} times (${early} early turns)`);
+    }
+  }
 }
 
 if (problems.length) {

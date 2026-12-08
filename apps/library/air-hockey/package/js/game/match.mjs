@@ -6,7 +6,7 @@
 // Phases: "play" (the puck is live), "goal" (a goal was scored; the page shows it and its replay, then calls
 // faceoff), "over" (the match has a result).
 
-import { W, H, MID, MALLET_R, BIG_MALLET_R, tableByKey, goalHalves } from "./table.mjs";
+import { W, H, MID, PUCK_R, MALLET_R, BIG_MALLET_R, tableByKey, goalHalves, wallDepth } from "./table.mjs";
 import { createWorld, stepWorld, setGoals, placePuck, placeMallet, separate } from "./physics.mjs";
 import { createAI, aiTarget, aiSnapshot, restoreAI, LEVELS } from "./ai.mjs";
 import { makeRng } from "../core/rng.mjs";
@@ -22,6 +22,8 @@ export const REPLAY_STEPS = 150;
 export const HAND_VMAX = 2400;
 /** Where a served puck is put: this far from the centre line, in the middle of the receiving half. */
 export const SERVE_OFF = 130;
+/** The room a served puck keeps from every mallet, beyond touching, in table units (4 cm). */
+export const SERVE_GAP = 12;
 export const MODES = ["target", "timed", "practice"];
 export const TARGETS = [3, 5, 7, 9, 11, 15];
 export const MINUTES = [1, 2, 3, 5];
@@ -118,20 +120,52 @@ function malletOf(m, who) {
   return m.world.mallets.find((x) => x.side === SIDES[who]) || null;
 }
 
-/** Puts the puck (or pucks) down for the player who receives it, and sends the mallets home if they are in the way. */
+/**
+ * Puts the puck (or pucks) down for the player who receives it. Every mallet stops where it stands, and each puck
+ * goes on its serve line at the spot nearest the usual one that keeps SERVE_GAP from every mallet and is clear of the
+ * walls, the bumpers and the other puck. So a serve never lands on a mallet, and nothing strikes the puck until a
+ * player moves: a mallet held on the serve spot would otherwise be pushed aside, come back to the finger and send
+ * the puck into a goal, again at every serve.
+ */
 function serve(m) {
   const w = m.world;
-  const y = (who) => (who === "near" ? MID + SERVE_OFF : MID - SERVE_OFF);
-  const other = m.serve === "near" ? "far" : "near";
-  if (w.pucks.length === 1) placePuck(w, w.pucks[0], W / 2, y(m.serve));
-  else {
-    placePuck(w, w.pucks[0], W / 2, y(m.serve));
-    placePuck(w, w.pucks[1], W / 2, y(m.opts.opponent === "none" ? m.serve : other));
+  const line = (who) => (who === "near" ? MID + SERVE_OFF : MID - SERVE_OFF);
+  const ends = [m.serve];
+  if (w.pucks.length > 1) ends.push(m.opts.opponent === "none" ? m.serve : m.serve === "near" ? "far" : "near");
+  // Two pucks in one half lie side by side, touching, across the middle of the line.
+  const pair = ends.length > 1 && ends[0] === ends[1] ? PUCK_R : 0;
+  for (const x of w.mallets) {
+    x.tx = x.x;
+    x.ty = x.y;
   }
-  separate(w);
+  for (const p of w.pucks) p.live = false;
+  w.pucks.forEach((p, i) => {
+    const y = line(ends[i]);
+    placePuck(w, p, serveSpot(w, W / 2 + (i === 0 ? pair : -pair), y), y);
+  });
   m.rec.n = 0;
   m.rec.head = 0;
   for (const ai of [m.ai.near, m.ai.far]) if (ai) ai.seen = [];
+}
+
+/**
+ * The x on serve line `y` nearest `x0` where a puck keeps SERVE_GAP from every mallet and touches no wall, bumper or
+ * puck already down; at the same distance, the side away from the nearest mallet.
+ */
+function serveSpot(w, x0, y) {
+  const clear = (x) =>
+    wallDepth(w, w.bumpers, x, y, PUCK_R) <= 0 &&
+    w.mallets.every((k) => Math.hypot(x - k.x, y - k.y) >= PUCK_R + k.r + SERVE_GAP) &&
+    w.pucks.every((q) => !q.live || Math.hypot(x - q.x, y - q.y) >= 2 * PUCK_R);
+  let near = w.mallets[0];
+  for (const k of w.mallets) if (Math.hypot(k.x - x0, k.y - y) < Math.hypot(near.x - x0, near.y - y)) near = k;
+  const away = near.x > x0 ? -1 : 1;
+  for (let d = 0; d <= W; d++) {
+    for (const x of d ? [x0 + away * d, x0 - away * d] : [x0]) {
+      if (x >= PUCK_R && x <= W - PUCK_R && clear(x)) return x;
+    }
+  }
+  return x0;
 }
 
 /** Starts a new match's first serve with the mallets at home (a rematch keeps the options). */

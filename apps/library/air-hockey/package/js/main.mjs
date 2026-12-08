@@ -47,7 +47,7 @@ import {
 } from "./ui/motion.mjs";
 
 /** The app's version, as in manifest.json (dev/check-page.mjs holds them together). */
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -584,7 +584,6 @@ function endSession() {
     else saveMatch(true);
   }
   session = null;
-  sound.glide(0);
   tableView.reset();
 }
 
@@ -726,7 +725,8 @@ function hideCallouts() {
 /**
  * Puts the announcements on the table (CSS px of the stage), at most 86 % of its width. Sudden death against the
  * computer: across the centre line; for two players each card on its own side of the line. The serve: just past the
- * served puck, on its player's side. The far end's card is turned to face that player.
+ * served puck, on its player's side, with its point under the puck (which lies to one side when a mallet stood on
+ * the serve spot). The far end's card is turned to face that player.
  */
 function placeCallouts() {
   if (!callout || !session) return;
@@ -744,9 +744,17 @@ function placeCallouts() {
       top = at(far ? MID - off : MID + off);
       lift = far ? "-100%" : "0px";
     }
-    el.style.left = `${(box.left + box.right) / 2}px`;
-    el.style.top = top;
     el.style.maxWidth = `${Math.floor((box.right - box.left) * 0.86)}px`;
+    let left = (box.left + box.right) / 2;
+    if (callout.kind === "serve") {
+      const half = el.offsetWidth / 2;
+      const puck = box.left + session.match.world.pucks[0].x * box.scale;
+      left = Math.min(Math.max(puck, box.left + half), box.right - half);
+      const point = puck - (left - half);
+      el.style.setProperty("--point", `${far ? 2 * half - point : point}px`);
+    }
+    el.style.left = `${left}px`;
+    el.style.top = top;
     el.style.translate = `-50% ${lift}`;
     el.style.rotate = far ? "180deg" : "0deg";
   }
@@ -953,7 +961,6 @@ function playFrame(dt) {
   if (s.paused) {
     if (s.needsDraw) drawPlay(0);
     s.needsDraw = false;
-    sound.glide(0);
     return false;
   }
   s.needsDraw = false;
@@ -985,7 +992,6 @@ function playFrame(dt) {
   tickClock();
   let top = 0;
   for (const p of m.world.pucks) if (p.live) top = Math.max(top, Math.hypot(p.vx, p.vy));
-  sound.glide(m.phase === "play" ? top : 0);
   if (s.seq) return true;
   if (m.opts.mode === "timed" && m.phase === "play") return true;
   const still =
@@ -1033,7 +1039,6 @@ function startGoal(e) {
   const next = M.nextGoals(m);
   tableView.setGoals(next.near, next.far, true);
   sound.play("goal", { speed: g.speed });
-  sound.glide(0);
   buzz("heavy", true);
   flipScore(e.scorer, e.score[e.scorer]);
   const n = names(m.opts);
@@ -1093,6 +1098,9 @@ function endSeq(tapped) {
     finishMatch();
     return;
   }
+  // The serve stops the mallets where they stand and waits for a fresh touch: the fingers were let go at the goal,
+  // so their last spots no longer steer the mallets.
+  s.targets = { near: null, far: null };
   M.faceoff(m);
   M.drainEvents(m);
   tableView.setGoals(m.world.goals.near, m.world.goals.far, false);
@@ -1198,7 +1206,6 @@ function pauseGame(showCard) {
   session.paused = true;
   session.pointers.clear();
   session.owner = { near: null, far: null };
-  sound.glide(0);
   saveMatch(true);
   if (showCard && !$("dlg-pause").open) {
     const m = session.match;

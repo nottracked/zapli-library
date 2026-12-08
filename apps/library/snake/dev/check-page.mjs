@@ -13,7 +13,9 @@
 //    arriving and then rests; a mode's screen holds still; a game waits for the first swipe, moves while it runs,
 //    holds still when paused; a resumed run (Resume, Back on the pause card, the app coming back) waits for the
 //    player with "Swipe to go on": the loop rests and the saved run is the same until the first swipe or tap; after a
-//    crash it shows its result and stops; buttons the page builds all have names.
+//    crash it shows its result and stops; buttons the page builds all have names;
+//  - swipes on the field: a diagonal does nothing, a swipe with a curl at its end turns once, and a swipe early in a
+//    step turns from the cell the head is leaving.
 // Run: node dev/check-page.mjs
 
 import { readFileSync, readdirSync } from "node:fs";
@@ -545,9 +547,31 @@ n = runFrames(100);
 check(pending.size === 0 && n <= 3, `a game holds still until the first swipe (${n} frames)`);
 const stage = $p("stage");
 const field = $p("field");
-stage.fire("pointerdown", { target: field, pointerId: 1, clientX: 200, clientY: 400 });
-stage.fire("pointermove", { target: field, pointerId: 1, clientX: 260, clientY: 400 });
-stage.fire("pointerup", { target: field, pointerId: 1, clientX: 260, clientY: 400 });
+const swipeOn = (id, points) => {
+  const [x0, y0] = points[0];
+  stage.fire("pointerdown", { target: field, pointerId: id, clientX: x0, clientY: y0 });
+  for (const [x, y] of points.slice(1))
+    stage.fire("pointermove", { target: field, pointerId: id, clientX: x, clientY: y });
+  const [x1, y1] = points[points.length - 1];
+  stage.fire("pointerup", { target: field, pointerId: id, clientX: x1, clientY: y1 });
+};
+// A swipe along a diagonal says no clear direction: it neither turns the snake nor starts the game.
+swipeOn(11, [
+  [200, 400],
+  [220, 380],
+  [240, 360],
+  [260, 340],
+  [270, 330],
+]);
+check(!$p("banner").hidden, "a diagonal swipe started the game: it has no clear direction and should do nothing");
+// The first swipe starts the game and turns right once; the thumb's curl as it lifts (25 px down) turns nothing.
+swipeOn(1, [
+  [200, 400],
+  [230, 400],
+  [260, 400],
+  [272, 406],
+  [276, 428],
+]);
 check($p("banner").hidden, "the first swipe starts the game");
 n = runFrames(20);
 check(pending.size === 1 && n === 20, "the game keeps drawing while it runs");
@@ -557,6 +581,13 @@ n = runFrames(100);
 check(pending.size === 0 && n <= 30, `paused, the loop stops (${n} frames)`);
 const saved = JSON.parse(pageStore.get("snake/saved") || "{}");
 check(saved.runs && saved.runs.classic && saved.runs.classic.snap, "pausing saves the game");
+{
+  const me = saved.runs && saved.runs.classic ? saved.runs.classic.snap.snakes[0] : null;
+  check(
+    me && me.moved === 1 && !me.queue.length && Math.floor(me.body[0] / 14) === 17,
+    `one swipe right with a curl at its end turned more than once (facing ${me && me.moved}, waiting ${me && me.queue}, head on row ${me && Math.floor(me.body[0] / 14)})`,
+  );
+}
 // A resumed run waits for the player: the snake holds still, the clock stands and the loop rests until the first
 // swipe or tap. Pausing again saves the run as it stands, so the saved run proves nothing moved.
 const snapNow = () => {
@@ -597,8 +628,29 @@ runFrames(100);
 $p("pause-resume").click();
 expectHeld("Resume after the app came back", pausedAt);
 $p("pause-resume").click();
-// The first swipe (the way the snake already goes) lets it go: it runs right into the wall, the crash plays, the
-// result shows, the loop rests.
+// A swipe early in a step turns from the cell the head is still leaving, not a cell later: a tap lets the run go on
+// with a step at once, and a swipe up just after it moves the head up from the cell it was leaving.
+stage.fire("pointerdown", { target: field, pointerId: 4, clientX: 200, clientY: 400 });
+stage.fire("pointerup", { target: field, pointerId: 4, clientX: 200, clientY: 400 });
+runFrames(1);
+swipeOn(5, [
+  [200, 400],
+  [200, 380],
+  [200, 360],
+]);
+$p("btn-pause").click();
+runFrames(100);
+{
+  const runs = JSON.parse(pageStore.get("snake/saved") || "{}").runs || {};
+  const me = runs.classic ? runs.classic.snap.snakes[0] : null;
+  check(
+    me && me.moved === 0 && !me.queue.length && me.body[0] === me.body[1] - 14,
+    `a swipe up early in a step did not turn from the cell the head was leaving (facing ${me && me.moved}, waiting ${me && me.queue}, head ${me && me.body[0]} after ${me && me.body[1]})`,
+  );
+}
+$p("pause-resume").click();
+// The first swipe (to the right of the way the snake goes) lets it go: it runs right into the wall, the crash plays,
+// the result shows, the loop rests.
 stage.fire("pointerdown", { target: field, pointerId: 3, clientX: 200, clientY: 400 });
 stage.fire("pointermove", { target: field, pointerId: 3, clientX: 260, clientY: 400 });
 stage.fire("pointerup", { target: field, pointerId: 3, clientX: 260, clientY: 400 });

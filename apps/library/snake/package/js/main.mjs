@@ -27,8 +27,9 @@ import { createSound } from "./audio/sound.mjs";
 import { STRINGS } from "./ui/strings.mjs";
 import { AMBIENT_MS, RESULT_WAIT_MS, HIT_STOP_MS, STAR_AT, COUNT_FROM, countAt, stepFraction } from "./ui/motion.mjs";
 import { createBackstack, isPlay } from "./ui/backstack.mjs";
+import { createSwipe } from "./ui/swipe.mjs";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -874,8 +875,14 @@ function input(d) {
   }
   if (!s.started) startPlay();
   else if (s.clock.held) goOn();
-  E.turn(g, d);
+  steer(d);
   wake();
+}
+/** A turn of a running game, through its clock: early in a step it turns from the cell the head is leaving. */
+function steer(d) {
+  const s = session;
+  const early = C.turn(s.clock, s.g, d);
+  if (early && early.events) afterStep(early.events, early);
 }
 function relTurn(side) {
   const s = session;
@@ -888,21 +895,17 @@ function relTurn(side) {
     goOn();
     return;
   }
-  E.turnRelative(s.g, side);
+  steer(E.relativeDir(s.g, side));
 }
 
-// Swipes anywhere on the field: a swipe of a little more than a cell turns; a long swipe that bends turns again.
+// Swipes anywhere on the field, one turn per swipe; a swipe that clearly bends (an L) turns again (js/ui/swipe.mjs).
 const stage = $("stage");
-const swipe = { id: null, x: 0, y: 0, moved: false, startX: 0, startY: 0 };
-function swipeThreshold() {
-  return Math.max(18, Math.min(40, field.cell * 0.6));
-}
+const swipe = createSwipe();
+let swipeId = null;
 stage.addEventListener("pointerdown", (e) => {
   if (e.target !== $("field") && e.target !== stage) return;
-  swipe.id = e.pointerId;
-  swipe.x = swipe.startX = e.clientX;
-  swipe.y = swipe.startY = e.clientY;
-  swipe.moved = false;
+  swipeId = e.pointerId;
+  swipe.down(e.clientX, e.clientY);
   try {
     stage.setPointerCapture(e.pointerId);
   } catch (err) {
@@ -910,22 +913,14 @@ stage.addEventListener("pointerdown", (e) => {
   }
 });
 stage.addEventListener("pointermove", (e) => {
-  if (swipe.id !== e.pointerId || settings.controls === "relative") return;
-  const dx = e.clientX - swipe.x;
-  const dy = e.clientY - swipe.y;
-  const th = swipeThreshold();
-  if (Math.abs(dx) < th && Math.abs(dy) < th) return;
-  const d = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0;
-  swipe.x = e.clientX;
-  swipe.y = e.clientY;
-  swipe.moved = true;
-  input(d);
+  if (swipeId !== e.pointerId || settings.controls === "relative") return;
+  const d = swipe.move(e.clientX, e.clientY);
+  if (d >= 0) input(d);
 });
 function endSwipe(e) {
-  if (swipe.id !== e.pointerId) return;
-  swipe.id = null;
-  const small = Math.abs(e.clientX - swipe.startX) < 12 && Math.abs(e.clientY - swipe.startY) < 12;
-  if (swipe.moved || !small) return;
+  if (swipeId !== e.pointerId) return;
+  swipeId = null;
+  if (!swipe.up(e.clientX, e.clientY)) return;
   // A tap: it skips running effects, starts a game, and turns in the tap-sides controls.
   const s = session;
   if (!s) return;
@@ -941,7 +936,9 @@ function endSwipe(e) {
 }
 stage.addEventListener("pointerup", endSwipe);
 stage.addEventListener("pointercancel", (e) => {
-  if (swipe.id === e.pointerId) swipe.id = null;
+  if (swipeId !== e.pointerId) return;
+  swipeId = null;
+  swipe.cancel();
 });
 for (const [id, d] of [
   ["pad-up", 0],
@@ -1103,11 +1100,15 @@ function flushStats() {
   store.set("stats", stats);
 }
 
-function afterStep(ev) {
+/** What a step did: its drawing, sounds and records. `early` is a step taken again with an early turn (its new events). */
+function afterStep(ev, early) {
   const s = session;
   const g = s.g;
-  field.sync(g, ev, { cut: t("cutOff") });
-  s.steps++;
+  if (early) field.retake(g, ev, { cut: t("cutOff") }, early);
+  else {
+    field.sync(g, ev, { cut: t("cutOff") });
+    s.steps++;
+  }
   for (const e of ev) {
     if (e.t === "eat" && e.id === 0) {
       if (e.kind === "honey") s.honey++;
@@ -1155,7 +1156,7 @@ function afterStep(ev) {
     }
   }
   updateHud();
-  if (s.steps % 40 === 0) saveRun();
+  if (!early && s.steps % 40 === 0) saveRun();
   if (g.over) endGame();
 }
 
@@ -1503,7 +1504,7 @@ function fillHelp() {
 function resetPractice() {
   const cfg = M.practiceCfg(helpMode);
   cfg.grace = cfg.turnBased ? false : true;
-  practice = { g: E.createGame(cfg), cfg, acc: 0, started: false, ended: false, needsDraw: true };
+  practice = { g: E.createGame(cfg), cfg, clock: C.createClock(), started: false, ended: false, needsDraw: true };
   $("practice-state").textContent = "";
   practiceView.setGame(practice.g);
   sizeCanvas(practiceView, $("practice"));
@@ -1519,12 +1520,14 @@ function practiceInput(d) {
     return;
   }
   p.started = true;
-  E.turn(p.g, d);
+  const early = C.turn(p.clock, p.g, d);
+  if (early && early.events) practiceStep(early.events, early);
   wake();
 }
-function practiceStep(ev) {
+function practiceStep(ev, early) {
   const p = practice;
-  practiceView.sync(p.g, ev);
+  if (early) practiceView.retake(p.g, ev, undefined, early);
+  else practiceView.sync(p.g, ev);
   for (const e of ev) {
     if (e.t === "eat" && e.id === 0) sound.eat(p.g.combo || 1);
     if (e.t === "burst") sound.burst(false);
@@ -1544,14 +1547,8 @@ function practiceFrame(dt) {
   let f = 1;
   const running = p.started && !p.ended && !p.cfg.turnBased;
   if (running) {
-    p.acc += dt * 1000;
-    const ms = E.stepMs(p.g);
-    if (p.acc > ms * 2) p.acc = ms * 2;
-    while (p.acc >= ms && !p.g.over) {
-      p.acc -= ms;
-      practiceStep(E.step(p.g));
-    }
-    f = stepFraction(p.acc, ms);
+    C.advance(p.clock, p.g, dt * 1000, (ev) => practiceStep(ev));
+    f = stepFraction(p.clock.acc, E.stepMs(p.g));
   }
   const busy = practiceView.draw(p.g, f, dt);
   const draw = p.needsDraw;
@@ -1559,11 +1556,11 @@ function practiceFrame(dt) {
   return running || busy || draw;
 }
 const pstage = $("practice-stage");
-const pswipe = { id: null, x: 0, y: 0 };
+const pswipe = createSwipe();
+let pswipeId = null;
 pstage.addEventListener("pointerdown", (e) => {
-  pswipe.id = e.pointerId;
-  pswipe.x = e.clientX;
-  pswipe.y = e.clientY;
+  pswipeId = e.pointerId;
+  pswipe.down(e.clientX, e.clientY);
   try {
     pstage.setPointerCapture(e.pointerId);
   } catch (err) {
@@ -1571,16 +1568,13 @@ pstage.addEventListener("pointerdown", (e) => {
   }
 });
 pstage.addEventListener("pointermove", (e) => {
-  if (pswipe.id !== e.pointerId) return;
-  const dx = e.clientX - pswipe.x;
-  const dy = e.clientY - pswipe.y;
-  if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
-  pswipe.x = e.clientX;
-  pswipe.y = e.clientY;
-  practiceInput(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0);
+  if (pswipeId !== e.pointerId) return;
+  const d = pswipe.move(e.clientX, e.clientY);
+  if (d >= 0) practiceInput(d);
 });
-pstage.addEventListener("pointerup", () => {
-  pswipe.id = null;
+pstage.addEventListener("pointerup", (e) => {
+  pswipeId = null;
+  pswipe.up(e.clientX, e.clientY);
   if (practice && !practice.started && !practice.cfg.turnBased) {
     practice.started = true;
     wake();

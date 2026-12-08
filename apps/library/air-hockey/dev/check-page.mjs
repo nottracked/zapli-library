@@ -13,8 +13,9 @@
 //  - the draw loop, with the real page script on a stand-in for the browser's page: the start screen's table moves
 //    for its few seconds after a touch and then the page draws nothing; a match draws while the puck drops in, then
 //    holds still until a touch; a goal (in practice, at the open goal) plays its moment and replay and then the puck
-//    is served and the loop stops again; a tap during a goal ends it at once; the pause card stops the loop; Back
-//    pauses, Back again plays on; Leave ends a practice into the statistics and shows the start screen.
+//    is served and the loop stops again; a tap during a goal ends it at once; a finger that stays on the serve spot
+//    scores its push and no more, and the table holds still; the pause card stops the loop; Back pauses, Back again
+//    plays on; Leave ends a practice into the statistics and shows the start screen.
 // Run: node dev/check-page.mjs
 
 import { readFileSync, readdirSync } from "node:fs";
@@ -597,6 +598,33 @@ check(
   `a tap ends the goal at once and the puck is served (${n} frames)`,
 );
 
+// A finger that goes round the served puck, drives up to the serve spot and stays there: its push scores, then the
+// next serve waits beside the mallet (it used to land on the mallet, which sent the puck into the goal again at
+// every serve, without end).
+stage.fire("pointerdown", at(180, 350, 9));
+for (const [x, y] of [
+  [240, 420],
+  [300, 500],
+  [300, 560],
+  [300, 610],
+  [240, 610],
+  [180, 610],
+  [180, 610],
+]) {
+  stage.fire("pointermove", at(x, y, 9));
+  runFrames(2);
+}
+for (let i = 1; i <= 8; i++) {
+  stage.fire("pointermove", at(180, 610 - i * 20, 9));
+  runFrames(1);
+}
+n = runFrames(60 * 15);
+check(
+  $p("score-near").textContent === "3" && pending.size === 0,
+  `a finger held on the serve spot scores its push and no more (score ${$p("score-near").textContent}), and the table holds still (${n} frames)`,
+);
+stage.fire("pointerup", at(180, 450, 9));
+
 // A few seconds of play with a finger down near the goal: the loop keeps drawing while the finger is there.
 stage.fire("pointerdown", at(60, 600, 7));
 n = runFrames(60 * 6);
@@ -637,11 +665,11 @@ await settle();
 check($p("screen-home").hidden === false, "Leave shows the start screen");
 const after = JSON.parse(pageStore.get("air-hockey/stats") || "{}");
 check(
-  after.practice === 1 && after.practiceGoals === 2,
+  after.practice === 1 && after.practiceGoals === 3,
   `the practice is counted (${after.practice} sessions, ${after.practiceGoals} goals)`,
 );
 check(
-  /2/.test($p("home-notice").textContent),
+  /3/.test($p("home-notice").textContent),
   `the start screen says the practice's figures ("${$p("home-notice").textContent}")`,
 );
 runFrames(60 * 10);

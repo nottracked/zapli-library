@@ -8,14 +8,17 @@ node dev/check-physics.mjs  # no tunnelling at the speed cap (thousands of shots
                             # pucks, energy that never grows by itself, every puck back in reach, goals counted once
 node dev/check-ai.mjs       # the computer in its half and within its speed, its reaction time, each strength beating
                             # the one below, a scripted player beating the strongest, matches ending on every table
-node dev/check-match.mjs    # first to a target, timed with sudden death, practice, serves, the comeback goals, two
-                            # pucks, saving and resuming exactly at any moment, the rally (only hits that alternate
-                            # between the ends, never a rebound off a mallet held still), the statistics
+node dev/check-match.mjs    # first to a target, timed with sudden death, practice, serves (never onto a mallet,
+                            # wherever it stands, and a finger held on the serve spot scores no goal but its first
+                            # push), the comeback goals, two pucks, saving and resuming exactly at any moment, the
+                            # rally (only hits that alternate between the ends, never a rebound off a mallet held
+                            # still), the statistics
 node dev/check-i18n.mjs     # English and Slovak texts complete, alike and all used; number groups never break
 node dev/check-page.mjs     # ids, the version, saving, every control's name (on the control, never from text
                             # inside aria-hidden) and size, the space above Settings' headings, and the draw loop with the
                             # real page script on a stand-in page: still when nothing moves, a goal and its replay,
-                            # a tap that skips it, pause, Back, leaving a practice
+                            # a tap that skips it, a finger that stays on the serve spot, pause, Back, leaving a
+                            # practice
 node dev/check-motion.mjs   # every effect ends, on the outcome the match decided; calm and a tap skip them; the
                             # replay's timing; no endless CSS animation
 node dev/check-history.mjs  # Back: one Back leaves the start screen; in a match Back pauses and Back plays on
@@ -25,7 +28,8 @@ node dev/check-history.mjs  # Back: one Back leaves the start screen; in a match
 
 Two more need a Chromium (Playwright's cached headless shell, or any Chrome named in `CHROME`), driven over the
 DevTools protocol with nothing but Node through `dev/browser.mjs`, which gives each page a web server of its own (so
-each has its own saved values) and always closes the browser:
+each has its own saved values) and always closes the browser. Each run makes a fresh browser profile and deletes it;
+`CHROME_PROFILE` names a folder to reuse and keep instead:
 
 ```sh
 node dev/check-layout.mjs [--shots <dir>]  # the words on the play screen fit at 100 and 200 % text, in English and
@@ -54,7 +58,8 @@ After a change to any file of `package/`, run `zapli library inventory apps/libr
 - `package/js/render/`: `art.mjs` paints the room, the rails, the frosted ice and its markings, the brass posts, the
   mallets and the pucks once per size and look; `renderer.mjs` draws each frame and the effects the match's events
   start, after the match has decided them.
-- `package/js/audio/sound.mjs`: every sound, synthesised with Web Audio, and the rush of air that follows the puck.
+- `package/js/audio/sound.mjs`: every sound, synthesised with Web Audio: short sounds that contacts and the match's
+  moments start, and nothing that plays on while the puck glides.
 - `package/js/ui/`: the texts (`strings.mjs`), settings and statistics (`records.mjs`), the timing of the motion
   (`motion.mjs`) and the page's history (`backstack.mjs`).
 - `package/js/core/`: shared with the library's other games: repeatable randomness, texts in two languages and saved

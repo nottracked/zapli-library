@@ -1,8 +1,8 @@
 // The table's sounds, made as they play with Web Audio: no sound files. A mallet strike is a heavy wooden thock, a
 // wall a bright click of the rail (warmer on the walnut table), a post or a brass bumper rings, two pucks clack, and
-// a goal is the puck slamming into the goal box with a rattle and a rising chime. While the puck moves, a soft rush
-// of air follows its speed; it falls silent when the puck stops or the game pauses. Sound starts only after the
-// player's first tap, and a phone without Web Audio stays silent.
+// a goal is the puck slamming into the goal box with a rattle and a rising chime. Every sound is a short one that a
+// contact or a moment of the match starts, so the table is quiet while the puck glides between them. Sound starts
+// only after the player's first tap, and a phone without Web Audio stays silent.
 
 export function createSound() {
   let ctx = null;
@@ -12,8 +12,6 @@ export function createSound() {
   let voices = 0;
   let rail = "metal";
   const last = new Map();
-  // The air under the puck: a looped noise through a band filter, its loudness and pitch set by the puck's speed.
-  let air = null;
 
   function supported() {
     return typeof window !== "undefined" && Boolean(window.AudioContext || window.webkitAudioContext);
@@ -52,7 +50,6 @@ export function createSound() {
   }
 
   function suspend() {
-    glide(0);
     if (ctx && ctx.state === "running") ctx.suspend().catch(() => {});
   }
 
@@ -223,49 +220,5 @@ export function createSound() {
     }
   }
 
-  /** The air under the moving puck: loudness and pitch follow `speed` (units a second); 0 fades it out. */
-  function glide(speed) {
-    if (!ctx) return;
-    const t = ctx.currentTime;
-    const k = Math.max(0, Math.min(1, (speed || 0) / 2600));
-    if (k < 0.02 || !enabled || ctx.state !== "running") {
-      if (air) {
-        air.gain.gain.setTargetAtTime(0.0001, t, 0.06);
-        const a = air;
-        air = null;
-        window.setTimeout(() => {
-          try {
-            a.src.stop();
-            a.gain.disconnect();
-          } catch (e) {
-            // already stopped
-          }
-        }, 400);
-      }
-      return;
-    }
-    if (!air) {
-      try {
-        const src = ctx.createBufferSource();
-        src.buffer = noise;
-        src.loop = true;
-        const f = ctx.createBiquadFilter();
-        f.type = "bandpass";
-        f.Q.value = 0.9;
-        const gain = ctx.createGain();
-        gain.gain.value = 0.0001;
-        src.connect(f);
-        f.connect(gain);
-        gain.connect(out);
-        src.start();
-        air = { src, f, gain };
-      } catch (e) {
-        return;
-      }
-    }
-    air.f.frequency.setTargetAtTime(380 + 2600 * k, t, 0.05);
-    air.gain.gain.setTargetAtTime(0.012 + 0.11 * k * k, t, 0.05);
-  }
-
-  return { unlock, suspend, resume, setEnabled, setRail, play, glide, supported };
+  return { unlock, suspend, resume, setEnabled, setRail, play, supported };
 }

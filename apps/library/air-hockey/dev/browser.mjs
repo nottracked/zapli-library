@@ -56,10 +56,14 @@ function slowClock(k) {
 })();`;
 }
 
-/** Starts the browser. `page(...)` opens a page; `close()` ends the browser and every page's server. */
+/**
+ * Starts the browser. `page(...)` opens a page; `close()` ends the browser and every page's server. The browser's
+ * profile is a fresh folder that `close()` deletes, or the folder named in CHROME_PROFILE, which is reused and kept.
+ */
 export async function launch() {
   if (!CHROME) throw new Error("No Chromium: set CHROME to a Chrome or headless shell.");
-  const profile = mkdtempSync(join(tmpdir(), "air-hockey-chrome-"));
+  const kept = process.env.CHROME_PROFILE || null;
+  const profile = kept || mkdtempSync(join(tmpdir(), "air-hockey-chrome-"));
   const proc = spawn(
     CHROME,
     [
@@ -67,6 +71,9 @@ export async function launch() {
       "--remote-debugging-port=0",
       `--user-data-dir=${profile}`,
       "--no-first-run",
+      "--disable-component-update",
+      "--disable-background-networking",
+      "--disable-features=OptimizationGuideModelDownloading,OptimizationHintsFetching,OptimizationTargetPrediction,OnDeviceModel",
       "--autoplay-policy=no-user-gesture-required",
       "about:blank",
     ],
@@ -178,7 +185,7 @@ ${slow !== 1 ? slowClock(slow) : ""}`,
       proc.kill();
       await gone;
       for (const s of servers) s.close();
-      rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+      if (!kept) rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     },
   };
 }
