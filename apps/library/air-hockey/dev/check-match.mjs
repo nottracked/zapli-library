@@ -4,6 +4,11 @@
 //  - timed: the clock runs only while the puck is in play; time up with a lead ends the match; a draw goes to sudden
 //    death (the next goal wins) or, with sudden death off, ends as a draw;
 //  - practice never ends, has nobody at the far end, and its far half sends the puck back;
+//  - a serve never lands on a mallet: wherever the mallets stand when a goal goes in, on every table, with the big
+//    mallet too, the puck goes down on its serve line clear of them, no mallet moves, and nothing strikes the puck
+//    until a player moves; a finger held still on the spot where the puck is served scores no goal but its first push
+//    (it used to send the puck into a goal at every serve, without end); with nothing in the way the puck lands where
+//    it always did;
 //  - the comeback table widens the goal of whoever leads, one step a point, up to its widest;
 //  - two pucks: both go back into play after a goal, one in each half;
 //  - pause and resume: a match saved as JSON at any moment (in play, during a goal, in sudden death, against the
@@ -17,6 +22,7 @@
 
 import * as T from "../package/js/game/table.mjs";
 import * as M from "../package/js/game/match.mjs";
+import { placeMallet } from "../package/js/game/physics.mjs";
 import { normSettings, normStats, recordMatch, matchOptions, kmh } from "../package/js/ui/records.mjs";
 
 const problems = [];
@@ -151,6 +157,100 @@ for (const sudden of [true, false]) {
   p.vy = 0;
   for (let i = 0; i < 120 * 8 && p.y < T.MID; i++) M.stepMatch(m, null);
   check(p.y > T.MID, "a puck left in the empty far half slides back to the player");
+}
+// ---- the serve
+{
+  // A finger held still on the serve spot, or near it, for 30 s of practice: its first push may score, then nothing.
+  for (const table of T.TABLES) {
+    for (const [dx, dy] of [
+      [0, 0],
+      [0, -10],
+      [10, 12],
+      [-24, 6],
+      [30, -20],
+    ]) {
+      const m = M.createMatch({ mode: "practice", table: table.key, seed: 3 });
+      const at = { x: T.W / 2 + dx, y: T.MID + M.SERVE_OFF + dy };
+      let goals = 0;
+      for (let i = 0; i < 120 * 30; i++) {
+        if (m.phase === "goal") M.faceoff(m);
+        M.stepMatch(m, { near: at });
+        goals += M.drainEvents(m).filter((e) => e.type === "score").length;
+      }
+      check(goals <= 1, `${table.key}: a finger held at the serve spot (${dx}, ${dy}) scored ${goals} goals in 30 s`);
+    }
+  }
+}
+{
+  // Every place a mallet can stand when a goal goes in (a grid over its half; the other mallet mirrored), on every
+  // table, for practice and two players, with the big mallet too.
+  const found = { moved: 0, onMallet: 0, inWall: 0, onPuck: 0, offLine: 0, struck: 0 };
+  let serves = 0;
+  const kinds = [
+    { mode: "practice" },
+    { mode: "practice", bigNear: true },
+    { opponent: "human" },
+    { opponent: "human", bigNear: true },
+  ];
+  for (const table of T.TABLES) {
+    for (const kind of kinds) {
+      const m = M.createMatch({ ...kind, table: table.key, seed: 9 });
+      for (const who of kind.mode === "practice" ? ["near"] : ["near", "far"]) {
+        for (let gx = 0; gx <= T.W; gx += 9) {
+          for (let gy = 0; gy <= T.MID; gy += 9) {
+            // The match as a goal leaves it, with the mallets where they were when it went in.
+            m.phase = "goal";
+            m.serve = who;
+            for (const p of m.world.pucks) p.live = false;
+            for (const x of m.world.mallets)
+              placeMallet(m.world, x, x.side > 0 ? gx : T.W - gx, x.side > 0 ? T.MID + gy : T.MID - gy);
+            const before = m.world.mallets.map((x) => `${x.x},${x.y}`).join(" ");
+            M.faceoff(m);
+            serves++;
+            if (m.world.mallets.map((x) => `${x.x},${x.y}`).join(" ") !== before) found.moved++;
+            const pucks = m.world.pucks;
+            for (const p of pucks) {
+              const gap = Math.min(...m.world.mallets.map((x) => Math.hypot(p.x - x.x, p.y - x.y) - T.PUCK_R - x.r));
+              if (!(gap >= M.SERVE_GAP - 1e-9)) found.onMallet++;
+              if (T.wallDepth(m.world, m.world.bumpers, p.x, p.y, T.PUCK_R) > 1e-9) found.inWall++;
+              if (Math.abs(Math.abs(p.y - T.MID) - M.SERVE_OFF) > 1e-9) found.offLine++;
+            }
+            if (pucks.length > 1 && Math.hypot(pucks[0].x - pucks[1].x, pucks[0].y - pucks[1].y) < 2 * T.PUCK_R - 1e-6)
+              found.onPuck++;
+            // A coarser grid also plays on with each finger held still where its mallet stands.
+            if (gx % 27 === 0 && gy % 27 === 0) {
+              const held = Object.fromEntries(
+                m.world.mallets.map((x) => [x.side > 0 ? "near" : "far", { x: x.x, y: x.y }]),
+              );
+              const still = JSON.stringify(pucks.map((p) => [p.x, p.y]));
+              let struck = false;
+              for (let i = 0; i < 60; i++) {
+                M.stepMatch(m, held);
+                if (M.drainEvents(m).some((e) => e.type === "hit" || e.type === "goal")) struck = true;
+              }
+              if (struck || JSON.stringify(pucks.map((p) => [p.x, p.y])) !== still) found.struck++;
+            }
+          }
+        }
+      }
+    }
+  }
+  check(
+    Object.values(found).every((n) => n === 0),
+    `of ${serves} serves: ${Object.entries(found)
+      .map(([k, n]) => `${k} ${n}`)
+      .join(", ")}`,
+  );
+  // With nothing in the way the puck lands where it always did: the middle of the serve line, or for two pucks in
+  // one half, side by side across the middle.
+  const one = M.createMatch({ mode: "practice", seed: 2 });
+  check(one.world.pucks[0].x === T.W / 2 && one.world.pucks[0].y === T.MID + M.SERVE_OFF, "the serve spot");
+  const two = M.createMatch({ mode: "practice", table: "twin", seed: 2 });
+  check(
+    two.world.pucks.map((p) => `${p.x},${p.y}`).join(" ") ===
+      `${T.W / 2 + T.PUCK_R},${T.MID + M.SERVE_OFF} ${T.W / 2 - T.PUCK_R},${T.MID + M.SERVE_OFF}`,
+    `two pucks in practice lie side by side (${two.world.pucks.map((p) => `${p.x},${p.y}`).join(" ")})`,
+  );
 }
 // ---- the comeback table
 {

@@ -6,16 +6,7 @@
   "summary": "A real-feeling air hockey table for two on one phone, or against the computer",
   "description": "**Air Hockey** is the arcade table in your hand: frosted ice, heavy enamel mallets and a puck that glides on air and slams into the goal. No ads, no coins, no account, nothing to unlock.\n\n**Two players, one phone**\n\n- Lay the phone flat between you. Each of you touches your own half and both mallets move at once; the far player's name, score and result face them.\n- Either player can pause; Back pauses too, and a match you leave waits for you on the start screen.\n\n**Against the computer**\n\n- Four strengths, from Easy to Expert. The computer reacts like a person, a moment late and no faster than its level allows: it defends its goal, strikes back, and can be beaten, best off the side walls.\n\n**Physics that feel like a real table**\n\n- The puck has almost no friction and loses a little speed at every wall. Your mallet is heavy: swing it through the puck for a hard shot, hold it still to block.\n- Every contact is worked out exactly, so even the fastest shot never passes through a mallet or a wall, and the table's air never lets the puck rest out of reach.\n\n**Matches**\n\n- First to a target (3 to 15 goals), a timed match with sudden death on a draw, or free practice at an open goal that sends the puck back to you.\n- Four tables, all free: Frost (the plain one), Brass posts (four posts to bank shots off), Comeback (narrow goals that widen for whoever trails) and Two pucks.\n\n**The goal**\n\n- The table jolts, ice sprays from the goal mouth, the goal's lamp lights and the score card flips; then the goal plays again in slow motion. A tap skips it, replays can be switched off, and calm effects follow the phone's reduced motion.\n\n**Yours**\n\n- Statistics: wins and losses by strength, streaks, goals, your fastest shot in km/h, the longest rally and time played.\n- A big mallet for the player at the bottom (handy for children), a left-handed layout, sound and vibration switches, light and dark, English and Slovak.\n- Everything stays on your phone.",
   "license": "GPL-3.0-or-later",
-  "tags": [
-    "air hockey",
-    "arcade",
-    "two players",
-    "one phone",
-    "physics",
-    "table game",
-    "offline",
-    "no ads"
-  ],
+  "tags": ["air hockey", "arcade", "two players", "one phone", "physics", "table game", "offline", "no ads"],
   "screenshots": [
     {
       "file": "screenshots/01-home-light.png",

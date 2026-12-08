@@ -373,7 +373,6 @@ input {
     color: var(--ink-2);
 }
 
-
 .who {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -725,7 +724,6 @@ legend + * {
     box-shadow: var(--shadow-1);
 }
 
-
 .lefty .band {
     flex-direction: row-reverse;
 }
@@ -950,7 +948,7 @@ legend + * {
 .callout.serve::before {
     content: "";
     position: absolute;
-    left: 50%;
+    left: var(--point, 50%);
     top: -9px;
     width: 14px;
     height: 14px;

@@ -4,7 +4,7 @@
     "id": "library/air-hockey",
     "kind": "web",
     "name": "Air Hockey",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "icon": "sports_esports",
     "category": "game_arcade",
     "ageRating": "everyone",
@@ -32,11 +32,11 @@
       "play": "#/play"
     },
     "files": {
-      "css/app.css": { "sha256": "dc430f7c48cfa383614202a4d40299e1c470faec9d375ff72faf3602a2a7dc2d", "size": 30106 },
-      "index.html": { "sha256": "299a18289864376b8cc57e17fe87cc9e87438d4be647317db0a7fd2e88b63e6c", "size": 33792 },
+      "css/app.css": { "sha256": "ef6eb4cc2d85ca89b910538e149b261921478a2d2fa7f42bf373dc683fa91432", "size": 30118 },
+      "index.html": { "sha256": "b32975b4f7a74e984c56f6b73c03ed84e384e64019ab8146b85d9133ea34aa25", "size": 35069 },
       "js/audio/sound.mjs": {
-        "sha256": "358753ac9fcb7025b112f511ef0bedd850a22446bf7a453d758a05cd6790d259",
-        "size": 9178
+        "sha256": "7565f6d5b02aaf7ff45e4a8be8d2b298cee396a9771e82062c7bc8a5cfc34cbb",
+        "size": 7787
       },
       "js/core/i18n.mjs": {
         "sha256": "74062520d866aedd1e51353007644da5c27e890cb444a84ed6e5dd21acc5ce3d",
@@ -49,8 +49,8 @@
       },
       "js/game/ai.mjs": { "sha256": "2d28d303ba3f88b7d41a66c8b83a167e95088cb6be4baf5d3fa037ea0fef7454", "size": 7503 },
       "js/game/match.mjs": {
-        "sha256": "1265232c7b5071a509fc0304c43530464b78bd265bdac432ad5baf3cd5f77a97",
-        "size": 14876
+        "sha256": "01346aa08d967d80c92311b0b4f2230174d6fc3bb27e98c7230cd0ab1d9100e6",
+        "size": 16521
       },
       "js/game/physics.mjs": {
         "sha256": "f748630b9d5a09abc3248f479a87318ff5e377af3d757ae21b503f9f02431b11",
@@ -60,7 +60,7 @@
         "sha256": "1e9d53ef12d239e699cd3617f4e1f9cf6527c097c6c8701949aa7679ed59d94a",
         "size": 4776
       },
-      "js/main.mjs": { "sha256": "c8cce2b8f51dcf17f55c2e5c0d3ab067fe532743ea500981f9efc522c6f5a275", "size": 49464 },
+      "js/main.mjs": { "sha256": "e9c6a32e7c95643946cc828c4ba7500a834166f7b0da3d357343febc695b624e", "size": 50023 },
       "js/render/art.mjs": {
         "sha256": "c67bd6181e1f0596651cbfd7b48759de7aaf70f7e1098eddb4c78acda6325e6f",
         "size": 15166
