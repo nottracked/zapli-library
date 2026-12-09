@@ -20,25 +20,25 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-daily-light.png",
+      "file": "screenshots/01-daily-light.webp",
       "caption": "Today's puzzle: drag across the letters to find the herbs and spices",
       "theme": "light",
-      "sha256": "8c623385b933ddae3e2eba6b70331a8517bd110a832e3e525674187a1e8ca6aa",
-      "size": 219163
+      "sha256": "f9915ef89bf1c82f279a494a9638229dc4d9cd89897d2ec9bf0545ca30be05cc",
+      "size": 87544
     },
     {
-      "file": "screenshots/02-themes-light.png",
+      "file": "screenshots/02-themes-light.webp",
       "caption": "46 themes in each language, each word kept in your collection",
       "theme": "light",
-      "sha256": "fb88880cd25e3ceb736273f553999c95e2be1bd71059d2927bc9b8e8607e9e00",
-      "size": 231537
+      "sha256": "56612845bccb3442002567d718bed0d415379550db0582d6f5fddba148be91ab",
+      "size": 90876
     },
     {
-      "file": "screenshots/03-daily-dark.png",
+      "file": "screenshots/03-daily-dark.webp",
       "caption": "The daily puzzle in dark mode",
       "theme": "dark",
-      "sha256": "3c92af981ea7d9c54a6d1d91e4c69d9b035fe70aa13b39a141c8fe27e278fc00",
-      "size": 208952
+      "sha256": "a61eba03f7cf101832aa5418da6068621b34f0d2af7568664a713b87773bf521",
+      "size": 88450
     }
   ],
   "research": [

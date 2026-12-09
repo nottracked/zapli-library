@@ -9,25 +9,25 @@
   "tags": ["word game", "word puzzle", "guess the word", "daily puzzle", "slovak", "brain game", "offline", "no ads"],
   "screenshots": [
     {
-      "file": "screenshots/01-guesses-light.png",
+      "file": "screenshots/01-guesses-light.webp",
       "caption": "Each guess is marked letter by letter: a dot in its place, a ring elsewhere, a dash not in the word",
       "theme": "light",
-      "sha256": "5166de55402261b110594d2ef12da7ebcefe2058a9c4b2f9d26e995472e2a346",
-      "size": 181926
+      "sha256": "995be6cf68d9b1b7f4a64fdb65d76814358822b6c4dfc9a83b14cec9e41103c9",
+      "size": 51838
     },
     {
-      "file": "screenshots/02-how-to-play-light.png",
+      "file": "screenshots/02-how-to-play-light.webp",
       "caption": "How to play in 15 seconds, with the marks explained",
       "theme": "light",
-      "sha256": "55d72bc4d09b4d420a4af92e371e84328b3521b2ec633687f31b13114d267684",
-      "size": 300903
+      "sha256": "022df81635ec1fbd8ec5377ff2c8f12070ab50c18614ed2c742783ad5cc92259",
+      "size": 125630
     },
     {
-      "file": "screenshots/03-guesses-dark.png",
+      "file": "screenshots/03-guesses-dark.webp",
       "caption": "The same game in dark mode",
       "theme": "dark",
-      "sha256": "e4035a111772201e43602ca966ec771a12d9f0d4b97f72b15dd0b25969b9ba84",
-      "size": 171146
+      "sha256": "f9c14b54abfe3e95875c1f554a83f4ee27f8d48692d8485abc6a1649c69f9773",
+      "size": 46086
     }
   ],
   "research": [

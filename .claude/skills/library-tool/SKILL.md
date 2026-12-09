@@ -25,7 +25,7 @@ apps/library/<name>/          one app; its app id is "library/<name>" (lowercase
   app.json | index.html       the app (or package/ for a package app, section 4)
   listing.json                how the library presents it
   import-samples/<file>       fictional files in each format the app imports (every file listed in the listing)
-  screenshots/<file>.png      screenshots with the sample data (taken by maintainers)
+  screenshots/<file>.webp     screenshots with the sample data (taken by maintainers)
   dev/                        scripts and sources that are not shipped (optional)
 icons/svg/<name>.svg          the app's icon source; icons/render.swift embeds it as app.iconData
 ```

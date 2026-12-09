@@ -9,32 +9,32 @@
   "tags": ["to-do", "tasks", "checklist", "reminders", "productivity", "planner", "lists", "recurring tasks", "slovak"],
   "screenshots": [
     {
-      "file": "screenshots/01-today-light.png",
+      "file": "screenshots/01-today-light.webp",
       "caption": "Today: overdue, due today and done, with priorities and repeats",
       "theme": "light",
-      "sha256": "974f05de38444b94340eb0d872b7eca38d10c896ff27af8d09697c6cbe1b6298",
-      "size": 174765
+      "sha256": "a418f37554b9bc628b9973582aa709e608e5d642caa8a17e68360533ced1251d",
+      "size": 55352
     },
     {
-      "file": "screenshots/02-task-detail-light.png",
+      "file": "screenshots/02-task-detail-light.webp",
       "caption": "A task with its list, due time, priority, notes and steps",
       "theme": "light",
-      "sha256": "a615a419073551c8561d5a79e1fc06737d3586f4e1e50ddb7456a821b128c67a",
-      "size": 144385
+      "sha256": "0f698bd9ef1982ed228e0bc8a1c2c62749bb15ba28e55be86435ba663f4bbbda",
+      "size": 45582
     },
     {
-      "file": "screenshots/03-progress-light.png",
+      "file": "screenshots/03-progress-light.webp",
       "caption": "Progress: today as a ring, this week, streak and a 14-day chart",
       "theme": "light",
-      "sha256": "3fb1b9f9134fc521b74bda5989ca89d07011e1ad6dcf4710edc896fcba9466c1",
-      "size": 108938
+      "sha256": "e8043a3d01c322f575ec9a620cb229afb402398c4faf7e5ba904cdcc93e4722f",
+      "size": 42344
     },
     {
-      "file": "screenshots/04-today-dark.png",
+      "file": "screenshots/04-today-dark.webp",
       "caption": "Today in the dark theme",
       "theme": "dark",
-      "sha256": "4f16ab497127a1089c8349066ee11553cb7a1392b4b332e8fa7da186d2f97b71",
-      "size": 158746
+      "sha256": "a3b6dbe8671896a376f934576ad819971f92b222a278c8e0e8cf64243c41a77b",
+      "size": 48712
     }
   ],
   "sampleData": {

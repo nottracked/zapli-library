@@ -20,46 +20,46 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-home-light.png",
+      "file": "screenshots/01-home-light.webp",
       "caption": "The start screen's living scene, with the run, daily run and endless play one tap away",
       "theme": "light",
-      "sha256": "f1d3108a0259c9ea8eaabe53ada905ad3769a4d12a2cbd01bb39e505a3c784ac",
-      "size": 1079280
+      "sha256": "59e36713f323438534cffe4cb37d5e51a31a57af16551f81313abf91d3b3a745",
+      "size": 70882
     },
     {
-      "file": "screenshots/02-boss-dark.png",
+      "file": "screenshots/02-boss-dark.webp",
       "caption": "The Bellmother, great creature of the Glimmer Shallows, with her health at the top and shots you can read",
       "theme": "dark",
-      "sha256": "3c515f9b4317f47b41101cc635d37c9942c5ccadf26416feec16b483ce301f6e",
-      "size": 787217
+      "sha256": "d20070024113b2bfc1ae0a13d85b4d54308de892d434f57bfe3bcc54afc8dc07",
+      "size": 59936
     },
     {
-      "file": "screenshots/03-play-wave.png",
+      "file": "screenshots/03-play-wave.webp",
       "caption": "The Lantern Trench: veil rays dive in formation, with the tide button in reach of your thumb",
       "theme": "light",
-      "sha256": "0a3cf3529d832cd6cad361771fb318a035cbc20624fad02de247c8673cdb9aeb",
-      "size": 699710
+      "sha256": "144a59686766009fc8c7fdb4181f4050af42405af1dcf77f6e6d70652664cb78",
+      "size": 54240
     },
     {
-      "file": "screenshots/04-break-dark.png",
+      "file": "screenshots/04-break-dark.webp",
       "caption": "A great creature breaks apart in rings of light and a rain of shards",
       "theme": "dark",
-      "sha256": "27bfe986b5adda2b4521743f2fb831a886a4052dff23b35d7354b28f39cac420",
-      "size": 1043558
+      "sha256": "22b070abaadf2244e1b2de0c06dc72f88b4f5c7be7700fff7e38af62536765a0",
+      "size": 78320
     },
     {
-      "file": "screenshots/05-sectors-light.png",
+      "file": "screenshots/05-sectors-light.webp",
       "caption": "Five sectors, each with its own sea and great creature; start at any you have reached",
       "theme": "light",
-      "sha256": "8f2011b7f220e8d298672a0d40f9669311dd7f2efa0f4310b858df5028d5b281",
-      "size": 910274
+      "sha256": "b54eea66031b305a274be1df9c7697f0fb8fe088c9f8d1c20b10ad36b5baa1fa",
+      "size": 77990
     },
     {
-      "file": "screenshots/06-hangar-dark.png",
+      "file": "screenshots/06-hangar-dark.webp",
       "caption": "The hangar: lasting upgrades bought with shards from play, never with money",
       "theme": "dark",
-      "sha256": "3220dc8c9ff32e5fc2c8d44f3ef038178b0a5134d1bb6dfee85ed8780e2803a4",
-      "size": 869626
+      "sha256": "c135593874533be2a5adc07ec6c2c8d3124b25d72c26ad0ac89cf33953f223a7",
+      "size": 75536
     }
   ],
   "research": [

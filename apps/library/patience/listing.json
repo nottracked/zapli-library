@@ -50,25 +50,25 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-picker-light.png",
+      "file": "screenshots/01-picker-light.webp",
       "caption": "Pyramid, Golf and Peaks, each with its own daily deal",
       "theme": "light",
-      "sha256": "b5712c7516526c7b98972fdf896764f8c75a068bd155600ebaf6e58f6f2804c7",
-      "size": 561034
+      "sha256": "d7919413f5e059b6e05096bbeca61c19bb31213d69043b9f00bdd9b8c1e69a12",
+      "size": 108644
     },
     {
-      "file": "screenshots/02-pyramid-light.png",
+      "file": "screenshots/02-pyramid-light.webp",
       "caption": "Pyramid, with the light that tells you the deal can still be won",
       "theme": "light",
-      "sha256": "8dbe55624f9f8ce73122b540c83efaa2a2fcb238929f4ec7d957f1b335308c1e",
-      "size": 416871
+      "sha256": "9cb0b5e147f61b7b6f68648d439e6a958e51a8cf80d4c38eff196c723fadc2f0",
+      "size": 82360
     },
     {
-      "file": "screenshots/03-peaks-light.png",
+      "file": "screenshots/03-peaks-light.webp",
       "caption": "Peaks on big cards, fanned so they fit an upright phone",
       "theme": "light",
-      "sha256": "398bf3e1a8f867a0c8996d9c8a994394a13ce8e531dddd5b76ca478f08008371",
-      "size": 382676
+      "sha256": "6325815f6a6348f0a9a6e230fd663793963f96934b854ef66dab6cc0a272a3a1",
+      "size": 89114
     }
   ]
 }

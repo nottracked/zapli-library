@@ -20,46 +20,46 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-home-light.png",
+      "file": "screenshots/01-home-light.webp",
       "caption": "The world you are up to, alive on the start screen: the next level is one tap away",
       "theme": "light",
-      "sha256": "ed8599e6066f2a547663c345e06c83736c8366dd104e18bd8142beef770c723c",
-      "size": 952234
+      "sha256": "f44f91541c2c2a1aa349deabbfdd93f168872148d841dcad8b411b7e2cfe550a",
+      "size": 104496
     },
     {
-      "file": "screenshots/02-play-light.png",
+      "file": "screenshots/02-play-light.webp",
       "caption": "Glass bubbles over hills at sunrise: touch above the launcher to aim, lift your finger to shoot",
       "theme": "light",
-      "sha256": "cdfddcc66b09252400f3f4b0e628ada175cdb8d26b0ebf2eb325caccf0757c0d",
-      "size": 1089406
+      "sha256": "6f6f652c2cbb0bf07ed080991d5b114638171ab5595d2bdeacb6df11b22b62ac",
+      "size": 85930
     },
     {
-      "file": "screenshots/03-play-dark.png",
+      "file": "screenshots/03-play-dark.webp",
       "caption": "By night in dark mode, with the next bubble waiting beside the launcher",
       "theme": "dark",
-      "sha256": "e902c1ab4523c5d1743fa09f0813eaa7635cf70f1d25a72e274438227ef21229",
-      "size": 1129907
+      "sha256": "2ee5ec5779f4a213e9d05df97213560f95ea53ab83b371196da7bfac6fa7f555",
+      "size": 67132
     },
     {
-      "file": "screenshots/04-levels-dark.png",
+      "file": "screenshots/04-levels-dark.webp",
       "caption": "Five worlds of twelve levels, three stars each, every one open to retry at once",
       "theme": "dark",
-      "sha256": "535c23dd5b5fdf4ea0cf32ad995d247861779b2d70417793efbeb7e50e6b3b27",
-      "size": 696341
+      "sha256": "31dbb501d996b5e31cdec75c9e3d9d23594dec81cc39c3e3d16e4f45a739ec78",
+      "size": 66128
     },
     {
-      "file": "screenshots/05-home-slovak-light.png",
+      "file": "screenshots/05-home-slovak-light.webp",
       "caption": "In English or Slovak, following your phone or chosen in Settings",
       "theme": "light",
-      "sha256": "f6692be0bce2c5a3cdcd0260b38ada24a4abb55e1d6eeaec9695f0df8eed7c9a",
-      "size": 947763
+      "sha256": "55bc709406a0a72fdd71eb1d71ba9d6e85fb4d59ae86d4b7207c27560892733a",
+      "size": 100358
     },
     {
-      "file": "screenshots/06-settings-light.png",
+      "file": "screenshots/06-settings-light.webp",
       "caption": "Sound, vibration, the full aim line and colour marks each have a switch; calm effects keep the screen still",
       "theme": "light",
-      "sha256": "6e6638f8d5b1af729211b41561dd729780619a7276fee11e52813b72484cf5dc",
-      "size": 232060
+      "sha256": "74e5e852dcc2638efb34132f4bb42e3036d6d0cb183954061c69d3a648f8f833",
+      "size": 86880
     }
   ],
   "research": [

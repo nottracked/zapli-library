@@ -19,46 +19,46 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-home-light.png",
+      "file": "screenshots/01-home-light.webp",
       "caption": "Five ways to play and a daily challenge on one screen",
       "theme": "light",
-      "sha256": "9abd26d294e4cc1252d735ea4e4f8fbd4e2b363411d27499871336a06da2d297",
-      "size": 606303
+      "sha256": "9a11af112bf81073b3824556bbb67bbb7a5f2dfaf7b02b57b2466083dd04852c",
+      "size": 80254
     },
     {
-      "file": "screenshots/02-arena-light.png",
+      "file": "screenshots/02-arena-light.webp",
       "caption": "The arena: seven computer snakes, a table and a map of the field",
       "theme": "light",
-      "sha256": "666a8c354e03cce5b798c5cda931e9f7a41512d230613db30444c7b857d1ccfd",
-      "size": 586477
+      "sha256": "2bc52ba30bec5a8c40e7c67d7de6d6e809a24431656f435993f5a34699a4a89c",
+      "size": 72326
     },
     {
-      "file": "screenshots/03-cut-off-dark.png",
+      "file": "screenshots/03-cut-off-dark.webp",
       "caption": "Lay your body in front of a rival's head and it bursts into a field of morsels",
       "theme": "dark",
-      "sha256": "2ccf9903a355bb4cc37c5f2d2d4f28ecbc3160a5547694e347149b40fdb51801",
-      "size": 773345
+      "sha256": "226387aed35137f202fcd38b82c39fb4a689d8c041a7f1c681d2c773fa1ac917",
+      "size": 69458
     },
     {
-      "file": "screenshots/04-journey-dark.png",
+      "file": "screenshots/04-journey-dark.webp",
       "caption": "Journey: 48 levels in eight chapters, three stars each",
       "theme": "dark",
-      "sha256": "9a14bb104f95634459530a059dff1f14ed024115ebee97fcf4932c5651b4b7f3",
-      "size": 254311
+      "sha256": "fe0c5e3e83e534a61d400f8d7ac6bd4d94466c19f879afe65deedf061e88758b",
+      "size": 66826
     },
     {
-      "file": "screenshots/05-looks-light.png",
+      "file": "screenshots/05-looks-light.webp",
       "caption": "Looks earned by playing, never bought: snake skins, trails and board themes",
       "theme": "light",
-      "sha256": "ab553f9d5c8482c75aeab7210e42c8c65e5627f194c110d5593817ed160961dc",
-      "size": 347245
+      "sha256": "bfde96a3b3ff122698a172816ab05d2b27842ad186f09fe6c9afac8ec706bec3",
+      "size": 52880
     },
     {
-      "file": "screenshots/06-home-slovak-light.png",
+      "file": "screenshots/06-home-slovak-light.webp",
       "caption": "In English or Slovak, following your phone or chosen in Settings",
       "theme": "light",
-      "sha256": "6e14141333eb6ae1b51dadc623983289cf6e639f708a82f34c0983e43ca29a42",
-      "size": 614439
+      "sha256": "dac33269719cee32f579b6c83db8c91f54c519a3674a3d42d6ca04ac188ff6cd",
+      "size": 73300
     }
   ],
   "research": [

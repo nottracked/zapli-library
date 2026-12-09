@@ -20,60 +20,60 @@
   ],
   "screenshots": [
     {
-      "file": "screenshots/01-wallet-light.png",
+      "file": "screenshots/01-wallet-light.webp",
       "caption": "Your cards as colourful faces, favourites first",
       "theme": "light",
-      "sha256": "8eb2d4e6e7e66acd087980260d892d533bb899340cfe3f17143ccd7d82ed13a9",
-      "size": 741321
+      "sha256": "a2c26777de61abfa4f623728b37bb89545d38f5decf499103c49cdca9cfa5090",
+      "size": 82612
     },
     {
-      "file": "screenshots/02-add-light.png",
+      "file": "screenshots/02-add-light.webp",
       "caption": "Tap your store and the scanner opens, or type a name",
       "theme": "light",
-      "sha256": "151979953554e7f4650ca885cae68cddef9342522bbbd0c3c336dd1dba65c6b5",
-      "size": 376136
+      "sha256": "6f7e2a905742096b38c8d8f524a49955694199e5e6d66c691447265297caa325",
+      "size": 53188
     },
     {
-      "file": "screenshots/03-name-after-scan-light.png",
+      "file": "screenshots/03-name-after-scan-light.webp",
       "caption": "After a scan: one field finds the store or names your own card",
       "theme": "light",
-      "sha256": "7a1416da6f89e854805746af1549ce2648cbe2cd29efc6fac26df0739b1e9856",
-      "size": 143396
+      "sha256": "9822f138764ffc7ef849b66853458ab5f4575e8b27a72c71a8df783c2f665a76",
+      "size": 29134
     },
     {
-      "file": "screenshots/04-till-light.png",
+      "file": "screenshots/04-till-light.webp",
       "caption": "Saved and shown at once: the code big on white, with Undo",
       "theme": "light",
-      "sha256": "6fee80cf8b6c4cab41a6967d6cd62a618e593e8909f1c3cc7552ea2ae8c55eac",
-      "size": 154579
+      "sha256": "8d14baed15d150a2340f5c3524915a8b4edb7ecac2096a5ad6f4abdffec4168b",
+      "size": 43916
     },
     {
-      "file": "screenshots/05-rearrange-light.png",
+      "file": "screenshots/05-rearrange-light.webp",
       "caption": "Hold a card and drag it to put your cards in your own order",
       "theme": "light",
-      "sha256": "d940776eebd8c7983666bc48c43f989c5406d9a8fed7d4635e86ea47204f1fa0",
-      "size": 729436
+      "sha256": "bab458369aec5bbb7c1bb7ffeef7b59e5585d3f4e95dda3bb4cf438557de4191",
+      "size": 71150
     },
     {
-      "file": "screenshots/06-photo-face-light.png",
+      "file": "screenshots/06-photo-face-light.webp",
       "caption": "Your own photo of a card as its face",
       "theme": "light",
-      "sha256": "9644656f993985e26dc99da569f2fc3384f9f72d29c48351b39ed54b0b7585e4",
-      "size": 740846
+      "sha256": "e15b9312355f22b0cb39a8ed70a47b27c99bc17f257e1214bfb42174303293c2",
+      "size": 84946
     },
     {
-      "file": "screenshots/07-wallet-dark.png",
+      "file": "screenshots/07-wallet-dark.webp",
       "caption": "Your wallet in the dark theme",
       "theme": "dark",
-      "sha256": "179d1889fc0ab4d9ebc28479d812455ef1ad6deefcd5c2b3b59ca7b520fb2ee6",
-      "size": 748607
+      "sha256": "85b9cf8c192add59b4f512c9836e62fa98f73f4c757cc745f9dd913b4be29aa1",
+      "size": 81940
     },
     {
-      "file": "screenshots/08-till-dark.png",
+      "file": "screenshots/08-till-dark.webp",
       "caption": "A QR code at the till; swipe sideways for the next card",
       "theme": "dark",
-      "sha256": "c387c95c4a044b28ea87ba86fecd044e1b524fc74a8ae8f6562000d3e3bd3195",
-      "size": 143744
+      "sha256": "9456326d923e34099f1c3696fe2757ae446682e794d8bf2e17833c21d3cc3524",
+      "size": 44358
     }
   ],
   "sampleData": {
