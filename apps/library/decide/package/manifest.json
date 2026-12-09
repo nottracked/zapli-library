@@ -46,7 +46,7 @@
       "history": "#/history"
     },
     "files": {
-      "css/app.css": { "sha256": "29d3f678fe7c3d92d6f9b41d68311e5ac144619a3181836aed6d755d8c5bdab4", "size": 54680 },
+      "css/app.css": { "sha256": "70cc2ef1c018e4e281a824577ba29d8fddda8b4a8332cdc74c971cf41ca3f7cf", "size": 54970 },
       "index.html": { "sha256": "7cda7630976a279d69a9ac403144c486c49fa46d438b0b757ab427ca2d9ae142", "size": 47027 },
       "js/core/dates.mjs": {
         "sha256": "d6cda6bcc762d6efb109ee64146f746956d2c1d80abed263e3fe95d7cddd66b5",

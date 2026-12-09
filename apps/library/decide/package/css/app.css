@@ -547,6 +547,15 @@ h3 {
     min-width: 0;
 }
 
+/* Text a person may want to copy stays selectable where the page's other text is not: the wheel's result, the
+   names drawn and the history. A tap on the result still shows it big. */
+.result-text,
+.names-result,
+.history-scroll {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 .swatch {
     flex: none;
     width: 18px;
