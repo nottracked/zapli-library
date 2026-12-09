@@ -13,7 +13,7 @@
     "id": "library/split-the-bill",
     "kind": "web",
     "name": "Split the bill",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "icon": "restaurant",
     "category": "finance",
     "ageRating": "everyone",
@@ -1085,6 +1085,16 @@ button {
     50% {
         opacity: 0;
     }
+}
+
+/* The amounts a person may want to copy stay selectable where the page's other text is not. A tap on a saved
+   bill's row still opens it. */
+.hero-each,
+.hero-sum,
+.owes-amount,
+.bill-total {
+    -webkit-user-select: text;
+    user-select: text;
 }
 
 .hero-sum {
