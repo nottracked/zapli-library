@@ -4,7 +4,7 @@
     "id": "library/expenses",
     "kind": "web",
     "name": "Expenses",
-    "version": "4.2.0",
+    "version": "4.2.1",
     "icon": "receipt_long",
     "category": "finance",
     "ageRating": "everyone",
@@ -720,7 +720,7 @@
     },
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "ca641f3cb5f00b5420a70deeb6e402acec3ddade6cfbba8c3c67ef099fc47dbf", "size": 36738 },
+      "css/app.css": { "sha256": "4a66b3385f29edfc273738179e96ce387ba2d329c7278e5e78bf748605e1845f", "size": 37024 },
       "index.html": { "sha256": "a16c201412a7da85f3d9fed4de2455aae15f3e5880462c622b910d6f12884632", "size": 707 },
       "js/app.mjs": { "sha256": "3b9fb1966e458604682e517c7f9d11f222b58ebb6baa8fb6280d23f007866a51", "size": 14174 },
       "js/calc.mjs": { "sha256": "5be33edfedfcdf35b36d5aca1214522ff15be8bf71be08b350eee67fe3027a40", "size": 4969 },
