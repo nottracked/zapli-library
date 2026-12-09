@@ -815,6 +815,15 @@ button {
     gap: 0.25rem;
 }
 
+/* The converted values a person may want to copy stay selectable where the page's other text is not. A tap on a
+   row of the list of all units still picks that unit. */
+.result-value,
+.exact-digits,
+.all-value {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 .result-value {
     flex: 1 1 auto;
     font-size: 2.875rem;
