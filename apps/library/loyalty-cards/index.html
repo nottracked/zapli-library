@@ -12,7 +12,7 @@
     "id": "library/loyalty-cards",
     "kind": "web",
     "name": "Loyalty cards",
-    "version": "3.2.0",
+    "version": "3.2.1",
     "icon": "wallet",
     "category": "shopping",
     "ageRating": "everyone",
@@ -2469,6 +2469,15 @@ textarea.field-input {
     color: #111;
     white-space: nowrap;
     overflow: hidden;
+}
+
+/* The card's number and its details stay selectable where the page's other text is not, so they can be copied.
+   A tap on the full-screen code still closes it. */
+.code-number,
+.full-number,
+.scan-number,
+.info-value {
+    -webkit-user-select: text;
     user-select: text;
 }
 
