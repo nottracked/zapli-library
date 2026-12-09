@@ -18,7 +18,29 @@
     "offline",
     "no ads"
   ],
-  "screenshots": [],
+  "screenshots": [
+    {
+      "file": "screenshots/01-play-light.webp",
+      "caption": "Big, clear cards and nothing else on the screen; a hint names the next move",
+      "theme": "light",
+      "sha256": "207eebd2fcc01759ebfb5657f31863c098b4391570e8a30a5d94f148950e6ee0",
+      "size": 62300
+    },
+    {
+      "file": "screenshots/02-play-dark.webp",
+      "caption": "The same table in dark mode, foundations filling up",
+      "theme": "dark",
+      "sha256": "16def5e5c883a93895aa83689b657a910f42320ba15926fbd1690e3796dfd563",
+      "size": 58692
+    },
+    {
+      "file": "screenshots/03-solved-light.webp",
+      "caption": "Solved: your moves, points and badges, with statistics one tap away",
+      "theme": "light",
+      "sha256": "6510382bad7d0b6aa5f3fd62a12bc6109741d5e53dee702f349e640a145bbcda",
+      "size": 48884
+    }
+  ],
   "research": [
     {
       "source": "https://en.wikipedia.org/wiki/Klondike_(solitaire)",

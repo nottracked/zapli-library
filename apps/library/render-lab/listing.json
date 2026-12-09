@@ -7,5 +7,34 @@
   "description": "**Render Lab** shows what your phone's graphics chip can do, with eight live scenes that render on the device, without ads, accounts or tracking.\n\n**What it does**\n\n- **Raymarched worlds.** Every pixel traces its own ray through distance fields: metaballs, a gyroid and a live Mandelbulb.\n- **Million particles.** Up to two million points simulated on the graphics chip: a strange attractor, a flow field, or a photo you pick or take.\n- **Ink fluid.** Stir a real-time fluid with several fingers at once.\n- **PBR city.** Thousands of metal blocks under image-based light, with a glass orb. Tap to send ripples.\n- **Physics pile.** Hundreds of rigid bodies: tap to spawn, drag to throw, swipe for wind, flip gravity.\n- **Living graph.** A force-directed network drawn as vectors. Drag the nodes around.\n- **Sound sculpture.** Play the pads or let it improvise, with a tempo slider; the live spectrum drives the picture.\n- **Benchmark.** Two tests: how many particles this phone holds at 60 frames a second, and how fast it shades pixels. Run one or both, stop at any time, and read what the numbers mean.\n- **Options for every scene** in one sheet: shapes, palettes and quality, with sliders for the values in between. A frame-rate graph shows in a corner when you want it.\n- **Snapshots.** Save a scene as an image file or share it, or share your benchmark score, with the app you pick.\n\n**What it never does**\n\n- No ads, no pop-ups, no paid unlocks.\n- No account and no sign-in.\n- No internet access: everything renders on the phone, offline.\n- No analytics or tracking of any kind. Your settings and benchmark results stay on your phone.",
   "license": "GPL-3.0-or-later",
   "tags": ["graphics", "benchmark", "webgl", "particles", "fluid", "physics", "sound", "demo", "offline", "no ads"],
-  "screenshots": []
+  "screenshots": [
+    {
+      "file": "screenshots/02-raymarch-light.webp",
+      "caption": "Raymarched worlds: every pixel traces its own ray, with soft shadows and reflections",
+      "theme": "light",
+      "sha256": "d2c37d747c680c7d34701046b9d2ddd3b58ab1f9f191a238b4a77bcae39273ba",
+      "size": 61878
+    },
+    {
+      "file": "screenshots/03-particles-light.webp",
+      "caption": "Million particles: a cloud of points simulated on the graphics chip",
+      "theme": "light",
+      "sha256": "3c20e613b31bd8ac1cff48dbe8aeb4d18a50cf56ede2362077ebd363095f7ca6",
+      "size": 342442
+    },
+    {
+      "file": "screenshots/04-city-light.webp",
+      "caption": "PBR city: instanced metal blocks under image-based light, with a glass orb",
+      "theme": "light",
+      "sha256": "b9e72810b8f590513f96b9d146d8fc38e852bf0da79c383446721140e0535d8d",
+      "size": 141208
+    },
+    {
+      "file": "screenshots/05-physics-light.webp",
+      "caption": "Physics pile: hundreds of bodies colliding; tap to spawn, swipe for wind",
+      "theme": "light",
+      "sha256": "031a6a77d0591286d1e2fffb7eaffc1e404d8dc84b520b818bd5c20555cf2b8e",
+      "size": 73328
+    }
+  ]
 }
