@@ -301,6 +301,16 @@ details.card > summary {
     hyphens: manual;
 }
 
+/* The amounts a person may want to copy stay selectable where the page's other text is not. A tap on a month's
+   figure or on the balance still opens what it sums up. */
+.hero-amount,
+.day-total,
+.stat-value,
+.balance-amount {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 .hero-amount.negative {
     color: var(--error);
 }

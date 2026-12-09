@@ -18,7 +18,29 @@
     "offline",
     "no ads"
   ],
-  "screenshots": [],
+  "screenshots": [
+    {
+      "file": "screenshots/01-songs-light.webp",
+      "caption": "Your songs with their covers, A to Z, with Play all and Shuffle",
+      "theme": "light",
+      "sha256": "ea6d68323d30330228b56087e9a5000730ad49293a107ba946cbf4d0b5fac175",
+      "size": 55014
+    },
+    {
+      "file": "screenshots/02-album-dark.webp",
+      "caption": "An album with its cover, its songs and their lengths",
+      "theme": "dark",
+      "sha256": "689ae268b52f563691a2ab5863b6f6a8037090a5c3290591ca18042f9a6ada7d",
+      "size": 55200
+    },
+    {
+      "file": "screenshots/03-albums-light.webp",
+      "caption": "Your albums as a grid of covers",
+      "theme": "light",
+      "sha256": "ef21925a1a53671f30ab83bd00998345a639a4cad039a5a2493a3dd3fe266b3c",
+      "size": 55426
+    }
+  ],
   "research": [
     {
       "source": "https://justuseapp.com/en/app/1259949354/offline-music/reviews",

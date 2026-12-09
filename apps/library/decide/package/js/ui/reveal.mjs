@@ -1,14 +1,19 @@
 // Short reveals made of page elements: numbers whose digits roll into place like an odometer's wheels, and names
 // dealt like cards from a deck. Both are already the result when they start (drawn before), both end within about
-// a second, a tap ends them at once, and with less motion asked for they only fade in.
+// a second, and a tap ends them at once. With less motion asked for they stay short and in place: each digit moves
+// one step onto its value, and the names appear in their places one after another.
 
 function later(fn, ms) {
   return window.setTimeout(fn, ms);
 }
 
+/** How long the calm reveals take: the digits' one step, and each name's rise. */
+export const CALM_STEP_MS = 320;
+
 /**
  * Shows `texts` (numbers as written) in `el`, each digit on a reel that turns and stops in turn from left to
- * right; then the plain text. Returns { done (a promise), skip() }. `onStop()` sounds as each reel stops.
+ * right; then the plain text. With `calm`, every reel moves one step together, from the digit before onto its
+ * value. Returns { done (a promise), skip() }. `onStop()` sounds as each reel stops (once with `calm`).
  */
 export function rollDigits(el, texts, { calm = false, onStop = null, rnd = Math.random, ms = 900 } = {}) {
   const finalText = texts.join("  ");
@@ -24,18 +29,14 @@ export function rollDigits(el, texts, { calm = false, onStop = null, rnd = Math.
     el.classList.remove("rolling");
     resolve();
   }
-  if (calm) {
-    finish();
-    fadeIn(el);
-    return { done, skip() {} };
-  }
+  if (calm) ms = CALM_STEP_MS;
   el.textContent = "";
   el.classList.add("rolling");
   const strips = [];
   let reels = 0;
   for (const t of texts) for (const ch of Array.from(t)) if (ch >= "0" && ch <= "9") reels++;
-  const spread = (ms * 0.38) / Math.max(1, reels - 1);
-  const turn = ms * 0.62;
+  const spread = calm ? 0 : (ms * 0.38) / Math.max(1, reels - 1);
+  const turn = calm ? ms : ms * 0.62;
   let j = 0;
   texts.forEach((t, n) => {
     const num = document.createElement("span");
@@ -50,8 +51,8 @@ export function rollDigits(el, texts, { calm = false, onStop = null, rnd = Math.
         continue;
       }
       const target = Number(ch);
-      const start = Math.floor(rnd() * 10);
-      const steps = 10 * (1 + (j % 2)) + ((target - start + 10) % 10);
+      const start = calm ? (target + 9) % 10 : Math.floor(rnd() * 10);
+      const steps = calm ? 1 : 10 * (1 + (j % 2)) + ((target - start + 10) % 10);
       const digits = [];
       for (let i = 0; i <= steps; i++) digits.push(String((start + i) % 10));
       const reel = document.createElement("span");
@@ -66,7 +67,7 @@ export function rollDigits(el, texts, { calm = false, onStop = null, rnd = Math.
       reel.appendChild(strip);
       num.appendChild(reel);
       strips.push(strip);
-      if (onStop) timers.push(later(onStop, delay + turn * 0.9));
+      if (onStop && (!calm || j === 0)) timers.push(later(onStop, delay + turn * 0.9));
       j++;
     }
     if (n < texts.length - 1) {
@@ -83,7 +84,7 @@ export function rollDigits(el, texts, { calm = false, onStop = null, rnd = Math.
       for (const s of strips) s.classList.add("go");
     });
   });
-  timers.push(later(finish, ms + 80));
+  timers.push(later(finish, ms + (calm ? 40 : 80)));
   return { done, skip: finish };
 }
 
@@ -96,14 +97,35 @@ export function fadeIn(el) {
 }
 
 /**
+ * With less motion asked for: `cards` appear in their places one after another, each rising a little, all within
+ * about four tenths of a second. Returns { skip(), step: 0 }.
+ */
+function placeCards(box, cards) {
+  const step = Math.min(30, 120 / cards.length);
+  cards.forEach((el, i) => {
+    el.style.setProperty("--d", `${Math.round(i * step)}ms`);
+    el.classList.add("placed");
+  });
+  let timer = 0;
+  const end = () => {
+    window.clearTimeout(timer);
+    for (const el of cards) el.classList.remove("placed");
+  };
+  timer = later(end, Math.round(cards.length * step) + CALM_STEP_MS + 40);
+  return { skip: end, step: 0 };
+}
+
+/**
  * Deals `cards` (elements already in their places inside `box`) from a deck at the top of `box`: each flies to its
- * place with a turn, one after another in the order given, within about a second. Returns { skip() }.
+ * place with a turn, one after another in the order given, within about a second. With `calm`, placeCards above.
+ * Returns { skip(), step (ms between two cards; 0 when there is no deal to sound) }.
  */
 export function dealCards(box, cards, { calm = false, rnd = Math.random } = {}) {
-  if (calm || !cards.length) {
+  if (!cards.length) {
     fadeIn(box);
     return { skip() {}, step: 0 };
   }
+  if (calm) return placeCards(box, cards);
   const deck = box.getBoundingClientRect();
   const fromX = deck.left + deck.width / 2;
   const fromY = deck.top + 28;

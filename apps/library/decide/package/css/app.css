@@ -547,6 +547,15 @@ h3 {
     min-width: 0;
 }
 
+/* Text a person may want to copy stays selectable where the page's other text is not: the wheel's result, the
+   names drawn and the history. A tap on the result still shows it big. */
+.result-text,
+.names-result,
+.history-scroll {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 .swatch {
     flex: none;
     width: 18px;
@@ -2811,16 +2820,61 @@ dialog.big {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
+/*
+ * Less motion: the phone asks for it and Decide's Motion setting follows the phone (the page sets data-motion).
+ * Nothing slides, bounces or flies; each tool keeps one short animation in its place that lands on its answer.
+ */
+:root[data-motion="calm"] *,
+:root[data-motion="calm"] *::before,
+:root[data-motion="calm"] *::after {
+    animation: none !important;
+    transition: none !important;
+}
 
-    /* The calm versions: results only fade in. */
-    .calm-in {
-        animation: calm-in 0.32s ease-out both !important;
+:root[data-motion="calm"] .calm-in {
+    animation: calm-in 0.32s ease-out both !important;
+}
+
+/* The flat coin turns over once, or rocks where it stays on the same side. */
+:root[data-motion="calm"] .coin-inner.moving {
+    transition: transform 0.38s cubic-bezier(0.45, 0, 0.3, 1) !important;
+}
+
+:root[data-motion="calm"] .coin.rocked {
+    animation: calm-rock 0.38s ease-in-out !important;
+}
+
+/* The flat dice tip onto their new faces. */
+:root[data-motion="calm"] .dice-tray.settling .die:not(.held) {
+    animation: calm-tip 0.38s cubic-bezier(0.4, 0, 0.6, 1) both !important;
+}
+
+/* Each digit moves one step onto its value. */
+:root[data-motion="calm"] .strip.go {
+    transition: transform var(--turn) cubic-bezier(0.25, 0.6, 0.3, 1) var(--delay) !important;
+}
+
+/* Names appear in their places one after another. */
+:root[data-motion="calm"] .placed {
+    animation: calm-place 0.32s ease-out var(--d) both !important;
+}
+
+@keyframes calm-rock {
+    45% {
+        transform: rotate(-7deg) scale(0.97, 1);
+    }
+}
+
+@keyframes calm-tip {
+    from {
+        opacity: 0.45;
+        transform: rotate(-24deg);
+    }
+}
+
+@keyframes calm-place {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
     }
 }

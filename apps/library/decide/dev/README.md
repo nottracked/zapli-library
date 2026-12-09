@@ -61,9 +61,13 @@ each die ends on top, the die's picture is turned by the symmetry of the solid t
 which changes nothing about the throw itself. The coin's flight is planned to end on the side drawn.
 
 Without three.js (a browser without the network, a phone without WebGL, the graphics taken away) the dice and the coin
-are the 2D pictures of `screens/tools.mjs`; the wheel is always a 2D canvas. A tap skips any animation to its end;
-with `prefers-reduced-motion` the wheel fades to its result, the dice and coin appear at rest, digits and names fade
-in. Every draw loop stops asking for frames as soon as its picture stands still.
+are the 2D pictures of `screens/tools.mjs`; the wheel is always a 2D canvas. A tap skips any animation to its end.
+When the phone asks for less motion (`prefers-reduced-motion`) and the Motion setting follows the phone (the
+default), the page sets `data-motion="calm"`: the styles stop every other animation, and each tool plays a short one
+in its place that lands on its answer (under half a second): the wheel eases a short arc onto the winner, each die
+tips from where it lay onto its value, the coin turns over once (or rocks when the side stays), every digit moves
+one step, and the names appear one after another. Motion set to Full plays the whole animations on any phone.
+Every draw loop stops asking for frames as soon as its picture stands still.
 
 ## Code from the library's own apps
 

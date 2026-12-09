@@ -747,6 +747,20 @@
                     </label>
                 </fieldset>
                 <fieldset class="choices">
+                    <legend data-t="setMotion">Motion</legend>
+                    <label class="choice">
+                        <input type="radio" name="motion" value="device" data-t-label="motionDevice" />
+                        <span class="choice-title" data-t="motionDevice">Follow phone</span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="motion" value="full" data-t-label="motionFull" />
+                        <span class="choice-title" data-t="motionFull">Full</span>
+                    </label>
+                </fieldset>
+                <p id="motion-note" class="note" data-t="motionNote" hidden>
+                    Your phone asks for less motion, so Decide keeps its animations short.
+                </p>
+                <fieldset class="choices">
                     <legend data-t="setLook">Look</legend>
                     <label class="choice">
                         <input type="radio" name="theme" value="device" data-t-label="themeDevice" />

@@ -3,14 +3,15 @@
 // own, and a still front (the light falling on the domed face, the shine on the rim, the hub). Each frame turns the
 // middle picture, smears it into a few copies when it turns fast (motion blur), lets the fixed light glint on each
 // peg it carries past, and bends the springy pointer flap as the pegs push it aside (js/tools/wheel-motion.mjs).
-// The winner lifts out of the wheel with a glow and a burst of confetti. The draw loop runs only while something
+// The winner lifts out of the wheel with a glow and a burst of confetti. With less motion asked for, the wheel only
+// eases a short way onto the winner and the winner lifts without confetti. The draw loop runs only while something
 // moves (js/ui/loop.mjs).
 //
 // The view only shows: the result is drawn before a spin starts (js/screens/wheel.mjs) and the spin lands on it.
 // A finger can turn the wheel and flick it; a tap asks for a spin; a tap during a spin skips to its end.
 
 import { PALETTES, colourIndexes, edgesPassed, sliceAt, slicesOf, wantsLightText } from "../tools/wheel.mjs";
-import { stepPointer, wheelMotion } from "../tools/wheel-motion.mjs";
+import { calmWheelMotion, stepPointer, wheelMotion } from "../tools/wheel-motion.mjs";
 import { createLoop } from "./loop.mjs";
 
 const TAU = Math.PI * 2;
@@ -70,6 +71,7 @@ export function createWheelView({ canvas, stage, onTap, onFlick, onSlow, onTick,
   let winner = -1;
   let lift = 0;
   let liftAt = -1;
+  let calmLift = false;
   let particles = [];
   let ring = -1;
   let spinning = false;
@@ -481,7 +483,7 @@ export function createWheelView({ canvas, stage, onTap, onFlick, onSlow, onTick,
     ctx.clip();
     ctx.drawImage(wheel, -wheel.width / dpr / 2, -wheel.height / dpr / 2, wheel.width / dpr, wheel.height / dpr);
     ctx.restore();
-    const since = liftAt >= 0 ? now - liftAt : GLOW_MS;
+    const since = liftAt >= 0 && !calmLift ? now - liftAt : GLOW_MS;
     const pulse =
       since < GLOW_MS ? 0.55 + 0.45 * Math.cos((since / GLOW_MS) * Math.PI * 4) * (1 - since / GLOW_MS) : 0.55;
     ctx.shadowColor = look.glow;
@@ -608,7 +610,8 @@ export function createWheelView({ canvas, stage, onTap, onFlick, onSlow, onTick,
       } else {
         const delta = rotation - drawn;
         const { R } = geo();
-        const samples = spinning ? Math.max(1, Math.min(5, Math.round((Math.abs(delta) * R) / 8))) : 1;
+        const blur = spinning && !(play && play.calm);
+        const samples = blur ? Math.max(1, Math.min(5, Math.round((Math.abs(delta) * R) / 8))) : 1;
         for (let i = 0; i < samples; i++) drawWheelAt(drawn + (delta * (i + 1)) / samples, 1 / (i + 1));
       }
     }
@@ -643,10 +646,10 @@ export function createWheelView({ canvas, stage, onTap, onFlick, onSlow, onTick,
       if (play.start < 0) play.start = now;
       const t = now - play.start;
       if (play.calm) {
-        const u = Math.min(1, t / 320);
-        calmFade = { from: play.from, u };
-        rotation = play.to;
-        if (u >= 1) {
+        const u = play.motion.fade(t);
+        calmFade = u < 1 ? { from: play.from, u } : null;
+        rotation = play.motion.at(t);
+        if (t >= play.motion.duration) {
           calmFade = null;
           end();
         }
@@ -679,9 +682,9 @@ export function createWheelView({ canvas, stage, onTap, onFlick, onSlow, onTick,
     if (liftAt >= 0) {
       const t = now - liftAt;
       const u = Math.min(1, t / LIFT_MS);
-      const over = 1.6;
+      const over = calmLift ? 0 : 1.6;
       lift = 1 + (over + 1) * Math.pow(u - 1, 3) + over * Math.pow(u - 1, 2);
-      if (t < GLOW_MS) moving = true;
+      if (t < (calmLift ? LIFT_MS : GLOW_MS)) moving = true;
       else liftAt = -1;
     }
     if (particles.length || ring >= 0 || drag) moving = true;
@@ -700,7 +703,7 @@ export function createWheelView({ canvas, stage, onTap, onFlick, onSlow, onTick,
     p.resolve();
   }
 
-  /** Turns the wheel along `plan` (js/tools/wheel.mjs); resolves when it stands still. `calm` fades instead. */
+  /** Turns the wheel along `plan` (js/tools/wheel.mjs); resolves when it stands still. `calm`: the short turn. */
   function spin(plan, calm) {
     spinning = true;
     winner = -1;
@@ -714,7 +717,7 @@ export function createWheelView({ canvas, stage, onTap, onFlick, onSlow, onTick,
         to: plan.to,
         prev: rotation,
         calm: Boolean(calm),
-        motion: calm ? null : wheelMotion(plan, slices),
+        motion: calm ? calmWheelMotion(rotation, plan.to) : wheelMotion(plan, slices),
         resolve,
       };
       loop.wake();
@@ -728,18 +731,17 @@ export function createWheelView({ canvas, stage, onTap, onFlick, onSlow, onTick,
     loop.wake();
   }
 
-  /** The winner lifts, glows and throws confetti (`calm` without motion). */
+  /** The winner lifts, glows and throws confetti (`calm`: it only lifts, without overshoot, and glows still). */
   function celebrate(i, calm) {
     winner = i;
-    if (calm) {
-      lift = 1;
-      liftAt = -1;
-      loop.wake();
-      return;
-    }
+    calmLift = Boolean(calm);
     const now = performance.now();
     lift = 0;
     liftAt = now;
+    if (calm) {
+      loop.wake();
+      return;
+    }
     ring = now;
     const { R, cx, cy } = geo();
     const colours3 = [palette.colors[colours[i]] || accent, accent, look.glow, "#ffffff"];

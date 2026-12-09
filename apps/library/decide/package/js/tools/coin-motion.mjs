@@ -10,6 +10,8 @@ import { mulberry32, qAxisAngle, qMul } from "./vec.mjs";
 
 export const COIN = { radius: 1, thickness: 0.13 };
 export const FLIP_BUDGET_MS = 1450;
+/** The calm flip's length: turning over, or rocking up and back onto the same side. */
+export const CALM_FLIP_MS = 380;
 
 const UP = [0, 1, 0];
 const X = [1, 0, 0];
@@ -26,14 +28,40 @@ export function restingCoin(side, yaw = 0) {
 }
 
 /**
- * A flip from the side now up (`from`) to `side`. Returns { duration (ms), at(ms) → { pos, quat }, impacts [{ t,
- * strength }], side }. With `calm` it does not move at all: the view shows the side at once.
+ * The calm flip, for when less motion is asked for: nothing leaps or spins. The coin turns over once in its place,
+ * its rim on the dish, onto the side drawn; when that side is already up it rocks up on its rim and falls back,
+ * a little turned. One soft tap on the dish at the end.
+ */
+function calmFlip(side, from, yaw) {
+  const theta0 = flipOf(from);
+  const over = side !== from;
+  const twist = over ? 0 : 0.6;
+  function at(ms) {
+    const u = Math.max(0, Math.min(1, ms / CALM_FLIP_MS));
+    const e = u * u * (3 - 2 * u);
+    const theta = over ? theta0 + Math.PI * e : theta0 + 1.1 * Math.sin(Math.PI * e);
+    return {
+      pos: [0, groundHeight(Math.asin(Math.abs(Math.sin(theta)))), 0],
+      quat: qMul(qAxisAngle(UP, yaw + twist * e), qAxisAngle(X, theta)),
+    };
+  }
+  return {
+    duration: CALM_FLIP_MS,
+    calm: true,
+    side,
+    impacts: [{ t: CALM_FLIP_MS, strength: 0.3 }],
+    at,
+    yaw: yaw + twist,
+  };
+}
+
+/**
+ * A flip from the side now up (`from`) to `side`, starting turned by `yaw` as the coin lies. Returns { duration
+ * (ms), at(ms) → { pos, quat }, impacts [{ t, strength }], side, yaw (as it ends) }. With `calm`, the short flip
+ * above.
  */
 export function planFlip({ side, from = "heads", seed = 1, calm = false, yaw = 0 }) {
-  if (calm) {
-    const rest = restingCoin(side, yaw);
-    return { duration: 0, calm: true, side, impacts: [], at: () => rest, yaw };
-  }
+  if (calm) return calmFlip(side, from, yaw);
   const rnd = mulberry32(seed);
   const turns = 4 + Math.floor(rnd() * 2);
   const tAir = 0.74 + rnd() * 0.08;

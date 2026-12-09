@@ -2,10 +2,11 @@
 // clear coat, in a glazed tray drawn for this app, lit from above with soft shadows. A throw is worked out in full
 // first (js/tools/dice-physics.mjs) and then played back; each die's picture is turned onto itself so that the
 // value drawn before the throw ends on top (js/tools/dice-geometry.mjs). Kept dice stay where they lie while the
-// others fly. Nothing is drawn while nothing moves.
+// others fly. With less motion asked for, the dice do not fly: each tips over in its place onto its value
+// (planTip). Nothing is drawn while nothing moves.
 
-import { dieShape, meshData, restingTurn, symmetry } from "../tools/dice-geometry.mjs";
-import { FRAME_MS, planThrow, restLayout, traySize } from "../tools/dice-physics.mjs";
+import { dieShape, meshData, symmetry } from "../tools/dice-geometry.mjs";
+import { FRAME_MS, planThrow, planTip, restLayout, traySize } from "../tools/dice-physics.mjs";
 import { qMul, qSlerp } from "../tools/vec.mjs";
 import { createLoop } from "./loop.mjs";
 import { canvasTexture, createStage, frameCamera, softShadow } from "./three-stage.mjs";
@@ -211,7 +212,6 @@ export function createDiceView({ THREE, host, dark, onImpact, onSettle, onLayout
   let poses = [];
   let held = [];
   let play = null;
-  let fade = null;
   let lastSound = -1;
   const loop = createLoop(draw);
 
@@ -432,20 +432,8 @@ export function createDiceView({ THREE, host, dark, onImpact, onSettle, onLayout
       held = keep.slice();
       return new Promise((resolve) => {
         if (calm) {
-          poses = poses.map((p, k) =>
-            keep[k]
-              ? p
-              : {
-                  pos: [p.pos[0], shape.restHeight[values[k] - 1], p.pos[2]],
-                  quat: restingTurn(shape, values[k], 0.3 * k - 0.4),
-                },
-          );
-          showPoses();
-          fade = { start: -1 };
-          values.forEach((v, k) => {
-            if (!keep[k] && onSettle) onSettle(k);
-          });
-          resolve();
+          const tip = planTip({ sides, held: keep, poses, values, seed });
+          play = { tip, start: -1, settled: values.map((v, k) => Boolean(keep[k])), resolve };
           loop.wake();
           return;
         }
@@ -524,9 +512,38 @@ export function createDiceView({ THREE, host, dark, onImpact, onSettle, onLayout
     return best;
   }
 
+  /** One frame of the calm throw: each die tips onto its face, with a soft click as it comes to rest. */
+  function drawTip(now) {
+    const { tip } = play;
+    if (play.start < 0) play.start = now;
+    const ms = play.skip ? tip.duration : Math.min(tip.duration, now - play.start);
+    for (let k = 0; k < count; k++) {
+      const p = tip.at(k, ms);
+      place(k, p.pos, p.quat);
+    }
+    tip.settle.forEach((t, k) => {
+      if (play.settled[k] || ms < t) return;
+      play.settled[k] = true;
+      if (!play.skip && onImpact && now - lastSound > 22) {
+        lastSound = now;
+        onImpact(0.4);
+      }
+      if (onSettle) onSettle(k);
+    });
+    if (ms < tip.duration) return true;
+    poses = tip.final.map((p) => ({ pos: p.pos.slice(), quat: p.quat.slice() }));
+    showPoses();
+    const done = play.resolve;
+    play = null;
+    done();
+    if (onLayout) onLayout();
+    return false;
+  }
+
   function draw(now) {
     let moving = false;
-    if (play) {
+    if (play && play.tip) moving = drawTip(now);
+    else if (play) {
       const { plan, syms } = play;
       if (play.start < 0) play.start = now;
       const ms = play.skip ? plan.duration : Math.min(plan.duration, now - play.start);
@@ -569,15 +586,6 @@ export function createDiceView({ THREE, host, dark, onImpact, onSettle, onLayout
         play = null;
         done();
         if (onLayout) onLayout();
-      } else moving = true;
-    }
-    if (fade) {
-      if (fade.start < 0) fade.start = now;
-      const u = Math.min(1, (now - fade.start) / 300);
-      stage.canvas.style.opacity = String(0.35 + 0.65 * u);
-      if (u >= 1) {
-        fade = null;
-        stage.canvas.style.opacity = "";
       } else moving = true;
     }
     stage.render();

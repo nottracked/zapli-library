@@ -39,6 +39,34 @@ export function wheelMotion(plan, slices) {
   };
 }
 
+/** The calm turn's length, its largest arc (radians) and how long the picture before it takes to fade out. */
+export const CALM_TURN = { ms: 360, arc: 0.6, fade: 160 };
+
+/**
+ * The calm turn, for when less motion is asked for: no spin. The wheel eases onto the planned point `to` over at
+ * most CALM_TURN.arc, slowing to a stop. When the point is farther from where the wheel stands (`from`), the turn
+ * starts that arc before it, and the picture of the wheel as it stood fades out over the first CALM_TURN.fade ms.
+ * Returns { duration (ms), to, start, at(ms) (the turn), fade(ms) (0 to 1: how far the turning picture has faded
+ * in over the old one; always 1 when it starts where the wheel stands) }.
+ */
+export function calmWheelMotion(from, to) {
+  const arc = Math.min(Math.abs(to - from), CALM_TURN.arc);
+  const start = to - (to >= from ? 1 : -1) * arc;
+  const jumps = Math.abs(start - from) > 1e-9;
+  const ms = CALM_TURN.ms;
+  return {
+    duration: ms,
+    to,
+    start,
+    at(t) {
+      if (t >= ms) return to;
+      const u = Math.max(0, t) / ms;
+      return start + (to - start) * Math.sin((u * Math.PI) / 2);
+    },
+    fade: (t) => (jumps ? Math.min(1, Math.max(0, t) / CALM_TURN.fade) : 1),
+  };
+}
+
 /** The pointer's spring: about seven swings a second, losing a fifth of each swing. */
 export const POINTER = { stiffness: 1900, damping: 17, max: 0.62 };
 

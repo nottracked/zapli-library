@@ -18,7 +18,43 @@
     "no ads",
     "slovak"
   ],
-  "screenshots": [],
+  "screenshots": [
+    {
+      "file": "screenshots/01-play-dark.webp",
+      "caption": "A sector in full swing: your ship's volleys cross a pool of swaying light reeds",
+      "theme": "dark",
+      "sha256": "796c711733d7d9f53fc11fe4f033e57ef6a3df833789698ba8ab117b41e14d3c",
+      "size": 56306
+    },
+    {
+      "file": "screenshots/02-upgrade-light.webp",
+      "caption": "After each wave, pick one of three upgrades for the rest of the run",
+      "theme": "light",
+      "sha256": "db2de3c6b0e363daada6df20151f96ec488026e1d8478056a8c3b5f08da07de2",
+      "size": 54708
+    },
+    {
+      "file": "screenshots/03-sector-clear-dark.webp",
+      "caption": "Sector clear: your score, kills and experience, and the next sector opens",
+      "theme": "dark",
+      "sha256": "3fae09e43346f0f433c9508dadec76a939243fafc5858c4a7960de1cdbd6f84e",
+      "size": 74450
+    },
+    {
+      "file": "screenshots/04-sectors-light.webp",
+      "caption": "Eight sectors, each with something new to fight",
+      "theme": "light",
+      "sha256": "9246539f984065500f284061d34772b88fa7fc2a1eac8b856e6a4214d4271802",
+      "size": 78088
+    },
+    {
+      "file": "screenshots/05-home-light.webp",
+      "caption": "Play, the hangar, talents, How to play and settings on one screen",
+      "theme": "light",
+      "sha256": "1dd6e43dc61597584029589997ccf46061e771eaf1114bb96c0634692f2e4cf9",
+      "size": 86814
+    }
+  ],
   "research": [
     {
       "source": "https://en.wikipedia.org/wiki/Twin-stick_shooter",

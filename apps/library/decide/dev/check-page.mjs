@@ -622,20 +622,34 @@ if (scenario === "settings") {
   input("ed-options", "Yes\nNo\nMaybe");
   $("btn-editor-close").click();
   doc.querySelectorAll(".js-settings")[0].click();
-  check($("dlg-settings").open && text("version") === "Decide 1.0.0", `the version line is "${text("version")}"`);
+  check($("dlg-settings").open && text("version") === "Decide 1.0.1", `the version line is "${text("version")}"`);
   check($("opt-shake").hidden, "the shake switch shows where the page gets no motion");
   const radio = (name, value) => doc.querySelectorAll(`input[name="${name}"]`).find((r) => r.value === value);
   check(
     radio("ui", "en").getAttribute("aria-label") === "English" &&
-      radio("spin", "long").getAttribute("aria-label") === "Long",
+      radio("spin", "long").getAttribute("aria-label") === "Long" &&
+      radio("motion", "device").getAttribute("aria-label") === "Follow phone" &&
+      radio("motion", "full").getAttribute("aria-label") === "Full",
     "a settings radio has no name of its own",
   );
+  // Motion follows the phone by default; this phone asks for nothing, so there is no note about it.
+  check(radio("motion", "device").checked && !radio("motion", "full").checked, "Motion does not follow the phone");
+  check($("motion-note").hidden, "the note about less motion shows on a phone that does not ask for it");
+  radio("motion", "full").click();
+  check(saved("settings").motion === "full", "the Motion choice is not saved");
+  radio("motion", "device").click();
+  check(saved("settings").motion === "device", "Motion cannot go back to following the phone");
   const wheelNames = () =>
     saved("wheels")
       .list.map((w) => w.name)
       .join(" | ");
   radio("ui", "sk").click();
-  check(text("spin-label") === "Točiť" && text("version") === "Decide 1.0.0", "Slovak is not applied at once");
+  check(text("spin-label") === "Točiť" && text("version") === "Decide 1.0.1", "Slovak is not applied at once");
+  check(
+    radio("motion", "device").getAttribute("aria-label") === "Podľa telefónu" &&
+      radio("motion", "full").getAttribute("aria-label") === "Naplno",
+    "the Motion choices are not in Slovak",
+  );
   check(text("wheel-name") === "Yes or no", "a language change renamed a wheel the person changed");
   check(
     wheelNames() === "Yes or no | Čo na jedlo | Kto začína | Domáce práce",

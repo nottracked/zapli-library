@@ -18,7 +18,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { STRINGS } from "./src/js/i18n.mjs";
 import { CATEGORIES, unitOf } from "./src/js/units.mjs";
@@ -67,7 +67,8 @@ function files(dir, ext) {
 }
 
 const sources = files(join(SRC, "js"), ".mjs").map((path) => ({
-  path: relative(SRC, path),
+  // With forward slashes on every system, so the checks below find a file by its path.
+  path: relative(SRC, path).split(sep).join("/"),
   text: readFileSync(path, "utf8"),
 }));
 const code = sources.map((s) => s.text).join("\n");

@@ -956,6 +956,16 @@ button {
     }
 }
 
+/* The amounts a person may want to copy stay selectable where the page's other text is not. A tap on a saved
+   bill's row still opens it. */
+.hero-each,
+.hero-sum,
+.owes-amount,
+.bill-total {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 .hero-sum {
     margin: 0.25rem 0 0;
     font-weight: 700;

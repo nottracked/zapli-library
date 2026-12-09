@@ -4,7 +4,7 @@
     "id": "library/split-the-bill",
     "kind": "web",
     "name": "Split the bill",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "icon": "restaurant",
     "category": "finance",
     "ageRating": "everyone",
