@@ -79,6 +79,7 @@ const settings = normSettings({
   sound: false,
   vibration: true,
   shake: false,
+  motion: "full",
   seen: true,
   starters: true,
   tab: "dice",
@@ -101,6 +102,9 @@ check(same(normWheels(plain(wheels)), wheels), `wheels read back differ: ${JSON.
 check(same(normNames(plain(names)), names), "name lists read back differ");
 check(same(normTools(plain(tools)), tools), `tools read back differ: ${JSON.stringify(normTools(plain(tools)))}`);
 check(same(normSettings(plain(settings)), settings), "settings read back differ");
+// Settings saved before the Motion choice existed follow the phone; an unknown value does too.
+check(normSettings({ theme: "dark" }).motion === "device", "old settings do not follow the phone's motion");
+check(normSettings({ motion: "fast" }).motion === "device", "an unknown motion choice is kept");
 check(same(normHistory(plain(history)), history), "history read back differs");
 
 // Through the store: saved in one session, read in the next.

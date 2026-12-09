@@ -19,6 +19,7 @@ import {
   qAngle,
   qConj,
   qIntegrate,
+  qAxisAngle,
   qMul,
   qRandom,
   qRotate,
@@ -444,6 +445,66 @@ export function planThrow({ sides, held, poses, tray, seed, tries = 5, budgetMs 
     if (budgetMs && clock && clock() - t0 > budgetMs) break;
   }
   return best;
+}
+
+/** How long one die takes to tip onto its face in the calm throw, and the longest the last die waits to start. */
+export const TIP_MS = 360;
+export const TIP_STAGGER_MS = 90;
+
+/**
+ * The calm throw, for when less motion is asked for: nothing flies. Each die not kept turns over in its place, on
+ * the floor, the shortest way from where it lies onto the value drawn (`values`); a die that shows its value
+ * already rocks up on an edge and back down, a little turned. The dice start a few hundredths of a second apart.
+ * Returns { duration (ms), settle [ms, as each die comes to rest], final [{ pos, quat }], at(k, ms) → { pos, quat
+ * } }.
+ */
+export function planTip({ sides, held, poses, values, seed = 1 }) {
+  const shape = dieShape(sides);
+  const rnd = mulberry32(seed);
+  const n = poses.length;
+  const gap = n > 1 ? Math.min(30, TIP_STAGGER_MS / (n - 1)) : 0;
+  // The centre's height that keeps the die's lowest point on the floor.
+  const onFloor = (q) => Math.max(...shape.points.map((p) => -qRotate(q, p)[1]));
+  const dice = poses.map((p, k) => {
+    if (held[k]) return null;
+    const v = values[k];
+    let best = null;
+    for (let i = 0; i < 36; i++) {
+      const yaw = (i / 36) * Math.PI * 2;
+      const q = restingTurn(shape, v, yaw);
+      const a = qAngle(qMul(q, qConj(p.quat)));
+      if (!best || a < best.a) best = { q, a, yaw };
+    }
+    const same = best.a < 0.5;
+    const to = same ? restingTurn(shape, v, best.yaw + (rnd() < 0.5 ? -1 : 1) * 0.9) : best.q;
+    const side = rnd() * Math.PI * 2;
+    return {
+      delay: k * gap,
+      from: p.quat,
+      to,
+      rock: same ? 0.55 : 0,
+      axis: [Math.cos(side), 0, Math.sin(side)],
+      x: p.pos[0],
+      z: p.pos[2],
+      final: { pos: [p.pos[0], shape.restHeight[v - 1], p.pos[2]], quat: to },
+    };
+  });
+  const settle = dice.map((d) => (d ? d.delay + TIP_MS : 0));
+  return {
+    duration: Math.max(0, ...settle),
+    settle,
+    final: dice.map((d, k) => (d ? d.final : poses[k])),
+    at(k, ms) {
+      const d = dice[k];
+      if (!d) return poses[k];
+      const u = Math.max(0, Math.min(1, (ms - d.delay) / TIP_MS));
+      if (u >= 1) return d.final;
+      const e = u * u * (3 - 2 * u);
+      let q = qSlerp(d.from, d.to, e);
+      if (d.rock) q = qMul(qAxisAngle(d.axis, d.rock * Math.sin(Math.PI * e)), q);
+      return { pos: [d.x, onFloor(q), d.z], quat: q };
+    },
+  };
 }
 
 /** How straight up value `v` points for the turn `q`: 1 when it is exactly on top. */

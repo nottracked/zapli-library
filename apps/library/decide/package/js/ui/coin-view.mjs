@@ -1,6 +1,7 @@
 // The coin in 3D: a rose-gold coin with a raised rim and a reeded edge, a star in relief on heads and a sprig on
 // tails (both drawn here), resting in a glazed dish drawn for this app. A flip follows the path worked out before
-// it starts (js/tools/coin-motion.mjs), which ends on the side drawn by then. Nothing is drawn while it lies still.
+// it starts (js/tools/coin-motion.mjs), which ends on the side drawn by then; with less motion asked for, that path
+// only turns the coin over in its place. Nothing is drawn while it lies still.
 
 import { COIN, restingCoin } from "../tools/coin-motion.mjs";
 import { createLoop } from "./loop.mjs";
@@ -169,7 +170,6 @@ export function createCoinView({ THREE, host, dark, onImpact, onLost }) {
   const { scene, camera, renderer, key } = stage;
   let isDark = dark;
   let play = null;
-  let fade = null;
   let side = "heads";
   let yaw = 0.2;
   const loop = createLoop(draw);
@@ -307,15 +307,6 @@ export function createCoinView({ THREE, host, dark, onImpact, onLost }) {
         done();
       } else moving = true;
     }
-    if (fade) {
-      if (fade.start < 0) fade.start = now;
-      const u = Math.min(1, (now - fade.start) / 300);
-      stage.canvas.style.opacity = String(0.3 + 0.7 * u);
-      if (u >= 1) {
-        fade = null;
-        stage.canvas.style.opacity = "";
-      } else moving = true;
-    }
     stage.render();
     return moving;
   }
@@ -324,23 +315,19 @@ export function createCoinView({ THREE, host, dark, onImpact, onLost }) {
     get flipping() {
       return Boolean(play);
     },
+    /** How the coin is turned about the upright as it lies, so that a flip starts from there. */
+    get yaw() {
+      return yaw;
+    },
     show(s) {
       side = s;
       if (stage.resize()) frame();
       if (!play) pose(restingCoin(side, yaw));
       loop.wake();
     },
-    /** Plays a flip planned by planFlip; a calm plan fades the new side in. */
+    /** Plays a flip planned by planFlip; resolves when the coin lies still. */
     flip(plan) {
       return new Promise((resolve) => {
-        if (plan.calm) {
-          side = plan.side;
-          pose(restingCoin(side, yaw));
-          fade = { start: -1 };
-          resolve();
-          loop.wake();
-          return;
-        }
         play = { plan, start: -1, last: -1, resolve };
         loop.wake();
       });

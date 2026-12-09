@@ -2,12 +2,13 @@
 // app's fair generator); the thrown dice, the flipped coin and the rolling digits only show it. Where the phone can
 // draw 3D (three.js from Zapli's library shelf and WebGL), dice and coin are 3D (js/ui/dice-view.mjs,
 // js/ui/coin-view.mjs); otherwise, and until three.js has loaded, they are the 2D pictures below. A tap during any
-// of them skips to the result.
+// of them skips to the result. With less motion asked for (app.calm), each plays a short version in its place: the
+// dice tip onto their faces, the coin turns over once, the digits move one step.
 
 import { planFlip } from "../tools/coin-motion.mjs";
 import { createCoinView } from "../ui/coin-view.mjs";
 import { createDiceView } from "../ui/dice-view.mjs";
-import { rollDigits } from "../ui/reveal.mjs";
+import { fadeIn, rollDigits } from "../ui/reveal.mjs";
 import { canDraw3d, whenThree } from "../ui/three-stage.mjs";
 import {
   DIE_SIDES,
@@ -36,6 +37,9 @@ function when3d() {
 const lookSeed = () => Math.floor(Math.random() * 2147483647);
 
 /** Restarts a short CSS animation on `node`. */
+/** How long the flat dice take to tip onto their faces, and the flat coin to turn, with less motion asked for. */
+const CALM_MS = 380;
+
 function bump(node, cls) {
   node.classList.remove(cls);
   void node.offsetWidth;
@@ -306,7 +310,7 @@ export function createDiceScreen(app) {
     rolling = false;
     pending = null;
     fallbackEnd = null;
-    $("dice-tray").classList.remove("rolling");
+    $("dice-tray").classList.remove("rolling", "settling");
     $("dice-stage").classList.remove("rolling");
     $("dice-box").removeAttribute("aria-busy");
     x.values = final;
@@ -321,7 +325,8 @@ export function createDiceScreen(app) {
     app.record({ tool: "dice", title: notation(), text: String(sum), detail: x.count > 1 || x.add ? detail : "" });
     render();
     const sumEl = $("dice-sum");
-    if (!app.calm) bump(sumEl, "landed");
+    if (app.calm) fadeIn(sumEl);
+    else bump(sumEl, "landed");
   }
 
   function roll() {
@@ -363,7 +368,12 @@ export function createDiceScreen(app) {
       finishRoll(final, held);
     };
     render();
-    tick();
+    if (app.calm) {
+      // No tumbling: the dice show their new faces at once and tip onto them, then the sum shows.
+      renderTray(final);
+      $("dice-tray").classList.add("settling");
+      timer = window.setTimeout(tick, CALM_MS);
+    } else tick();
   }
 
   $("btn-roll").addEventListener("click", roll);
@@ -463,13 +473,17 @@ export function createCoinScreen(app) {
   }
 
   function setFace(side, animate) {
-    const turns = animate ? (app.calm ? 1 : 5) : 0;
-    const base = angle - (((angle % 360) + 360) % 360);
-    angle = base + 360 * turns + (side === "tails" ? 180 : 0);
+    const calm = Boolean(animate) && app.calm;
+    const now = ((angle % 360) + 360) % 360;
+    const target = side === "tails" ? 180 : 0;
+    // With less motion asked for, the coin turns over once onto the other side, or rocks where it stays the same.
+    if (calm) angle += now === target ? 0 : 180;
+    else angle = angle - now + 360 * (animate ? 5 : 0) + target;
     const inner = $("coin-inner");
     inner.classList.toggle("moving", Boolean(animate));
     inner.style.transform = `rotateY(${angle}deg)`;
-    $("coin").classList.toggle("tossed", Boolean(animate) && !app.calm);
+    $("coin").classList.toggle("tossed", Boolean(animate) && !calm);
+    $("coin").classList.toggle("rocked", calm && now === target);
   }
 
   function render() {
@@ -515,7 +529,7 @@ export function createCoinScreen(app) {
       window.clearTimeout(timer);
       landNow = null;
       flipping = false;
-      $("coin").classList.remove("tossed");
+      $("coin").classList.remove("tossed", "rocked");
       x.streak = x.last === side ? x.streak + 1 : 1;
       x.last = side;
       x[side] += 1;
@@ -523,17 +537,18 @@ export function createCoinScreen(app) {
       app.buzz("medium", 0);
       app.record({ tool: "coin", title: t("tabCoin"), text: t(side) });
       render();
-      if (!app.calm) bump($("coin-result"), "landed");
+      if (app.calm) fadeIn($("coin-result"));
+      else bump($("coin-result"), "landed");
     };
     landNow = land;
     if (view) {
-      const plan = planFlip({ side, from: x.last || "heads", seed: lookSeed(), calm: app.calm });
+      const plan = planFlip({ side, from: x.last || "heads", seed: lookSeed(), calm: app.calm, yaw: view.yaw });
       if (!app.calm) app.sound.toss();
       render();
       view.flip(plan).then(land);
       return;
     }
-    const ms = app.calm ? 250 : 1100;
+    const ms = app.calm ? CALM_MS : 1100;
     app.sound.coin(ms / 1000);
     setFace(side, true);
     render();

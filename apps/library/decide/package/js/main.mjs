@@ -22,7 +22,7 @@ import { createWheelScreen } from "./screens/wheel.mjs";
 import { createDiceScreen, createCoinScreen, createNumberScreen } from "./screens/tools.mjs";
 import { createNamesScreen } from "./screens/names.mjs";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -176,8 +176,24 @@ function showBig(title, text) {
 $("btn-big-close").addEventListener("click", () => closeDialog($("dlg-big")));
 
 /** A short jolt of `node`, for a result arriving with weight (none when less motion is asked for). */
+/** The phone asks for less motion. */
+function phoneCalm() {
+  return Boolean(motionQuery && motionQuery.matches);
+}
+
+/** The short, calm animations: the phone asks for less motion and the Motion setting follows the phone. */
+function calmNow() {
+  return settings.motion !== "full" && phoneCalm();
+}
+
+/** The page's styles follow the motion chosen; Settings says why the animations are short. */
+function applyMotion() {
+  root.dataset.motion = calmNow() ? "calm" : "full";
+  $("motion-note").hidden = !(phoneCalm() && settings.motion === "device");
+}
+
 function thud(node) {
-  if (motionQuery && motionQuery.matches) return;
+  if (calmNow()) return;
   node.classList.remove("thud");
   void node.offsetWidth;
   node.classList.add("thud");
@@ -241,7 +257,7 @@ const app = {
   saveTools: () => store.set("tools", tools),
   currentWheel: () => screens.wheel.current(),
   get calm() {
-    return Boolean(motionQuery && motionQuery.matches);
+    return calmNow();
   },
   get motion() {
     return motionSeen && settings.shake;
@@ -296,6 +312,7 @@ function applyLook() {
   if (settings.theme === "device") delete root.dataset.theme;
   else root.dataset.theme = settings.theme;
   sound.setEnabled(settings.sound);
+  applyMotion();
   screens.wheel.onLook();
   screens.dice.onLook();
   screens.coin.onLook();
@@ -529,18 +546,19 @@ $("btn-history-clear").addEventListener("click", () => {
 const SWITCHES = { "set-sound": "sound", "set-vibration": "vibration", "set-shake": "shake" };
 
 function openSettings() {
-  for (const name of ["spin", "theme", "ui"]) {
+  for (const name of ["spin", "motion", "theme", "ui"]) {
     document.querySelectorAll(`input[name="${name}"]`).forEach((r) => {
       r.checked = r.value === settings[name];
     });
   }
   for (const [id, key] of Object.entries(SWITCHES)) $(id).checked = settings[key];
   $("opt-shake").hidden = !motionSeen;
+  applyMotion();
   $("version").textContent = t("version", { version: VERSION });
   openDialog($("dlg-settings"));
 }
 
-for (const name of ["spin", "theme", "ui"]) {
+for (const name of ["spin", "motion", "theme", "ui"]) {
   document.querySelectorAll(`input[name="${name}"]`).forEach((r) => {
     r.addEventListener("change", () => {
       if (!r.checked) return;
@@ -554,9 +572,14 @@ for (const name of ["spin", "theme", "ui"]) {
         if (followHistory() && route.name === "history") renderHistory();
       }
       if (name === "theme") applyLook();
+      if (name === "motion") applyMotion();
     });
   });
 }
+
+// The phone's own choice can change while the app is open.
+if (motionQuery && typeof motionQuery.addEventListener === "function")
+  motionQuery.addEventListener("change", applyMotion);
 
 for (const [id, key] of Object.entries(SWITCHES)) {
   $(id).addEventListener("change", () => {

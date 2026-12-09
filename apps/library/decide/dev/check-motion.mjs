@@ -8,20 +8,36 @@
 //    never move; the setting down at the end stays small; and for every die and every value, the die's picture
 //    turned by its symmetry shows exactly that value on top;
 //  - the coin: every flip, from either side to either side, ends flat on the side drawn, within its time budget,
-//    never sinks into the dish and never jumps between two moments a millisecond apart; a calm flip does not move;
+//    never sinks into the dish and never jumps between two moments a millisecond apart;
 //  - the wheel: its rock-back ends exactly on the planned point, never leaves the slice drawn and stays within the
 //    plan's time; the pointer flap stays within its swing and comes to rest when the wheel stands;
+//  - the calm versions (less motion asked for): the coin turns over once (or rocks) from exactly where it lay onto
+//    the side drawn; the wheel moves a short arc onto its point; each die tips from exactly where it lay onto its
+//    value, on the floor, while kept dice stay; all of them move, never jump, and end within 0.48 s;
 //  - the draw loop asks for no frame once its picture stands still;
-//  - on the stand-in page (dev/fake-dom.mjs): with less motion asked for, numbers and names show at once and the
-//    wheel fades to its result instead of turning; and after a spin the wheel's loop stops asking for frames.
+//  - on the stand-in page (dev/fake-dom.mjs), three cases: the phone asks for less motion and the Motion setting
+//    follows it (the default), where every tool plays its short version and then shows its answer; the same phone
+//    with Motion set to Full, where every tool plays its whole animation; and a phone that asks for nothing, where
+//    the page plays the whole animations and the wheel's loop stops asking for frames once it stands.
 // Run: node dev/check-motion.mjs
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { dieShape, meshData, symmetry, topOf } from "../package/js/tools/dice-geometry.mjs";
-import { THROW_BUDGET_MS, planThrow, restLayout, traySize, upness } from "../package/js/tools/dice-physics.mjs";
-import { COIN, FLIP_BUDGET_MS, planFlip } from "../package/js/tools/coin-motion.mjs";
-import { POINTER, stepPointer, wheelMotion } from "../package/js/tools/wheel-motion.mjs";
+
+import {
+  THROW_BUDGET_MS,
+  TIP_MS,
+  TIP_STAGGER_MS,
+  planThrow,
+  planTip,
+  restLayout,
+  traySize,
+  upness,
+} from "../package/js/tools/dice-physics.mjs";
+import { CALM_FLIP_MS, COIN, FLIP_BUDGET_MS, planFlip, restingCoin } from "../package/js/tools/coin-motion.mjs";
+import { CALM_TURN, POINTER, calmWheelMotion, stepPointer, wheelMotion } from "../package/js/tools/wheel-motion.mjs";
 import { planSpin, pointerAt, sliceAt, slicesOf } from "../package/js/tools/wheel.mjs";
 import { add, cross, dot, len, qAngle, qConj, qMul, qRotate, sub } from "../package/js/tools/vec.mjs";
 import { createLoop } from "../package/js/ui/loop.mjs";
@@ -37,7 +53,9 @@ const check = (cond, what) => {
 const SIDES = [4, 6, 8, 10, 12, 20];
 const TAU = Math.PI * 2;
 
-if (scenario === "calm" || scenario === "loop") {
+const CALM_LONGEST_MS = 480;
+
+if (scenario === "calm" || scenario === "full" || scenario === "loop") {
   await pageScenario(scenario);
   process.exit(problems.length ? 1 : 0);
 }
@@ -183,12 +201,41 @@ for (const from of ["heads", "tails"]) {
       );
     }
   }
-  const calm = planFlip({ side: from, from: "heads", calm: true });
-  check(calm.duration === 0 && calm.calm, "a calm flip moves");
-  check(
-    qRotate(calm.at(0).quat, [0, 1, 0])[1] * (from === "heads" ? 1 : -1) > 0.999,
-    "a calm flip shows the wrong side",
-  );
+  // The calm flip: from exactly where the coin lies, a short turn in place onto the side drawn.
+  for (const side of ["heads", "tails"]) {
+    const yaw = 0.2 + (side === "tails" ? 0.9 : 0);
+    const plan = planFlip({ side, from, calm: true, yaw });
+    const what = `a calm flip from ${from} to ${side}`;
+    const rest = restingCoin(from, yaw);
+    check(plan.duration === CALM_FLIP_MS && plan.duration <= CALM_LONGEST_MS, `${what} takes ${plan.duration} ms`);
+    check(
+      len(sub(plan.at(0).pos, rest.pos)) < 1e-9 && qAngle(qMul(plan.at(0).quat, qConj(rest.quat))) < 1e-9,
+      `${what} does not start where the coin lies`,
+    );
+    const end = plan.at(plan.duration);
+    const up = qRotate(end.quat, [0, 1, 0])[1];
+    check(side === "heads" ? up > 1 - 1e-9 : up < -1 + 1e-9, `${what} ends with ${up} up`);
+    check(Math.abs(end.pos[1] - COIN.thickness / 2) < 1e-9, `${what} does not end lying on the dish`);
+    let prev = plan.at(0);
+    let most = 0;
+    for (let ms = 1; ms <= plan.duration; ms++) {
+      const p = plan.at(ms);
+      const n = qRotate(p.quat, [0, 1, 0]);
+      const tilt = Math.acos(Math.min(1, Math.abs(n[1])));
+      if (p.pos[1] < COIN.radius * Math.sin(tilt) + (COIN.thickness / 2) * Math.cos(tilt) - 1e-6) {
+        check(false, `${what} sinks into the dish at ${ms} ms`);
+        break;
+      }
+      if (len(sub(p.pos, prev.pos)) > 0.03 || qAngle(qMul(p.quat, qConj(prev.quat))) > 0.03) {
+        check(false, `${what} jumps at ${ms} ms`);
+        break;
+      }
+      most = Math.max(most, Math.acos(Math.min(1, Math.abs(n[1]))));
+      prev = p;
+    }
+    check(most > 0.9, `${what} hardly moves (it leans ${most.toFixed(2)} at most)`);
+    check(plan.impacts.length === 1 && plan.impacts[0].t === plan.duration, `${what}: its tap is not at the end`);
+  }
 }
 
 // ---- the wheel
@@ -229,6 +276,35 @@ for (const n of [1, 2, 3, 7, 12, 40, 200]) {
     }
   }
 }
+// The calm turn: a short arc onto the planned point, slowing to a stop; the old picture fades out when it starts
+// elsewhere.
+for (const [from, to] of [
+  [0, 0.3],
+  [0, 7.4],
+  [2, -5.1],
+  [1, 1.45],
+  [-3, -3.2],
+  [0.5, 0.5 + TAU],
+]) {
+  const m = calmWheelMotion(from, to);
+  const what = `a calm turn from ${from} to ${to}`;
+  const arc = Math.abs(to - m.start);
+  check(m.duration <= CALM_LONGEST_MS, `${what} takes ${m.duration} ms`);
+  check(arc <= CALM_TURN.arc + 1e-12 && arc > 0.05, `${what} turns ${arc} radians`);
+  check(m.at(0) === m.start && m.at(m.duration) === to && m.at(m.duration + 100) === to, `${what} misses its point`);
+  const jumps = Math.abs(m.start - from) > 1e-9;
+  check(jumps ? m.fade(0) === 0 && m.fade(CALM_TURN.fade) === 1 : m.fade(0) === 1, `${what}: the old picture's fade`);
+  let last = m.at(0);
+  for (let t = 1; t <= m.duration; t++) {
+    const r = m.at(t);
+    if ((r - last) * Math.sign(to - from) < -1e-12 || Math.abs(r - last) > 0.01) {
+      check(false, `${what} turns back or jumps at ${t} ms`);
+      break;
+    }
+    last = r;
+  }
+}
+
 // The pointer flap: pushed by pegs, never past its swing, and at rest once the wheel stands still.
 {
   const slices = slicesOf(Array.from({ length: 12 }, (_, i) => ({ label: `${i}`, weight: 1, out: false })));
@@ -247,6 +323,65 @@ for (const n of [1, 2, 3, 7, 12, 40, 200]) {
   for (let i = 0; i < 480; i++) p = stepPointer(p, rot, 1, pegs, g, 1 / 240);
   const k = sliceAt(slices, rot);
   check(Math.abs(p.a) < 0.02 || k < 0, `the pointer does not come to rest (${p.a})`);
+}
+
+// ---- the calm throw: each die tips from where it lies onto its value, on the floor; kept dice stay
+let tips = 0;
+for (const s of SIDES) {
+  const sh = dieShape(s);
+  const floorGap = (pose) => Math.min(...sh.points.map((p) => qRotate(pose.quat, p)[1] + pose.pos[1]));
+  for (let count = 1; count <= 6; count++) {
+    let poses = restLayout(s, count, traySize(count));
+    for (let round = 0; round < 6; round++) {
+      const held = poses.map((p, k) => round % 3 === 2 && k === 0 && count > 1);
+      // Every third round draws the values the dice show already: those dice rock instead of turning over.
+      const values = poses.map((p, k) =>
+        round % 3 === 1 ? topOf(sh, p.quat).index + 1 : 1 + ((k * 5 + round * 3 + s) % s),
+      );
+      const plan = planTip({ sides: s, held, poses, values, seed: 5 + s * 100 + count * 10 + round });
+      const what = `a calm d${s}×${count} round ${round}`;
+      tips++;
+      check(
+        plan.duration <= TIP_MS + TIP_STAGGER_MS + 1e-9 && plan.duration <= CALM_LONGEST_MS,
+        `${what} takes ${plan.duration} ms`,
+      );
+      for (let k = 0; k < count; k++) {
+        const start = plan.at(k, 0);
+        check(
+          len(sub(start.pos, poses[k].pos)) < 1e-6 && qAngle(qMul(start.quat, qConj(poses[k].quat))) < 1e-6,
+          `${what}: die ${k} does not start where it lay`,
+        );
+        const end = plan.at(k, plan.duration);
+        if (held[k]) {
+          check(end === poses[k] && plan.at(k, plan.duration / 2) === poses[k], `${what}: a kept die moved`);
+          continue;
+        }
+        check(upness(sh, end.quat, values[k]) > 1 - 1e-9, `${what}: die ${k} does not show ${values[k]}`);
+        check(Math.abs(end.pos[1] - sh.restHeight[values[k] - 1]) < 1e-9, `${what}: die ${k} is not on the floor`);
+        check(
+          plan.settle[k] <= plan.duration && plan.settle[k] >= TIP_MS,
+          `${what}: die ${k} settles at ${plan.settle[k]}`,
+        );
+        let prev = start;
+        let most = 0;
+        for (let ms = 1; ms <= plan.duration; ms++) {
+          const p = plan.at(k, ms);
+          if (floorGap(p) < -1e-6) {
+            check(false, `${what}: die ${k} sinks into the floor at ${ms} ms`);
+            break;
+          }
+          if (len(sub(p.pos, prev.pos)) > 0.03 || qAngle(qMul(p.quat, qConj(prev.quat))) > 0.04) {
+            check(false, `${what}: die ${k} jumps at ${ms} ms`);
+            break;
+          }
+          most = Math.max(most, qAngle(qMul(p.quat, qConj(start.quat))));
+          prev = p;
+        }
+        check(most > 0.45, `${what}: die ${k} hardly moves (${most.toFixed(2)})`);
+      }
+      poses = plan.final;
+    }
+  }
 }
 
 // ---- the draw loop stops when nothing moves
@@ -268,7 +403,33 @@ for (const n of [1, 2, 3, 7, 12, 40, 200]) {
   check(!loop.running && queue.length === 0, "the loop still asks for frames after the motion ended");
 }
 
-for (const s of ["calm", "loop"]) {
+// ---- the styles: the page's motion choice decides, not the phone's alone (or Full could not bring the animations
+// back), and every calm version the code plays is let through the rule that stops the rest.
+{
+  const css = readFileSync(join(here, "..", "package", "css", "app.css"), "utf8");
+  check(!/prefers-reduced-motion/.test(css), "the styles still stop the animations for the phone alone");
+  check(
+    /:root\[data-motion="calm"\] \*,[^{]*\{\s*animation: none !important;\s*transition: none !important;/.test(css),
+    "the calm styles do not stop the other animations",
+  );
+  for (const sel of [
+    ".calm-in",
+    ".coin-inner.moving",
+    ".coin.rocked",
+    ".dice-tray.settling .die:not(.held)",
+    ".strip.go",
+    ".placed",
+  ]) {
+    const at = css.indexOf(`:root[data-motion="calm"] ${sel} {`);
+    const rule = at < 0 ? "" : css.slice(at, css.indexOf("}", at));
+    check(
+      /(animation|transition): [^;]*0\.3\d?s[^;]*!important|var\(--turn\)[^;]*!important/.test(rule),
+      `no calm rule lets ${sel} move`,
+    );
+  }
+}
+
+for (const s of ["calm", "full", "loop"]) {
   const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), s], { encoding: "utf8" });
   if (r.status !== 0) problems.push(`page scenario ${s} failed:\n${(r.stdout + r.stderr).trim()}`);
   else checks++;
@@ -281,7 +442,7 @@ if (problems.length) {
 console.log(
   `motion: ok (${throws} throws, slowest ${Math.round(slowest)} ms, largest setting down ${Math.round(
     (worstSnap * 180) / Math.PI,
-  )}°, longest plan ${Math.round(worstPlan)} ms here; ${spins} spins; ${checks} checks)`,
+  )}°, longest plan ${Math.round(worstPlan)} ms here; ${spins} spins; ${tips} calm throws; ${checks} checks)`,
 );
 
 // ---- the page on the stand-in browser
@@ -293,13 +454,17 @@ async function pageScenario(name) {
   const { loadPage, install, advance, doc } = await import("./fake-dom.mjs");
   loadPage(join(here, "..", "package", "index.html"));
   const $ = (id) => doc.getElementById(id);
-  const calm = name === "calm";
+  // "calm" and "full": the phone asks for less motion; "full" has Decide's Motion setting on Full.
+  const phoneCalm = name !== "loop";
   const media = (q) => ({
-    matches: calm && /reduced-motion/.test(String(q)),
+    matches: phoneCalm && /reduced-motion/.test(String(q)),
     addEventListener() {},
     removeEventListener() {},
   });
   const env = install({ matchMedia: media });
+  if (name === "full") env.storage.set("decide/settings", JSON.stringify({ motion: "full", at: 1 }));
+  const crew = { id: "crew", name: "Crew", names: ["Ana", "Ben", "Cleo", "Dan"] };
+  env.storage.set("decide/names", JSON.stringify({ lists: [crew], current: "crew", at: 1 }));
   let asked = 0;
   const raf = env.win.requestAnimationFrame;
   env.win.requestAnimationFrame = (fn) => {
@@ -311,22 +476,83 @@ async function pageScenario(name) {
   await import("../package/js/main.mjs");
   await advance(300);
   const saved = (k) => JSON.parse(env.storage.get(`decide/${k}`) || "null");
-  if (calm) {
+  const motion = doc.documentElement.dataset.motion;
+  check(motion === (name === "calm" ? "calm" : "full"), `the page's motion is "${motion}"`);
+  const spinning = () => ($("wheel-result-text").textContent || "") === "Spinning…";
+  if (name === "calm") {
+    // The wheel: still turning a moment after the tap, on its answer before half a second is over.
     $("btn-spin").click();
-    await advance(400);
-    check(($("wheel-result-text").textContent || "") !== "Spinning…", "a calm spin still turns after 0.4 s");
+    await advance(120);
+    check(spinning(), "a calm spin shows its answer at once, without turning");
+    await advance(CALM_LONGEST_MS - 120 + 20);
+    check(!spinning() && /\S/.test($("wheel-result-text").textContent), "a calm spin is not over within 0.5 s");
+    await advance(600); // the winner's short lift ends
+    const before = asked;
+    await advance(1500);
+    check(asked === before, `after a calm spin the wheel still asks for frames (${asked - before})`);
+    // The number: one step of the digits, then the number.
     $("tab-number").click();
     await advance(50);
     $("btn-draw-number").click();
     await advance(20);
+    check($("number-result").classList.contains("rolling"), "a calm draw shows its number at once, without a step");
+    await advance(CALM_LONGEST_MS);
     const last = (saved("tools") || {}).number;
-    check(last && last.last.length === 1, "a calm draw is not shown at once");
-    check(!$("number-result").classList.contains("rolling"), "a calm draw rolls its digits");
+    check(
+      last && last.last.length === 1 && !$("number-result").classList.contains("rolling"),
+      "a calm draw is not over within 0.5 s",
+    );
+    check($("number-result").textContent === String(last.last[0]), `a calm draw shows ${text("number-result")}`);
+    // Names: placed one after another, not dealt.
     $("tab-names").click();
     await advance(50);
     $("btn-names-go").click();
     await advance(20);
     check(!$("names-result").classList.contains("dealing"), "calm names are dealt like cards");
+    check($("names-result").querySelectorAll(".placed").length > 0, "calm names appear without moving");
+    await advance(CALM_LONGEST_MS);
+    check($("names-result").querySelectorAll(".placed").length === 0, "calm names still move after 0.5 s");
+    // The coin (flat here): turning a moment after the tap, landed within half a second.
+    $("tab-coin").click();
+    await advance(50);
+    $("btn-flip").click();
+    await advance(100);
+    check(text("coin-result") === "…" && $("coin-inner").classList.contains("moving"), "a calm flip does not turn");
+    check(!$("coin").classList.contains("tossed"), "a calm flip tosses the coin");
+    await advance(CALM_LONGEST_MS - 100 + 20);
+    check(/^(Heads|Tails)$/.test(text("coin-result")), `a calm flip shows "${text("coin-result")}" after 0.5 s`);
+    // The dice (flat here): tipping a moment after the tap, the sum within half a second.
+    $("tab-dice").click();
+    await advance(50);
+    $("btn-roll").click();
+    await advance(100);
+    check($("dice-tray").classList.contains("settling"), "calm dice do not tip");
+    check(!(saved("tools") || {}).dice?.sums?.length, "calm dice show their sum at once");
+    await advance(CALM_LONGEST_MS - 100 + 20);
+    check(((saved("tools") || {}).dice?.sums || []).length === 1, "calm dice have no sum after 0.5 s");
+    check(!$("dice-tray").classList.contains("settling"), "calm dice still tip after 0.5 s");
+  } else if (name === "full") {
+    // Motion set to Full: every tool plays its whole animation although the phone asks for less.
+    $("btn-spin").click();
+    await advance(CALM_LONGEST_MS + 20);
+    check(spinning(), "with Motion on Full the spin is over within 0.5 s");
+    await advance(9000);
+    check(!spinning(), "with Motion on Full the spin never ends");
+    $("tab-number").click();
+    await advance(50);
+    $("btn-draw-number").click();
+    await advance(CALM_LONGEST_MS + 20);
+    check($("number-result").classList.contains("rolling"), "with Motion on Full the digits stop within 0.5 s");
+    $("tab-coin").click();
+    await advance(50);
+    $("btn-flip").click();
+    await advance(CALM_LONGEST_MS + 20);
+    check(
+      text("coin-result") === "…" && $("coin").classList.contains("tossed"),
+      "with Motion on Full the coin is not tossed",
+    );
+    await advance(1200);
+    check(/^(Heads|Tails)$/.test(text("coin-result")), "with Motion on Full the coin never lands");
   } else {
     $("btn-spin").click();
     await advance(9000);
@@ -344,4 +570,8 @@ async function pageScenario(name) {
     process.exit(1);
   }
   console.log(`${name}: ok`);
+
+  function text(id) {
+    return $(id).textContent || "";
+  }
 }

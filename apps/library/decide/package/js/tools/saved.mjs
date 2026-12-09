@@ -38,6 +38,7 @@ export function normSettings(raw) {
     sound: bool(r.sound, true),
     vibration: bool(r.vibration, true),
     shake: bool(r.shake, true),
+    motion: oneOf(r.motion, ["device", "full"], "device"),
     seen: bool(r.seen, false),
     starters: bool(r.starters, false),
     tab: oneOf(r.tab, ["wheel", "dice", "coin", "number", "names"], "wheel"),
