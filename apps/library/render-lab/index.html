@@ -12,7 +12,7 @@
           "id": "library/render-lab",
           "kind": "web",
           "name": "Render Lab",
-          "version": "1.1.0",
+          "version": "1.1.1",
           "icon": "category",
           "category": "tools",
           "ageRating": "everyone",
@@ -24,8 +24,8 @@
           "device.ux": { "purpose": "Vibrate lightly when you tap pads, spawn shapes or finish the benchmark" },
           "share": { "purpose": "Send a snapshot of a scene or your benchmark score to an app you pick" },
           "files.io": { "purpose": "Save snapshots of the scenes as image files", "modes": ["export"] },
-          "media.pick": { "purpose": "Turn a photo from your gallery into a cloud of particles" },
-          "camera.photo": { "purpose": "Take a photo and turn it into a cloud of particles" }
+          "media.pick": { "purpose": "Turn a photo from your gallery into a cloud of particles", "optional": true },
+          "camera.photo": { "purpose": "Take a photo and turn it into a cloud of particles", "optional": true }
         },
         "dataFlows": [
           { "from": ["*"], "to": "share", "purpose": "A scene snapshot or your score, sent to the app you pick" },
@@ -1384,6 +1384,11 @@ void main(){
         pendingPick = null;
         if (file && cb) cb(file);
       }
+      // Whether a photo can come from `source` here. Inside Zapli a file input opens nothing, so a photo comes only
+      // through Zapli's own picker and camera, where this phone has them; a browser has the file input.
+      function canPickPhoto(source) {
+        return !Z || can(source === "camera" ? "camera.photo" : "media.pick");
+      }
       // Runs straight from the tap: Zapli's photo picker and camera first, a file input in browsers.
       async function pickPhoto(source, onFile) {
         try {
@@ -1592,10 +1597,17 @@ void main(){
 
         const modeCtl = optChoice("Mode", P_MODE_LABELS, mode, (i) => setMode(i),
           { hint: "Attractor: points trace a strange attractor. Flow field: they ride a 3D current. Photo: a picture made of particles that you can push around." });
-        optActions("Your photo", [
-          { label: "Choose a photo", icon: "photo", run: () => pickPhoto("gallery", useFile) },
-          { label: "Take a photo", icon: "camera", run: () => pickPhoto("camera", useFile) },
-        ], "Turns it into one particle per pixel and switches to Photo mode.");
+        const photoWays = [
+          { label: "Choose a photo", icon: "photo", source: "gallery" },
+          { label: "Take a photo", icon: "camera", source: "camera" },
+        ].filter((way) => canPickPhoto(way.source));
+        if (photoWays.length) {
+          optActions(
+            "Your photo",
+            photoWays.map((way) => ({ label: way.label, icon: way.icon, run: () => pickPhoto(way.source, useFile) })),
+            "Turns it into one particle per pixel and switches to Photo mode.",
+          );
+        }
         const fingerCtl = optChoice("Finger", ["Rotate", "Pull"], finger, (i) => { finger = i; setOpt("particles.finger", i); },
           { hint: "What a drag does in the flow field: turn the view, or pull the particles toward your finger." });
         fingerCtl.show(mode === 1);
