@@ -402,33 +402,150 @@ try {
     await hi.close();
   }
 
-  // ---------------------------------------------------------------- the calm screen
+  // ---------------------------------------------------------------- a GPU that answers late
+  // The adapter counts its requests in __asks and is null for the first `first` of them (or until __gpuBack is set);
+  // __amb counts what the 2D ambience draws.
+  const flaky = (first) =>
+    `if (navigator.gpu) { const real = navigator.gpu.requestAdapter.bind(navigator.gpu); window.__asks = 0; navigator.gpu.requestAdapter = (o) => (++window.__asks > ${first} || window.__gpuBack ? real(o) : Promise.resolve(null)); }`;
+  const ambCount = `window.__amb = 0; { const f = CanvasRenderingContext2D.prototype.fillRect; CanvasRenderingContext2D.prototype.fillRect = function (...a) { if (this.canvas.id === 'amb') window.__amb++; return f.apply(this, a); }; }`;
+  const ended = `/^(m|f|l e)$/.test(${state}) && ${state}`;
+  const late = await open({ lang: "en", inject: flaky(2) + ambCount });
+  const lateEnd = await late.waitFor(ended, 90000);
+  check(
+    lateEnd === "m",
+    "an adapter that is null twice, then there: the scene loads with no touch",
+    `state ${lateEnd}, ${await late.ev("window.__asks")} requests`,
+  );
+  const amb0 = await late.ev("window.__amb");
+  await sleep(800);
+  check(amb0 > 0, "the wait for it shows the 2D ambience", `${amb0} ambience draws`);
+  check((await late.ev("window.__amb")) === amb0, "the ambience stops drawing once the scene is there");
+  await late.close();
+  const lateDevice = await open({
+    lang: "en",
+    inject: `if (window.GPUAdapter) { const rd = GPUAdapter.prototype.requestDevice; let k = 0; GPUAdapter.prototype.requestDevice = function (d) { return ++k === 1 ? Promise.reject(new Error('not yet')) : rd.call(this, d); }; }`,
+  });
+  const lateDeviceEnd = await lateDevice.waitFor(ended, 90000);
+  check(
+    lateDeviceEnd === "m",
+    "a device refused at the first request: the scene loads with no touch",
+    `state ${lateDeviceEnd}`,
+  );
+  await lateDevice.close();
+  const hang = await open({
+    lang: "en",
+    font: 2,
+    inject: `if (navigator.gpu) navigator.gpu.requestAdapter = () => new Promise(() => {});`,
+  });
+  const hang0 = Date.now();
+  // the quiet status line, on the screen
+  const startingShown = `(() => { const s = document.getElementById('s'), r = s.getBoundingClientRect(); return s.textContent === ${JSON.stringify(TX.en.starting)} && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; })()`;
+  check(
+    await hang.waitFor(`${state} === 'l w'`, 12000),
+    "a request that never answers: the page waits over the 2D ambience",
+  );
+  check(
+    (await hang.ev(`document.getElementById('s').textContent`)) === TX.en.starting &&
+      (await hang.ev(`getComputedStyle(document.getElementById('amb')).display`)) === "block",
+    "it says Starting… meanwhile",
+  );
+  await sleep(400);
+  await hang.shot("14-starting-en-text2");
+  const hangEnd = await hang.waitFor(`${state} === 'f'`, 25000);
+  check(hangEnd, "it never hangs: the calm screen follows", `after ${((Date.now() - hang0) / 1000).toFixed(1)} s`);
+  check(
+    (await hang.ev(`getComputedStyle(document.getElementById('p')).visibility`)) === "hidden",
+    "the loading bar stays hidden while the calm screen fades in",
+  );
+  // text size 2: the calm screen scrolls; scrolled to its end (the language switch), a tap on Try again must still
+  // show Starting… on the screen
+  await sleep(900);
+  await hang.ev(`document.getElementById('m').scrollTop = 1e6`);
+  await hang.tap("#fr");
+  check(
+    (await hang.waitFor(`${state} === 'l w'`, 3000)) && (await hang.ev(startingShown)),
+    "text size 2: Try again from the scrolled calm screen shows Starting… on the screen",
+    `menu scrolled to ${await hang.ev(`document.getElementById('m').scrollTop`)} px`,
+  );
+  await sleep(900);
+  await hang.shot("15-retry-starting-en-text2");
+  await hang.close();
+
+  // ---------------------------------------------------------------- the calm screen, Try again
+  // what Try again looks like: shown, its name, its size
+  const retryBox = `(() => { const b = document.getElementById('fr'); if (!b) return null; const r = b.getBoundingClientRect(), s = getComputedStyle(b); return { shown: s.display !== 'none' && getComputedStyle(document.getElementById('fb')).visibility === 'visible', name: b.getAttribute('aria-label') || b.textContent, w: r.width, h: r.height }; })()`;
+  const retryOk = (r, lang) => !!r && r.shown && r.name === TX[lang].retry && r.w >= 48 && r.h >= 48;
+  const retryInfo = (r) =>
+    r ? `${r.shown ? "shown" : "hidden"}, "${r.name}", ${r.w.toFixed(0)} × ${r.h.toFixed(0)} px` : "none";
+  const gone = await open({ lang: "sk", inject: flaky("Infinity") });
+  const gone0 = Date.now();
+  check(await gone.waitFor(`${state} === 'f'`, 30000), "an adapter that stays away: the calm screen shows");
+  const goneS = (Date.now() - gone0) / 1000;
+  const asks = await gone.ev("window.__asks");
+  check(
+    asks >= 3 && goneS <= 20,
+    "it asked again by itself, for about 15 s at most",
+    `${asks} requests, ${goneS.toFixed(1)} s`,
+  );
+  check(
+    (await gone.ev(`document.getElementById('fb2').textContent`)) === TX.sk.fbAdapter,
+    "it says the device gave no graphics chip, in Slovak",
+  );
+  check(
+    (await gone.ev(`document.getElementById('fb4').textContent`)) === TX.sk.fbReopen,
+    "it says that closing the app and opening it again often helps, in Slovak",
+  );
+  await sleep(900); // the calm screen fades in
+  const goneRetry = await gone.ev(retryBox);
+  check(retryOk(goneRetry, "sk"), "it offers Try again, named in Slovak, at least 48 px", retryInfo(goneRetry));
+  await gone.shot("12-fallback-adapter-sk");
+  if (goneRetry?.shown) {
+    await gone.ev("window.__gpuBack = true; window.__same = 1");
+    await gone.tap("#fr");
+    const goneEnd = await gone.waitFor(ended, 90000);
+    check(goneEnd === "m", "Try again starts the scene once the adapter is there", `state ${goneEnd}`);
+    check((await gone.ev("window.__same")) === 1, "… without reloading the page");
+  }
+  await gone.close();
   const noGpu = await open({
     lang: "en",
-    inject: `Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined, configurable: true });`,
+    inject: `{ const g = Object.getOwnPropertyDescriptor(Navigator.prototype, 'gpu')?.get; Object.defineProperty(Navigator.prototype, 'gpu', { get() { return window.__gpuBack && g ? g.call(this) : undefined; }, configurable: true }); }`,
   });
   check(await noGpu.waitFor(`${state} === 'f'`, 10000), "without WebGPU the calm screen shows");
   check((await noGpu.ev(`document.getElementById('fb1').textContent`)) === TX.en.fbLead, "it says why, in English");
   check((await noGpu.ev(`document.getElementById('fb3').textContent`)).includes("WebGPU"), "it names what is missing");
-  await sleep(600);
+  await sleep(900); // the calm screen fades in
+  const noGpuRetry = await noGpu.ev(retryBox);
+  check(retryOk(noGpuRetry, "en"), "it offers Try again, named in English, at least 48 px", retryInfo(noGpuRetry));
   await noGpu.shot("10-fallback-en");
   const lostCalmNormal = await noGpu.ev(layout);
   check(lostCalmNormal.length === 0, "everything on the calm screen can be read", lostCalmNormal.join("; "));
   await noGpu.tap("#fb [data-l=sk]");
   check((await noGpu.ev(`document.getElementById('fb1').textContent`)) === TX.sk.fbLead, "it switches to Slovak");
   await noGpu.shot("11-fallback-sk");
+  if (noGpuRetry?.shown) {
+    await noGpu.ev("window.__gpuBack = true; window.__same = 1");
+    await noGpu.tap("#fr");
+    const noGpuEnd = await noGpu.waitFor(ended, 90000);
+    check(
+      noGpuEnd === "m" && (await noGpu.ev("window.__same")) === 1,
+      "Try again there starts the scene once WebGPU is there, without a reload",
+      `state ${noGpuEnd}`,
+    );
+  }
   await noGpu.close();
-  const noAdapter = await open({
-    lang: "sk",
-    inject: `if (navigator.gpu) navigator.gpu.requestAdapter = async () => null;`,
-  });
-  check(await noAdapter.waitFor(`${state} === 'f'`, 15000), "without an adapter the calm screen shows");
+  const lock = await open({ lang: "en", inject: `delete globalThis.WebAssembly;` });
+  check(await lock.waitFor(`${state} === 'f'`, 10000), "without WebAssembly (Lockdown Mode) the calm screen shows");
+  const lockRetry = await lock.ev(retryBox);
   check(
-    (await noAdapter.ev(`document.getElementById('fb2').textContent`)) === TX.sk.fbAdapter,
-    "it says the device gave no graphics chip, in Slovak",
+    // a Mac user agent with touch counts as an iPad, so either wording
+    [TX.en.fbLock, TX.en.fbLockIos].includes(await lock.ev(`document.getElementById('fb2').textContent`)) &&
+      (await lock.ev(`document.getElementById('fb4').textContent`)) === "" &&
+      !lockRetry?.shown,
+    "it explains, with no Try again and no advice to change anything",
+    retryInfo(lockRetry),
   );
-  await noAdapter.shot("12-fallback-adapter-sk");
-  await noAdapter.close();
+  await lock.close();
 } catch (e) {
   check(false, `stopped: ${e.message}`);
 } finally {

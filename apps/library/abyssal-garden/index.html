@@ -82,7 +82,8 @@ SOFTWARE.
 <style>
 /* The class on <body> is the state of the page:
    l = loading, m = menu, g = in the scene (g p while the mouse is captured), l e = failed to start,
-   f = this browser cannot dive (the calm screen over a 2D ambience).
+   l w = asking for the GPU again (a quiet Starting… over a 2D ambience), f = this browser cannot dive (the calm
+   screen over that ambience).
    data-p = an open panel (s settings, l logbook), data-auto = auto-dive, data-idle = its buttons faded out */
 :root { color-scheme: dark; }
 html { background: #03131c; }
@@ -105,7 +106,7 @@ canvas {
 body:not(.g) #c { filter: blur(1vmax) brightness(.5); transform: scale(1.06); }
 .l #c { opacity: 0; }
 #amb, .f #c { display: none; }
-.f #amb { display: block; cursor: default; }
+.f #amb, .w #amb { display: block; cursor: default; }
 #fade { position: absolute; inset: 0; background: #0b3a4d; opacity: 0; transition: opacity .7s; pointer-events: none; }
 
 /* menu: the loading bar, the buttons, the panels and the calm screen share one grid cell, so nothing jumps. The title
@@ -141,7 +142,7 @@ p, h2, ul { margin: 0; }
   display: block; height: 100%; background: linear-gradient(90deg, #14a9c4, #9ff6ff);
   transform: scaleX(0); transform-origin: 0; will-change: transform;
 }
-.e #p { visibility: hidden; }
+.e #p, .w #p, .f #p { visibility: hidden; }
 .e #s { font-size: 1.1em; letter-spacing: 0; text-transform: none; }
 
 /* buttons */
@@ -222,6 +223,8 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
 #fb3 { color: #7ff3ff; letter-spacing: .06em; }
 #fb p:empty { display: none; }
 #fb .seg { justify-self: center; min-width: 14em; font-size: .8em; }
+#fr { justify-self: center; background: linear-gradient(#9ff6ff, #19c3d6); box-shadow: inset 0 -.2em #0003, 0 0 1.4em #19c3d680; }
+#fr[hidden] { display: none; }
 
 /* in the scene: small round buttons clear of the cutout and the system bars, fading out in auto-dive */
 #t { position: absolute; display: none; gap: 10px; transition: opacity .8s; }
@@ -373,6 +376,7 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
     </div>
     <div id=fb role=status>
       <p id=fb1></p><p id=fb2></p><p id=fb3></p><p id=fb4></p>
+      <button id=fr data-t=retry>Try again</button>
       <span class=seg><button data-l=en lang=en>English</button><button data-l=sk lang=sk>Slovenčina</button></span>
     </div>
   </div>
@@ -415,7 +419,7 @@ const rot = matchMedia('(orientation:portrait) and (pointer:coarse)');
 const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise((r) => setTimeout(r, ms, null))]);
 
 // ---------------------------------------------------------------- texts (English, Slovak)
-const TX = {"en": {"diving": "Diving…", "dive": "Dive in", "resume": "Resume", "detail": "Detail", "auto": "Auto", "low": "Low", "medium": "Medium", "high": "High", "settings": "Settings", "logbook": "Logbook", "touchHint": "The camera glides by itself · the stick on the left swims and turns · drag on the right to look · ▲ ▼ rise and sink · » faster", "kSwim": "Swim", "kUpDown": "Down / up", "kFaster": "Faster", "kViews": "Viewpoints", "kAuto": "Auto-dive", "kMenu": "Menu", "kMute": "Mute", "kStats": "Stats", "language": "Language", "sens": "Look speed", "slower": "Slower", "faster": "Faster", "invert": "Invert up and down", "back": "Back to auto-dive after 20 s", "on": "On", "off": "Off", "done": "Done", "logHint": "Swim close to each one to tick it off.", "soundOff": "Sound off", "soundOn": "Sound on", "menu": "Menu", "autoBtn": "Auto-dive", "up": "Swim up", "down": "Swim down", "badge": "Auto-dive", "hAuto": "Auto-dive · use the stick on the left to swim yourself", "hAutoK": "Auto-dive · move the mouse or press W A S D to steer yourself", "steer": "Steer", "look": "Look", "tipStick": "Push up to swim, left or right to turn", "tipLook": "Drag anywhere on this side to look around", "tipHold": "Hold", "tipBtns": "▲ rise · ▼ sink · » faster", "tipGo": "Touch anywhere to start", "found": "Logbook: ", "fail": "Failed to start: ", "lost": "The graphics device was lost. Reload the page to try again.", "empty": "The graphics device returned an empty seabed. Reload the page to try again.", "fbLead": "The reef can’t be shown here.", "fbLock": "In this browser, as it is set up, 3D graphics are not available for this app.", "fbLockIos": "On this iPhone, as it is set up, 3D graphics are not available for this app.", "fbGpu": "Abyssal Garden draws its reef with WebGPU, and this browser or phone does not offer it.", "fbAdapter": "This device knows WebGPU but gave the page no graphics chip to draw with, as emulators and some phones do.", "fbMiss": "Missing: ", "fbWhere": "It dives in a current browser with WebGPU on a computer and on many recent Android phones.", "Compiling shaders…": "Compiling shaders…", "Sculpting the seabed…": "Sculpting the seabed…", "Carving canyons…": "Carving canyons…", "Growing kelp…": "Growing kelp…", "Building set pieces…": "Building set pieces…", "Letting the light in…": "Letting the light in…", "lg_fluke": "Stone whale tail", "lg_arch": "Great stone arch", "lg_window": "Rock window", "lg_ship": "Sunken ship", "lg_manta": "Manta by the wreck", "lg_kelp": "Kelp forest", "lg_pillar": "Pillar to the surface", "lg_sponge": "Sponge canyon", "lg_grotto": "Purple grotto"}, "sk": {"diving": "Ponáram sa…", "dive": "Ponoriť sa", "resume": "Pokračovať", "detail": "Detaily", "auto": "Auto", "low": "Nízke", "medium": "Stredné", "high": "Vysoké", "settings": "Nastavenia", "logbook": "Denník", "touchHint": "Kamera pláva sama · ovládačom vľavo plávate a zatáčate · ťahaním vpravo sa rozhliadate · ▲ ▼ hore a dole · » rýchlejšie", "kSwim": "Plávanie", "kUpDown": "Dole / hore", "kFaster": "Rýchlejšie", "kViews": "Vyhliadky", "kAuto": "Automatický ponor", "kMenu": "Menu", "kMute": "Zvuk", "kStats": "Štatistiky", "language": "Jazyk", "sens": "Rýchlosť rozhliadania", "slower": "Pomalšie", "faster": "Rýchlejšie", "invert": "Obrátiť pohľad hore a dole", "back": "Po 20 s späť na automatický ponor", "on": "Zapnuté", "off": "Vypnuté", "done": "Hotovo", "logHint": "Priplávajte ku každému bližšie a odškrtne sa.", "soundOff": "Vypnúť zvuk", "soundOn": "Zapnúť zvuk", "menu": "Menu", "autoBtn": "Automatický ponor", "up": "Plávať hore", "down": "Plávať dole", "badge": "Automatický ponor", "hAuto": "Automatický ponor · ovládačom vľavo plávate sami", "hAutoK": "Automatický ponor · pohnite myšou alebo stlačte W A S D a riadite sami", "steer": "Riadenie", "look": "Pohľad", "tipStick": "Potlačte hore a plávate, doľava alebo doprava a zatáčate", "tipLook": "Ťahaním kdekoľvek na tejto strane sa rozhliadate", "tipHold": "Podržte", "tipBtns": "▲ hore · ▼ dole · » rýchlejšie", "tipGo": "Dotknite sa kdekoľvek a začnite", "found": "Denník: ", "fail": "Nepodarilo sa spustiť: ", "lost": "Grafické zariadenie prestalo odpovedať. Načítajte stránku znova.", "empty": "Grafické zariadenie vrátilo prázdne morské dno. Načítajte stránku znova.", "fbLead": "Útes sa tu nedá zobraziť.", "fbLock": "V tomto prehliadači, tak ako je nastavený, nie je pre túto aplikáciu dostupná 3D grafika.", "fbLockIos": "Na tomto iPhone, tak ako je nastavený, nie je pre túto aplikáciu dostupná 3D grafika.", "fbGpu": "Abyssal Garden kreslí útes cez WebGPU a tento prehliadač alebo telefón ho neponúka.", "fbAdapter": "Toto zariadenie WebGPU pozná, ale nedalo stránke grafický čip, ktorým by kreslila, ako to býva v emulátoroch a na niektorých telefónoch.", "fbMiss": "Chýba: ", "fbWhere": "Ponor funguje v aktuálnom prehliadači s WebGPU na počítači a na mnohých novších telefónoch s Androidom.", "Compiling shaders…": "Pripravujem shadery…", "Sculpting the seabed…": "Tvarujem morské dno…", "Carving canyons…": "Hĺbim kaňony…", "Growing kelp…": "Pestujem chaluhy…", "Building set pieces…": "Staviam kulisy…", "Letting the light in…": "Púšťam dnu svetlo…", "lg_fluke": "Kamenný chvost veľryby", "lg_arch": "Veľký kamenný oblúk", "lg_window": "Skalné okno", "lg_ship": "Potopená loď", "lg_manta": "Manta pri vraku", "lg_kelp": "Les chalúh", "lg_pillar": "Stĺp až k hladine", "lg_sponge": "Kaňon morských húb", "lg_grotto": "Fialová grota"}};
+const TX = {"en": {"diving": "Diving…", "dive": "Dive in", "resume": "Resume", "retry": "Try again", "starting": "Starting…", "detail": "Detail", "auto": "Auto", "low": "Low", "medium": "Medium", "high": "High", "settings": "Settings", "logbook": "Logbook", "touchHint": "The camera glides by itself · the stick on the left swims and turns · drag on the right to look · ▲ ▼ rise and sink · » faster", "kSwim": "Swim", "kUpDown": "Down / up", "kFaster": "Faster", "kViews": "Viewpoints", "kAuto": "Auto-dive", "kMenu": "Menu", "kMute": "Mute", "kStats": "Stats", "language": "Language", "sens": "Look speed", "slower": "Slower", "faster": "Faster", "invert": "Invert up and down", "back": "Back to auto-dive after 20 s", "on": "On", "off": "Off", "done": "Done", "logHint": "Swim close to each one to tick it off.", "soundOff": "Sound off", "soundOn": "Sound on", "menu": "Menu", "autoBtn": "Auto-dive", "up": "Swim up", "down": "Swim down", "badge": "Auto-dive", "hAuto": "Auto-dive · use the stick on the left to swim yourself", "hAutoK": "Auto-dive · move the mouse or press W A S D to steer yourself", "steer": "Steer", "look": "Look", "tipStick": "Push up to swim, left or right to turn", "tipLook": "Drag anywhere on this side to look around", "tipHold": "Hold", "tipBtns": "▲ rise · ▼ sink · » faster", "tipGo": "Touch anywhere to start", "found": "Logbook: ", "fail": "Failed to start: ", "lost": "The graphics device was lost. Reload the page to try again.", "empty": "The graphics device returned an empty seabed. Reload the page to try again.", "fbLead": "The reef can’t be shown here.", "fbLock": "In this browser, as it is set up, 3D graphics are not available for this app.", "fbLockIos": "On this iPhone, as it is set up, 3D graphics are not available for this app.", "fbGpu": "Abyssal Garden draws its reef with WebGPU, and this browser or phone does not offer it.", "fbAdapter": "This device knows WebGPU but gave the page no graphics chip to draw with, as emulators and some phones do.", "fbMiss": "Missing: ", "fbWhere": "It dives in a current browser with WebGPU on a computer and on many recent Android phones.", "fbReopen": "Closing the app and opening it again often helps.", "Compiling shaders…": "Compiling shaders…", "Sculpting the seabed…": "Sculpting the seabed…", "Carving canyons…": "Carving canyons…", "Growing kelp…": "Growing kelp…", "Building set pieces…": "Building set pieces…", "Letting the light in…": "Letting the light in…", "lg_fluke": "Stone whale tail", "lg_arch": "Great stone arch", "lg_window": "Rock window", "lg_ship": "Sunken ship", "lg_manta": "Manta by the wreck", "lg_kelp": "Kelp forest", "lg_pillar": "Pillar to the surface", "lg_sponge": "Sponge canyon", "lg_grotto": "Purple grotto"}, "sk": {"diving": "Ponáram sa…", "dive": "Ponoriť sa", "resume": "Pokračovať", "retry": "Skúsiť znova", "starting": "Spúšťam…", "detail": "Detaily", "auto": "Auto", "low": "Nízke", "medium": "Stredné", "high": "Vysoké", "settings": "Nastavenia", "logbook": "Denník", "touchHint": "Kamera pláva sama · ovládačom vľavo plávate a zatáčate · ťahaním vpravo sa rozhliadate · ▲ ▼ hore a dole · » rýchlejšie", "kSwim": "Plávanie", "kUpDown": "Dole / hore", "kFaster": "Rýchlejšie", "kViews": "Vyhliadky", "kAuto": "Automatický ponor", "kMenu": "Menu", "kMute": "Zvuk", "kStats": "Štatistiky", "language": "Jazyk", "sens": "Rýchlosť rozhliadania", "slower": "Pomalšie", "faster": "Rýchlejšie", "invert": "Obrátiť pohľad hore a dole", "back": "Po 20 s späť na automatický ponor", "on": "Zapnuté", "off": "Vypnuté", "done": "Hotovo", "logHint": "Priplávajte ku každému bližšie a odškrtne sa.", "soundOff": "Vypnúť zvuk", "soundOn": "Zapnúť zvuk", "menu": "Menu", "autoBtn": "Automatický ponor", "up": "Plávať hore", "down": "Plávať dole", "badge": "Automatický ponor", "hAuto": "Automatický ponor · ovládačom vľavo plávate sami", "hAutoK": "Automatický ponor · pohnite myšou alebo stlačte W A S D a riadite sami", "steer": "Riadenie", "look": "Pohľad", "tipStick": "Potlačte hore a plávate, doľava alebo doprava a zatáčate", "tipLook": "Ťahaním kdekoľvek na tejto strane sa rozhliadate", "tipHold": "Podržte", "tipBtns": "▲ hore · ▼ dole · » rýchlejšie", "tipGo": "Dotknite sa kdekoľvek a začnite", "found": "Denník: ", "fail": "Nepodarilo sa spustiť: ", "lost": "Grafické zariadenie prestalo odpovedať. Načítajte stránku znova.", "empty": "Grafické zariadenie vrátilo prázdne morské dno. Načítajte stránku znova.", "fbLead": "Útes sa tu nedá zobraziť.", "fbLock": "V tomto prehliadači, tak ako je nastavený, nie je pre túto aplikáciu dostupná 3D grafika.", "fbLockIos": "Na tomto iPhone, tak ako je nastavený, nie je pre túto aplikáciu dostupná 3D grafika.", "fbGpu": "Abyssal Garden kreslí útes cez WebGPU a tento prehliadač alebo telefón ho neponúka.", "fbAdapter": "Toto zariadenie WebGPU pozná, ale nedalo stránke grafický čip, ktorým by kreslila, ako to býva v emulátoroch a na niektorých telefónoch.", "fbMiss": "Chýba: ", "fbWhere": "Ponor funguje v aktuálnom prehliadači s WebGPU na počítači a na mnohých novších telefónoch s Androidom.", "fbReopen": "Často pomôže aplikáciu zavrieť a znova otvoriť.", "Compiling shaders…": "Pripravujem shadery…", "Sculpting the seabed…": "Tvarujem morské dno…", "Carving canyons…": "Hĺbim kaňony…", "Growing kelp…": "Pestujem chaluhy…", "Building set pieces…": "Staviam kulisy…", "Letting the light in…": "Púšťam dnu svetlo…", "lg_fluke": "Kamenný chvost veľryby", "lg_arch": "Veľký kamenný oblúk", "lg_window": "Skalné okno", "lg_ship": "Potopená loď", "lg_manta": "Manta pri vraku", "lg_kelp": "Les chalúh", "lg_pillar": "Stĺp až k hladine", "lg_sponge": "Kaňon morských húb", "lg_grotto": "Fialová grota"}};
 // settings and the logbook: Zapli's store when it is there (its backups keep them), localStorage as the fallback;
 // the newer copy wins
 const ST = { t: 0, lang: '', q: 'auto', sens: 1, inv: false, back: true, log: {}, hint: 0 };
@@ -444,31 +448,57 @@ texts();
 // before any work, so the load that is thrown away never looks like a crash
 if (window.zapli && rot.matches) await new Promise((r) => { rot.addEventListener('change', r, { once: true }); setTimeout(r, 1500); });
 const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-// no WebAssembly means no JIT either (Lockdown Mode): building the seabed would take minutes, so it is never started
-let adapter = null;
-if (!('WebAssembly' in globalThis)) return fallback('lock');
-if (!navigator.gpu) return fallback('gpu');
-adapter = await within(navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), 6e3);
-if (!adapter) return fallback('adapter');
-
 // The calm screen for a browser that cannot dive: what is missing and what helps, over a light canvas of drifting
-// light, motes, bubbles and swaying kelp (Canvas 2D only, 30 fps at most, still when hidden or with reduced motion)
-function fallback(why) {
-  body.className = 'f';
-  const miss = [];
-  if (why !== 'lock' || !navigator.gpu) miss.push('WebGPU');
+// light, motes, bubbles and swaying kelp (Canvas 2D only, 30 fps at most, still when hidden or with reduced motion).
+// Without WebGPU or a GPU that answers, its Try again runs the check below again (the promise ends with that tap);
+// the Lockdown screen has no Try again and never asks anyone to change a setting.
+let why = '', miss = [], retry = () => {};
+function fallback(w) {
+  why = w; body.className = 'f'; miss = [];
+  if (w !== 'lock' || !navigator.gpu) miss.push('WebGPU');
   try { const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl'); if (!gl) miss.push('WebGL'); else gl.getExtension('WEBGL_lose_context')?.loseContext(); } catch { miss.push('WebGL'); }
   if (!('WebAssembly' in globalThis)) miss.push('WebAssembly');
-  const say = () => {
-    $('fb1').textContent = txt('fbLead');
-    $('fb2').textContent = txt(why === 'lock' ? (ios ? 'fbLockIos' : 'fbLock') : why === 'gpu' ? 'fbGpu' : 'fbAdapter');
-    $('fb3').textContent = txt('fbMiss') + miss.join(' · ');
-    $('fb4').textContent = why === 'lock' ? '' : txt('fbWhere');
-  };
-  onLang.push(say); say();
-  ambient();
+  $('fr').hidden = w === 'lock';
+  explain(); ambient();
+  return new Promise((r) => { retry = r; });
 }
+const explain = () => {
+  if (!why) return;
+  $('fb1').textContent = txt('fbLead');
+  $('fb2').textContent = txt(why === 'lock' ? (ios ? 'fbLockIos' : 'fbLock') : why === 'gpu' ? 'fbGpu' : 'fbAdapter');
+  $('fb3').textContent = txt('fbMiss') + miss.join(' · ');
+  $('fb4').textContent = why === 'lock' ? '' : txt(why === 'gpu' ? 'fbWhere' : 'fbReopen');
+};
+onLang.push(explain);
+$('fr').onclick = () => { if (why) { why = ''; starting(); retry(); } };
+// the quiet wait while the GPU is asked again: the ambience and "Starting…", no loading bar; the menu back at its top,
+// where that line is (Try again may have been reached by scrolling the calm screen down)
+function starting() { body.className = 'l w'; $('s').textContent = txt('starting'); $('m').scrollTop = 0; ambient(); }
+
+// Asks for an adapter and a device on it. A web view that has only just started can answer with nothing, or not at
+// all, for a while: then it asks again by itself, with growing pauses, for about 15 s in all, while starting() shows.
+// A device that comes after its time is given back at once.
+let adapter = null, device = null, hasTS = false;
+async function askGpu() {
+  const end = performance.now() + 15e3, left = () => end - performance.now();
+  for (let pause = 0; ; pause = pause ? pause * 2 : 500) {
+    if (pause) {
+      const wait = Math.min(pause, left() - 1e3);
+      if (wait < 250) return false;
+      starting(); await new Promise((r) => setTimeout(r, wait));
+    }
+    const a = await within(navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), Math.min(5e3, left()));
+    if (!a) continue;
+    const ts = a.features.has('timestamp-query'), asked = a.requestDevice({ requiredFeatures: ts ? ['timestamp-query'] : [] });
+    const d = await within(asked, Math.max(1e3, Math.min(8e3, left())));
+    if (d) { adapter = a; device = d; hasTS = ts; ambEnd?.(); body.className = 'l'; $('s').textContent = txt('diving'); return true; }
+    asked.then((late) => late.destroy(), () => 0);
+  }
+}
+
+let ambEnd = null; // stops the ambience, with its listeners, when the scene takes over after a wait or Try again
 function ambient() {
+  if (ambEnd) return;
   const cv = $('amb'), c = cv.getContext('2d');
   if (!c) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, M = Math;
@@ -506,9 +536,20 @@ function ambient() {
     c.lineTo(w, h); c.fill();
   };
   const loop = (now) => { id = requestAnimationFrame(loop); if (now - last < 33) return; last = now; draw(now / 1000); };
-  fit(); addEventListener('resize', () => { fit(); if (still || !id) draw(8); });
-  document.addEventListener('visibilitychange', () => { cancelAnimationFrame(id); id = 0; if (!document.hidden && !still) id = requestAnimationFrame(loop); });
+  const onSize = () => { fit(); if (still || !id) draw(8); };
+  const onShow = () => { cancelAnimationFrame(id); id = 0; if (!document.hidden && !still) id = requestAnimationFrame(loop); };
+  fit(); addEventListener('resize', onSize); document.addEventListener('visibilitychange', onShow);
   if (still) draw(8); else id = requestAnimationFrame(loop);
+  ambEnd = () => { cancelAnimationFrame(id); id = 0; removeEventListener('resize', onSize); document.removeEventListener('visibilitychange', onShow); ambEnd = null; };
+}
+
+// no WebAssembly means no JIT either (Lockdown Mode): building the seabed would take minutes, so it is never started
+if (!('WebAssembly' in globalThis)) return fallback('lock');
+// WebGPU and a GPU that answers, before anything large is made; after Try again the start goes on from here, with no
+// reload
+while (!device) {
+  if (!navigator.gpu) await fallback('gpu');
+  else if (!(await askGpu())) await fallback('adapter');
 }
 
 // ---------------------------------------------------------------- quality level, chosen before anything is built
@@ -2138,10 +2179,7 @@ const say = (m, to, ms) => {
   return new Promise((r) => { a.ready.then(() => setTimeout(r)); setTimeout(r, document.hidden ? 0 : 1e3); });
 };
 const fail = (m) => { throw new Error(m, { cause: 1 }); }; // cause marks a message that is shown as it is
-const hasTS = adapter.features.has('timestamp-query');
 { const i = adapter.info || {}; gpu = [i.vendor, i.architecture, i.device || i.description].filter(Boolean).join(' '); note(at); }
-const device = await within(adapter.requestDevice({ requiredFeatures: hasTS ? ['timestamp-query'] : [] }), 1e4);
-if (!device) return fallback('adapter');
 device.addEventListener('uncapturederror', (e) => console.error('GPU: ' + e.error.message));
 // out of memory or a GPU timeout: reload a level lower, or on Low say what happened
 device.lost.then((l) => {

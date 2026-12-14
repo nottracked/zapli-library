@@ -17,6 +17,15 @@ for (const lang of langs) {
     else if (/\d [×x·] ?\d|\d ?[×x·] \d/.test(v)) problems.push(`${lang} "${k}" has a plain space in a number group`);
   }
 }
+// The calm screen's Try again, the quiet wait before that screen, and the hint for a GPU that did not answer, which
+// speaks of reopening the app, never of computers or other phones (they would be wrong on a phone that has WebGPU).
+for (const k of ["retry", "starting", "fbReopen"]) {
+  for (const lang of langs) if (!(k in TX[lang])) problems.push(`${lang} "${k}" is missing`);
+}
+for (const lang of langs) {
+  if (/computer|Android|počítač/i.test(TX[lang].fbReopen || ""))
+    problems.push(`${lang} "fbReopen" talks about devices instead of reopening the app`);
+}
 // The name stays "Abyssal Garden" in every language.
 for (const lang of langs) {
   if (!TX[lang].fbGpu.includes("Abyssal Garden"))

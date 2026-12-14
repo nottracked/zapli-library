@@ -41,8 +41,20 @@ expect(
   "the ambience ignores reduced motion",
 );
 expect(
-  /visibilitychange', \(\) => \{ cancelAnimationFrame\(id\); id = 0; if \(!document\.hidden && !still\)/.test(script),
+  /const onShow = \(\) => \{ cancelAnimationFrame\(id\); id = 0; if \(!document\.hidden && !still\)/.test(script) &&
+    /document\.addEventListener\('visibilitychange', onShow\)/.test(script),
   "the ambience does not stop while hidden",
+);
+// it also shows while the GPU is asked again, so it must end, with its listeners, when the scene takes over
+expect(
+  /ambEnd = \(\) => \{ cancelAnimationFrame\(id\); id = 0; removeEventListener\('resize', onSize\); document\.removeEventListener\('visibilitychange', onShow\);/.test(
+    script,
+  ),
+  "the ambience cannot be stopped",
+);
+expect(
+  /if \(d\) \{ adapter = a; device = d;[^\n]*ambEnd\?\.\(\)/.test(script),
+  "the ambience goes on drawing once the scene has its GPU",
 );
 
 // the scene's loop

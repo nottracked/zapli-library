@@ -86,6 +86,12 @@ for (const m of markup.matchAll(/<button([^>]*data-l=(\w+)[^>]*)>/g)) {
   expect(new RegExp(`lang=${m[2]}\\b`).test(m[1]), `the ${m[2]} language button has no lang attribute`);
 }
 
+// the calm screen (no WebGPU, no adapter) is never a dead end: a Try again button of its own, named in both languages
+expect(
+  /<div id=fb[^>]*>(?:(?!<\/div>)[\s\S])*<button id=fr data-t=retry>/.test(markup),
+  "the calm screen has no Try again button (#fr, data-t=retry)",
+);
+
 // touch targets: px sizes in the style sheet
 const rule = (selector) => {
   const at = css.indexOf(`\n${selector} {`);
