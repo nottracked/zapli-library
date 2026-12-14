@@ -2,7 +2,10 @@
 // - the manifest and the listing name the same id and licence; no permission, no host, WebGPU named as a need;
 // - the original's MIT notice, its copyright line and the visible credit line are kept;
 // - every element the script looks up exists; every button and the stick have a name in both languages;
-// - touch targets of at least 48 px.
+// - touch targets of at least 48 px;
+// - a phone on its side: the menu keeps 24 px above the title, the short-window sizes come after the rules they
+//   replace (so they apply), closed panels take no room there, iOS does not enlarge text on its own, a panel opens at
+//   its top, and the first-run card's foot line, the auto-dive hint and a toast keep clear of the controls.
 //   node dev/check-page.mjs
 
 import { page, report } from "./page.mjs";
@@ -92,7 +95,7 @@ expect(
   "the calm screen has no Try again button (#fr, data-t=retry)",
 );
 
-// touch targets: px sizes in the style sheet
+// a rule of the style sheet by its selector, and a px size in it
 const rule = (selector) => {
   const at = css.indexOf(`\n${selector} {`);
   if (at < 0) return null;
@@ -102,6 +105,39 @@ const px = (block, prop) => {
   const m = block && block.match(new RegExp(`(?:^|[;{\\s])${prop}:\\s*(\\d+)px`));
   return m ? Number(m[1]) : null;
 };
+
+// a phone on its side (a short window, or held upright with the page turned)
+const SHORT = "@media (max-height: 30em), (orientation: portrait) and (pointer: coarse) and (max-width: 30em) {";
+const sizesAt = css.indexOf(`${SHORT}\n  h1 { font-size: 2.6em; }`);
+expect(sizesAt >= 0, "no short-window sizes for a phone on its side and for the turned page");
+for (const sel of ["h1", "#m", "#g", "#d", "#h", "#fb"]) {
+  const last = css.lastIndexOf(`\n${sel} {`);
+  expect(
+    last < 0 || last < sizesAt,
+    `the short-window sizes come before the rule "${sel} {", which sets the same properties and wins`,
+  );
+}
+expect(
+  /\n#m \{[^}]*padding: calc\(env\(safe-area-inset-top\) \+ 24px\)/.test(css),
+  "the menu does not keep 24 px above the title",
+);
+expect(
+  css.includes(`${SHORT}\n  body:not([data-p=s]) #ps, body:not([data-p=l]) #pl { display: none; }`),
+  "a closed panel still takes room in a short window",
+);
+expect(
+  css.includes("@supports (-webkit-touch-callout: none) { html { -webkit-text-size-adjust: 100%; } }"),
+  "iOS may enlarge the menu's text on its own (no -webkit-text-size-adjust: 100%)",
+);
+expect(/const panel = [^\n]*\$\('m'\)\.scrollTop = 0/.test(script), "a panel does not open at its top");
+const CLEAR = "max(env(safe-area-inset-left) + 158px, env(safe-area-inset-right) + 184px)";
+for (const sel of ["#tip #tpg", "#hint"]) {
+  expect(rule(sel)?.includes(CLEAR), `${sel} does not keep between the stick and the hold buttons`);
+}
+expect(/max-width:[^;]*- 372px\)\)/.test(rule("#toast") || ""), "a toast does not keep clear of the round buttons");
+expect(css.includes(".g:has(#toast.on) #ab { opacity: 0; }"), "the auto-dive badge does not step aside for a toast");
+
+// touch targets: px sizes in the style sheet
 const base = rule("button");
 expect(px(base, "min-height") >= 48, `buttons are at least ${px(base, "min-height")} px high, not 48`);
 for (const [sel, props] of [

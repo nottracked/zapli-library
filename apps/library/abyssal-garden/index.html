@@ -30,6 +30,12 @@ Changes for Zapli
 - Settings (language, look speed, inverted look, back to auto-dive), a logbook of nine of the scene's places, English
   and Slovak, and a calm explanation over a 2D ambience where WebGPU or WebAssembly is missing. The loop stops while
   the page is hidden and the GPU is released when it closes.
+- A GPU that answers late is asked again for about 15 s over the 2D ambience, and the calm screens for no WebGPU and
+  no adapter have Try again, which starts the scene without a reload.
+- A phone on its side: the menu is a column that keeps 24 px above the title, fits the short window (closed panels
+  take no room, the short-window sizes come after the rules they replace, iOS does not enlarge its text on its own)
+  and scrolls when large text makes it taller; the first-run card, the auto-dive hint and a toast keep clear of the
+  controls and of each other at large text sizes.
 
 MIT License
 
@@ -87,6 +93,9 @@ SOFTWARE.
    data-p = an open panel (s settings, l logbook), data-auto = auto-dive, data-idle = its buttons faded out */
 :root { color-scheme: dark; }
 html { background: #03131c; }
+/* iOS enlarges some text by itself in a wide window (its text autosizing), which made the menu taller than a phone on
+   its side. Only iOS knows this property; the phone's own text size still applies (Zapli sets it with priority) */
+@supports (-webkit-touch-callout: none) { html { -webkit-text-size-adjust: 100%; } }
 body {
   position: fixed; top: 0; left: 0; width: 100%; height: 100%; margin: 0; overflow: hidden;
   background: radial-gradient(#0b3a4d, #03131c 70%);
@@ -110,23 +119,20 @@ body:not(.g) #c { filter: blur(1vmax) brightness(.5); transform: scale(1.06); }
 #fade { position: absolute; inset: 0; background: #0b3a4d; opacity: 0; transition: opacity .7s; pointer-events: none; }
 
 /* menu: the loading bar, the buttons, the panels and the calm screen share one grid cell, so nothing jumps. The title
-   and that cell sit centred above the credit line; when large text makes them taller than the screen, the menu
-   scrolls from the top instead of cutting them off */
+   and that cell sit centred above the credit line, inside the safe area; when they are taller than the window (a phone
+   on its side, large text), the menu scrolls from the top instead of pushing the title past the top edge, and the
+   title still keeps 24 px of room above it */
 #m {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: min(1.8em, 5vmin); overflow-y: auto;
-  padding: max(1em, env(safe-area-inset-top)) max(1em, env(safe-area-inset-right)) calc(.8em + env(safe-area-inset-bottom)) max(1em, env(safe-area-inset-left));
+  padding: calc(env(safe-area-inset-top) + 24px) max(1em, env(safe-area-inset-right)) calc(.8em + env(safe-area-inset-bottom)) max(1em, env(safe-area-inset-left));
   text-align: center; background: radial-gradient(#03131c00 30%, #03131ccc); transition: opacity .5s, visibility .5s;
 }
-.g #m, .m #l, .l #g, .f #l, .f #g, [data-p] #g { opacity: 0; visibility: hidden; }
 #m > h1 { flex: none; margin-top: auto; }
+.g #m, .m #l, .l #g, .f #l, .f #g, [data-p] #g { opacity: 0; visibility: hidden; }
 h1 {
   margin: 0; font: 900 4.4em/1 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase;
   color: #0000; background: linear-gradient(#fff 25%, #7ff3ff 60%, #14a9c4);
   -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 .06em .2em #000c);
-}
-@media (max-height: 30em) {
-  h1 { font-size: 2.6em; } #m { gap: min(1em, 3vmin); } #g { gap: .6em; }
-  #d { padding: .55em; font-size: 1.15em; } #h { padding: .6em 1.2em; } #fb { gap: .4em; padding: .8em 1.4em; } [data-p] h1 { display: none; }
 }
 p, h2, ul { margin: 0; }
 #a { display: grid; width: 31em; max-width: 100%; }
@@ -203,6 +209,14 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
 #ps, #pl, #fb { opacity: 0; visibility: hidden; }
 [data-p=s] #ps, [data-p=l] #pl, .f #fb { opacity: 1; visibility: visible; }
 .pn { display: grid; gap: .55em; text-align: left; max-height: calc(100dvh - 8em); overflow: auto; }
+/* in a short window a closed panel takes no room, so the menu fits, and an open one stands centred where the title was
+   and scrolls with the menu instead of in a small box of its own */
+@media (max-height: 30em), (orientation: portrait) and (pointer: coarse) and (max-width: 30em) {
+  body:not([data-p=s]) #ps, body:not([data-p=l]) #pl { display: none; }
+  .pn { max-height: none; overflow: visible; }
+  [data-p] #a { margin-top: auto; }
+}
+@starting-style { [data-p=s] #ps, [data-p=l] #pl { opacity: 0; } }
 .pn h2 { font-size: 1em; letter-spacing: .12em; text-transform: uppercase; color: #7ff3ff; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 1.2em; font-weight: 600; }
 .seg { display: flex; align-items: center; gap: .3em; min-width: 12em; }
@@ -225,6 +239,17 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
 #fb .seg { justify-self: center; min-width: 14em; font-size: .8em; }
 #fr { justify-self: center; background: linear-gradient(#9ff6ff, #19c3d6); box-shadow: inset 0 -.2em #0003, 0 0 1.4em #19c3d680; }
 #fr[hidden] { display: none; }
+
+/* a short window: a phone on its side, or held upright with the page turned (its height is then the phone's width).
+   After the rules above, so these sizes win over theirs */
+@media (max-height: 30em), (orientation: portrait) and (pointer: coarse) and (max-width: 30em) {
+  h1 { font-size: 2.6em; } #m { gap: min(1em, 3vmin); } #g { gap: .6em; }
+  #d { padding: .55em; font-size: 1.15em; } #h { padding: .6em 1.2em; } #fb { gap: .4em; padding: .8em 1.4em; } [data-p] h1 { display: none; }
+}
+/* the turned page keeps the room it had above the title (its top is the phone's side) */
+@media (orientation: portrait) and (pointer: coarse) {
+  #m { padding-top: max(1em, env(safe-area-inset-top)); }
+}
 
 /* in the scene: small round buttons clear of the cutout and the system bars, fading out in auto-dive */
 #t { position: absolute; display: none; gap: 10px; transition: opacity .8s; }
@@ -279,22 +304,28 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
   transform: scale(.93); color: #03222d; background: radial-gradient(circle at 50% 35%, #e8fbff, #9ff6ff 30%, #19c3d6 75%);
   box-shadow: inset 0 0 0 2px #e8fbff, 0 0 26px #19c3d6d9;
 }
-/* the first-run card: what each control does, over the scene, gone with the first touch */
+/* the first-run card: what each control does, over the scene, gone with the first touch. Its plates stay narrow enough
+   that the one in the middle keeps clear of the one on the right, and their text grows with the phone's text size only
+   as far as a phone on its side can hold all three (the menu's hint says the same at full size) */
 #tip { position: absolute; inset: 0; display: none; pointer-events: none; background: radial-gradient(#03131c26 40%, #03131cb3); }
 .g #tip.on { display: block; animation: tipIn .5s ease-out; }
 @keyframes tipIn { from { opacity: 0; } }
 #tip p {
-  position: absolute; margin: 0; padding: .6em 1em; max-width: 15em; border-radius: .8em; background: #03131ce6;
-  box-shadow: inset 0 0 0 1.5px #7ff3ff80, 0 4px 16px #000a; font-size: .8em; line-height: 1.35; text-wrap: balance;
+  position: absolute; margin: 0; padding: .6em 1em; max-width: min(15em, calc((42% - env(safe-area-inset-right) - 24px) / 1.5 - 2em));
+  border-radius: .8em; background: #03131ce6; box-shadow: inset 0 0 0 1.5px #7ff3ff80, 0 4px 16px #000a;
+  font-size: min(.8em, 4vmin); line-height: 1.35; text-wrap: balance;
 }
 #tip b { display: block; margin-bottom: .2em; color: #7ff3ff; font-size: .85em; letter-spacing: .12em; text-transform: uppercase; }
 #tps { left: calc(env(safe-area-inset-left) + 18px); bottom: calc(env(safe-area-inset-bottom) + 160px); }
 #tpl { left: 58%; top: 34%; transform: translateX(-50%); text-align: center; }
 #tpl svg { display: block; width: 3.2em; height: 1.6em; margin: 0 auto .3em; fill: none; stroke: #7ff3ff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #tpb { right: calc(env(safe-area-inset-right) + 16px); bottom: calc(env(safe-area-inset-bottom) + 176px); text-align: right; }
+/* the line at the foot and the auto-dive hint keep between the stick and the buttons */
 #tip #tpg {
-  left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); max-width: none; transform: translateX(-50%); background: none;
-  box-shadow: none; color: #e8fbffcc; font-size: .7em; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+  left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); box-sizing: border-box; width: max-content;
+  max-width: calc(100% - 2 * max(env(safe-area-inset-left) + 158px, env(safe-area-inset-right) + 184px));
+  transform: translateX(-50%); background: none; box-shadow: none; color: #e8fbffcc; font-size: min(.7em, 3.4vmin);
+  letter-spacing: .14em; text-align: center; text-transform: uppercase;
 }
 .tipon #stk .base { animation: ring 1.6s ease-in-out infinite; }
 @keyframes ring { 50% { box-shadow: inset 0 0 0 2px #fff, inset 0 0 24px #19c3d699, 0 0 26px #7ff3ffb3; } }
@@ -316,9 +347,17 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
   font-size: .8em; font-weight: 600; text-align: center; text-wrap: balance; transform: translateX(-50%);
   opacity: 0; transition: opacity .6s; pointer-events: none;
 }
-#hint { bottom: calc(env(safe-area-inset-bottom) + 18px); max-width: min(44vw, 26em); }
-#toast { top: calc(env(safe-area-inset-top) + 16px); color: #fff; box-shadow: inset 0 0 0 1.5px #7ff3ff80; }
+#hint {
+  bottom: calc(env(safe-area-inset-bottom) + 18px); box-sizing: border-box;
+  max-width: min(44vw, 26em, calc(100% - 2 * max(env(safe-area-inset-left) + 158px, env(safe-area-inset-right) + 184px)));
+}
+/* a toast keeps clear of the round buttons at the top, and the auto-dive badge steps aside while it shows */
+#toast {
+  top: calc(env(safe-area-inset-top) + 16px); box-sizing: border-box; color: #fff; box-shadow: inset 0 0 0 1.5px #7ff3ff80;
+  max-width: min(78vw, 36em, calc(100% - 2 * max(env(safe-area-inset-left), env(safe-area-inset-right)) - 372px));
+}
 .g #hint.on, .g #toast.on { opacity: 1; }
+.g:has(#toast.on) #ab { opacity: 0; }
 #i {
   position: absolute; bottom: calc(env(safe-area-inset-bottom) + .6em); left: calc(env(safe-area-inset-left) + 1em); margin: 0;
   font: .75em/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; text-shadow: 0 1px 4px #000; pointer-events: none;
@@ -419,7 +458,7 @@ const rot = matchMedia('(orientation:portrait) and (pointer:coarse)');
 const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise((r) => setTimeout(r, ms, null))]);
 
 // ---------------------------------------------------------------- texts (English, Slovak)
-const TX = {"en": {"diving": "Diving…", "dive": "Dive in", "resume": "Resume", "retry": "Try again", "starting": "Starting…", "detail": "Detail", "auto": "Auto", "low": "Low", "medium": "Medium", "high": "High", "settings": "Settings", "logbook": "Logbook", "touchHint": "The camera glides by itself · the stick on the left swims and turns · drag on the right to look · ▲ ▼ rise and sink · » faster", "kSwim": "Swim", "kUpDown": "Down / up", "kFaster": "Faster", "kViews": "Viewpoints", "kAuto": "Auto-dive", "kMenu": "Menu", "kMute": "Mute", "kStats": "Stats", "language": "Language", "sens": "Look speed", "slower": "Slower", "faster": "Faster", "invert": "Invert up and down", "back": "Back to auto-dive after 20 s", "on": "On", "off": "Off", "done": "Done", "logHint": "Swim close to each one to tick it off.", "soundOff": "Sound off", "soundOn": "Sound on", "menu": "Menu", "autoBtn": "Auto-dive", "up": "Swim up", "down": "Swim down", "badge": "Auto-dive", "hAuto": "Auto-dive · use the stick on the left to swim yourself", "hAutoK": "Auto-dive · move the mouse or press W A S D to steer yourself", "steer": "Steer", "look": "Look", "tipStick": "Push up to swim, left or right to turn", "tipLook": "Drag anywhere on this side to look around", "tipHold": "Hold", "tipBtns": "▲ rise · ▼ sink · » faster", "tipGo": "Touch anywhere to start", "found": "Logbook: ", "fail": "Failed to start: ", "lost": "The graphics device was lost. Reload the page to try again.", "empty": "The graphics device returned an empty seabed. Reload the page to try again.", "fbLead": "The reef can’t be shown here.", "fbLock": "In this browser, as it is set up, 3D graphics are not available for this app.", "fbLockIos": "On this iPhone, as it is set up, 3D graphics are not available for this app.", "fbGpu": "Abyssal Garden draws its reef with WebGPU, and this browser or phone does not offer it.", "fbAdapter": "This device knows WebGPU but gave the page no graphics chip to draw with, as emulators and some phones do.", "fbMiss": "Missing: ", "fbWhere": "It dives in a current browser with WebGPU on a computer and on many recent Android phones.", "fbReopen": "Closing the app and opening it again often helps.", "Compiling shaders…": "Compiling shaders…", "Sculpting the seabed…": "Sculpting the seabed…", "Carving canyons…": "Carving canyons…", "Growing kelp…": "Growing kelp…", "Building set pieces…": "Building set pieces…", "Letting the light in…": "Letting the light in…", "lg_fluke": "Stone whale tail", "lg_arch": "Great stone arch", "lg_window": "Rock window", "lg_ship": "Sunken ship", "lg_manta": "Manta by the wreck", "lg_kelp": "Kelp forest", "lg_pillar": "Pillar to the surface", "lg_sponge": "Sponge canyon", "lg_grotto": "Purple grotto"}, "sk": {"diving": "Ponáram sa…", "dive": "Ponoriť sa", "resume": "Pokračovať", "retry": "Skúsiť znova", "starting": "Spúšťam…", "detail": "Detaily", "auto": "Auto", "low": "Nízke", "medium": "Stredné", "high": "Vysoké", "settings": "Nastavenia", "logbook": "Denník", "touchHint": "Kamera pláva sama · ovládačom vľavo plávate a zatáčate · ťahaním vpravo sa rozhliadate · ▲ ▼ hore a dole · » rýchlejšie", "kSwim": "Plávanie", "kUpDown": "Dole / hore", "kFaster": "Rýchlejšie", "kViews": "Vyhliadky", "kAuto": "Automatický ponor", "kMenu": "Menu", "kMute": "Zvuk", "kStats": "Štatistiky", "language": "Jazyk", "sens": "Rýchlosť rozhliadania", "slower": "Pomalšie", "faster": "Rýchlejšie", "invert": "Obrátiť pohľad hore a dole", "back": "Po 20 s späť na automatický ponor", "on": "Zapnuté", "off": "Vypnuté", "done": "Hotovo", "logHint": "Priplávajte ku každému bližšie a odškrtne sa.", "soundOff": "Vypnúť zvuk", "soundOn": "Zapnúť zvuk", "menu": "Menu", "autoBtn": "Automatický ponor", "up": "Plávať hore", "down": "Plávať dole", "badge": "Automatický ponor", "hAuto": "Automatický ponor · ovládačom vľavo plávate sami", "hAutoK": "Automatický ponor · pohnite myšou alebo stlačte W A S D a riadite sami", "steer": "Riadenie", "look": "Pohľad", "tipStick": "Potlačte hore a plávate, doľava alebo doprava a zatáčate", "tipLook": "Ťahaním kdekoľvek na tejto strane sa rozhliadate", "tipHold": "Podržte", "tipBtns": "▲ hore · ▼ dole · » rýchlejšie", "tipGo": "Dotknite sa kdekoľvek a začnite", "found": "Denník: ", "fail": "Nepodarilo sa spustiť: ", "lost": "Grafické zariadenie prestalo odpovedať. Načítajte stránku znova.", "empty": "Grafické zariadenie vrátilo prázdne morské dno. Načítajte stránku znova.", "fbLead": "Útes sa tu nedá zobraziť.", "fbLock": "V tomto prehliadači, tak ako je nastavený, nie je pre túto aplikáciu dostupná 3D grafika.", "fbLockIos": "Na tomto iPhone, tak ako je nastavený, nie je pre túto aplikáciu dostupná 3D grafika.", "fbGpu": "Abyssal Garden kreslí útes cez WebGPU a tento prehliadač alebo telefón ho neponúka.", "fbAdapter": "Toto zariadenie WebGPU pozná, ale nedalo stránke grafický čip, ktorým by kreslila, ako to býva v emulátoroch a na niektorých telefónoch.", "fbMiss": "Chýba: ", "fbWhere": "Ponor funguje v aktuálnom prehliadači s WebGPU na počítači a na mnohých novších telefónoch s Androidom.", "fbReopen": "Často pomôže aplikáciu zavrieť a znova otvoriť.", "Compiling shaders…": "Pripravujem shadery…", "Sculpting the seabed…": "Tvarujem morské dno…", "Carving canyons…": "Hĺbim kaňony…", "Growing kelp…": "Pestujem chaluhy…", "Building set pieces…": "Staviam kulisy…", "Letting the light in…": "Púšťam dnu svetlo…", "lg_fluke": "Kamenný chvost veľryby", "lg_arch": "Veľký kamenný oblúk", "lg_window": "Skalné okno", "lg_ship": "Potopená loď", "lg_manta": "Manta pri vraku", "lg_kelp": "Les chalúh", "lg_pillar": "Stĺp až k hladine", "lg_sponge": "Kaňon morských húb", "lg_grotto": "Fialová grota"}};
+const TX = {"en": {"diving": "Diving…", "dive": "Dive in", "resume": "Resume", "retry": "Try again", "starting": "Starting…", "detail": "Detail", "auto": "Auto", "low": "Low", "medium": "Medium", "high": "High", "settings": "Settings", "logbook": "Logbook", "touchHint": "The camera glides by itself · the stick on the left swims and turns · drag on the right to look · ▲ ▼ rise and sink · » faster", "kSwim": "Swim", "kUpDown": "Down / up", "kFaster": "Faster", "kViews": "Viewpoints", "kAuto": "Auto-dive", "kMenu": "Menu", "kMute": "Mute", "kStats": "Stats", "language": "Language", "sens": "Look speed", "slower": "Slower", "faster": "Faster", "invert": "Invert up and down", "back": "Back to auto-dive after 20 s", "on": "On", "off": "Off", "done": "Done", "logHint": "Swim close to each one to tick it off.", "soundOff": "Sound off", "soundOn": "Sound on", "menu": "Menu", "autoBtn": "Auto-dive", "up": "Swim up", "down": "Swim down", "badge": "Auto-dive", "hAuto": "Auto-dive · use the stick on the left to swim yourself", "hAutoK": "Auto-dive · move the mouse or press W A S D to steer yourself", "steer": "Steer", "look": "Look", "tipStick": "Push up to swim, left or right to turn", "tipLook": "Drag anywhere on this side to look around", "tipHold": "Hold", "tipBtns": "▲ rise · ▼ sink · » faster", "tipGo": "Touch anywhere to start", "found": "Logbook: ", "fail": "Failed to start: ", "lost": "The graphics device was lost. Reload the page to try again.", "empty": "The graphics device returned an empty seabed. Reload the page to try again.", "fbLead": "The reef can’t be shown here.", "fbLock": "In this browser, as it is set up, 3D graphics are not available for this app.", "fbLockIos": "On this iPhone, as it is set up, 3D graphics are not available for this app.", "fbGpu": "Abyssal Garden draws its reef with WebGPU, and this browser or phone does not offer it.", "fbAdapter": "This device knows WebGPU but gave the page no graphics chip to draw with, as emulators and some phones do.", "fbMiss": "Missing: ", "fbWhere": "It dives in a current browser with WebGPU on a computer and on many recent Android phones.", "fbReopen": "Closing the app and opening it again often helps.", "Compiling shaders…": "Compiling shaders…", "Sculpting the seabed…": "Sculpting the seabed…", "Carving canyons…": "Carving canyons…", "Growing kelp…": "Growing kelp…", "Building set pieces…": "Building set pieces…", "Letting the light in…": "Letting the light in…", "lg_fluke": "Stone whale tail", "lg_arch": "Great stone arch", "lg_window": "Rock window", "lg_ship": "Sunken ship", "lg_manta": "Manta by the wreck", "lg_kelp": "Kelp forest", "lg_pillar": "Pillar to the surface", "lg_sponge": "Sponge canyon", "lg_grotto": "Purple grotto"}, "sk": {"diving": "Ponáram sa…", "dive": "Ponoriť sa", "resume": "Pokračovať", "retry": "Skúsiť znova", "starting": "Spúšťam…", "detail": "Detaily", "auto": "Auto", "low": "Nízke", "medium": "Stredné", "high": "Vysoké", "settings": "Nastavenia", "logbook": "Denník", "touchHint": "Kamera pláva sama · ovládačom vľavo plávate a zatáčate · ťahaním vpravo sa rozhliadate · ▲ ▼ hore a dole · » rýchlejšie", "kSwim": "Plávanie", "kUpDown": "Dole / hore", "kFaster": "Rýchlejšie", "kViews": "Vyhliadky", "kAuto": "Automatický ponor", "kMenu": "Menu", "kMute": "Zvuk", "kStats": "Štatistiky", "language": "Jazyk", "sens": "Rýchlosť rozhliadania", "slower": "Pomalšie", "faster": "Rýchlejšie", "invert": "Obrátiť pohľad hore a dole", "back": "Po 20 s späť na automatický ponor", "on": "Zapnuté", "off": "Vypnuté", "done": "Hotovo", "logHint": "Priplávajte ku každému bližšie a odškrtne sa.", "soundOff": "Vypnúť zvuk", "soundOn": "Zapnúť zvuk", "menu": "Menu", "autoBtn": "Automatický ponor", "up": "Plávať hore", "down": "Plávať dole", "badge": "Automatický ponor", "hAuto": "Automatický ponor · ovládačom vľavo plávate sami", "hAutoK": "Automatický ponor · pohnite myšou alebo stlačte W A S D a riadite sami", "steer": "Riadenie", "look": "Pohľad", "tipStick": "Potlačte hore a plávate, doľava alebo doprava a zatáčate", "tipLook": "Ťahaním kdekoľvek na tejto strane sa rozhliadate", "tipHold": "Podržte", "tipBtns": "▲ hore · ▼ dole · » rýchlejšie", "tipGo": "Dotknite sa kdekoľvek a začnite", "found": "Denník: ", "fail": "Nepodarilo sa spustiť: ", "lost": "Grafické zariadenie prestalo odpovedať. Načítajte stránku znova.", "empty": "Grafické zariadenie vrátilo prázdne morské dno. Načítajte stránku znova.", "fbLead": "Útes sa tu nedá zobraziť.", "fbLock": "V tomto prehliadači, tak ako je nastavený, nie je pre túto aplikáciu dostupná 3D grafika.", "fbLockIos": "Na tomto iPhone, tak ako je nastavený, nie je pre túto aplikáciu dostupná 3D grafika.", "fbGpu": "Abyssal Garden kreslí útes cez WebGPU a tento prehliadač alebo telefón ho neponúka.", "fbAdapter": "Toto zariadenie WebGPU pozná, ale nedalo stránke grafický čip, ktorým by kreslila, ako to býva v emulátoroch a na niektorých telefónoch.", "fbMiss": "Chýba: ", "fbWhere": "Ponor funguje v aktuálnom prehliadači s WebGPU na počítači a na mnohých novších telefónoch s Androidom.", "fbReopen": "Často pomôže aplikáciu zavrieť a znova otvoriť.", "Compiling shaders…": "Pripravujem shadery…", "Sculpting the seabed…": "Tvarujem morské dno…", "Carving canyons…": "Hĺbim kaňony…", "Growing kelp…": "Pestujem chaluhy…", "Building set pieces…": "Staviam kulisy…", "Letting the light in…": "Púšťam dnu svetlo…", "lg_fluke": "Kamenný chvost veľryby", "lg_arch": "Veľký kamenný oblúk", "lg_window": "Skalné okno", "lg_ship": "Potopená loď", "lg_manta": "Manta pri vraku", "lg_kelp": "Les chalúh", "lg_pillar": "Stĺp až k hladine", "lg_sponge": "Kaňon morských húb", "lg_grotto": "Fialová grota"}};
 // settings and the logbook: Zapli's store when it is there (its backups keep them), localStorage as the fallback;
 // the newer copy wins
 const ST = { t: 0, lang: '', q: 'auto', sens: 1, inv: false, back: true, log: {}, hint: 0 };
@@ -2997,7 +3036,8 @@ if (location.hash.startsWith('#/')) history.replaceState(null, '', location.path
 
 // settings and logbook: panels over the menu, opened as hash routes so Back closes them
 const PANEL = { s: '#/settings', l: '#/log' };
-const panel = (p) => { if (p) { body.dataset.p = p; history.pushState(null, '', PANEL[p]); setTimeout(() => $(p === 's' ? 'x1' : 'x2').focus(), 100); } else if (body.dataset.p) history.back(); };
+// a panel opens at its top: the menu scrolls back up, and Done takes the focus without scrolling the heading away
+const panel = (p) => { if (p) { body.dataset.p = p; $('m').scrollTop = 0; history.pushState(null, '', PANEL[p]); setTimeout(() => $(p === 's' ? 'x1' : 'x2').focus({ preventScroll: true }), 100); } else if (body.dataset.p) history.back(); };
 addEventListener('popstate', () => { const p = Object.keys(PANEL).find((k) => PANEL[k] === location.hash); if (p) body.dataset.p = p; else delete body.dataset.p; });
 $('bs').onclick = () => panel('s'); $('bl').onclick = () => panel('l'); $('x1').onclick = $('x2').onclick = () => panel();
 const setUI = () => {

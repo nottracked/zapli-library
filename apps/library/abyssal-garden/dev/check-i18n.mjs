@@ -31,6 +31,16 @@ for (const lang of langs) {
   if (!TX[lang].fbGpu.includes("Abyssal Garden"))
     problems.push(`${lang} "fbGpu" does not name Abyssal Garden as it is`);
 }
+// ▲, ▼ and » stay on one line with their words: a no-break space after each, never a plain one.
+for (const lang of langs) {
+  for (const k of ["tipBtns"]) {
+    const v = TX[lang][k] || "";
+    for (const sym of ["▲", "▼", "»"]) {
+      if (v.includes(`${sym} `))
+        problems.push(`${lang} "${k}": a plain space after ${sym}, so it can wrap from its word`);
+    }
+  }
+}
 // Slovak texts are written for Slovak, not copied: only short shared words may be the same.
 const SAME = new Set(["auto", "menu"]);
 for (const k of keys) {

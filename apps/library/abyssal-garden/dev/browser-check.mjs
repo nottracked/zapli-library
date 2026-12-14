@@ -123,7 +123,7 @@ const { userAgent } = await send("Browser.getVersion");
 const UA = userAgent.replace("HeadlessChrome", "Chrome");
 
 /** A page of its own (own storage) in landscape with touch; `inject` runs before the page's scripts. */
-async function open({ lang = "en", inject = "", font = 1 } = {}) {
+async function open({ lang = "en", inject = "", font = 1, dpr = 2 } = {}) {
   const { browserContextId } = await send("Target.createBrowserContext");
   const { targetId } = await send("Target.createTarget", { url: "about:blank", browserContextId });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
@@ -133,7 +133,7 @@ async function open({ lang = "en", inject = "", font = 1 } = {}) {
   await s("Emulation.setDeviceMetricsOverride", {
     width: 915,
     height: 412,
-    deviceScaleFactor: 2,
+    deviceScaleFactor: dpr,
     mobile: true,
     screenOrientation: { type: "landscapePrimary", angle: 90 },
   });
@@ -231,6 +231,15 @@ try {
   await p.shot("01-menu-en");
   const lostNormal = await p.ev(layout);
   check(lostNormal.length === 0, "everything on the menu can be read", lostNormal.join("; "));
+  // a phone on its side: room above the title, and the whole menu in sight without scrolling
+  const [titleTop, over] = await p.ev(
+    `(() => { const m = document.getElementById('m'); return [Math.round(m.querySelector('h1').getBoundingClientRect().top), m.scrollHeight - m.clientHeight]; })()`,
+  );
+  check(
+    titleTop >= 24 && over <= 1,
+    "on its side the title keeps 24 px from the top edge and the whole menu fits",
+    `title ${titleTop} px from the top, the menu ${over} px taller than the window`,
+  );
   check(
     (await p.ev(`document.getElementById('f').textContent`)).includes("Maksymilian Dendura"),
     "the credit line is on the menu",
@@ -384,8 +393,10 @@ try {
 
   // ---------------------------------------------------------------- listing pictures at High detail
   if (SHOTS) {
+    // a phone's landscape page (915 x 412) at its own pixel ratio (2.625), with touch
     const hi = await open({
       lang: "en",
+      dpr: 2.625,
       inject: `try{localStorage['abyssal.settings']=JSON.stringify({t:Date.now(),q:'0',hint:12})}catch{}`,
     });
     await hi.waitFor(`${state} === 'm'`, 90000);
