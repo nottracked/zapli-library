@@ -1,0 +1,61 @@
+{
+  "id": "library/abyssal-garden",
+  "category": "entertainment",
+  "replaces": "relaxing ocean scenery app",
+  "title": "Abyssal Garden",
+  "summary": "Swim through a living 3D reef of kelp, stone arches and light from the surface",
+  "description": "**Abyssal Garden** is a quiet underwater world drawn live by your phone's graphics chip: kelp forests and sponge canyons, stone arches, a sunken ship and manta rays, under shafts of light from the surface. Let the camera glide by itself, or swim wherever you like.\n\n**What it does**\n\n- **Auto-dive.** After Dive in, the camera glides slowly along the reef's own path, turns round at the ends and glides back. Touch any control and you swim yourself; after 20 seconds untouched it eases back into the glide (you can switch that off).\n- **Two-thumb controls.** A thumb stick on the left swims and turns, dragging on the right looks around, and hold buttons rise, sink and go faster. A card at the first dive shows them, and they stay in sight while you swim.\n- **Keyboard and game controllers** work too, on a tablet or a computer.\n- **A logbook** of nine places and creatures to find, from a stone whale tail to a purple grotto. Each is ticked off when you swim close.\n- **Detail that fits the phone.** Auto picks a level for your phone, or choose Low, Medium or High. The reef is drawn at the screen's own resolution with a smooth upscale.\n- **A soft underwater soundscape**, made on the phone as you listen, with a mute button.\n- **Settings** for language, look speed and inverted look. In English and Slovak.\n\n**What it needs**\n\n- A phone whose web view offers WebGPU, as many recent Android phones do. Where it is missing, the app says so calmly over a gentle 2D sea.\n\n**What it never does**\n\n- No ads, no pop-ups, no paid unlocks.\n- No account and no sign-in.\n- No internet access: the whole reef is made on the phone, offline.\n- No analytics or tracking of any kind. Your settings and logbook stay on your phone.\n\n**Credits**\n\nAdapted for Zapli from the original Abyssal Garden by Maksymilian Dendura, published under the MIT licence at github.com/Noniv/abyssal-garden. The original's licence notice is kept in the app, and its credit line is on the menu.",
+  "license": "GPL-3.0-or-later",
+  "tags": ["underwater", "ocean", "reef", "3d", "relaxing", "exploration", "webgpu", "ambient", "offline", "no ads"],
+  "screenshots": [
+    {
+      "file": "screenshots/01-kelp-light.webp",
+      "caption": "Light from the surface falls through a kelp forest, with the thumb stick and the hold buttons at hand",
+      "theme": "dark",
+      "sha256": "bf85140db41c147a67435e1ee950ca9d12a3e81bf6df5dc11877e346c545113b",
+      "size": 160398
+    },
+    {
+      "file": "screenshots/02-wreck.webp",
+      "caption": "The sunken ship in the blue haze, and the logbook ticks off the place",
+      "theme": "dark",
+      "sha256": "f7e41265a6d79180e63443303491dccc0675272204779566fbab9dfb3a6ed75e",
+      "size": 131920
+    },
+    {
+      "file": "screenshots/03-grotto.webp",
+      "caption": "Pink corals and tall kelp in a grotto lit from the surface",
+      "theme": "dark",
+      "sha256": "5ec7572fa0b78761e24886a94fedd2e5c9635d4935ede03360644e83ba084e54",
+      "size": 216304
+    },
+    {
+      "file": "screenshots/04-auto-dive.webp",
+      "caption": "Auto-dive glides between rock towers and past a school of fish by itself",
+      "theme": "dark",
+      "sha256": "16f4c8677bcb0660578251043c0998f4014b6d2a090fc0e7a845e4899b5fef39",
+      "size": 161544
+    },
+    {
+      "file": "screenshots/05-menu.webp",
+      "caption": "The menu over the blurred reef: Dive in, detail, settings and the logbook",
+      "theme": "dark",
+      "sha256": "ccd75446aa20f0c0ebbd1362a3c9b9263015f1a125f9646446a8eef91c8cee71",
+      "size": 53202
+    }
+  ],
+  "research": [
+    {
+      "source": "https://github.com/Noniv/abyssal-garden",
+      "used_for": "The original work this app is adapted from, under its MIT licence: the underwater world and its generator, the shaders, plants, creatures, light, sound and camera path. Its author and home are credited in the app and in the description."
+    },
+    {
+      "source": "https://apps.apple.com/us/app/ocean-dream/id739165905",
+      "used_for": "Read through a search summary: a relaxing ocean-scenery app of the type, with a camera that follows points of interest by itself; its reviews complain about pop-up ads, a paid unlock for more creatures and little to do besides watching, which free controls and a logbook answer."
+    },
+    {
+      "source": "https://apps.apple.com/us/app/id1601159318",
+      "used_for": "Read through a search summary: a relaxing idle aquarium of the type; its reviews praise the calm and complain about pushed purchases and ads to watch."
+    }
+  ]
+}

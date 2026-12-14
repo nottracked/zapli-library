@@ -32,12 +32,17 @@ check flags any other. `README.md` has the rules for people; this file is the sh
 - **Fictional data only.** Sample data and import samples describe nobody real: e-mail only at `example.com` (or
   another reserved example domain), phone numbers only 555-0100 to 555-0199.
 - **No personal data anywhere**: no real names, addresses, e-mails, device names, local paths or private notes in code,
-  comments, listings or commit messages.
+  comments, listings or commit messages. The one exception is the credit a licence requires: the original author's
+  name and copyright line in an adapted app, its listing and its commit messages.
 - **Original work.** Never copy another app's name, text, icons, colours or screenshots, and never name another app in
-  user-facing text ("alternative to …", "like …").
+  user-facing text ("alternative to …", "like …"). The one exception is an adaptation of another author's work under
+  a licence the library allows: keep its copyright and licence notice, credit its author and source in the app and
+  the listing, say in the file which parts are whose, and draw the icon and write the listing anew; it may keep the
+  work's own name.
 - **Licence:** a new app, and every app from its next version, is `GPL-3.0-or-later` in `listing.json` and in
-  `app.license` (text in `LICENSES/`); data written for an app may carry its own licence, said where it lives. The
-  rest of the repository is MIT (`LICENSE`).
+  `app.license` (text in `LICENSES/`); data written for an app may carry its own licence, said where it lives. An
+  adapted app is `GPL-3.0-or-later` as a whole only when the original's licence allows it (MIT does), and the
+  original parts keep their notice. The rest of the repository is MIT (`LICENSE`).
 - **Keep `listing.json` and the version in step.** A change users should get raises `app.version` (patch for fixes,
   minor for features) and updates the listing's description when the app's features change.
 - **Users keep their data.** Never rename or remove a stored field or entity without a migration.

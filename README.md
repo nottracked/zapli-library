@@ -13,8 +13,9 @@ versions of Zapli will install and update them from this repository, so a fix me
 new release of Zapli. Package apps (apps made of many files, below) are never built in: Zapli downloads them from
 here when someone installs one.
 
-Every app is an **original**: written from scratch for this library, free of ads, tracking and accounts, and free to
-copy and remix under its licence. Each one works offline and keeps its data on the phone.
+Every app is an **original**: written from scratch for this library, or adapted from openly licensed work with credit
+to its author, free of ads, tracking and accounts, and free to copy and remix under its licence. Each one works offline
+and keeps its data on the phone.
 
 Want an app of your own? [Make your own app for Zapli with your AI](https://nottracked.github.io/zapli-library/guide/)
 (`guide/`) shows how, step by step, with a prompt to paste into any AI chat.
@@ -119,7 +120,10 @@ apps/library/<name>/
    ("alternative to", "like …", "clone of"). Plain descriptive names ("Expenses", "Water"). Every app names an icon
    from the built-in set in `app.icon` as its fallback, and the library's apps also carry their own icon
    (`app.iconData`), drawn from scratch in `icons/`. What an app type needs is learned from public sources, for
-   function only, and those sources are listed in the listing's `research`.
+   function only, and those sources are listed in the listing's `research`. The one exception is an adaptation of
+   another author's work under a licence the library allows: it keeps that work's copyright and licence notice, names
+   its author and source in the app and in the listing, says in the file which parts are whose, and may keep the
+   work's own name; its icon and listing are still written anew.
 2. **Migration first: your data comes along.** An app that keeps data imports what the common apps of its type export
    (their CSV or JSON export, or another documented format), maps their usual columns and accepts the common variants.
    The listing says so in generic words ("the CSV file most expense apps export"), never naming another app. Each
