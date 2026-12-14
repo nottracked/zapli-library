@@ -12,36 +12,36 @@
       "file": "screenshots/01-kelp-light.webp",
       "caption": "Light from the surface falls through a kelp forest, with the thumb stick and the hold buttons at hand",
       "theme": "dark",
-      "sha256": "d16869fe359b7179c6609dd7454fe55a39d6983129da8b772f75ccde6f020de8",
-      "size": 120804
+      "sha256": "bf85140db41c147a67435e1ee950ca9d12a3e81bf6df5dc11877e346c545113b",
+      "size": 160398
     },
     {
       "file": "screenshots/02-wreck.webp",
-      "caption": "A manta ray glides past the sunken ship, and the logbook ticks it off",
+      "caption": "The sunken ship in the blue haze, and the logbook ticks off the place",
       "theme": "dark",
-      "sha256": "eb14941f45f7d024850ed4a35b203897127e8b85524353fca88b988e7a1440b6",
-      "size": 96338
+      "sha256": "f7e41265a6d79180e63443303491dccc0675272204779566fbab9dfb3a6ed75e",
+      "size": 131920
     },
     {
       "file": "screenshots/03-grotto.webp",
-      "caption": "The purple grotto: pink corals and kelp in a shaft of light",
+      "caption": "Pink corals and tall kelp in a grotto lit from the surface",
       "theme": "dark",
-      "sha256": "b26c03bfc5a15b0640d566f2f8d4fcbf21d5535e2957d581069377b28ee592ae",
-      "size": 161258
+      "sha256": "5ec7572fa0b78761e24886a94fedd2e5c9635d4935ede03360644e83ba084e54",
+      "size": 216304
     },
     {
       "file": "screenshots/04-auto-dive.webp",
-      "caption": "Auto-dive glides along the reef by itself, past rock towers and schools of fish",
+      "caption": "Auto-dive glides between rock towers and past a school of fish by itself",
       "theme": "dark",
-      "sha256": "f6eb5c92a5638a7ccd57f48d159098bdb3bd9dd74422d3e042d3f7e4d5720ed8",
-      "size": 116274
+      "sha256": "16f4c8677bcb0660578251043c0998f4014b6d2a090fc0e7a845e4899b5fef39",
+      "size": 161544
     },
     {
       "file": "screenshots/05-menu.webp",
       "caption": "The menu over the blurred reef: Dive in, detail, settings and the logbook",
       "theme": "dark",
-      "sha256": "ab297e737eb2c0a710a920264373835f8ed9a4fb8dbd354a2c94a32a03fc6ae7",
-      "size": 40380
+      "sha256": "ccd75446aa20f0c0ebbd1362a3c9b9263015f1a125f9646446a8eef91c8cee71",
+      "size": 53202
     }
   ],
   "research": [
