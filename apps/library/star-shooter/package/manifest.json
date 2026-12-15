@@ -4,7 +4,7 @@
     "id": "library/star-shooter",
     "kind": "web",
     "name": "Star Shooter",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "icon": "star",
     "category": "game_arcade",
     "ageRating": "everyone",
@@ -38,7 +38,7 @@
     },
     "files": {
       "css/app.css": { "sha256": "515f9924c2aa37973b340b98c68864ac0fb829450e220a2db5743c03308d07cc", "size": 27812 },
-      "index.html": { "sha256": "d7be1160d83bd6a2cbccd143a71764368cd5583d697e65e75e25f9f5ebbf6f85", "size": 29253 },
+      "index.html": { "sha256": "c04a4fe7fd3e947d3f256c26d925b1af5ee13748aafb4c0be15449159e629f35", "size": 29474 },
       "js/audio/sound.mjs": {
         "sha256": "1112940de84efa520a17d08b4c949a3e29df8701a9f734ba8cedb14f9680e138",
         "size": 7026
@@ -85,7 +85,7 @@
         "sha256": "d8561e85365da505e4f3bb5b61df584775cfc5e78111224468df5b61ac733754",
         "size": 2018
       },
-      "js/main.mjs": { "sha256": "40ece450f7d7d20112a36a20aab2433ae6d35396bb8ee94048ba8b6a49b72aef", "size": 48164 },
+      "js/main.mjs": { "sha256": "16f1d9c5e31e39c245c9d58df9320b532e5d1dc73cc628c1967e814e0ad4e40b", "size": 48737 },
       "js/render/backdrop.mjs": {
         "sha256": "38a49d6df5bd98ab6c3130da3871053a401217c2ec4cdd7ccd4f64895efd83cb",
         "size": 10696
@@ -116,8 +116,8 @@
         "size": 6637
       },
       "js/ui/strings.mjs": {
-        "sha256": "92512bb758ea6342bcea0bd1cbe31800d843ed64a7e3dec2f058b3497c228adb",
-        "size": 29982
+        "sha256": "cd00a1ba7828b9f28cc22c941aa975e69e3490404b64063848578d23b766b195",
+        "size": 30036
       }
     }
   }
