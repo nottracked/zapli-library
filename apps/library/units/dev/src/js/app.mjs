@@ -8,7 +8,7 @@ import { reducedMotion } from "./motion.mjs";
 import { pickLanguage, translator } from "./i18n.mjs";
 import { store } from "./store.mjs";
 import { detect } from "./feedback.mjs";
-import { ctx, h, hideSnack, t } from "./ui.mjs";
+import { ctx, exitButton, h, hideSnack, t } from "./ui.mjs";
 import * as home from "./screens/home.mjs";
 import * as convert from "./screens/convert.mjs";
 import * as settings from "./screens/settings.mjs";
@@ -222,6 +222,7 @@ async function start() {
       h(
         "div",
         { class: "empty" },
+        exitButton(),
         h("h2", { text: t("couldNotLoad") }),
         h("p", { text: t("couldNotLoadHelp") }),
         h("button", { class: "btn filled", type: "button", text: t("tryAgain"), onClick: () => location.reload() }),

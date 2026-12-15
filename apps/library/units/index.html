@@ -12,7 +12,7 @@
     "id": "library/units",
     "kind": "web",
     "name": "Units",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "icon": "straighten",
     "category": "tools",
     "ageRating": "everyone",
@@ -2497,6 +2497,11 @@ const en = {
   closeMessage: "Close the message",
   undo: "Undo",
   settings: "Settings",
+  exit: "Exit",
+  exitFailed: "Units is still open. Tap Exit to try again.",
+  earlierCopy: "Earlier local copy",
+  earlierHelp: "Saved on this phone, including any sample conversions. These values are separate from your current list.",
+  earlierInputs: "Last entries",
   searchUnits: "Search units",
   searchHint: "ft, stopa, kWh, °F…",
   clearSearch: "Clear the search",
@@ -2626,6 +2631,11 @@ const sk = {
   closeMessage: "Zavrieť správu",
   undo: "Späť",
   settings: "Nastavenia",
+  exit: "Ukončiť",
+  exitFailed: "Units je stále otvorený. Skúste znova klepnúť na Ukončiť.",
+  earlierCopy: "Staršia miestna kópia",
+  earlierHelp: "Údaje uložené v tomto telefóne vrátane ukážkových prevodov. Sú oddelené od aktuálneho zoznamu.",
+  earlierInputs: "Posledné zadané hodnoty",
   searchUnits: "Hľadať jednotky",
   searchHint: "stopa, ft, kWh, °F…",
   clearSearch: "Vymazať hľadanie",
@@ -4014,6 +4024,7 @@ class Store {
     this.recents = [];
     this.listeners = new Set();
     this.preview = null;
+    this.earlier = null;
     this.scheduled = false;
   }
 
@@ -4036,16 +4047,17 @@ class Store {
 
   /** Starts the store: inside Zapli on the app's records and key-value store, else on `storage` (or memory). */
   async open({ zapli = null, storage = null, sample = true } = {}) {
-    if (zapli && zapli.data) {
+    if (zapli) {
       this.zapli = zapli;
       try {
         await zapli.ready;
-        this.live = Boolean(zapli.supports && zapli.supports("data.entities"));
+        this.live = Boolean(zapli.data && zapli.supports && zapli.supports("data.entities"));
       } catch {
         this.live = false;
       }
     }
     if (!this.live) return this.openPreview(storage, sample);
+    this.readEarlier(storage);
     let settings = null;
     let state = null;
     try {
@@ -4074,6 +4086,40 @@ class Store {
         }
       });
     });
+  }
+
+  // This copy can contain sample conversions. Never merge it into the current records automatically.
+  readEarlier(storage) {
+    this.earlier = null;
+    try {
+      const old = JSON.parse(storage?.getItem(PREVIEW_KEY) || "null");
+      if (!old || !this.live) return;
+      const rows = (items, max) =>
+        Array.isArray(items)
+          ? items
+              .filter(
+                (r) =>
+                  r && typeof r.category === "string" && typeof r.fromUnit === "string" && typeof r.toUnit === "string",
+              )
+              .slice(0, max)
+          : [];
+      const favorites = rows(old.favorites, MAX_FAVORITES);
+      const recents = rows(old.recents, MAX_RECENTS * 2);
+      const inputs = rows(
+        Object.entries(old.state?.pairs || {})
+          .map(([category, pair]) => ({
+            category,
+            fromUnit: pair?.[0],
+            toUnit: pair?.[1],
+            input: old.state?.text?.[category],
+          }))
+          .filter((item) => typeof item.input === "string" && item.input.length),
+        MAX_FAVORITES,
+      );
+      if (favorites.length || recents.length || inputs.length) this.earlier = { favorites, recents, inputs };
+    } catch {
+      // Unavailable storage must not stop live conversions.
+    }
   }
 
   openPreview(storage, sample) {
@@ -4248,6 +4294,7 @@ modules["js/icons.mjs"] = (() => {
 // and one for each category.
 
 const PATHS = {
+  exit: ["M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5", "M10 12h10m-4-4 4 4-4 4"],
   back: ["M19 12H5", "M11 6l-6 6 6 6"],
   close: ["M6 6l12 12", "M18 6L6 18"],
   check: ["M5 12.5l4.5 4.5L19 7"],
@@ -4433,6 +4480,28 @@ const ctx = {
   version: "",
   lastKind: null,
 };
+
+function exitButton() {
+  const z = ctx.zapli;
+  if (!z?.supports?.("app.close") || typeof z.app?.close !== "function") return null;
+  const leave = button(
+    t("exit"),
+    async () => {
+      if (leave.disabled) return;
+      leave.disabled = true;
+      try {
+        await z.app.close();
+      } catch {
+        leave.disabled = false;
+        snack(t("exitFailed"));
+      }
+    },
+    "icon",
+    { iconName: "exit" },
+  );
+  leave.setAttribute("data-zapli-exit", "");
+  return leave;
+}
 
 const t = (key, values) => ctx.t(key, values);
 
@@ -4645,7 +4714,7 @@ function switchRow(id, label, checked, onChange, help) {
     }),
   );
 }
-  return { ctx, t, h, button, chip, snack, hideSnack, dialog, confirmDialog, topBar, switchRow };
+  return { ctx, exitButton, t, h, button, chip, snack, hideSnack, dialog, confirmDialog, topBar, switchRow };
 })();
 
 // ---------------------------------------------------------------- js/feedback.mjs
@@ -6683,7 +6752,7 @@ const { convert, readInput } = modules["js/convert.mjs"];
 const { asksForCurrency, searchCategories, searchUnits } = modules["js/search.mjs"];
 const { kindOrder } = modules["js/regions.mjs"];
 const { systemFor } = modules["js/store.mjs"];
-const { button, ctx, h, t, topBar } = modules["js/ui.mjs"];
+const { button, ctx, exitButton, h, t, topBar } = modules["js/ui.mjs"];
 const { icon, picture } = modules["js/icons.mjs"];
 const { openPair, pairOf } = modules["js/screens/convert.mjs"];
 const { withUnit } = modules["js/screens/sheets.mjs"];
@@ -6980,7 +7049,7 @@ function render() {
     topBar({
       title: t("appName"),
       titleClass: "app-title",
-      actions: [button(t("settings"), () => ctx.go("#/settings"), "icon", { iconName: "settings" })],
+      actions: [button(t("settings"), () => ctx.go("#/settings"), "icon", { iconName: "settings" }), exitButton()],
     }),
     searchBox(),
     resultsEl,
@@ -7002,7 +7071,7 @@ const { convert } = modules["js/convert.mjs"];
 const { q } = modules["js/exact.mjs"];
 const { NUMBER_STYLES, formatValue } = modules["js/format.mjs"];
 const { systemOf } = modules["js/regions.mjs"];
-const { button, chip, confirmDialog, ctx, h, snack, switchRow, t, topBar } = modules["js/ui.mjs"];
+const { button, chip, confirmDialog, ctx, dialog, h, snack, switchRow, t, topBar } = modules["js/ui.mjs"];
 const { vibrationAvailable } = modules["js/feedback.mjs"];
 
 const MIN_SIG = 3;
@@ -7108,6 +7177,7 @@ function render() {
         ? button(t("clearRecent"), clearRecent, "outlined", { iconName: "history", extraClass: "danger-text" })
         : null,
     ),
+    store.earlier ? button(t("earlierCopy"), () => earlierCopy(store.earlier), "outlined") : null,
     card(
       t("howItWorks"),
       h(
@@ -7125,6 +7195,30 @@ function render() {
       h("p", { class: "help", text: t("sourcesText") }),
       h("p", { class: "version", text: t("versionLine", { version: ctx.version }) }),
     ),
+  );
+}
+
+function earlierCopy(copy) {
+  const group = (title, items) => {
+    const lines = items.flatMap((item) => {
+      const from = unitOf(item.category, item.fromUnit);
+      const to = unitOf(item.category, item.toUnit);
+      if (!from || !to) return [];
+      const amount = typeof item.input === "string" ? item.input.slice(0, 100).replace("|", " · ") + " " : "";
+      return [h("li", { text: amount + from.sym + " → " + to.sym })];
+    });
+    return lines.length ? card(title, h("ul", { class: "how" }, lines)) : null;
+  };
+  return dialog(
+    (close) => [
+      h("h2", { text: t("earlierCopy") }),
+      h("p", { class: "help", text: t("earlierHelp") }),
+      group(t("favorites"), copy.favorites),
+      group(t("recent"), copy.recents),
+      group(t("earlierInputs"), copy.inputs),
+      button(t("close"), () => close()),
+    ],
+    { sheet: true, label: t("earlierCopy") },
   );
 }
 
@@ -7155,7 +7249,7 @@ const { reducedMotion } = modules["js/motion.mjs"];
 const { pickLanguage, translator } = modules["js/i18n.mjs"];
 const { store } = modules["js/store.mjs"];
 const { detect } = modules["js/feedback.mjs"];
-const { ctx, h, hideSnack, t } = modules["js/ui.mjs"];
+const { ctx, exitButton, h, hideSnack, t } = modules["js/ui.mjs"];
 const home = modules["js/screens/home.mjs"];
 const convert = modules["js/screens/convert.mjs"];
 const settings = modules["js/screens/settings.mjs"];
@@ -7369,6 +7463,7 @@ async function start() {
       h(
         "div",
         { class: "empty" },
+        exitButton(),
         h("h2", { text: t("couldNotLoad") }),
         h("p", { text: t("couldNotLoadHelp") }),
         h("button", { class: "btn filled", type: "button", text: t("tryAgain"), onClick: () => location.reload() }),

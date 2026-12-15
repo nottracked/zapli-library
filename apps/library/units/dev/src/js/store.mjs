@@ -39,6 +39,7 @@ export class Store {
     this.recents = [];
     this.listeners = new Set();
     this.preview = null;
+    this.earlier = null;
     this.scheduled = false;
   }
 
@@ -61,16 +62,17 @@ export class Store {
 
   /** Starts the store: inside Zapli on the app's records and key-value store, else on `storage` (or memory). */
   async open({ zapli = null, storage = null, sample = true } = {}) {
-    if (zapli && zapli.data) {
+    if (zapli) {
       this.zapli = zapli;
       try {
         await zapli.ready;
-        this.live = Boolean(zapli.supports && zapli.supports("data.entities"));
+        this.live = Boolean(zapli.data && zapli.supports && zapli.supports("data.entities"));
       } catch {
         this.live = false;
       }
     }
     if (!this.live) return this.openPreview(storage, sample);
+    this.readEarlier(storage);
     let settings = null;
     let state = null;
     try {
@@ -99,6 +101,40 @@ export class Store {
         }
       });
     });
+  }
+
+  // This copy can contain sample conversions. Never merge it into the current records automatically.
+  readEarlier(storage) {
+    this.earlier = null;
+    try {
+      const old = JSON.parse(storage?.getItem(PREVIEW_KEY) || "null");
+      if (!old || !this.live) return;
+      const rows = (items, max) =>
+        Array.isArray(items)
+          ? items
+              .filter(
+                (r) =>
+                  r && typeof r.category === "string" && typeof r.fromUnit === "string" && typeof r.toUnit === "string",
+              )
+              .slice(0, max)
+          : [];
+      const favorites = rows(old.favorites, MAX_FAVORITES);
+      const recents = rows(old.recents, MAX_RECENTS * 2);
+      const inputs = rows(
+        Object.entries(old.state?.pairs || {})
+          .map(([category, pair]) => ({
+            category,
+            fromUnit: pair?.[0],
+            toUnit: pair?.[1],
+            input: old.state?.text?.[category],
+          }))
+          .filter((item) => typeof item.input === "string" && item.input.length),
+        MAX_FAVORITES,
+      );
+      if (favorites.length || recents.length || inputs.length) this.earlier = { favorites, recents, inputs };
+    } catch {
+      // Unavailable storage must not stop live conversions.
+    }
   }
 
   openPreview(storage, sample) {
