@@ -44,8 +44,8 @@ import {
 } from "../model.mjs";
 import * as act from "../actions.mjs";
 import { capture, storePhotos, photoSources, dataUrl, fileOf } from "../photos.mjs";
+import { draftKey } from "../store.mjs";
 
-const DRAFT_KEY = "notes-draft-v1";
 const SAVE_DELAY = 650;
 const BURST = 1200;
 
@@ -54,9 +54,14 @@ let ed = null;
 
 // ---------------------------------------------------------------- the draft copy
 
-function readDraft() {
+const creating = new Set();
+
+function readDraft(s) {
+  s.draftKey = draftKey(ctx.store.live, s.id);
+  if (!s.id && creating.size) return null;
   try {
-    return JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    s.draft = localStorage.getItem(s.draftKey);
+    return JSON.parse(s.draft || "null");
   } catch {
     return null;
   }
@@ -65,18 +70,18 @@ function readDraft() {
 function writeDraft(s) {
   if (!s || s.readOnly) return;
   try {
-    localStorage.setItem(
-      DRAFT_KEY,
-      JSON.stringify({ id: s.id || "new", title: s.title, body: bodyOf(s), kind: s.kind, at: Date.now() }),
-    );
+    const draft = JSON.stringify({ id: s.id || "new", title: s.title, body: bodyOf(s), kind: s.kind, at: Date.now() });
+    localStorage.setItem(s.draftKey, draft);
+    s.draft = draft;
   } catch {
     // Storage blocked: the store's own saves still run.
   }
 }
 
-function clearDraft() {
+function clearDraft(s) {
   try {
-    localStorage.removeItem(DRAFT_KEY);
+    // A previous save can finish after the next editor has started typing.
+    if (s.draft && localStorage.getItem(s.draftKey) === s.draft) localStorage.removeItem(s.draftKey);
   } catch {
     // Nothing to clear.
   }
@@ -216,6 +221,7 @@ function save(s = ed) {
     try {
       if (!s.id) {
         const now = isoLocal(ctx.now());
+        creating.add(s);
         const note = await ctx.store.add({
           title: s.title.slice(0, MAX_TITLE),
           body: bodyOf(s).slice(0, MAX_BODY),
@@ -228,6 +234,12 @@ function save(s = ed) {
           edited: now,
         });
         s.id = note.id;
+        if (!ctx.store.unsavedLocal) {
+          clearDraft(s);
+          s.draftKey = draftKey(ctx.store.live, s.id);
+          s.draft = null;
+          if (s.dirty.size) writeDraft(s);
+        }
         s.createdHere = true;
         if (s.labels.length) ctx.store.ensureLabels(s.labels);
         if (ed === s && /^#\/new/.test(location.hash)) {
@@ -237,11 +249,12 @@ function save(s = ed) {
       } else {
         await ctx.store.update(s.id, patchOf(s, fields));
       }
-      if (!s.dirty.size) clearDraft();
+      if (!s.dirty.size && !ctx.store.unsavedLocal) clearDraft(s);
     } catch (error) {
       for (const f of fields) s.dirty.add(f);
       failed(error);
     } finally {
+      creating.delete(s);
       s.saving = null;
       if (s.again) {
         s.again = false;
@@ -994,7 +1007,7 @@ async function trashThis() {
   if (!s.id) {
     s.dirty.clear();
     s.discarded = true;
-    clearDraft();
+    clearDraft(s);
     ctx.back();
     return;
   }
@@ -1219,7 +1232,7 @@ function startState(route) {
   else s.text = body;
 
   // A copy typed before a reload that the store had not saved yet.
-  const draft = readDraft();
+  const draft = readDraft(s);
   if (draft && !s.readOnly) {
     const mine = note
       ? draft.id === note.id && draft.at > editedMs(note)
@@ -1314,11 +1327,11 @@ export function leave() {
   if (!s) return;
   clearTimeout(s.timer);
   if (s.discarded || s.readOnly) {
-    clearDraft();
+    clearDraft(s);
     return;
   }
   if (isEmptyNote(noteOf(s)) && !s.remindAt) {
-    clearDraft();
+    clearDraft(s);
     if (!s.id) return;
     const id = s.id;
     const settle = s.saving || Promise.resolve();

@@ -22,6 +22,12 @@ modules in `js/`). Nothing is built or minified; the files are shipped as they a
   not count as an edit.
 - The page's own settings (view, order, language, list behaviour, vibration) are one `ui` value in `zapli.data.kv`.
 
+- When Zapli supplies records, Settings → Your notes → Earlier local copy opens a read-only view of the browser's
+  saved notes, drafts, labels and JPEGs if present. It can include examples. The page reads those images from the
+  local copy. Current searches, exports and reminders only use the open store.
+- Draft keys distinguish the store and note. A draft from an earlier version has no store tag, so the reader shows
+  it separately even if its ID matches a current note.
+
 ## The page's modules
 
 | File                      | What it does                                                                        |
@@ -42,12 +48,16 @@ modules in `js/`). Nothing is built or minified; the files are shipped as they a
 | `js/screens/search.mjs`   | Search and its filters                                                              |
 | `js/screens/labels.mjs`   | Making, renaming and deleting labels                                                |
 | `js/screens/settings.mjs` | Settings, export and import                                                         |
+| `js/screens/localcopy.mjs` | Read-only access to earlier local content                                         |
+
+The Exit icon is an original line drawing in `js/icons.mjs`, licensed with Notes under GPL-3.0-or-later.
 
 ## Checks
 
 From the repository root, with Node.js 22:
 
 ```sh
+node --test apps/library/notes/dev/check-access.mjs              # Exit, refusal, pending writes and earlier copies
 node apps/library/notes/dev/test-logic.mjs                       # model, files, import mapping, texts
 node apps/library/notes/dev/smoke-render.mjs live                # every screen and the main taps on a stand-in bridge
 node apps/library/notes/dev/smoke-render.mjs fresh               # a first start with no notes

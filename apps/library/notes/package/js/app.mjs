@@ -2,7 +2,7 @@
 // Back, a reload after rotation and shortcuts all land where they should.
 
 import { store } from "./store.mjs";
-import { ctx, h, t, swipeAwaySnack, hideSnack } from "./ui.mjs";
+import { ctx, h, t, swipeAwaySnack, hideSnack, exitButton } from "./ui.mjs";
 import { translator, pickLanguage, localeFor } from "./i18n.mjs";
 import * as home from "./screens/home.mjs";
 import * as search from "./screens/search.mjs";
@@ -130,6 +130,7 @@ function render(again = false, force = false) {
         { class: "empty" },
         h("h2", { class: "empty-title", text: t("somethingWrong") }),
         h("p", { class: "empty-text", text: t("somethingWrongText") }),
+        exitButton(),
       ),
     );
   }
@@ -207,6 +208,7 @@ async function start() {
         h("h2", { class: "empty-title", text: t("couldNotLoad") }),
         h("p", { class: "empty-text", text: t("couldNotLoadText") }),
         h("button", { class: "btn filled", type: "button", text: t("tryAgain"), onClick: () => location.reload() }),
+        exitButton(),
       ),
     );
     return;

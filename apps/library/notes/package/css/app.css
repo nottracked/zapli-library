@@ -511,6 +511,14 @@ textarea {
     transform: scale(0.99);
 }
 
+.search-pill:has(.search-pill-text:empty) {
+    justify-content: center;
+}
+
+.search-pill-text:empty {
+    display: none;
+}
+
 .search-pill-text {
     white-space: nowrap;
     overflow: hidden;
@@ -2189,11 +2197,39 @@ dialog.viewer .dialog-body {
 
 /* ------------------------------------------------------------------ settings */
 
+.local-copy .dialog-body {
+    overflow-wrap: anywhere;
+}
+
+.local-copy .help {
+    margin-bottom: 0.75rem;
+}
+
+.local-note {
+    margin-block: 0.875rem;
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1rem;
+    white-space: pre-wrap;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.local-note img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 0.75rem;
+    border-radius: 12px;
+}
+
 .settings-group {
     margin: 0.5rem 0 1.25rem;
 }
 
 .settings-group .card {
+    container-type: inline-size;
     border: 1px solid var(--line);
     border-radius: 20px;
     background: var(--raised);
@@ -2350,6 +2386,17 @@ dialog.viewer .dialog-body {
     color: var(--ink-2);
     width: 20px;
     height: 20px;
+}
+
+/* Give the words both icon columns at large text sizes. */
+@container (width < 16rem) {
+    .setting-action {
+        padding-inline: 12px;
+    }
+
+    .setting-action > .icon {
+        display: none;
+    }
 }
 
 .setting-action:hover,
