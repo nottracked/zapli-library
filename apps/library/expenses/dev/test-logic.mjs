@@ -295,7 +295,7 @@ test("category budgets include subcategories", () => {
 test("search and filters", () => {
   const m = model([
     entry("a", "2026-11-01", "expense", "12.50", { category: "coffee", note: "Flat white", tags: "work, café" }),
-    entry("b", "2026-11-02", "expense", "60.00", { category: "food", payee: "Fresh Corner", account: "cash" }),
+    entry("b", "2026-11-02", "expense", "60.00", { category: "food", payee: "Local grocer", account: "cash" }),
     entry("c", "2026-11-02", "income", "1000.00", { category: "pay" }),
   ]);
   const ids = (f) =>
@@ -331,7 +331,7 @@ test("the subscription finder", () => {
     ["2026-10-17", "58.40"],
     ["2026-10-24", "69.10"],
   ])
-    pay(d, a, { payee: "Fresh Corner" });
+    pay(d, a, { payee: "Local grocer" });
   // A gym that stopped in the summer is not listed any more.
   for (const d of ["2026-03-08", "2026-04-08", "2026-05-08"]) pay(d, "29.00", { note: "Gym" });
   // A payment already kept as a recurring entry.

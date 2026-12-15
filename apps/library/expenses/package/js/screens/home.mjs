@@ -9,6 +9,7 @@ import {
   date,
   bar,
   iconButton,
+  exitButton,
   button,
   section,
   progress,
@@ -18,6 +19,7 @@ import {
   snack,
   failed,
   askAmount,
+  confirm,
 } from "../ui.mjs";
 import {
   budgetToday,
@@ -61,6 +63,7 @@ export function render() {
       actions: [
         iconButton("search", t("search"), () => ctx.go("#/entries?search=1")),
         iconButton("settings", t("settings"), () => ctx.go("#/settings")),
+        exitButton(),
       ],
     }),
   );
@@ -103,7 +106,17 @@ function previewBanner() {
     h("button", {
       type: "button",
       class: "btn text",
-      onClick: () => ctx.store.resetPreview(),
+      onClick: async () => {
+        if (
+          await confirm({
+            title: t("previewResetTitle"),
+            message: t("previewResetBody"),
+            ok: t("previewReset"),
+            danger: true,
+          })
+        )
+          ctx.store.resetPreview();
+      },
       text: t("previewReset"),
     }),
   );

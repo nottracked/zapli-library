@@ -105,6 +105,32 @@ export function blurActive() {
   if (el && el.blur && el !== document.body) el.blur();
 }
 
+let closing = false;
+
+/** The host needs a fresh tap. A pending write must never close the tool when it finishes. */
+export function exitButton() {
+  if (!ctx.store.canExit) return null;
+  const leave = async (discard) => {
+    if (closing) return;
+    if (ctx.store.pendingUi) {
+      snack(t("stillSaving"));
+      return;
+    }
+    if (ctx.store.unsaved && !discard) {
+      snack(t("saveFailed"), { label: t("exitAnyway"), run: () => leave(true) });
+      return;
+    }
+    closing = true;
+    try {
+      await ctx.zapli.app.close();
+    } catch {
+      closing = false;
+      snack(t("tapAgain"));
+    }
+  };
+  return iconButton("exit", t("exit"), () => leave(false), { attrs: { "data-zapli-exit": true } });
+}
+
 /** The top bar of a screen: a back arrow on pushed screens, the title, and actions on the right. */
 export function bar(title, { back = false, actions = [] } = {}) {
   return h(

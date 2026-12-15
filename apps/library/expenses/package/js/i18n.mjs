@@ -11,6 +11,16 @@ const en = {
   somethingWrong: "Something went wrong on this screen",
   back: "Back",
   close: "Close",
+  exit: "Exit",
+  exitAnyway: "Exit anyway",
+  stillSaving: "Saving changes. Tap Exit again in a moment.",
+  saveFailed: "Some changes couldn’t be saved and may be lost if you exit.",
+  localCopy: "Earlier local copy",
+  localCopyHint: "View records saved separately on this phone",
+  localCopyInfo:
+    "This read-only copy may include examples. Select text to copy it. Nothing here changes your current entries or starts reminders.",
+  drafts: "Drafts",
+  version: "Version {version}",
   cancel: "Cancel",
   ok: "OK",
   save: "Save",
@@ -69,6 +79,8 @@ const en = {
 
   previewBanner: "Preview with made-up entries. In the app, your entries stay on your phone.",
   previewReset: "Start over",
+  previewResetTitle: "Replace this local copy?",
+  previewResetBody: "This deletes the entries, drafts and receipts in this copy and brings back the original examples.",
 
   welcome: "Welcome",
   welcomeText: "Log what you spend and earn in a few taps. Everything stays on this phone: no account, no ads.",
@@ -550,6 +562,16 @@ const sk = {
   somethingWrong: "Na tejto obrazovke sa niečo pokazilo",
   back: "Späť",
   close: "Zavrieť",
+  exit: "Ukončiť",
+  exitAnyway: "Aj tak ukončiť",
+  stillSaving: "Zmeny sa ukladajú. O chvíľu znova ťuknite na Ukončiť.",
+  saveFailed: "Niektoré zmeny sa nepodarilo uložiť. Pri ukončení o ne môžete prísť.",
+  localCopy: "Staršia miestna kópia",
+  localCopyHint: "Zobraziť záznamy uložené v tomto telefóne oddelene",
+  localCopyInfo:
+    "Táto kópia je len na čítanie a môže obsahovať aj príklady. Označený text môžete skopírovať. Aktuálne záznamy sa nezmenia a pripomienky sa nespustia.",
+  drafts: "Rozpracované záznamy",
+  version: "Verzia {version}",
   cancel: "Zrušiť",
   ok: "OK",
   save: "Uložiť",
@@ -608,6 +630,8 @@ const sk = {
 
   previewBanner: "Ukážka s vymyslenými záznamami. V aplikácii vaše záznamy zostanú vo vašom telefóne.",
   previewReset: "Začať odznova",
+  previewResetTitle: "Nahradiť túto miestnu kópiu?",
+  previewResetBody: "Záznamy, rozpracované záznamy a bločky v tejto kópii sa odstránia a vrátia sa pôvodné príklady.",
 
   welcome: "Vitajte",
   welcomeText:

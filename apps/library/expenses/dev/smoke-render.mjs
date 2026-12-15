@@ -1038,7 +1038,155 @@ async function run(label, setup, readUi) {
 const previewUi = async () => JSON.parse(localStorage.getItem("expenses-preview-v4")).ui;
 const bridgeUi = (bridge) => () => bridge.zapli.data.kv.get("ui");
 
-if (MODE === "preview") {
+/** The Exit-only surface, full records, older hosts and a return to the same installation. */
+async function access(mode) {
+  const key = "expenses-preview-v4";
+  const earlier = JSON.stringify({
+    prefs: [{ currency: "GBP", monthlyBudget: "920.00" }],
+    account: [{ id: "bank", name: "Old account", opening: "12.34" }],
+    category: [{ id: "bus", name: "Old category", budget: "55.00" }],
+    expense: [{ id: "one", account: "bank", category: "bus", date: todayIso(), amount: "12.00", note: "Old copy" }],
+    recurring: [{ name: "Old rule", active: true, mode: "auto", nextDue: "2020-03-01", amount: "8.00" }],
+    receipts: { one: { type: "image/jpeg", b64: "/9j/2Q==" } },
+    ui: { drafts: { new: { note: "Old draft", expr: "23" } } },
+  });
+  const bridge = fakeZapli({
+    prefs: [{ id: "prefs", currency: "EUR" }],
+    account: [{ id: "bank", name: "Current account" }],
+    expense: [{ id: "one", account: "bank", date: todayIso(), amount: "8.00", note: "Current entry" }],
+  });
+  const { zapli, tables, runs } = bridge;
+  const before = structuredClone(tables);
+  let closes = 0;
+  let ready = false;
+  let pause;
+  const supports = zapli.supports;
+  zapli.ready = sleep(10).then(() => (ready = true));
+  zapli.supports = (id) => ready && (id === "app.close" ? mode !== "older" : mode !== "exitOnly" && supports(id));
+  zapli.app.on = (name, fn) => {
+    if (name === "pause") pause = fn;
+  };
+  zapli.app.close = async () => {
+    if (++closes === 1) throw Object.assign(new Error(), { code: "CANCELLED" });
+  };
+  if (mode === "throws") {
+    zapli.supports = (id) => {
+      if (id === "app.close") throw new Error("Unknown feature");
+      return supports(id);
+    };
+  }
+  if (mode === "exitOnly" || mode === "reset") delete zapli.data;
+  if (mode === "loadingError")
+    zapli.data.query = async () => {
+      throw new Error();
+    };
+  if (mode !== "browser") globalThis.zapli = zapli;
+  if (["recover", "exitOnly", "browser", "reset"].includes(mode)) storage.setItem(key, earlier);
+  if (mode === "malformed") storage.setItem(key, '{"expense":"broken"}');
+  await import("../package/js/app.mjs");
+  ui = await import("../package/js/ui.mjs");
+  await sleep(50);
+  const localRow = () => buttons().find((b) => b.textContent.includes(ui.t("localCopy")));
+  const exit = () => buttons().find((b) => b.attributes["data-zapli-exit"] !== undefined);
+  const isSk = ui.ctx.lang === "sk";
+  assert.equal(closes, 0);
+  if (mode === "reset") {
+    tapText(ui.t("previewReset"));
+    assert.ok(document.querySelector("dialog")?.open, "ask before replacing local records");
+    await systemBack();
+    assert.equal(storage.getItem(key), earlier);
+    tapText(ui.t("previewReset"));
+    tapText(ui.t("previewReset"), document.querySelector("dialog"));
+    await sleep();
+    assert.equal(ui.ctx.store.entries.has("one"), false);
+    assert.ok(!ui.ctx.store.ui.drafts, "the old draft does not belong to new examples");
+  } else if (mode === "throws") {
+    assert.equal(exit(), undefined);
+    assert.equal(ui.ctx.store.live, true, "an older host without Exit can still have records");
+    assert.equal(ui.ctx.store.entries.get("one").note, "Current entry");
+  } else if (mode === "recover") {
+    assert.ok(!textOf(main()).includes("Old copy"));
+    await open("#/settings");
+    assert.ok(localRow(), "show a way to review local records");
+    assert.ok(!textOf(main()).includes("Old copy"));
+    localRow().click();
+    const modal = document.querySelector("dialog");
+    assert.ok(modal?.open);
+    for (const term of ["Old copy", "Old account", "Old category", "Old draft", "Old rule", "GBP"]) {
+      assert.ok(textOf(modal).includes(term), "local record missing " + term);
+    }
+    assert.ok(!textOf(modal).includes("Current entry"));
+    assert.deepEqual(
+      modal.querySelectorAll("img").map((e) => e.getAttribute("src")),
+      ["data:image/jpeg;base64,/9j/2Q=="],
+    );
+    await systemBack();
+    assert.equal(location.hash, "#/settings");
+    assert.equal(document.querySelector("dialog"), null);
+    assert.deepEqual(tables, before);
+    assert.deepEqual(runs, []);
+    assert.equal(storage.getItem(key), earlier);
+    assert.equal(ui.ctx.store.entries.get("one").note, "Current entry");
+  } else if (mode === "saving") {
+    const { promise, resolve } = Promise.withResolvers();
+    const writes = [];
+    zapli.data.kv.set = async (k, value) => {
+      if (!value.lang) await promise;
+      writes.push(value);
+    };
+    const first = ui.ctx.store.saveUi({ drafts: { new: { expr: "54" } } });
+    const next = ui.ctx.store.saveUi({ lang: ui.ctx.lang });
+    exit().click();
+    assert.equal(closes, 0, "avoid leaving while a draft is being saved");
+    resolve();
+    await Promise.all([first, next]);
+    assert.equal(writes.at(-1).lang, ui.ctx.lang, "slow earlier writes must finish first");
+    await sleep();
+    assert.equal(closes, 0, "never close later without a fresh tap");
+    exit().click();
+    assert.equal(closes, 1);
+  } else if (mode === "writeFailure") {
+    zapli.data.kv.set = async () => {
+      throw new Error();
+    };
+    await ui.ctx.store.saveUi({ drafts: { new: { expr: "9" } } });
+    exit().click();
+    assert.equal(closes, 0, "explain a failed write");
+    tapText(isSk ? "Aj tak ukončiť" : "Exit anyway", byId("snackbar"));
+    assert.equal(closes, 1);
+  } else if (mode === "pause") {
+    await open("#/add");
+    tapText("7");
+    assert.equal(typeof pause, "function", "pause must flush a just-edited draft");
+    pause();
+    await sleep();
+    assert.equal((await zapli.data.kv.get("ui")).drafts.new.expr, "7");
+    await systemBack();
+    assert.equal(location.hash, "#/");
+    exit().click();
+    assert.equal(closes, 1);
+    assert.equal((await zapli.data.kv.get("ui")).drafts.new.expr, "7");
+  } else if (["browser", "older", "malformed"].includes(mode)) {
+    if (mode !== "malformed") assert.equal(exit(), undefined);
+    await open("#/settings");
+    assert.equal(localRow(), undefined);
+  } else {
+    if (mode === "exitOnly") assert.equal(ui.ctx.store.entries.get("one").note, "Old copy");
+    assert.ok(exit(), "offer Exit");
+    assert.equal(exit().getAttribute("aria-label"), isSk ? "Ukončiť" : "Exit");
+    exit().click();
+    assert.equal(closes, 1, "use the tap synchronously");
+    exit().click();
+    assert.equal(closes, 1, "wait for the previous request");
+    await sleep();
+    exit().click();
+    assert.equal(closes, 2, "a refusal allows another tap");
+  }
+}
+
+if (MODE === "access") {
+  await access(process.argv[3]);
+} else if (MODE === "preview") {
   await run("preview", () => {}, previewUi);
 } else if (MODE === "fresh") {
   // A first start: the page asks the app to set itself up, then the welcome card shows.

@@ -31,14 +31,14 @@ const MONTHLY = [
   [1, "cat-home", "850.00", "Rent", "Lindenhof Flats", "acc-bank", "expense", "rec-rent"],
   [1, "cat-subscriptions", "12.99", "Streaming", "Film Club Online", "acc-bank", "expense"],
   [3, "cat-bills", "34.90", "Phone and internet", "Northline Mobile", "acc-bank", "expense"],
-  [8, "cat-health", "29.00", "Gym", "Riverside Gym", "acc-bank", "expense"],
-  [15, "cat-subscriptions", "2.99", "Cloud storage", "Cloud Locker", "acc-bank", "expense"],
+  [8, "cat-health", "29.00", "Gym", "Local gym", "acc-bank", "expense"],
+  [15, "cat-subscriptions", "2.99", "Cloud storage", "File storage", "acc-bank", "expense"],
   [25, "cat-salary", "2450.00", "Salary", "Example Works", "acc-bank", "income", "rec-salary"],
 ];
 
 const WEEKLY = [
   // [weekday offset in the week (0 = Monday), category, amounts cycled, note, payee, account]
-  [5, "cat-groceries", ["64.30", "71.85", "58.40", "69.10"], "Weekly shop", "Fresh Corner", "acc-bank"],
+  [5, "cat-groceries", ["64.30", "71.85", "58.40", "69.10"], "Weekly shop", "Local grocer", "acc-bank"],
   [2, "cat-coffee", ["3.20", "3.60", "2.90"], "Coffee", "Corner Café", "acc-cash"],
   [4, "cat-transport", ["48.00", "52.30", "45.10"], "Fuel", "Fuel Stop", "acc-bank"],
 ];
@@ -166,13 +166,13 @@ export function sampleData(now, { days = 92, maxEntries = 400 } = {}) {
       kind: "expense",
       category: "cat-health",
       account: "acc-bank",
-      payee: "Riverside Gym",
+      payee: "Local gym",
       schedule: "FREQ=MONTHLY;BYMONTHDAY=8",
       nextDue: today,
       mode: "ask",
       active: true,
       isSubscription: true,
-      matchKey: "riverside gym",
+      matchKey: "local gym",
     },
     {
       ...meta("rec-salary"),
