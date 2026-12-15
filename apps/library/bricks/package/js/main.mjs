@@ -1755,6 +1755,24 @@ if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change"
 if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener("change", onLookChange);
 if (sidewaysQuery && sidewaysQuery.addEventListener) sidewaysQuery.addEventListener("change", onResize);
 
+// Keep the game available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled) return;
+      button.disabled = true;
+      try {
+        onBackground();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      }
+    });
+  }
+}
+
 async function hostReady() {
   if (!host) return false;
   try {
@@ -1785,6 +1803,7 @@ async function start() {
     if (await store.loadKv(host)) loadValues();
   }
   if (await hostReady()) {
+    offerExit();
     try {
       canBuzz = Boolean(host.haptics && typeof host.supports === "function" && host.supports("haptics.impact"));
     } catch (e) {
