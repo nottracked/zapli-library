@@ -1394,6 +1394,24 @@ if (host && host.app && typeof host.app.on === "function") {
   }
 }
 
+// Keep the game available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled) return;
+      button.disabled = true;
+      try {
+        persist();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      }
+    });
+  }
+}
+
 // Waits for Zapli's bridge at most a moment; a page outside Zapli has none.
 async function hostReady() {
   if (!host) return false;
@@ -1410,6 +1428,7 @@ async function start() {
   if (host) await store.loadKv(host);
   settings = normSettings(store.get("settings"));
   if (await hostReady()) {
+    offerExit();
     try {
       canBuzz = Boolean(host.haptics && typeof host.supports === "function" && host.supports("haptics.impact"));
     } catch (e) {

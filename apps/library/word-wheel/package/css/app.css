@@ -222,6 +222,8 @@ input:focus-visible + span,
 }
 .top {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 0.25rem 0.5rem;
     min-height: 52px;
@@ -287,6 +289,9 @@ input:focus-visible + span,
 .top.tighter .lang-btn .globe {
     display: none;
 }
+[data-zapli-exit][hidden] {
+    display: none;
+}
 .tools {
     display: flex;
     gap: 0;
@@ -316,6 +321,13 @@ input:focus-visible + span,
     stroke-linejoin: round;
 }
 @media (max-width: 26rem) {
+    .top:has([data-zapli-exit]:not([hidden])) .brand {
+        position: static;
+        width: auto;
+        height: auto;
+        clip: auto;
+        font-size: min(1rem, 17px);
+    }
     .brand {
         position: absolute;
         width: 1px;
