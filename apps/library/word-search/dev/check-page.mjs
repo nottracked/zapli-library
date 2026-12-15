@@ -474,7 +474,7 @@ eq(g.puzzle.size, 7, "the first puzzle is 7 × 7");
 eq($("board").querySelectorAll(".l").length, 49, "49 letters on the board");
 eq(pills().length, g.puzzle.words.length, "a pill for every word");
 ok($("theme-name").textContent.length > 0, "the theme's name shows");
-ok(/^Puzzle 1 · 7 × 7$/.test($("mode-label").textContent), `mode line: ${$("mode-label").textContent}`);
+ok(/^Puzzle 1 · 7[ \u00a0]×[ \u00a0]7$/.test($("mode-label").textContent), `mode line: ${$("mode-label").textContent}`);
 eq($("lang-code").textContent, "EN", "the language pill shows the words in play");
 eq($("btn-lang").getAttribute("aria-label"), "Word language: English. Tap to change.", "the pill says what it is");
 eq($("btn-lang").getAttribute("aria-haspopup"), "dialog", "the pill says it opens a choice");

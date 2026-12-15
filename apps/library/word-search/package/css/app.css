@@ -378,7 +378,9 @@ input:focus-visible + span,
 }
 .title-block {
     flex: 1 0 min(9em, 100%);
-    min-width: 0;
+    /* Android scales the letters independently of the 9em basis. Wrap the score before it covers the name. */
+    min-width: min-content;
+    max-width: 100%;
 }
 .theme-name {
     margin: 0;
