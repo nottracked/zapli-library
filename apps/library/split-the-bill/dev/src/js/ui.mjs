@@ -17,6 +17,29 @@ export const ctx = {
   version: "",
 };
 
+export function exitButton(save) {
+  const z = ctx.zapli;
+  if (!z?.supports?.("app.close") || typeof z.app?.close !== "function") return null;
+  const leave = button(
+    t("exit"),
+    async () => {
+      if (leave.disabled) return;
+      leave.disabled = true;
+      try {
+        save?.();
+        await z.app.close();
+      } catch {
+        leave.disabled = false;
+        snack(t("exitFailed"));
+      }
+    },
+    "icon",
+    { iconName: "exit" },
+  );
+  leave.setAttribute("data-zapli-exit", "");
+  return leave;
+}
+
 export const t = (key, values) => ctx.t(key, values);
 
 /**

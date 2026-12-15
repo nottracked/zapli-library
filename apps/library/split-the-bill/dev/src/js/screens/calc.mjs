@@ -10,7 +10,7 @@ import { compute, fitStep, fitText, MAX_ITEMS, MAX_PEOPLE, newPerson, nextId, pe
 import { currencyDigits, currencySymbol, decimalMark, formatMoney, formatPercent } from "../format.mjs";
 import { icon } from "../icons.mjs";
 import { display, fromUnits, hasPlus, press, toUnits } from "../pad.mjs";
-import { button, chip, ctx, h, hideSnack, snack, t, topBar } from "../ui.mjs";
+import { button, chip, ctx, exitButton, h, hideSnack, snack, t, topBar } from "../ui.mjs";
 import { fitAmounts } from "../fit.mjs";
 import { changedFrom, nudge, rolling, settle, snapshot } from "../motion.mjs";
 import { badge, hueFor, MAX_STRIPS, receiptLine, stripRow, token } from "../receipt.mjs";
@@ -255,6 +255,7 @@ export function render() {
         button(t("newBill"), () => fresh(), "icon", { iconName: "fresh" }),
         button(t("history"), () => ctx.go("#/history"), "icon", { iconName: "history" }),
         button(t("settings"), () => ctx.go("#/settings"), "icon", { iconName: "settings" }),
+        exitButton(persist),
       ],
     }),
     region("hero", "section"),

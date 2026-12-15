@@ -8,7 +8,7 @@ import { pickLanguage, translator } from "./i18n.mjs";
 import { nudge, skipAll } from "./motion.mjs";
 import { play, setSound, wake } from "./sound.mjs";
 import { store } from "./store.mjs";
-import { ctx, h, hideSnack, t } from "./ui.mjs";
+import { ctx, exitButton, h, hideSnack, t } from "./ui.mjs";
 import * as calc from "./screens/calc.mjs";
 import * as table from "./screens/table.mjs";
 import * as saved from "./screens/history.mjs";
@@ -286,6 +286,7 @@ async function start() {
       h(
         "div",
         { class: "empty" },
+        exitButton(),
         h("h2", { text: t("couldNotLoad") }),
         h("p", { text: t("couldNotLoadHelp") }),
         h("button", { class: "btn filled", type: "button", text: t("tryAgain"), onClick: () => location.reload() }),

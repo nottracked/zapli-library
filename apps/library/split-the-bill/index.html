@@ -13,7 +13,7 @@
     "id": "library/split-the-bill",
     "kind": "web",
     "name": "Split the bill",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "icon": "restaurant",
     "category": "finance",
     "ageRating": "everyone",
@@ -269,7 +269,7 @@ button {
 .probe {
     position: absolute;
     visibility: hidden;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1;
 }
 
@@ -352,6 +352,39 @@ button {
 .app-title {
     color: var(--primary);
     letter-spacing: -0.01em;
+}
+
+/* Let the title take its own line before a narrow column breaks words in two. */
+.calc .topbar {
+    flex-wrap: wrap;
+}
+
+.calc .app-title {
+    flex-basis: max-content;
+}
+
+.calc .topbar-actions {
+    margin-inline-start: auto;
+}
+
+/* On a small screen the keypad and the four actions must both stay reachable at large text. */
+.big-text .calc.pad-on .app-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.big-text .calc.pad-on .topbar {
+    min-height: calc(var(--touch) + 16px);
+}
+
+@media (orientation: portrait) {
+    .big-text .calc .pad {
+        max-height: calc(100dvh - var(--touch) - 48px - env(safe-area-inset-top));
+        overflow-y: auto;
+    }
 }
 
 .topbar-actions {
@@ -2559,6 +2592,19 @@ dialog .snackbar {
         transition: none !important;
     }
 }
+
+.earlier-bill summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding-block: 0.75rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.earlier-bill p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
     </style>
     </head>
     <body>
@@ -2887,6 +2933,11 @@ const en = {
   newBill: "New bill",
   history: "History",
   settings: "Settings",
+  exit: "Exit",
+  exitFailed: "Your bill is still open. Tap Exit to try again.",
+  earlierCopy: "Earlier local copy",
+  earlierHelp: "Bills and names saved on this phone, including any sample bills. They stay separate from your current list.",
+  earlierDraft: "Unfinished bill",
   bill: "Bill",
   billWord: "Bill",
   billAmount: "Bill amount",
@@ -2936,7 +2987,7 @@ const en = {
   help_even: "Everyone pays the same.",
   help_shares: "Someone pays for two? Give them 2 shares.",
   help_amounts: "Type what each person had. Whoever has no amount shares the rest.",
-  help_items: "Add what was ordered and tap who had it. A dish with nobody ticked is shared by everyone.",
+  help_items: "Tap the names of the people who had each dish. Leave the names unselected to divide its price among the whole table.",
   addNames: "Names (optional)",
   addPerson: "Add a person",
   tapToAdd: "Tap a name to add it:",
@@ -2962,7 +3013,7 @@ const en = {
   hadIt: "{name} had {item}",
   whoHad: "Who had {item}",
   eachOfThem: { one: "{amount}", other: "{count} share it: {amount} each" },
-  everyoneShares: "Nobody ticked: everyone shares it.",
+  everyoneShares: "Split across the whole table.",
   itemRemoved: "Removed: {name}",
   itemsAddUp: "The items add up to {amount}.",
   note_itemsOver: "The items come to {amount} more than the bill amount, so the items count.",
@@ -3105,6 +3156,11 @@ const sk = {
   newBill: "Nový účet",
   history: "História",
   settings: "Nastavenia",
+  exit: "Ukončiť",
+  exitFailed: "Účet je stále otvorený. Skúste znova klepnúť na Ukončiť.",
+  earlierCopy: "Staršia miestna kópia",
+  earlierHelp: "Účty a mená uložené v tomto telefóne vrátane ukážkových účtov. Sú oddelené od aktuálneho zoznamu.",
+  earlierDraft: "Rozpracovaný účet",
   bill: "Účet",
   billWord: "Účet",
   billAmount: "Suma na účte",
@@ -3531,6 +3587,7 @@ modules["js/icons.mjs"] = (() => {
 // The app's line icons, drawn on a 24 × 24 grid with round ends, in the text colour.
 
 const PATHS = {
+  exit: ["M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5", "M10 12h10m-4-4 4 4-4 4"],
   back: ["M19 12H5", "M11 6l-6 6 6 6"],
   close: ["M6 6l12 12", "M18 6L6 18"],
   check: ["M5 12.5l4.5 4.5L19 7"],
@@ -3628,6 +3685,29 @@ const ctx = {
   zapli: null,
   version: "",
 };
+
+function exitButton(save) {
+  const z = ctx.zapli;
+  if (!z?.supports?.("app.close") || typeof z.app?.close !== "function") return null;
+  const leave = button(
+    t("exit"),
+    async () => {
+      if (leave.disabled) return;
+      leave.disabled = true;
+      try {
+        save?.();
+        await z.app.close();
+      } catch {
+        leave.disabled = false;
+        snack(t("exitFailed"));
+      }
+    },
+    "icon",
+    { iconName: "exit" },
+  );
+  leave.setAttribute("data-zapli-exit", "");
+  return leave;
+}
 
 const t = (key, values) => ctx.t(key, values);
 
@@ -3865,7 +3945,7 @@ function switchRow(label, checked, onChange, help, id) {
   );
   return row;
 }
-  return { ctx, t, h, button, chip, snack, hideSnack, dialog, confirmDialog, topBar, section, switchRow };
+  return { ctx, exitButton, t, h, button, chip, snack, hideSnack, dialog, confirmDialog, topBar, section, switchRow };
 })();
 
 // ---------------------------------------------------------------- js/motion.mjs
@@ -5200,6 +5280,7 @@ class Store {
     this.people = [];
     this.listeners = new Set();
     this.preview = null;
+    this.earlier = null;
     this.scheduled = false;
     this.what = new Set();
     // The saved bills and remembered names arrive after the bill is on the screen.
@@ -5235,16 +5316,17 @@ class Store {
    * settings and the bill on the screen are read; the saved bills and names follow (`records`, `recordsLoaded`).
    */
   async open({ zapli = null, storage = null, phone = "en", sample = true } = {}) {
-    if (zapli && zapli.data) {
+    if (zapli) {
       this.zapli = zapli;
       try {
         await zapli.ready;
-        this.live = Boolean(zapli.supports && zapli.supports("data.entities"));
+        this.live = Boolean(zapli.data && zapli.supports && zapli.supports("data.entities"));
       } catch {
         this.live = false;
       }
     }
     if (!this.live) return this.openPreview(storage, phone, sample);
+    this.readEarlier(storage, phone);
     let settings = {};
     let draft = null;
     try {
@@ -5280,6 +5362,33 @@ class Store {
         }
       });
     });
+  }
+
+  // This copy can contain sample bills. Only show it on request, separate from the current bill.
+  readEarlier(storage, phone) {
+    this.earlier = null;
+    try {
+      const old = JSON.parse(storage?.getItem(PREVIEW_KEY) || "null");
+      if (!old || !this.live) return;
+      const settings = seed({ ...DEFAULT_SETTINGS, ...old.settings }, phone);
+      const draft = old.draft ? normalize(old.draft, settings) : null;
+      const bills = [];
+      if (Array.isArray(old.bills)) {
+        for (const record of old.bills.slice(0, 1000)) {
+          try {
+            if (record && typeof record === "object") bills.push(readBill(record, settings));
+          } catch {
+            // Damage to a single bill must not hide the rest.
+          }
+        }
+      }
+      const people = Array.isArray(old.people)
+        ? old.people.filter((p) => p && typeof p.name === "string").slice(0, MAX_PEOPLE_KEPT)
+        : [];
+      if (draft || bills.length || people.length) this.earlier = { draft, bills, people };
+    } catch {
+      // Unavailable storage must not stop live calculations.
+    }
   }
 
   openPreview(storage, phone, sample) {
@@ -5916,7 +6025,7 @@ const { compute, fitStep, fitText, MAX_ITEMS, MAX_PEOPLE, newPerson, nextId, per
 const { currencyDigits, currencySymbol, decimalMark, formatMoney, formatPercent } = modules["js/format.mjs"];
 const { icon } = modules["js/icons.mjs"];
 const { display, fromUnits, hasPlus, press, toUnits } = modules["js/pad.mjs"];
-const { button, chip, ctx, h, hideSnack, snack, t, topBar } = modules["js/ui.mjs"];
+const { button, chip, ctx, exitButton, h, hideSnack, snack, t, topBar } = modules["js/ui.mjs"];
 const { fitAmounts } = modules["js/fit.mjs"];
 const { changedFrom, nudge, rolling, settle, snapshot } = modules["js/motion.mjs"];
 const { badge, hueFor, MAX_STRIPS, receiptLine, stripRow, token } = modules["js/receipt.mjs"];
@@ -6161,6 +6270,7 @@ function render() {
         button(t("newBill"), () => fresh(), "icon", { iconName: "fresh" }),
         button(t("history"), () => ctx.go("#/history"), "icon", { iconName: "history" }),
         button(t("settings"), () => ctx.go("#/settings"), "icon", { iconName: "settings" }),
+        exitButton(persist),
       ],
     }),
     region("hero", "section"),
@@ -7970,12 +8080,14 @@ modules["js/screens/settings.mjs"] = (() => {
 // Settings: the tip buttons and what the tip is worked out on, the currency and how numbers are written, the
 // remembered names, the sounds, the language, deleting the history, and the version line at the bottom.
 
-const { currencyName, formatMoney, formatPercent, NUMBER_STYLES } = modules["js/format.mjs"];
+const { currencyDigits, currencyName, formatMoney, formatPercent, NUMBER_STYLES } = modules["js/format.mjs"];
 const { regionOf, tipDefaults } = modules["js/regions.mjs"];
 const { icon } = modules["js/icons.mjs"];
-const { button, chip, confirmDialog, ctx, h, snack, switchRow, t, topBar } = modules["js/ui.mjs"];
+const { button, chip, confirmDialog, ctx, dialog, h, snack, switchRow, t, topBar } = modules["js/ui.mjs"];
 const { canVibrate } = modules["js/haptics.mjs"];
-const { pickCurrency } = modules["js/screens/actions.mjs"];
+const { formatters, pickCurrency } = modules["js/screens/actions.mjs"];
+const { compute } = modules["js/draft.mjs"];
+const { summaryText } = modules["js/summary.mjs"];
 
 /**
  * Tip buttons typed as "0, 5, 10, 12.5" or "0; 5; 10; 12,5" (with semicolons a comma is the decimal mark) →
@@ -8195,6 +8307,7 @@ function render() {
         ? button(t("deleteAll"), deleteAll, "outlined", { iconName: "trash", extraClass: "danger-text" })
         : null,
     ),
+    ctx.store.earlier ? button(t("earlierCopy"), () => earlierCopy(ctx.store.earlier), "outlined") : null,
     h(
       "section",
       { class: "about" },
@@ -8231,6 +8344,33 @@ async function deleteAll() {
     },
   });
 }
+
+function earlierCopy(copy) {
+  function receipt({ draft, name, date }) {
+    const title = name || t("earlierDraft");
+    const result = compute(draft, currencyDigits(draft.currency));
+    const text = summaryText({ draft, result, name: title, date }, formatters(draft.currency));
+    return h(
+      "details",
+      { class: "earlier-bill" },
+      h("summary", {}, date ? title + " · " + date : title),
+      h("p", { text }),
+    );
+  }
+  return dialog(
+    (close) => [
+      h("h2", { text: t("earlierCopy") }),
+      h("p", { class: "help", text: t("earlierHelp") }),
+      copy.draft ? receipt({ draft: copy.draft }) : null,
+      copy.bills.map(receipt),
+      copy.people.length
+        ? h("p", { class: "help", text: t("people") + " · " + copy.people.map((p) => p.name).join(", ") })
+        : null,
+      button(t("close"), () => close()),
+    ],
+    { sheet: true, label: t("earlierCopy") },
+  );
+}
   return { parsePresets, render };
 })();
 
@@ -8246,7 +8386,7 @@ const { pickLanguage, translator } = modules["js/i18n.mjs"];
 const { nudge, skipAll } = modules["js/motion.mjs"];
 const { play, setSound, wake } = modules["js/sound.mjs"];
 const { store } = modules["js/store.mjs"];
-const { ctx, h, hideSnack, t } = modules["js/ui.mjs"];
+const { ctx, exitButton, h, hideSnack, t } = modules["js/ui.mjs"];
 const calc = modules["js/screens/calc.mjs"];
 const table = modules["js/screens/table.mjs"];
 const saved = modules["js/screens/history.mjs"];
@@ -8524,6 +8664,7 @@ async function start() {
       h(
         "div",
         { class: "empty" },
+        exitButton(),
         h("h2", { text: t("couldNotLoad") }),
         h("p", { text: t("couldNotLoadHelp") }),
         h("button", { class: "btn filled", type: "button", text: t("tryAgain"), onClick: () => location.reload() }),

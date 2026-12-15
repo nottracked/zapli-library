@@ -56,6 +56,7 @@ export class Store {
     this.people = [];
     this.listeners = new Set();
     this.preview = null;
+    this.earlier = null;
     this.scheduled = false;
     this.what = new Set();
     // The saved bills and remembered names arrive after the bill is on the screen.
@@ -91,16 +92,17 @@ export class Store {
    * settings and the bill on the screen are read; the saved bills and names follow (`records`, `recordsLoaded`).
    */
   async open({ zapli = null, storage = null, phone = "en", sample = true } = {}) {
-    if (zapli && zapli.data) {
+    if (zapli) {
       this.zapli = zapli;
       try {
         await zapli.ready;
-        this.live = Boolean(zapli.supports && zapli.supports("data.entities"));
+        this.live = Boolean(zapli.data && zapli.supports && zapli.supports("data.entities"));
       } catch {
         this.live = false;
       }
     }
     if (!this.live) return this.openPreview(storage, phone, sample);
+    this.readEarlier(storage, phone);
     let settings = {};
     let draft = null;
     try {
@@ -136,6 +138,33 @@ export class Store {
         }
       });
     });
+  }
+
+  // This copy can contain sample bills. Only show it on request, separate from the current bill.
+  readEarlier(storage, phone) {
+    this.earlier = null;
+    try {
+      const old = JSON.parse(storage?.getItem(PREVIEW_KEY) || "null");
+      if (!old || !this.live) return;
+      const settings = seed({ ...DEFAULT_SETTINGS, ...old.settings }, phone);
+      const draft = old.draft ? normalize(old.draft, settings) : null;
+      const bills = [];
+      if (Array.isArray(old.bills)) {
+        for (const record of old.bills.slice(0, 1000)) {
+          try {
+            if (record && typeof record === "object") bills.push(readBill(record, settings));
+          } catch {
+            // Damage to a single bill must not hide the rest.
+          }
+        }
+      }
+      const people = Array.isArray(old.people)
+        ? old.people.filter((p) => p && typeof p.name === "string").slice(0, MAX_PEOPLE_KEPT)
+        : [];
+      if (draft || bills.length || people.length) this.earlier = { draft, bills, people };
+    } catch {
+      // Unavailable storage must not stop live calculations.
+    }
   }
 
   openPreview(storage, phone, sample) {
