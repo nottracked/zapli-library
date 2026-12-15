@@ -28,10 +28,10 @@ Changes for Zapli
   to rise, sink and go faster, all in sight while in the water and usable with two thumbs at once; a first-run card
   that shows them; arrow keys; a gamepad (left stick, right stick, A/B or shoulders, a trigger, Y, Start).
 - Settings (language, look speed, inverted look, back to auto-dive), a logbook of nine of the scene's places, English
-  and Slovak, and a calm explanation over a 2D ambience where WebGPU or WebAssembly is missing. The loop stops while
-  the page is hidden and the GPU is released when it closes.
-- A GPU that answers late is asked again for about 15 s over the 2D ambience, and the calm screens for no WebGPU and
-  no adapter have Try again, which starts the scene without a reload.
+  and Slovak. The loop stops while the page is hidden and the GPU is released when it closes.
+- A second reef built for Canvas with perspective projection, its own scenery and animals, and the same camera,
+  tour, controls, logbook and sound. It runs where WebGPU, a suitable adapter or WebAssembly is missing.
+- Exit on the loading and menu screens. A late GPU gets another chance over a quiet sea and in Settings.
 - A phone on its side: the menu is a column that keeps 24 px above the title, fits the short window (closed panels
   take no room, the short-window sizes come after the rules they replace, iOS does not enlarge its text on its own)
   and scrolls when large text makes it taller; the first-run card, the auto-dive hint and a toast keep clear of the
@@ -66,7 +66,7 @@ SOFTWARE.
     "id": "library/abyssal-garden",
     "kind": "web",
     "name": "Abyssal Garden",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "GPL-3.0-or-later",
     "ageRating": "everyone",
     "icon": "water",
@@ -75,10 +75,7 @@ SOFTWARE.
   },
   "theme": { "seedColor": "#0B7F95" },
   "web": {
-    "orientation": "landscape",
-    "needs": [
-      "webgpu"
-    ]
+    "orientation": "landscape"
   }
 }
 </script>
@@ -112,8 +109,13 @@ canvas {
   position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair;
   transition: filter 1s, transform 1s, opacity 2s;
 }
-body:not(.g) #c { filter: blur(1vmax) brightness(.5); transform: scale(1.06); }
-.l #c { opacity: 0; }
+body:not(.g) :is(#c, #light) { filter: blur(1vmax) brightness(.5); transform: scale(1.06); }
+.l #c, .l #light, [data-renderer=light] #c { opacity: 0; }
+#light { pointer-events: none; }
+body:not([data-renderer=light]) :is(#light, #graphics), #upgrade[hidden] { display: none; }
+#graphics { display: flex; align-items: center; gap: .75em; font-weight: 600; color: #a7f8ff; }
+#graphics span { flex: 1; }
+#graphics button { flex: 0 0 auto; }
 #amb, .f #c { display: none; }
 .f #amb, .w #amb { display: block; cursor: default; }
 #fade { position: absolute; inset: 0; background: #0b3a4d; opacity: 0; transition: opacity .7s; pointer-events: none; }
@@ -128,6 +130,21 @@ body:not(.g) #c { filter: blur(1vmax) brightness(.5); transform: scale(1.06); }
   text-align: center; background: radial-gradient(#03131c00 30%, #03131ccc); transition: opacity .5s, visibility .5s;
 }
 #m > h1 { flex: none; margin-top: auto; }
+/* Leave room for Exit at the edge of the menu, including while the reef starts or the graphics device is lost. */
+#exit {
+  position: absolute; top: calc(env(safe-area-inset-top) + 12px); right: calc(env(safe-area-inset-right) + 12px);
+  width: 48px; height: 48px; padding: 0; border-radius: 50%; color: #e8fbff; background: #03222db3;
+  box-shadow: inset 0 0 0 1.5px #7ff3ffa6, 0 2px 10px #0006;
+}
+#exit svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#exit[hidden] { display: none; }
+.g #exit { display: none; }
+#exit:not([hidden]) ~ h1 { max-width: calc(100% - 112px); }
+#exit-note:not(:empty) {
+  position: absolute; top: calc(env(safe-area-inset-top) + 68px); right: calc(env(safe-area-inset-right) + 12px);
+  z-index: 1; padding: .6em 1em; max-width: 70%; background: #03222d; border-radius: .6em; pointer-events: none;
+}
+#exit-note:empty { display: none; }
 .g #m, .m #l, .l #g, .f #l, .f #g, [data-p] #g { opacity: 0; visibility: hidden; }
 h1 {
   margin: 0; font: 900 4.4em/1 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase;
@@ -234,7 +251,6 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
 /* the calm screen when this browser cannot dive */
 #fb { display: grid; gap: .6em; font-weight: 600; text-wrap: pretty; }
 #fb1 { font-size: 1.15em; font-weight: 800; color: #fff; }
-#fb3 { color: #7ff3ff; letter-spacing: .06em; }
 #fb p:empty { display: none; }
 #fb .seg { justify-self: center; min-width: 14em; font-size: .8em; }
 #fr { justify-self: center; background: linear-gradient(#9ff6ff, #19c3d6); box-shadow: inset 0 -.2em #0003, 0 0 1.4em #19c3d680; }
@@ -331,7 +347,7 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
 @keyframes ring { 50% { box-shadow: inset 0 0 0 2px #fff, inset 0 0 24px #19c3d699, 0 0 26px #7ff3ffb3; } }
 #ap[aria-pressed=true] { background: #19c3d6cc; color: #03222d; }
 #u .w, #u .x, #ap path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#u .x, #u.off .w { display: none; }
+#u .x, #u.off .w, #t #u[hidden] { display: none; }
 #u.off .x { display: inline; }
 #ab {
   position: absolute; top: calc(env(safe-area-inset-top) + 18px); left: calc(env(safe-area-inset-left) + 16px); display: none;
@@ -372,10 +388,15 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
 </style>
 </head>
 <body class=l>
+<canvas id=light aria-hidden=true></canvas>
 <canvas id=c></canvas>
 <canvas id=amb aria-hidden=true></canvas>
 <div id=fade></div>
 <div id=m>
+  <button id=exit type=button data-zapli-exit data-a=exit hidden>
+    <svg viewBox="0 0 24 24" aria-hidden=true><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M10 12h10m-4-4 4 4-4 4"/></svg>
+  </button>
+  <p id=exit-note role=status></p>
   <h1>Abyssal Garden</h1>
   <div id=a>
     <div id=l><div id=p><i id=b></i></div><p id=s data-t=diving aria-live=polite>Diving…</p><p id=n></p></div>
@@ -405,6 +426,7 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
       <div class=row><span data-t=sens>Look speed</span><span class=seg><button id=sm data-a=slower>−</button><b id=sv>1×</b><button id=sp data-a=faster>+</button></span></div>
       <div class=row><span id=ivl data-t=invert>Invert up and down</span><button id=iv class=tg aria-labelledby="ivl iv"></button></div>
       <div class=row><span id=bkl data-t=back>Back to auto-dive after 20 s</span><button id=bk class=tg aria-labelledby="bkl bk"></button></div>
+      <div id=graphics><span role=status id=quality data-t=lightHint></span><button id=upgrade data-t=upgrade class=tg>Try WebGPU</button></div>
       <button id=x1 class=cl data-t=done>Done</button>
     </div>
     <div id=pl class=pn>
@@ -414,7 +436,7 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
       <button id=x2 class=cl data-t=done>Done</button>
     </div>
     <div id=fb role=status>
-      <p id=fb1></p><p id=fb2></p><p id=fb3></p><p id=fb4></p>
+      <p data-t=fbLead id=fb1></p>
       <button id=fr data-t=retry>Try again</button>
       <span class=seg><button data-l=en lang=en>English</button><button data-l=sk lang=sk>Slovenčina</button></span>
     </div>
@@ -446,8 +468,7 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
 (async()=>{// ============================================================================
 // start: texts, settings and what this browser can do, then the quality level, all before anything is built
 // ============================================================================
-// Nothing large is made before the check below, so a browser that cannot dive (no WebGPU; iPhone's Lockdown Mode, which
-// also has no WebGL, WebAssembly or JIT) shows why at once, over a light 2D ambience, instead of a blank page.
+// A phone without WebGPU or WebAssembly can dive without building the large seabed.
 const mob = matchMedia('(pointer:coarse)').matches, mem = navigator.deviceMemory, touchUI = matchMedia('(any-pointer:coarse)');
 const keep = (k, v) => { try { localStorage[k] = v; } catch {} };
 const $ = (id) => document.getElementById(id);
@@ -458,14 +479,15 @@ const rot = matchMedia('(orientation:portrait) and (pointer:coarse)');
 const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise((r) => setTimeout(r, ms, null))]);
 
 // ---------------------------------------------------------------- texts (English, Slovak)
-const TX = {"en": {"diving": "Diving…", "dive": "Dive in", "resume": "Resume", "retry": "Try again", "starting": "Starting…", "detail": "Detail", "auto": "Auto", "low": "Low", "medium": "Medium", "high": "High", "settings": "Settings", "logbook": "Logbook", "touchHint": "The camera glides by itself · the stick on the left swims and turns · drag on the right to look · ▲ ▼ rise and sink · » faster", "kSwim": "Swim", "kUpDown": "Down / up", "kFaster": "Faster", "kViews": "Viewpoints", "kAuto": "Auto-dive", "kMenu": "Menu", "kMute": "Mute", "kStats": "Stats", "language": "Language", "sens": "Look speed", "slower": "Slower", "faster": "Faster", "invert": "Invert up and down", "back": "Back to auto-dive after 20 s", "on": "On", "off": "Off", "done": "Done", "logHint": "Swim close to each one to tick it off.", "soundOff": "Sound off", "soundOn": "Sound on", "menu": "Menu", "autoBtn": "Auto-dive", "up": "Swim up", "down": "Swim down", "badge": "Auto-dive", "hAuto": "Auto-dive · use the stick on the left to swim yourself", "hAutoK": "Auto-dive · move the mouse or press W A S D to steer yourself", "steer": "Steer", "look": "Look", "tipStick": "Push up to swim, left or right to turn", "tipLook": "Drag anywhere on this side to look around", "tipHold": "Hold", "tipBtns": "▲ rise · ▼ sink · » faster", "tipGo": "Touch anywhere to start", "found": "Logbook: ", "fail": "Failed to start: ", "lost": "The graphics device was lost. Reload the page to try again.", "empty": "The graphics device returned an empty seabed. Reload the page to try again.", "fbLead": "The reef can’t be shown here.", "fbLock": "In this browser, as it is set up, 3D graphics are not available for this app.", "fbLockIos": "On this iPhone, as it is set up, 3D graphics are not available for this app.", "fbGpu": "Abyssal Garden draws its reef with WebGPU, and this browser or phone does not offer it.", "fbAdapter": "This device knows WebGPU but gave the page no graphics chip to draw with, as emulators and some phones do.", "fbMiss": "Missing: ", "fbWhere": "It dives in a current browser with WebGPU on a computer and on many recent Android phones.", "fbReopen": "Closing the app and opening it again often helps.", "Compiling shaders…": "Compiling shaders…", "Sculpting the seabed…": "Sculpting the seabed…", "Carving canyons…": "Carving canyons…", "Growing kelp…": "Growing kelp…", "Building set pieces…": "Building set pieces…", "Letting the light in…": "Letting the light in…", "lg_fluke": "Stone whale tail", "lg_arch": "Great stone arch", "lg_window": "Rock window", "lg_ship": "Sunken ship", "lg_manta": "Manta by the wreck", "lg_kelp": "Kelp forest", "lg_pillar": "Pillar to the surface", "lg_sponge": "Sponge canyon", "lg_grotto": "Purple grotto"}, "sk": {"diving": "Ponáram sa…", "dive": "Ponoriť sa", "resume": "Pokračovať", "retry": "Skúsiť znova", "starting": "Spúšťam…", "detail": "Detaily", "auto": "Auto", "low": "Nízke", "medium": "Stredné", "high": "Vysoké", "settings": "Nastavenia", "logbook": "Denník", "touchHint": "Kamera pláva sama · ovládačom vľavo plávate a zatáčate · ťahaním vpravo sa rozhliadate · ▲ ▼ hore a dole · » rýchlejšie", "kSwim": "Plávanie", "kUpDown": "Dole / hore", "kFaster": "Rýchlejšie", "kViews": "Vyhliadky", "kAuto": "Automatický ponor", "kMenu": "Menu", "kMute": "Zvuk", "kStats": "Štatistiky", "language": "Jazyk", "sens": "Rýchlosť rozhliadania", "slower": "Pomalšie", "faster": "Rýchlejšie", "invert": "Obrátiť pohľad hore a dole", "back": "Po 20 s späť na automatický ponor", "on": "Zapnuté", "off": "Vypnuté", "done": "Hotovo", "logHint": "Priplávajte ku každému bližšie a odškrtne sa.", "soundOff": "Vypnúť zvuk", "soundOn": "Zapnúť zvuk", "menu": "Menu", "autoBtn": "Automatický ponor", "up": "Plávať hore", "down": "Plávať dole", "badge": "Automatický ponor", "hAuto": "Automatický ponor · ovládačom vľavo plávate sami", "hAutoK": "Automatický ponor · pohnite myšou alebo stlačte W A S D a riadite sami", "steer": "Riadenie", "look": "Pohľad", "tipStick": "Potlačte hore a plávate, doľava alebo doprava a zatáčate", "tipLook": "Ťahaním kdekoľvek na tejto strane sa rozhliadate", "tipHold": "Podržte", "tipBtns": "▲ hore · ▼ dole · » rýchlejšie", "tipGo": "Dotknite sa kdekoľvek a začnite", "found": "Denník: ", "fail": "Nepodarilo sa spustiť: ", "lost": "Grafické zariadenie prestalo odpovedať. Načítajte stránku znova.", "empty": "Grafické zariadenie vrátilo prázdne morské dno. Načítajte stránku znova.", "fbLead": "Útes sa tu nedá zobraziť.", "fbLock": "V tomto prehliadači, tak ako je nastavený, nie je pre túto aplikáciu dostupná 3D grafika.", "fbLockIos": "Na tomto iPhone, tak ako je nastavený, nie je pre túto aplikáciu dostupná 3D grafika.", "fbGpu": "Abyssal Garden kreslí útes cez WebGPU a tento prehliadač alebo telefón ho neponúka.", "fbAdapter": "Toto zariadenie WebGPU pozná, ale nedalo stránke grafický čip, ktorým by kreslila, ako to býva v emulátoroch a na niektorých telefónoch.", "fbMiss": "Chýba: ", "fbWhere": "Ponor funguje v aktuálnom prehliadači s WebGPU na počítači a na mnohých novších telefónoch s Androidom.", "fbReopen": "Často pomôže aplikáciu zavrieť a znova otvoriť.", "Compiling shaders…": "Pripravujem shadery…", "Sculpting the seabed…": "Tvarujem morské dno…", "Carving canyons…": "Hĺbim kaňony…", "Growing kelp…": "Pestujem chaluhy…", "Building set pieces…": "Staviam kulisy…", "Letting the light in…": "Púšťam dnu svetlo…", "lg_fluke": "Kamenný chvost veľryby", "lg_arch": "Veľký kamenný oblúk", "lg_window": "Skalné okno", "lg_ship": "Potopená loď", "lg_manta": "Manta pri vraku", "lg_kelp": "Les chalúh", "lg_pillar": "Stĺp až k hladine", "lg_sponge": "Kaňon morských húb", "lg_grotto": "Fialová grota"}};
+const TX = {"en":{"exit":"Exit","exitBusy":"Still here. Tap Exit to try again.","diving":"Diving…","dive":"Dive in","resume":"Resume","retry":"Try again","starting":"Starting…","detail":"Detail","auto":"Auto","low":"Low","medium":"Medium","high":"High","settings":"Settings","logbook":"Logbook","touchHint":"The camera glides by itself · the stick on the left swims and turns · drag on the right to look · ▲ ▼ rise and sink · » faster","kSwim":"Swim","kUpDown":"Down / up","kFaster":"Faster","kViews":"Viewpoints","kAuto":"Auto-dive","kMenu":"Menu","kMute":"Mute","kStats":"Stats","language":"Language","sens":"Look speed","slower":"Slower","faster":"Faster","invert":"Invert up and down","back":"Back to auto-dive after 20 s","on":"On","off":"Off","done":"Done","logHint":"Swim close to each one to tick it off.","soundOff":"Sound off","soundOn":"Sound on","menu":"Menu","autoBtn":"Auto-dive","up":"Swim up","down":"Swim down","badge":"Auto-dive","hAuto":"Auto-dive · use the stick on the left to swim yourself","hAutoK":"Auto-dive · move the mouse or press W A S D to steer yourself","steer":"Steer","look":"Look","tipStick":"Push up to swim, left or right to turn","tipLook":"Drag anywhere on this side to look around","tipHold":"Hold","tipBtns":"▲ rise · ▼ sink · » faster","tipGo":"Touch anywhere to start","found":"Logbook: ","fail":"Failed to start: ","lost":"The graphics device was lost. Reload the page to try again.","empty":"The graphics device returned an empty seabed. Reload the page to try again.","fbLead":"This browser couldn’t start WebGPU or Canvas. Try opening the reef again.","Compiling shaders…":"Compiling shaders…","Sculpting the seabed…":"Sculpting the seabed…","Carving canyons…":"Carving canyons…","Growing kelp…":"Growing kelp…","Building set pieces…":"Building set pieces…","Letting the light in…":"Letting the light in…","lg_fluke":"Stone whale tail","lg_arch":"Great stone arch","lg_window":"Rock window","lg_ship":"Sunken ship","lg_manta":"Manta by the wreck","lg_kelp":"Kelp forest","lg_pillar":"Pillar to the surface","lg_sponge":"Sponge canyon","lg_grotto":"Purple grotto","light":"Light 3D","lightHint":"The reef is using simpler graphics.","upgrade":"Try WebGPU","offlineGpu":"WebGPU is still unavailable. You can keep diving.","noSound":"Sound is unavailable"},"sk":{"exit":"Ukončiť","exitBusy":"Skúste znova klepnúť na Ukončiť.","diving":"Ponáram sa…","dive":"Ponoriť sa","resume":"Pokračovať","retry":"Skúsiť znova","starting":"Spúšťam…","detail":"Detaily","auto":"Auto","low":"Nízke","medium":"Stredné","high":"Vysoké","settings":"Nastavenia","logbook":"Denník","touchHint":"Kamera pláva sama · ovládačom vľavo plávate a zatáčate · ťahaním vpravo sa rozhliadate · ▲ ▼ hore a dole · » rýchlejšie","kSwim":"Plávanie","kUpDown":"Dole / hore","kFaster":"Rýchlejšie","kViews":"Vyhliadky","kAuto":"Automatický ponor","kMenu":"Menu","kMute":"Zvuk","kStats":"Štatistiky","language":"Jazyk","sens":"Rýchlosť rozhliadania","slower":"Pomalšie","faster":"Rýchlejšie","invert":"Obrátiť pohľad hore a dole","back":"Po 20 s späť na automatický ponor","on":"Zapnuté","off":"Vypnuté","done":"Hotovo","logHint":"Priplávajte ku každému bližšie a odškrtne sa.","soundOff":"Vypnúť zvuk","soundOn":"Zapnúť zvuk","menu":"Menu","autoBtn":"Automatický ponor","up":"Plávať hore","down":"Plávať dole","badge":"Automatický ponor","hAuto":"Automatický ponor · ovládačom vľavo plávate sami","hAutoK":"Automatický ponor · pohnite myšou alebo stlačte W A S D a riadite sami","steer":"Riadenie","look":"Pohľad","tipStick":"Potlačte hore a plávate, doľava alebo doprava a zatáčate","tipLook":"Ťahaním kdekoľvek na tejto strane sa rozhliadate","tipHold":"Podržte","tipBtns":"▲ hore · ▼ dole · » rýchlejšie","tipGo":"Dotknite sa kdekoľvek a začnite","found":"Denník: ","fail":"Nepodarilo sa spustiť: ","lost":"Grafické zariadenie prestalo odpovedať. Načítajte stránku znova.","empty":"Grafické zariadenie vrátilo prázdne morské dno. Načítajte stránku znova.","fbLead":"Prehliadaču sa nepodarilo spustiť WebGPU ani Canvas. Skúste otvoriť útes znova.","Compiling shaders…":"Pripravujem shadery…","Sculpting the seabed…":"Tvarujem morské dno…","Carving canyons…":"Hĺbim kaňony…","Growing kelp…":"Pestujem chaluhy…","Building set pieces…":"Staviam kulisy…","Letting the light in…":"Púšťam dnu svetlo…","lg_fluke":"Kamenný chvost veľryby","lg_arch":"Veľký kamenný oblúk","lg_window":"Skalné okno","lg_ship":"Potopená loď","lg_manta":"Manta pri vraku","lg_kelp":"Les chalúh","lg_pillar":"Stĺp až k hladine","lg_sponge":"Kaňon morských húb","lg_grotto":"Fialová grota","light":"Ľahká 3D","lightHint":"Útes používa jednoduchšiu grafiku.","upgrade":"Skúsiť WebGPU","offlineGpu":"WebGPU stále nie je k dispozícii. V potápaní môžete pokračovať.","noSound":"Zvuk nie je k dispozícii"}};
 // settings and the logbook: Zapli's store when it is there (its backups keep them), localStorage as the fallback;
 // the newer copy wins
 const ST = { t: 0, lang: '', q: 'auto', sens: 1, inv: false, back: true, log: {}, hint: 0 };
 const SKEY = 'abyssal.settings', kv = () => window.zapli?.data?.kv;
 const adopt = (o) => { if (o && typeof o === 'object' && +o.t > ST.t) for (const k in ST) if (o[k] !== null && typeof o[k] === typeof ST[k]) ST[k] = o[k]; };
 try { adopt(JSON.parse(localStorage[SKEY] || 'null')); } catch {}
-if (window.zapli) { await within(window.zapli.ready, 1500); adopt(await within(kv()?.get('settings'), 1500)); }
+const zapli = window.zapli, connected = zapli?.ready;
+if (connected) { await within(connected, 1500); adopt(await within(kv()?.get('settings'), 1500)); }
 ST.sens = Math.min(2, Math.max(0.5, +ST.sens || 1));
 const save = () => { ST.t = Date.now(); keep(SKEY, JSON.stringify(ST)); return within(kv()?.set('settings', ST), 1500); };
 let lang = /^(en|sk)$/.test(ST.lang) ? ST.lang : /^sk\b/i.test((navigator.languages || [])[0] || navigator.language || '') ? 'sk' : 'en';
@@ -482,36 +504,33 @@ function texts() {
 for (const e of document.querySelectorAll('[data-l]')) e.onclick = () => { lang = ST.lang = e.dataset.l; save(); texts(); };
 texts();
 
+// The bridge may finish connecting after the storage wait. Only offer Exit once the host confirms it.
+// Every setting and logbook entry is saved as it changes, so Exit need not await a write or replace a newer save.
+if (connected) connected.then(() => {
+  const locale = zapli.app?.locale?.();
+  if (!ST.lang && locale) { lang = /^sk\b/i.test(locale) ? 'sk' : 'en'; texts(); }
+  if (!zapli.supports?.('app.close') || typeof zapli.app?.close !== 'function') return;
+  const exit = $('exit'), note = $('exit-note');
+  let timer;
+  exit.onclick = async (e) => {
+    if (!e.isTrusted || exit.disabled) return;
+    exit.disabled = true; clearTimeout(timer); note.textContent = '';
+    try { await zapli.app.close(); }
+    catch {
+      exit.disabled = false;
+      note.textContent = txt('exitBusy');
+      timer = setTimeout(() => { note.textContent = ''; }, 2500);
+    }
+  };
+  exit.hidden = false;
+}).catch(() => {});
+
 // ---------------------------------------------------------------- what this browser can do
 // Zapli turns the phone to landscape (web.orientation) by re-creating the page once at the open: wait for that
 // before any work, so the load that is thrown away never looks like a crash
 if (window.zapli && rot.matches) await new Promise((r) => { rot.addEventListener('change', r, { once: true }); setTimeout(r, 1500); });
-const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-// The calm screen for a browser that cannot dive: what is missing and what helps, over a light canvas of drifting
-// light, motes, bubbles and swaying kelp (Canvas 2D only, 30 fps at most, still when hidden or with reduced motion).
-// Without WebGPU or a GPU that answers, its Try again runs the check below again (the promise ends with that tap);
-// the Lockdown screen has no Try again and never asks anyone to change a setting.
-let why = '', miss = [], retry = () => {};
-function fallback(w) {
-  why = w; body.className = 'f'; miss = [];
-  if (w !== 'lock' || !navigator.gpu) miss.push('WebGPU');
-  try { const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl'); if (!gl) miss.push('WebGL'); else gl.getExtension('WEBGL_lose_context')?.loseContext(); } catch { miss.push('WebGL'); }
-  if (!('WebAssembly' in globalThis)) miss.push('WebAssembly');
-  $('fr').hidden = w === 'lock';
-  explain(); ambient();
-  return new Promise((r) => { retry = r; });
-}
-const explain = () => {
-  if (!why) return;
-  $('fb1').textContent = txt('fbLead');
-  $('fb2').textContent = txt(why === 'lock' ? (ios ? 'fbLockIos' : 'fbLock') : why === 'gpu' ? 'fbGpu' : 'fbAdapter');
-  $('fb3').textContent = txt('fbMiss') + miss.join(' · ');
-  $('fb4').textContent = why === 'lock' ? '' : txt(why === 'gpu' ? 'fbWhere' : 'fbReopen');
-};
-onLang.push(explain);
-$('fr').onclick = () => { if (why) { why = ''; starting(); retry(); } };
-// the quiet wait while the GPU is asked again: the ambience and "Starting…", no loading bar; the menu back at its top,
-// where that line is (Try again may have been reached by scrolling the calm screen down)
+// This last resort is only needed if neither renderer can open a canvas.
+$('fr').onclick = () => location.reload();
 function starting() { body.className = 'l w'; $('s').textContent = txt('starting'); $('m').scrollTop = 0; ambient(); }
 
 // Asks for an adapter and a device on it. A web view that has only just started can answer with nothing, or not at
@@ -526,9 +545,14 @@ async function askGpu() {
       if (wait < 250) return false;
       starting(); await new Promise((r) => setTimeout(r, wait));
     }
-    const a = await within(navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), Math.min(5e3, left()));
-    if (!a) continue;
-    const ts = a.features.has('timestamp-query'), asked = a.requestDevice({ requiredFeatures: ts ? ['timestamp-query'] : [] });
+    // A preference and frame timings are optional. On retries let the system choose the adapter and omit timings.
+    const options = pause ? {} : { powerPreference: 'high-performance' };
+    const request = Promise.resolve().then(() => navigator.gpu.requestAdapter(options));
+    const a = await within(request, Math.min(5e3, left()));
+    // Three explicit refusals on an unsupported phone should take about 1.5 s, not the full timeout.
+    if (!a) { if (pause >= 1000) return false; continue; }
+    const ts = !pause && a.features.has('timestamp-query');
+    const asked = Promise.resolve().then(() => a.requestDevice({ requiredFeatures: ts ? ['timestamp-query'] : [] }));
     const d = await within(asked, Math.max(1e3, Math.min(8e3, left())));
     if (d) { adapter = a; device = d; hasTS = ts; ambEnd?.(); body.className = 'l'; $('s').textContent = txt('diving'); return true; }
     asked.then((late) => late.destroy(), () => 0);
@@ -582,14 +606,12 @@ function ambient() {
   ambEnd = () => { cancelAnimationFrame(id); id = 0; removeEventListener('resize', onSize); document.removeEventListener('visibilitychange', onShow); ambEnd = null; };
 }
 
-// no WebAssembly means no JIT either (Lockdown Mode): building the seabed would take minutes, so it is never started
-if (!('WebAssembly' in globalThis)) return fallback('lock');
-// WebGPU and a GPU that answers, before anything large is made; after Try again the start goes on from here, with no
-// reload
-while (!device) {
-  if (!navigator.gpu) await fallback('gpu');
-  else if (!(await askGpu())) await fallback('adapter');
-}
+// As before, a missing WebAssembly API is a sign that building the heavy reef may be too slow.
+// This is a presence check only. Neither renderer loads, compiles or executes WebAssembly.
+const heavyScene = 'WebAssembly' in globalThis;
+const canTryGpu = () => heavyScene && !!navigator.gpu;
+if (canTryGpu()) await askGpu();
+ambEnd?.();
 
 // ---------------------------------------------------------------- quality level, chosen before anything is built
 // LV: 0 High, 1 Medium, 2 Low. Medium and Low keep every 2nd / 4th leaf, glint and pebble and bake fewer shadows;
@@ -602,7 +624,7 @@ let SV = [], LV, bad, aLow = 0;
 try { SV = (localStorage.abyssal || '').split(','); bad = localStorage.abyssalLoad; aLow = +localStorage.abyssalAuto || 0; } catch {}
 LV = QA ? Math.max(mob ? (mem > 7 ? 1 : 2) : mem <= 4 ? 2 : 0, aLow) : +ST.q;
 function lower() { if (QA) keep('abyssalAuto', LV + 1); else { ST.q = String(LV + 1); save(); } keep('abyssal', ''); }
-if (bad && LV < 2) { lower(); LV++; SV = []; }
+if (device && bad && LV < 2) { lower(); LV++; SV = []; }
 if (+SV[0] !== LV) SV = [];
 const THIN = 1 << LV, SHADOW = LV ? 2048 : 4096, AA = LV > 1 ? 1 : 4, WATER = LV > 1 ? 256 : 512, RAYN = LV > 1 ? 12 : 34;
 
@@ -658,6 +680,96 @@ const qFromY = (nx, ny, nz) => {
   const q = [nz, 0, -nx, 1 + ny]; const l = hypot(...q); return q.map((v) => v / l);
 };
 
+// preset viewpoints (position, look-at), keys 1-6; the world generator dresses the scene around them
+const POSES = [
+  [10, 1.3, 7, -9, -31, -10],
+  [50, 1.3, 34, 58, -23, 8],
+  [-26, 2.2, -100, 0, -9, -108],
+  [-55, 1.5, -18, -60, -30, 8],
+  [10, 1.2, -62, 6, -22, -90],
+  [3, 1.6, 62, 1, -28, 100],
+];
+// 60 s camera path (position + look-at, Catmull-Rom): the world generator keeps it clear, dev.js flies along it
+const FLY = new Float32Array([
+  10, -42.2, 7, -9, -31, -10,
+  7.5, -41.8, 5.5, -10, -31, -12,
+  9, -40.5, 18, 17, -37, 42,
+  22, -39.2, 40, 48, -36, 45,
+  38, -39.2, 46, 57, -27, 18,
+  50, -40.4, 35, 58, -24, 8,
+  55, -39, 20, 60, -18, -10,
+  58, -34, -12, 40, -26, -60,
+  50, -30, -44, 10, -26, -80,
+  30, -30, -70, 4, -28, -90,
+  12, -38.5, -62, 6, -27, -90,
+  -4, -36.5, -70, 0, -14, -100,
+  -16, -37, -84, 0, -22, -108,
+  -29, -38, -90, -44, -34, -60,
+  -41, -38, -70, -56, -34, -40,
+  -53, -38, -50, -60, -34, -20,
+  -58, -38, -28, -60, -32, 0,
+  -57, -38, -10, -60, -30, 16,
+  -60, -38, 10, -50, -36, 40,
+  -52, -37, 36, -20, -35, 44,
+  -22, -38, 43, 4, -38, 52,
+  -6, -39.2, 44.5, 4, -37, 70,
+  3, -40.6, 53, 3, -35, 84,
+  3, -41.5, 62, 1, -30, 100,
+  4, -39, 76, 3, -22, 100,
+]);
+const FLYN = FLY.length / 6, FLYT = 60, LUTN = 1024, flyLUT = new Float32Array(LUTN + 1);
+const flyPts = [];
+let flyLen = 0; // metres
+// per-frame float state lives in one preallocated array, so the frame loop allocates no heap numbers
+const F = new Float64Array(32), P6 = new Float64Array(6);
+const CX = 0, CY = 1, CZ = 2, YAW = 3, PIT = 4, FX = 5, FY = 6, FZ = 7, RX = 8, RZ = 9, UX = 10, UY = 11, UZ = 12, VX = 13, VY = 14, VZ = 15, TIME = 16, FLT = 17, LAST = 18, GPU = 19, HUDT = 20, SPL = 21, MX = 22, MY = 23, MZ = 24;
+// aim the camera from P6 = position + look-at point
+function aim() {
+  const dx = P6[3] - P6[0], dy = P6[4] - P6[1], dz = P6[5] - P6[2];
+  F[CX] = P6[0]; F[CY] = P6[1]; F[CZ] = P6[2];
+  F[YAW] = atan2(dx, -dz); F[PIT] = atan2(dy, sqrt(dx * dx + dz * dz));
+}
+const lookAt = (x, y, z, tx, ty, tz) => { P6[0] = x; P6[1] = y; P6[2] = z; P6[3] = tx; P6[4] = ty; P6[5] = tz; aim(); };
+// camera spline (Catmull-Rom over position + look-at) at parameter F[SPL]
+function flyP() {
+  const s = F[SPL]; let i = floor(s) | 0; if (i > FLYN - 2) i = FLYN - 2;
+  const u = s - i, i0 = (i > 0 ? i - 1 : 0) * 6, i1 = i * 6, i2 = (i + 1) * 6, i3 = (i + 2 < FLYN ? i + 2 : FLYN - 1) * 6;
+  for (let o = 0; o < 6; o++) {
+    const a = FLY[i0 + o], b = FLY[i1 + o], c = FLY[i2 + o], d = FLY[i3 + o];
+    P6[o] = 0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u * u * u);
+  }
+}
+function flyRaw() { flyP(); aim(); }
+{ // arc-length table: flyLUT[k] = spline parameter at fraction k/LUTN of the total path length
+  const M = 4096, len = new Float32Array(M + 1); let px = 0, py = 0, pz = 0;
+  for (let k = 0; k <= M; k++) { F[SPL] = k / M * (FLYN - 1); flyRaw(); if (k) len[k] = len[k - 1] + hypot(F[CX] - px, F[CY] - py, F[CZ] - pz); px = F[CX]; py = F[CY]; pz = F[CZ]; }
+  for (let k = 0, j = 0; k <= LUTN; k++) { const d = k / LUTN * len[M]; while (j < M - 1 && len[j + 1] < d) j++; flyLUT[k] = (j + (d - len[j]) / max(len[j + 1] - len[j], 1e-6)) / M * (FLYN - 1); }
+  flyLen = len[M];
+}
+// camera on the scripted path at time F[FLT]
+function flyAt() {
+  let s = F[FLT] / FLYT; s = s < 0 ? 0 : s > 1 ? 1 : s; s = s * s * (3 - 2 * s) * 0.25 + s * 0.75;
+  s *= LUTN; let k = floor(s) | 0; if (k > LUTN - 1) k = LUTN - 1;
+  F[SPL] = flyLUT[k] + (flyLUT[k + 1] - flyLUT[k]) * (s - k); flyRaw();
+}
+for (let t = 0; t <= FLYT; t += 0.1) { F[FLT] = t; flyAt(); flyPts.push([F[CX], F[CY], F[CZ]]); }
+for (const p of POSES) flyPts.push([p[0], -40, p[2]]);
+
+// ---------------------------------------------------------------- frame
+let hud = false;
+let kf = 0, kb = 0, kl = 0, kr = 0, ku = 0, kd = 0, ks = 0, mdx = 0, mdy = 0, lkx = 0, lky = 0, l2x = 0, l2y = 0, hN = 0, hMax = 0, hMin = 1e9, hPer = 1e9, hLate = 0, hTot = 0;
+// bu, bd, bb: the rise, sink and faster buttons; sId and stx, sty: the finger on the stick and its push (-1 to 1);
+// lId, lX, lY, lMoved: the finger that looks; ktl, ktr: the arrow keys that turn; g*: a gamepad; tipShown: the
+// first-run card is up; idle: seconds untouched
+let bu = 0, bd = 0, bb = 0, sId = -1, stx = 0, sty = 0, lId = -1, lX = 0, lY = 0, lMoved = 0, ktl = 0, ktr = 0;
+let gLX = 0, gLY = 0, gRX = 0, gRY = 0, gUp = 0, gDn = 0, gFast = 0, gBtn = 0, tipShown = false, idle = 0;
+const TANH = 0.6, NEAR = 0.1, EXPO = 0.62, RAYS = 0.54;
+const canvas = $('c'), info = $('i');
+const poseOffsets = POSES.map((p) => p[1]);
+let dead = false, scene;
+
+// The large mesh, shaders and GPU resources only exist on the full path.
+async function fullReef() {
 // world grid
 const NX = 512, NY = 80, NZ = 512, VS = 0.75, OX = -192, OY = -56, OZ = -192;
 const CELLS = 16, CELLW = 24; // culling grid over XZ
@@ -2203,10 +2315,9 @@ function meshFish() {
 // ============================================================================
 // renderer, camera and input
 // ============================================================================
-const canvas = $('c'), info = $('i');
 // loading bar: each stage glides it to `to` (the share done) over ~`ms` on the compositor, so it moves while this
 // thread is busy
-let loaded = 0, dead; // dead: the graphics device was lost
+let loaded = 0;
 let gpu = '', at = 'Start';
 const note = (m) => { $('n').textContent =[m, (navigator.userAgent.match(/Chrome\/[\d.]+/) || [])[0], /; wv\)/.test(navigator.userAgent) && 'WebView', gpu, ['High', 'Medium', 'Low'][LV]].filter(Boolean).join(' · '); };
 note(at);
@@ -2402,84 +2513,9 @@ if (!T.nv) fail(txt('empty'));
 const vbTerrain = buf(new Uint8Array(T.vb), BU.VERTEX), ibTerrain = buf(T.ib, BU.INDEX), nTerrain = T.ib.length;
 T.vb = T.ib = 0;
 
-// preset viewpoints (position, look-at), keys 1-6; the world generator dresses the scene around them
-const POSES = [
-  [10, 1.3, 7, -9, -31, -10],
-  [50, 1.3, 34, 58, -23, 8],
-  [-26, 2.2, -100, 0, -9, -108],
-  [-55, 1.5, -18, -60, -30, 8],
-  [10, 1.2, -62, 6, -22, -90],
-  [3, 1.6, 62, 1, -28, 100],
-];
-// 60 s camera path (position + look-at, Catmull-Rom): the world generator keeps it clear, dev.js flies along it
-const FLY = new Float32Array([
-  10, -42.2, 7, -9, -31, -10,
-  7.5, -41.8, 5.5, -10, -31, -12,
-  9, -40.5, 18, 17, -37, 42,
-  22, -39.2, 40, 48, -36, 45,
-  38, -39.2, 46, 57, -27, 18,
-  50, -40.4, 35, 58, -24, 8,
-  55, -39, 20, 60, -18, -10,
-  58, -34, -12, 40, -26, -60,
-  50, -30, -44, 10, -26, -80,
-  30, -30, -70, 4, -28, -90,
-  12, -38.5, -62, 6, -27, -90,
-  -4, -36.5, -70, 0, -14, -100,
-  -16, -37, -84, 0, -22, -108,
-  -29, -38, -90, -44, -34, -60,
-  -41, -38, -70, -56, -34, -40,
-  -53, -38, -50, -60, -34, -20,
-  -58, -38, -28, -60, -32, 0,
-  -57, -38, -10, -60, -30, 16,
-  -60, -38, 10, -50, -36, 40,
-  -52, -37, 36, -20, -35, 44,
-  -22, -38, 43, 4, -38, 52,
-  -6, -39.2, 44.5, 4, -37, 70,
-  3, -40.6, 53, 3, -35, 84,
-  3, -41.5, 62, 1, -30, 100,
-  4, -39, 76, 3, -22, 100,
-]);
-const FLYN = FLY.length / 6, FLYT = 60, LUTN = 1024, flyLUT = new Float32Array(LUTN + 1);
-const flyPts = [];
-let flyLen = 0; // metres
-// per-frame float state lives in one preallocated array, so the frame loop allocates no heap numbers
-const F = new Float64Array(32), P6 = new Float64Array(6);
-const CX = 0, CY = 1, CZ = 2, YAW = 3, PIT = 4, FX = 5, FY = 6, FZ = 7, RX = 8, RZ = 9, UX = 10, UY = 11, UZ = 12, VX = 13, VY = 14, VZ = 15, TIME = 16, FLT = 17, LAST = 18, GPU = 19, HUDT = 20, SPL = 21, MX = 22, MY = 23, MZ = 24;
-// aim the camera from P6 = position + look-at point
-function aim() {
-  const dx = P6[3] - P6[0], dy = P6[4] - P6[1], dz = P6[5] - P6[2];
-  F[CX] = P6[0]; F[CY] = P6[1]; F[CZ] = P6[2];
-  F[YAW] = atan2(dx, -dz); F[PIT] = atan2(dy, sqrt(dx * dx + dz * dz));
-}
-const lookAt = (x, y, z, tx, ty, tz) => { P6[0] = x; P6[1] = y; P6[2] = z; P6[3] = tx; P6[4] = ty; P6[5] = tz; aim(); };
-// camera spline (Catmull-Rom over position + look-at) at parameter F[SPL]
-function flyP() {
-  const s = F[SPL]; let i = floor(s) | 0; if (i > FLYN - 2) i = FLYN - 2;
-  const u = s - i, i0 = (i > 0 ? i - 1 : 0) * 6, i1 = i * 6, i2 = (i + 1) * 6, i3 = (i + 2 < FLYN ? i + 2 : FLYN - 1) * 6;
-  for (let o = 0; o < 6; o++) {
-    const a = FLY[i0 + o], b = FLY[i1 + o], c = FLY[i2 + o], d = FLY[i3 + o];
-    P6[o] = 0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u * u * u);
-  }
-}
-function flyRaw() { flyP(); aim(); }
-{ // arc-length table: flyLUT[k] = spline parameter at fraction k/LUTN of the total path length
-  const M = 4096, len = new Float32Array(M + 1); let px = 0, py = 0, pz = 0;
-  for (let k = 0; k <= M; k++) { F[SPL] = k / M * (FLYN - 1); flyRaw(); if (k) len[k] = len[k - 1] + hypot(F[CX] - px, F[CY] - py, F[CZ] - pz); px = F[CX]; py = F[CY]; pz = F[CZ]; }
-  for (let k = 0, j = 0; k <= LUTN; k++) { const d = k / LUTN * len[M]; while (j < M - 1 && len[j + 1] < d) j++; flyLUT[k] = (j + (d - len[j]) / max(len[j + 1] - len[j], 1e-6)) / M * (FLYN - 1); }
-  flyLen = len[M];
-}
-// camera on the scripted path at time F[FLT]
-function flyAt() {
-  let s = F[FLT] / FLYT; s = s < 0 ? 0 : s > 1 ? 1 : s; s = s * s * (3 - 2 * s) * 0.25 + s * 0.75;
-  s *= LUTN; let k = floor(s) | 0; if (k > LUTN - 1) k = LUTN - 1;
-  F[SPL] = flyLUT[k] + (flyLUT[k + 1] - flyLUT[k]) * (s - k); flyRaw();
-}
-for (let t = 0; t <= FLYT; t += 0.1) { F[FLT] = t; flyAt(); flyPts.push([F[CX], F[CY], F[CZ]]); }
-for (const p of POSES) flyPts.push([p[0], -40, p[2]]);
-
 await say(txt('Growing kelp…'), 0.73, 2500);
 const Wd = makeWorld(D, T, flyPts, POSES);
-for (const p of POSES) p[1] += Wd.gy(p[0], p[2]);
+POSES.forEach((p, i) => { p[1] = poseOffsets[i] + Wd.gy(p[0], p[2]); });
 D = Wd.gy = T.smp = null; // with gy goes the generator's working memory (about 200 MB)
 
 await say(txt('Building set pieces…'), 0.94, 1200);
@@ -2607,15 +2643,6 @@ if (hasTS) {
   tsBegin = { querySet: qs, beginningOfPassWriteIndex: 0 }; tsEnd = { querySet: qs, endOfPassWriteIndex: 1 };
 }
 
-// ---------------------------------------------------------------- frame
-let hud = false;
-let kf = 0, kb = 0, kl = 0, kr = 0, ku = 0, kd = 0, ks = 0, mdx = 0, mdy = 0, lkx = 0, lky = 0, l2x = 0, l2y = 0, hN = 0, hMax = 0, hMin = 1e9, hPer = 1e9, hLate = 0, hTot = 0;
-// bu, bd, bb: the rise, sink and faster buttons; sId and stx, sty: the finger on the stick and its push (-1 to 1);
-// lId, lX, lY, lMoved: the finger that looks; ktl, ktr: the arrow keys that turn; g*: a gamepad; tipShown: the
-// first-run card is up; idle: seconds untouched
-let bu = 0, bd = 0, bb = 0, sId = -1, stx = 0, sty = 0, lId = -1, lX = 0, lY = 0, lMoved = 0, ktl = 0, ktr = 0;
-let gLX = 0, gLY = 0, gRX = 0, gRY = 0, gUp = 0, gDn = 0, gFast = 0, gBtn = 0, tipShown = false, idle = 0;
-const TANH = 0.6, NEAR = 0.1, EXPO = 0.62, RAYS = 0.54;
 const submitList = [null];
 const rowOrd = new Uint8Array(CELLS);
 // Draws the cells of a cell-sorted buffer that are in view and within [minD, maxD) (scaled by `det`, but not for the
@@ -2753,10 +2780,7 @@ function collide() {
   }
 }
 
-function frame(now) {
-  raf = requestAnimationFrame(frame);
-  const dtr = now - F[LAST]; F[LAST] = now;
-  let dt = dtr / 1000; if (dt > 0.1) dt = 0.1;
+function adjust(dtr) {
   // Dynamic resolution for 60 fps: every second (0.4 s behind the menu) scale the load by k
   if (dtr < 1e3 && (dynT += dtr) > 0 && (dynN++, dynT > (menu ? 400 : 1000))) {
     const a = dynT / dynN, g = dynGN ? dynG / dynGN : 0; let k = 1;
@@ -2775,8 +2799,359 @@ function frame(now) {
     if (was !== pix + det) keep('abyssal', [LV, pix < top ? pix | 0 : '', det]); // nothing kept at full resolution
     dynN = dynT = dynG = dynGN = 0; resize();
   }
-  F[TIME] += dt;
+}
+
+lookAt(...POSES[0]);
+await say(txt('Letting the light in…'), 1, 400);
+render(); await Q.onSubmittedWorkDone();
+setTimeout(keep, 15e3, 'abyssalLoad', '');
+return { render, collide, adjust, stats: () => `GPU ${F[GPU].toFixed(2)} ms  ·  ${W}x${H} of ${OW}x${OH} (${W * 100 / OW | 0}%) · distance ${det.toFixed(2)}` };
+}
+
+// A small second scene. Coordinates and distances are in the same metres as the camera and logbook.
+// The camera projects the world onto Canvas. Nothing here needs WebGL, WebAssembly or a graphics adapter.
+function lightReef() {
+  const view = $('light'), c = view.getContext('2d', { alpha: false });
+  if (!c) return null;
+  const bed = (x, z) => -46 + sin(x * .17) * .65 + cos(z * .12) * .85;
+  POSES.forEach((p, i) => { p[1] = bed(p[0], p[2]) + poseOffsets[i] + 1.8; });
+  // Keep the generator local. A later switch to the detailed reef must produce the same world as on a fresh start.
+  let seed = 113;
+  const random = () => ((seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296);
+  const items = [], solid = [], schools = [];
+  const add = (kind, x, y, z, size, type = 0) => {
+    const item = { kind, x, y, z, size, type, phase: random() * TAU, depth: 0 };
+    items.push(item); return item;
+  };
+  const boulder = (x, y, z, size, violet = 0) => {
+    const rock = add('rock', x, y, z, size, violet);
+    if (size >= 1.4) solid.push(rock);
+  };
+  // Shoals, outcrops and gardens in a jittered grid. Keep the tour and viewpoints clear.
+  for (let i = -29; i <= 29; i++) for (let j = -29; j <= 29; j++) {
+    const x = (i + random()) * 6, z = (j + random()) * 6;
+    if (x * x + z * z > 180 * 180) continue;
+    const y = bed(x, z), r = random();
+    if (r < .09) schools.push([x, y + 3 + random() * 15, z, random() * TAU]);
+    const size = .65 + random() * 2.8;
+    if (flyPts.some(([px,,pz]) => abs(x - px) < size && abs(z - pz) < size)) continue;
+    if (r < .34) boulder(x, y, z, size);
+    else if (r < .58) add('kelp', x, y, z, 3 + random() * 13);
+    else if (r < .8) add('fan', x, y, z, 1 + random() * 3, r < .7 ? 0 : 1);
+    else add('sponge', x, y, z, .6 + random() * 2);
+  }
+  // The logbook coordinates also anchor the scenery. There is a gap through each arch and around the wreck.
+  for (const [id, x, z] of LOG) {
+    const y = bed(x, z);
+    if (id === 'fluke') {
+      add(id, x, y, z, 12);
+      for (let i = 0; i < 9; i++) add('fan', x + cos(i * 2) * 3, y, z + sin(i * 2) * 3, 1.8 + random() * 2, i % 2);
+    }
+    if (id === 'arch' || id === 'window' || id === 'grotto') {
+      const r = id === 'window' ? 5 : 10, purple = +(id === 'grotto');
+      for (let i = 0; i <= 12; i++) {
+        const a = i * PI / 12;
+        boulder(x + r * cos(a), y + r * 1.4 * sin(a), z + sin(a * 4), r * (.26 + .08 * random()), purple);
+      }
+      if (purple) for (let i = 0; i < 32; i++) {
+        const side = i % 2 ? 1 : -1;
+        boulder(x + side * 9, y + random() * 9, z + random() * 23 - 11, 3.9, 1);
+        add('fan', x + side * 5, y, z + random() * 23 - 11, 3, 1);
+      }
+    }
+    if (id === 'kelp' || id === 'sponge') {
+      for (let i = 0; i < 36; i++) {
+        const u = x + (i % 2 ? 1 : -1) * (4 + random() * 10), v = z + random() * 30 - 15;
+        if (id === 'kelp') add('kelp', u, bed(u, v), v, 10 + random() * 21);
+        else add('sponge', u, bed(u, v), v, 3 + random() * 7);
+      }
+    }
+    if (id === 'pillar') for (let i = 0; i < 12; i++) boulder(x + sin(i), y + i * 4, z, 6 - i * .24);
+    if (id === 'ship') { add(id, x, y, z, 16); boulder(x, y, z, 3); }
+  }
+  schools.push([2, -37, -2, 1], [49, -38, 22, 3]);
+  const visible = [];
+  let w, h, focal, cx, cy, cz, rx, rz, fy, cp, now, far;
+  const depth = (x, y, z) => ((x - cx) * rz - (z - cz) * rx) * cp + (y - cy) * fy;
+  const project = (x, y, z) => {
+    const d = depth(x, y, z);
+    if (d < .32) return null;
+    const k = focal / d;
+    return [w / 2 + ((x - cx) * rx + (z - cz) * rz) * k,
+      h / 2 - ((y - cy) * cp - ((x - cx) * rz - (z - cz) * rx) * fy) * k, k];
+  };
+  const poly = (color, ...points) => {
+    if (points.includes(null)) return;
+    c.fillStyle = color; c.beginPath(); c.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) c.lineTo(points[i][0], points[i][1]);
+    c.closePath(); c.fill();
+  };
+  const line = (color, width, ...points) => {
+    if (points.includes(null)) return;
+    c.strokeStyle = color; c.lineWidth = width; c.beginPath(); c.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) c.lineTo(points[i][0], points[i][1]);
+    c.stroke();
+  };
+  const oval = (color, p, a, b) => {
+    if (!p) return;
+    c.fillStyle = color; c.beginPath(); c.ellipse(p[0], p[1], a, b, 0, 0, TAU); c.fill();
+  };
+  const gradient = (top, bottom, ...stops) => {
+    const g = c.createLinearGradient(0, top, 0, bottom);
+    stops.forEach((color, i) => g.addColorStop(i / (stops.length - 1), color));
+    return g;
+  };
+  function water() {
+    // The horizon follows the camera. Fog blends the distant floor into the water column.
+    const horizon = clamp(h / 2 + focal * fy / cp, -h, h * 2);
+    c.fillStyle = gradient(horizon - h * .88, horizon + h * .45, '#a7fff5', '#15889f', '#075169', '#032d46');
+    c.fillRect(0, 0, w, h);
+    const floorTop = horizon + focal * (cy + 46) / far;
+    if (floorTop < h) {
+      c.fillStyle = gradient(floorTop, floorTop + h * .65, '#11738200', '#297979', '#0b464f');
+      c.fillRect(0, floorTop, w, h - floorTop);
+      // Broken bands of sunlight projected onto the seabed, anchored to the rock and plant roots.
+      for (let i = -7; i <= 7; i++) for (let j = -7; j <= 7; j++) {
+        const x = (floor(cx / 5) + i) * 5, z = (floor(cz / 5) + j) * 5;
+        const d = depth(x, -46, z);
+        if (d < .6 || d > 38) continue;
+        const u = x + 1.4 * sin(z + now * .35), v = z + 1.3 * sin(x);
+        c.globalAlpha = .12 * (1 - d / 38);
+        poly('#68ffde', project(u, bed(u, v), v), project(u + 2.3, bed(u, v), v - 1),
+          project(u + 4, bed(u, v), v + .6), project(u + 2.4, bed(u, v), v - .5));
+      }
+      c.globalAlpha = 1;
+    }
+    const rays = gradient(0, h * .87, '#a0fff844', '#97ffff00');
+    for (let i = -4; i < 10; i++) {
+      const x = (i + sin(i * 9.7 + now * .28) * .18 - F[YAW] % .4) * w * .17;
+      const a = w * (.015 + .009 * sin(i * 6.7));
+      poly(rays, [x, 0], [x + a, 0], [x + a * 4 + h * .33, h], [x + h * .27, h]);
+    }
+    for (let i = 0; i < 45; i++) {
+      const y = horizon - (.36 + .42 * abs(sin(i * 5.2))) * h + 4 * sin(now + i);
+      const x = w * (.5 + .52 * cos(i * 2 + F[YAW]));
+      line('#c5ffff35', 1.5, [x, y], [x + 25, y - 2], [x + 64, y + 2]);
+    }
+  }
+
+  function plant(o, x, y, z, r, k) {
+    const phase = o.phase + now * .84;
+    const point = (side, up, sway = 0) => {
+      const a = side * r + sin(phase + up * 3) * sway * r;
+      return project(x + rx * a, y + up * r, z + rz * a);
+    };
+    if (o.kind === 'kelp') {
+      const n = o.depth > 30 ? 4 : 9;
+      let bottom = point(0, 0);
+      for (let i = 1; i <= n; i++) {
+        const f = i / n, top = point(0, f, .1 * f);
+        line('#165748', max(.8, k * r * .011), bottom, top);
+        for (const side of [-1, 1]) {
+          const a = side * (.09 + .055 * cos(phase + i)) * (1 - .5 * f);
+          const tip = point(a, f + .1 + .03 * side, f * .12);
+          const ridge = point(a * .54, f + .016, f * .1);
+          poly(i % 2 ? '#40bf81' : '#209877', bottom, ridge, tip, top);
+          poly('#96e4a4', ridge, tip, point(a * .76, f + .06, f * .1));
+        }
+        bottom = top;
+      }
+    } else if (o.kind === 'fan') {
+      const stem = o.type ? '#9342af' : '#dc526b', bud = o.type ? '#ec98ff' : '#ffab7b';
+      for (let i = -2; i <= 2; i++) {
+        const a = i * .23, height = .87 - abs(i) * .12;
+        const base = point(a * .44, height * .54), b = point(a, height);
+        line(stem, max(1, k * r * .092), point(0, 0), base, b);
+        line(bud, max(1, k * r * .04), point(a - .11, height + .07), b, point(a + .07, height + .12));
+      }
+    } else {
+      for (let i = -1; i <= 1; i++) {
+        const a = i * .34, height = .86 + .24 * sin(o.phase + i * 3);
+        const p = point(a, height);
+        poly(i === 1 ? '#d36547' : '#e69555', point(a * .6 - .12, 0), point(a - .16, height),
+          point(a + .16, height), point(a * .6 + .12, 0));
+        oval('#ffcc6d', p, k * r * .16, k * r * .072);
+        oval('#7d3d53', p, k * r * .105, k * r * .047);
+      }
+    }
+  }
+
+  function stone(o, x, y, z, r) {
+    // A rough ring of faces with distinct sunlit and shaded sides.
+    const top = project(x, y + r, z), bottom = project(x, y - r, z);
+    const colors = o.type ? ['#3d315d','#624987','#9760b0','#d989de'] : ['#092e43','#115465','#247e80','#70b8a4'];
+    const side = atan2(cx - x, cz - z);
+    const ring = (a) => project(x + sin(a) * r, y + r * (.18 + .16 * cos(3 * a + o.phase)), z + cos(a) * r);
+    let p = ring(side - PI / 2);
+    for (let i = 1; i <= 4; i++) {
+      const a = side - PI / 2 + PI * i / 4, q = ring(a);
+      poly(colors[+(cos(a) > .3)], bottom, p, q);
+      poly(colors[cos(a) > 0 ? 2 : 1], top, p, q);
+      p = q;
+    }
+    if (cy > y) poly(colors[3], top, ring(side - 1.57), ring(side + 1.57));
+  }
+
+  function landmark(o, x, y, z) {
+    const p = (a, b, d = 0) => project(x + a, y + b, z + d);
+    if (o.kind === 'fluke') {
+      // The stone fluke rises from a narrow base, its two lobes spread across the sand.
+      const q = (a, b, d = 0) => p(.66 * a + .75 * d, b, -.75 * a + .66 * d);
+      for (const i of [-1, 1]) {
+        poly(i > 0 ? '#3d8684' : '#224f65', q(i * 2.1, 0), q(i, 6), q(i * 2, 9), q(0, 8), q(0, 0, .8));
+        poly('#357b8b', q(0, 7), q(0, 10.1), q(i * 2.7, 11), q(i * 7, 12), q(i * 5.2, 9.5), q(i * 2.4, 8.6));
+        poly('#87dbbf', q(i * 2.7, 11), q(i * 7, 12), q(i * 5.2, 9.5), q(i * 2, 10.4));
+        poly('#164557', q(0, 7), q(i * 2, 10.4), q(i * 5.2, 9.5), q(i * 2.4, 8.6));
+      }
+    } else {
+      for (const i of [-1, 1]) {
+        poly('#704043', p(i * 9, 0, -2), p(i * 11, 5, -3), p(i * 9, 4, 3), p(i * 7, 0, 2));
+        poly('#95583f', p(-9, 0, i * 2), p(-11, 5, i * 3), p(10, 4, i * 3), p(7, 0, i * 2));
+        line('#ffb961', .24 * focal / o.depth, p(-11, 5, i * 3), p(10, 4, i * 3));
+        for (let j = -3; j <= 3; j++) {
+          const port = p(j * 2.2, 2.8 - j * .12, i * 3.05);
+          if (port) oval('#082837', port, port[2] * .38, port[2] * .4);
+        }
+      }
+      for (const i of [-1, 1]) {
+        const a = i * 4, h = i < 0 ? 14 : 11;
+        line('#774544', .36 * focal / o.depth, p(a, 4), p(a + 1, h));
+        line('#c58e68', .21 * focal / o.depth, p(a - 3, h - 1), p(a + 4, h - 1));
+        poly('#c4bc93', p(a - 3, h - 1), p(a + 4, h - 1), p(a + 3, h - 5, 1), p(a, h - 3, .7), p(a - 3, h - 4, .5));
+      }
+    }
+  }
+
+  // An animal's local frame turns with its orbit. Rays beat their wings and fish flick their tails.
+  function swim(o, x, y, z, r) {
+    const a = o.heading, s = sin(a), t = cos(a);
+    const p = (forward, up, side) => project(x + r * (forward * t - side * s),
+      y + r * up, z + r * (forward * s + side * t));
+    const wave = sin(now * (o.kind === 'manta' ? 2 : 8) + o.phase);
+    if (o.kind === 'manta') {
+      const n = p(.56, 0, 0), b = p(-.46, 0, 0);
+      line('#173d58', max(1, r * focal / o.depth * .03), b, p(-1.85, .12, wave * .14));
+      for (const i of [-1, 1]) {
+        const elbow = p(.15, .12 * wave, i * .58), tip = p(-.32, .62 * wave, i * 1.4);
+        poly('#234372', n, elbow, tip, b);
+        poly('#3a7690', elbow, tip, p(-.12, .26 * wave, i * .78));
+        poly('#89d8ec', n, elbow, tip, p(.23, .125 * wave, i * .55));
+        poly('#a3eaf0', n, p(.7, .07, i * .31), p(.33, .02, i * .26));
+      }
+    } else {
+      const nose = p(1, 0, 0), tail = p(-.55, 0, 0), fin = p(0, .39, 0);
+      const sun = o.type ? '#fffab3' : '#ebffff', color = o.type ? '#ffa04b' : '#49dacd';
+      poly(color, tail, p(-1, .34, wave * .36), p(-.89, 0, wave * .33), p(-1, -.34, wave * .36));
+      poly(color, tail, fin, nose, p(.1, -.34, 0));
+      poly(sun, tail, fin, nose, p(.36, .12, 0));
+      for (const side of [-1, 1]) {
+        poly(color, nose, p(.17, 0, side * .24), tail);
+        poly(sun, p(.25, .02, side * .15), p(-.24, -.1, side * .42), p(-.1, -.14, side * .1));
+      }
+      const eye = p(.53, .05, 0);
+      if (eye) oval('#092136', eye, .06 * r * eye[2], .06 * r * eye[2]);
+    }
+  }
+
+  function gather() {
+    visible.length = 0;
+    for (const o of items) {
+      const y = o.y + (o.kind === 'rock' ? 0 : o.size * .5);
+      const d = depth(o.x, y, o.z);
+      if (d < .5 || d > far + o.size) continue;
+      const side = (o.x - cx) * rx + (o.z - cz) * rz;
+      if (abs(side) > d * w / (2 * focal) + o.size) continue;
+      o.depth = d; visible.push(o);
+    }
+    const animal = (kind, x, y, z, size, a, phase, type) => {
+      const d = depth(x, y, z);
+      if (d > .45 && d < far) visible.push({ kind, x, y, z, size, depth: d, phase, type, heading: a + PI / 2 });
+    };
+    for (const [x, y, z, phase] of schools) {
+      const d = depth(x, y, z);
+      if (d < -6 || d > far + 6 || abs((x - cx) * rx + (z - cz) * rz) > d * w / (2 * focal) + 10) continue;
+      for (let i = 0; i < (LV === 2 ? 4 : 7); i++) {
+        const a = phase + now * .43 + i * .31, r = 4 + sin(i * 5);
+        animal('fish', x + r * cos(a), y + sin(a * 2 + i) * .8, z + r * sin(a), .65 + .2 * cos(i), a, phase + i, phase < 3);
+      }
+    }
+    for (const [x, y, z, phase] of [[49, -34, 24.5, 0], [1, -32, -10, 2.4], [-53, -33, 12, 1]]) {
+      const a = phase + now * .29;
+      animal('manta', x + 7 * cos(a), y + 1.8 * sin(a * 2), z + 7 * sin(a), 3.2, a, phase);
+    }
+    visible.sort((a, b) => b.depth - a.depth);
+  }
+  function render() {
+    const cw = max(view.clientWidth, 2), ch = max(view.clientHeight, 2);
+    const scale = min(devicePixelRatio, sqrt([1250000, 800000, 490000][LV] / (cw * ch)));
+    w = round(cw * scale); h = round(ch * scale);
+    if (view.width !== w || view.height !== h) { view.width = w; view.height = h; c.lineCap = 'round'; }
+    focal = h / (2 * TANH); far = [66, 54, 45][LV]; now = F[TIME];
+    cx = F[CX]; cy = F[CY]; cz = F[CZ]; fy = sin(F[PIT]); cp = cos(F[PIT]);
+    rx = cos(F[YAW]); rz = sin(F[YAW]);
+    F[FX] = cp * rz; F[FY] = fy; F[FZ] = -cp * rx;
+    water(); gather();
+    for (const o of visible) {
+      const { x, y, z, size, kind, depth: d } = o;
+      c.globalAlpha = (1 - sstep(far * .26, far, d)) * sstep(.46, 1.8, d);
+      if (c.globalAlpha < .02) continue;
+      if (kind === 'fish' || kind === 'manta') swim(o, x, y, z, size);
+      else {
+        const k = focal / d;
+        oval('#05263166', project(x, bed(x, z), z), size * k * .62, size * k * .12);
+        if (kind === 'rock') stone(o, x, y, z, size);
+        else if (kind === 'ship' || kind === 'fluke') landmark(o, x, y, z);
+        else plant(o, x, y, z, size, k);
+      }
+    }
+    c.globalAlpha = 1;
+    // Rising bubbles and motes in the water around the camera, with parallax in all three axes.
+    const wrap24 = (n) => n - floor((n + 12) / 24) * 24;
+    for (let i = 0; i < 114; i++) {
+      const x = cx + wrap24(11.18 * i - cx + .12 * sin(i + now));
+      const y = cy + wrap24(2.74 * i - cy + now * (i % 6 ? .24 : .93));
+      const z = cz + wrap24(7.86 * i - cz);
+      const p = project(x, y, z);
+      if (!p || p[2] > focal || p[0] < 0 || p[0] > w || p[1] < 0 || p[1] > h) continue;
+      const r = min(7, p[2] * (i % 6 ? .014 : .046));
+      if (i % 6) oval('#e8fffda6', p, r, r);
+      else {
+        c.beginPath(); c.arc(p[0], p[1], r, 0, TAU);
+        c.strokeStyle = '#c9ffff99'; c.lineWidth = 1; c.stroke();
+        oval('#befffa', [p[0] - r * .34, p[1] - r * .42], .24 * r, .17 * r);
+      }
+    }
+  }
+
+  function collide() {
+    // Limit the step even when using Faster at a low frame rate. Slide away from rocks and keep above sand.
+    const count = 1 + floor(hypot(F[MX], F[MY], F[MZ]) / .65);
+    for (let i = 0; i < count; i++) {
+      let x = F[CX] + F[MX] / count, y = F[CY] + F[MY] / count, z = F[CZ] + F[MZ] / count;
+      for (const rock of solid) {
+        const radius = rock.size + .42, dx = x - rock.x, dz = z - rock.z;
+        if (abs(dx) > radius || abs(dz) > radius) continue;
+        const dy = y - rock.y, d = hypot(dx, dy, dz);
+        if (d < radius && d > .001) {
+          x = rock.x + dx * radius / d; z = rock.z + dz * radius / d; y = rock.y + dy * radius / d;
+        }
+      }
+      F[CX] = x; F[CY] = clamp(y, bed(x, z) + 1.1, -1.2); F[CZ] = z;
+    }
+  }
+  return { light: true, render, collide, adjust() {}, stats: () => 'Canvas ' + w + '×' + h };
+}
+
+// Both renderers use the same camera, steering and discoveries.
+function frame(now) {
+  raf = requestAnimationFrame(frame);
+  const dtr = now - F[LAST]; F[LAST] = now;
+  let dt = dtr / 1000; if (dt > 0.1) dt = 0.1;
+  if (scene.light && dtr < (menu ? 80 : 30)) { F[LAST] -= dtr; return; }
+  scene.adjust(dtr);
   pad();
+  if (menu && dived) return;
+  F[TIME] += dt;
   if (auto) autoStep(dt);
   else {
     const sens = ST.sens, inv = ST.inv ? -1 : 1;
@@ -2795,18 +3170,18 @@ function frame(now) {
     const rad = sqrt(x * x + z * z); if (rad > 150) { x *= 150 / rad; z *= 150 / rad; }
     y = y < -52 ? -52 : y > -1.2 ? -1.2 : y;
     F[YAW] = yaw; F[PIT] = pitch; F[VX] = vx; F[VY] = vy; F[VZ] = vz; F[MX] = x - F[CX]; F[MY] = y - F[CY]; F[MZ] = z - F[CZ];
-    collide();
+    scene.collide();
     // untouched for 20 s in the water: back to auto-dive (a setting)
     if (menu || sId >= 0 || lId >= 0 || kf || kb || kl || kr || ku || kd || ktl || ktr || bu || bd || bb || gLX || gLY || gRX || gRY || gUp || gDn || gFast) idle = 0;
     else if ((idle += dt) > 20 && ST.back) startAuto();
   }
   if (!menu) scene2(dt);
-  render();
+  scene.render();
 
   if (hud) {
     hN++; if (dtr > hMax) hMax = dtr; if (dtr < hMin) hMin = dtr; if (dtr > hPer * 1.5) { hLate++; hTot++; }
     F[HUDT] += dtr / 1000;
-    if (F[HUDT] > 0.5) { info.textContent = `${(hN / F[HUDT]).toFixed(0)} fps  ·  worst frame ${hMax.toFixed(1)} ms  ·  late frames ${hLate} (total ${hTot})  ·  GPU ${F[GPU].toFixed(2)} ms  ·  ${W}x${H} of ${OW}x${OH} (${W * 100 / OW | 0}%) · distance ${det.toFixed(2)} · ${F[CX].toFixed(0)} ${F[CY].toFixed(0)} ${F[CZ].toFixed(0)}${auto ? ' auto' : ''}`; F[HUDT] = 0; hPer = hMin; hN = 0; hMax = 0; hMin = 1e9; hLate = 0; }
+    if (F[HUDT] > 0.5) { info.textContent = `${(hN / F[HUDT]).toFixed(0)} fps  ·  worst frame ${hMax.toFixed(1)} ms  ·  late frames ${hLate} (total ${hTot})  ·  ${scene.stats()} · ${F[CX].toFixed(0)} ${F[CY].toFixed(0)} ${F[CZ].toFixed(0)}${auto ? ' auto' : ''}`; F[HUDT] = 0; hPer = hMin; hN = 0; hMax = 0; hMin = 1e9; hLate = 0; }
   }
 }
 
@@ -2892,10 +3267,13 @@ for (const [id, set] of [['bu', (v) => { bu = v; }], ['bd', (v) => { bd = v; }],
 // A gamepad (a handheld PC's built-in controls too, in the standard mapping): the left stick swims and turns as the touch
 // stick does, the right stick looks, A or the right shoulder rises, B or the left shoulder sinks, either trigger goes
 // faster, Y switches auto-dive, Start opens the menu; in the menu A or Start dives in. Read once a frame.
+let readPads = typeof navigator.getGamepads === 'function';
 function pad() {
   gLX = gLY = gRX = gRY = gUp = gDn = gFast = 0;
-  let p = null;
-  for (const q of navigator.getGamepads?.() || []) if (q && q.connected && q.mapping === 'standard') { p = q; break; }
+  if (!readPads) return;
+  let p = null, pads;
+  try { pads = navigator.getGamepads(); } catch { readPads = false; return; }
+  for (const q of pads || []) if (q && q.connected && q.mapping === 'standard') { p = q; break; }
   if (!p) return;
   const ax = (i) => { const v = p.axes[i] || 0, a = abs(v); return a < 0.15 ? 0 : (a - 0.15) / 0.85 * (v < 0 ? -1 : 1); };
   const bt = (i) => p.buttons[i]?.value || (p.buttons[i]?.pressed ? 1 : 0);
@@ -2987,7 +3365,7 @@ function autoStep(dt) {
   if (blendT < blendD) { blendT += dt; const e = sstep(0, 1, blendT / blendD); x = mix(BP[0], x, e); y = mix(BP[1], y, e); z = mix(BP[2], z, e); }
   // collide() as a safety only: the path is clear, so it changes nothing there
   const ox = F[CX], oy = F[CY], oz = F[CZ];
-  F[MX] = x - ox; F[MY] = y - oy; F[MZ] = z - oz; F[VX] = F[VY] = F[VZ] = 0; collide();
+  F[MX] = x - ox; F[MY] = y - oy; F[MZ] = z - oz; F[VX] = F[VY] = F[VZ] = 0; scene.collide();
   if (dt > 0) { F[VX] = (F[CX] - ox) / dt; F[VY] = (F[CY] - oy) / dt; F[VZ] = (F[CZ] - oz) / dt; }
 }
 // the buttons in the water fade out a few seconds into auto-dive; any touch brings them back
@@ -3011,6 +3389,7 @@ const ui = (m) => {
 };
 let dived = false;
 const go = () => {
+  if (!ready) return;
   sound(); ui(false); bDive.dataset.t = 'resume'; bDive.textContent = txt('resume');
   if (!dived) { dived = true; startAuto(); tipOn(); }
   // phones: go fullscreen and ask for landscape; where that is refused the CSS rotation still applies
@@ -3143,18 +3522,31 @@ function mkSound(ac) {
   };
 }
 // called on every click / key / touch: builds the graph once and resumes it when the browser allows
+// Missing or denied audio still leaves the entire dive playable.
+let audioTimer;
+function silent() {
+  $('u').hidden = $('u').disabled = true;
+  $('u').dataset.a = 'noSound';
+  clearInterval(audioTimer);
+  AC?.close?.().catch?.(() => 0);
+  AC = OUT = null;
+}
+if (!window.AudioContext) silent();
 function sound() {
-  if (!window.AudioContext) return; // iPhone's Lockdown Mode has no Web Audio: the dive stays silent
-  if (!AC) { AC = new AudioContext({ latencyHint: 'playback' }); setInterval(mkSound(AC), 100); }
-  if (AC.state === 'suspended' && !document.hidden) AC.resume();
+  if ($('u').disabled) return;
+  try {
+    if (!AC) { AC = new AudioContext({ latencyHint: 'playback' }); audioTimer = setInterval(mkSound(AC), 100); }
+    if (AC.state === 'suspended' && !document.hidden) AC.resume().catch(silent);
+  } catch { silent(); }
 }
 const mute = () => {
+  if ($('u').disabled) return;
   muted = !muted; if (OUT) OUT.gain.setTargetAtTime(muted ? 0 : VOL, AC.currentTime, 0.08);
   $('u').classList.toggle('off', muted); $('u').dataset.a = muted ? 'soundOn' : 'soundOff'; $('u').ariaLabel = txt($('u').dataset.a);
 };
 // the M key's twin for touch screens
 $('u').onclick = () => { sound(); mute(); };
-document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend() : AC.resume(); });
+document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend().catch(() => 0) : AC.resume().catch(silent); });
 
 // ============================================================================
 // the loop runs only while the page shows; leaving the page hands the GPU its memory back at once
@@ -3165,16 +3557,54 @@ const runLoop = () => { if (raf || dead || !ready || document.hidden) return; ra
 document.addEventListener('visibilitychange', () => (document.hidden ? stopLoop() : runLoop()));
 window.zapli?.app?.on?.('pause', stopLoop);
 window.zapli?.app?.on?.('resume', runLoop);
-addEventListener('pagehide', (e) => { stopLoop(); if (!e.persisted) { dead = 1; AC?.close?.().catch?.(() => 0); device.destroy(); } });
+addEventListener('pagehide', (e) => { stopLoop(); if (!e.persisted) { dead = 1; AC?.close?.().catch?.(() => 0); device?.destroy(); } });
 addEventListener('pageshow', (e) => { if (e.persisted && dead) location.reload(); });
 
-// draw the first frame and wait for the GPU to finish it (pipelines get compiled on first use) before the reveal
-lookAt(...POSES[0]);
-await say(txt('Letting the light in…'), 1, 400);
-render(); await Q.onSubmittedWorkDone();
-setTimeout(keep, 15e3, 'abyssalLoad', ''); // the load counts as survived after 15 s of frames
-ui(true);
-ready = true; runLoop();
+// Start and retry without replacing the page or its input listeners.
+async function loadReef() {
+  if (device) {
+    try {
+      const full = await fullReef();
+      body.dataset.renderer = 'webgpu';
+      return full;
+    } catch (e) {
+      console.warn('WebGPU', e);
+      device.destroy(); device = null;
+      keep('abyssalLoad', '');
+    }
+  }
+  body.dataset.renderer = 'light';
+  $('upgrade').hidden = !heavyScene;
+  const light = lightReef();
+  if (light) { lookAt(...POSES[0]); light.render(); }
+  return light;
+}
+
+function reveal() {
+  if (!scene) { body.className = 'f'; ambient(); return; }
+  $('qn').dataset.t = scene.light ? 'light' : 'detail';
+  texts();
+  ui(true);
+  ready = true; runLoop();
+}
+
+$('upgrade').onclick = async () => {
+  if (!ready || !scene.light) return;
+  if (!canTryGpu()) { $('quality').dataset.t = 'offlineGpu'; texts(); return; }
+  ready = false; stopLoop();
+  if (body.dataset.p) { delete body.dataset.p; history.back(); }
+  starting();
+  if (await askGpu()) {
+    scene = await loadReef();
+    auto = dived = false; autoUI(); bDive.dataset.t = 'dive';
+  }
+  ambEnd?.();
+  $('quality').dataset.t = 'offlineGpu';
+  reveal();
+  if (scene?.light) panel('s');
+};
+scene = await loadReef();
+reveal();
 if (/[?&]agtest\b/.test(location.search)) window.__ag = { F, ST, get cam() { return [F[CX], F[CY], F[CZ], F[YAW], F[PIT]]; }, get stick() { return [stx, sty]; }, get auto() { return auto; }, get autoA() { return autoA; }, get flyLen() { return flyLen; }, seek(a) { autoA = a; }, startAuto, takeover, lookAt, POSES }; // headless tests only
 
 })().catch(e=>{console.error(e);document.body.className='l e';const s=document.getElementById('s');s.textContent=(e.cause?'':s.dataset.f||'Failed to start: ')+e.message});

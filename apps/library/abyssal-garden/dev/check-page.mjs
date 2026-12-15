@@ -1,5 +1,5 @@
 // The page against its listing and the library's rules, read from the source (no browser):
-// - the manifest and the listing name the same id and licence; no permission, no host, WebGPU named as a need;
+// - the manifest and the listing name the same id and licence; no permission, no host, no mandatory WebGPU;
 // - the original's MIT notice, its copyright line and the visible credit line are kept;
 // - every element the script looks up exists; every button and the stick have a name in both languages;
 // - touch targets of at least 48 px;
@@ -26,7 +26,12 @@ expect(app.license === listing.license, `app.license ${app.license} differs from
 expect(app.name === listing.title, `app.name ${app.name} differs from the listing's title ${listing.title}`);
 expect(/^\d+\.\d+\.\d+$/.test(app.version), `app.version ${app.version} is not a version`);
 expect(!manifest.permissions || Object.keys(manifest.permissions).length === 0, "the manifest asks for permissions");
-expect(JSON.stringify(manifest.web?.needs) === '["webgpu"]', "web.needs does not name webgpu");
+expect(!manifest.web?.needs?.length, "the light path needs no graphics capability declared");
+expect(
+  markup.includes("id=light") && script.includes("function lightReef()") && script.includes("function fullReef()"),
+  "a renderer is missing",
+);
+expect(markup.includes("id=upgrade data-t=upgrade"), "no path from the light reef back to WebGPU");
 expect(manifest.web?.orientation === "landscape", "web.orientation is not landscape");
 expect(listing.summary.length <= 80, `the summary has ${listing.summary.length} characters`);
 expect(
@@ -89,7 +94,7 @@ for (const m of markup.matchAll(/<button([^>]*data-l=(\w+)[^>]*)>/g)) {
   expect(new RegExp(`lang=${m[2]}\\b`).test(m[1]), `the ${m[2]} language button has no lang attribute`);
 }
 
-// the calm screen (no WebGPU, no adapter) is never a dead end: a Try again button of its own, named in both languages
+// the calm screen (no WebGPU or Canvas) is never a dead end: a Try again button of its own, named in both languages
 expect(
   /<div id=fb[^>]*>(?:(?!<\/div>)[\s\S])*<button id=fr data-t=retry>/.test(markup),
   "the calm screen has no Try again button (#fr, data-t=retry)",

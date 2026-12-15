@@ -1,9 +1,10 @@
 // Drives the page in a headless Chrome with WebGPU, as a phone in landscape (915 × 412, touch), and checks what a
 // person does: the scene starts, auto-dive glides, the thumb stick takes over and swims, the look area turns the
 // view, a hold button rises, the logbook ticks a place, Back brings the menu, the panels open and close with Back,
-// Slovak from the start and from Settings, and the calm screen where WebGPU or its adapter is missing. It saves a
+// Slovak from the start and from Settings, both renderers and a switch between them. --light runs the touch and
+// persistence checks without WebGPU or WebAssembly. It saves a
 // screenshot of each step and two filmstrips into the folder it is given.
-//   node dev/browser-check.mjs <out folder> [--shots]
+//   node dev/browser-check.mjs <out folder> [--shots | --light]
 // CHROME names the browser (default: Google Chrome's usual place on macOS, or google-chrome / chromium on Linux).
 // --shots also saves the listing's pictures (WebP) at High detail. The browser and its profile are removed at the end.
 
@@ -22,6 +23,8 @@ const CANDIDATES = [
 const CHROME = process.env.CHROME || CANDIDATES.find((p) => existsSync(p));
 const OUT = process.argv[2];
 const SHOTS = process.argv.includes("--shots");
+const LIGHT = process.argv.includes("--light");
+const noGraphics = "Object.defineProperty(navigator, 'gpu', {value:undefined}); delete globalThis.WebAssembly;";
 if (!OUT || OUT.startsWith("--")) {
   console.log("usage: node dev/browser-check.mjs <out folder> [--shots]");
   process.exit(2);
@@ -61,7 +64,6 @@ const chrome = spawn(
     "--headless=new",
     "--remote-debugging-port=0",
     `--user-data-dir=${profile}`,
-    "--enable-unsafe-webgpu",
     "--no-first-run",
     "--no-default-browser-check",
     "--mute-audio",
@@ -217,9 +219,44 @@ const layout = `(() => {
 })()`;
 const state = `document.body.className`;
 
+// A bridge with Exit alone. Reject requests so the next tap still reaches this very page.
+const exitBridge = `
+  window.leaveTaps = [];
+  window.zapli = {
+    ready: Promise.resolve(),
+    supports: name => name === "app.close",
+    app: {
+      locale: () => navigator.language,
+      close: () => {
+        leaveTaps.push(navigator.userActivation.isActive);
+        return Promise.reject(new Error("cancelled"));
+      },
+    },
+  };
+`;
+const exitTarget = `(() => {
+  const b = document.querySelector("[data-zapli-exit]");
+  if (!b || b.disabled || b.hidden || getComputedStyle(b).visibility !== "visible") return "";
+  const r = b.getBoundingClientRect();
+  if (r.width < 48 || r.height < 48 || r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight) return "";
+  if (!b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))) return "";
+  return b.getAttribute("aria-label");
+})()`;
+async function tryExit(p, screen, expected) {
+  const before = await p.ev("leaveTaps.length");
+  const name = await p.waitFor(exitTarget, 2000);
+  check(name === expected, screen + " shows a named 48 px Exit target", name);
+  if (!name) return;
+  await p.tap("[data-zapli-exit]");
+  check(
+    await p.waitFor(`leaveTaps.length === ${before + 1} && leaveTaps.every(Boolean) && (${exitTarget})`, 2000),
+    screen + " calls close in the tap and leaves the button available when refused",
+  );
+}
+
 try {
   // ---------------------------------------------------------------- the scene, in English
-  const p = await open({ lang: "en" });
+  const p = await open({ lang: "en", inject: LIGHT ? noGraphics : "" });
   const ready = await p.waitFor(`/^(m|f|l e)$/.test(${state}) && ${state}`, 90000);
   const gpuNote = await p.ev(`document.getElementById('n').textContent`);
   check(
@@ -227,7 +264,12 @@ try {
     "the scene loads to the menu",
     ready === "m" ? gpuNote : `state ${ready}: ${await p.ev("document.getElementById('s').textContent")}`,
   );
-  if (ready !== "m") throw new Error("no WebGPU scene in this browser; the rest needs it");
+  if (ready !== "m") throw new Error("the dive menu needs to open even without WebGPU or WebAssembly");
+  check(
+    await p.ev(`document.body.dataset.renderer === '${LIGHT ? "light" : "webgpu"}'`),
+    LIGHT ? "the light reef starts with no WebGPU or WebAssembly" : "the WebGPU reef starts",
+  );
+  check(!(await p.ev(exitTarget)), "an ordinary browser has no Exit button");
   await p.shot("01-menu-en");
   const lostNormal = await p.ev(layout);
   check(lostNormal.length === 0, "everything on the menu can be read", lostNormal.join("; "));
@@ -257,6 +299,12 @@ try {
   check(await p.ev(`location.hash === '#/dive'`), "diving adds the #/dive entry, so Back brings the menu");
   check(await p.ev(`document.getElementById('tip').classList.contains('on')`), "the first-run card shows the controls");
   const c0 = await p.ev(`__ag.cam`);
+  if (LIGHT) {
+    await p.tap("#u");
+    check(await p.ev(`document.getElementById('u').classList.contains('off')`), "mute works during a light dive");
+    await p.tap("#u");
+    check(await p.ev(`!document.getElementById('u').classList.contains('off')`), "sound can resume");
+  }
   await sleep(2000);
   const c1 = await p.ev(`__ag.cam`);
   check(dist(c0, c1) > 0.5, "auto-dive moves the camera", `${dist(c0, c1).toFixed(2)} m in 2 s`);
@@ -323,6 +371,9 @@ try {
   // Back brings the menu, with the count
   await p.ev(`history.back()`);
   check(await p.waitFor(`${state} === 'm'`, 5000), "Back from the water brings the menu");
+  const still = await p.ev("__ag.cam");
+  await sleep(350);
+  check(dist(still, await p.ev("__ag.cam")) < 0.0001, "the camera stops when paused");
   const count = await p.ev(`document.getElementById('lc').textContent`);
   check(count === `${had + 1}/9` || /^\d\/9$/.test(count), "the menu counts the places found", count);
   await sleep(700);
@@ -354,10 +405,54 @@ try {
   await sleep(900);
   await p.shot("07-menu-sk");
   check(await p.ev(`JSON.parse(localStorage['abyssal.settings']).lang === 'sk'`), "the language is kept");
+  if (LIGHT) {
+    await p.s("Page.reload");
+    check(
+      await p.waitFor("window.__ag && __ag.ST.log.arch && __ag.ST.lang === 'sk'", 5000),
+      "the logbook and language survive reopening",
+    );
+    await sleep(850);
+    await p.tap("#d");
+    for (let i = 0; i < 6; i++) {
+      await p.ev(`__ag.takeover(); __ag.lookAt(...__ag.POSES[${i}])`);
+      await sleep(310);
+      const colors = await p.ev(`(() => {
+        const cv = document.getElementById('light'), ctx = cv.getContext('2d');
+        const px = ctx.getImageData(0,0,cv.width,cv.height).data, bins = new Set();
+        for(let j=0;j<px.length;j+=32) bins.add((px[j]>>4) * 256 + (px[j+1]>>4)*16 + (px[j+2]>>4));
+        return bins.size;
+      })()`);
+      check(colors > 45, "the lighter view " + (i + 1) + " draws a full scene", colors + " colors");
+      await p.shot("light-view-" + i);
+    }
+    for (const [x, z] of [
+      [-5, -4],
+      [0, -34],
+      [19, -15],
+      [59.5, 6],
+      [49, 24.5],
+      [2, -84],
+      [0, -106],
+      [-60, 0],
+      [6, 84],
+    ]) {
+      await p.ev(`__ag.lookAt(${x},-37,${z},${x},-34,${z - 8})`);
+      await sleep(450);
+    }
+    check(
+      await p.waitFor("document.getElementById('lc').textContent === '9/9'", 2000),
+      "the light scene can reach every discovery",
+    );
+    await p.s("Page.reload");
+    check(
+      await p.waitFor("window.__ag && Object.keys(__ag.ST.log).length === 9", 4000),
+      "all nine discoveries reopen together",
+    );
+  }
   await p.close();
 
   // ---------------------------------------------------------------- Slovak from the phone's language, text size 2
-  const big = await open({ lang: "sk", font: 2 });
+  const big = await open({ lang: "sk", font: 2, inject: LIGHT ? noGraphics : "" });
   check(
     (await big.waitFor(`${state} === 'm'`, 90000)) &&
       (await big.ev(`document.getElementById('d').textContent`)) === TX.sk.dive,
@@ -379,184 +474,189 @@ try {
   const lostSet = await big.ev(layout);
   check(lostSet.length === 0, "text size 2: everything in Settings can be read", lostSet.join("; "));
   await big.close();
-  const calmBig = await open({
-    lang: "sk",
-    font: 2,
-    inject: `Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined, configurable: true });`,
-  });
-  await calmBig.waitFor(`${state} === 'f'`, 10000);
-  await sleep(600);
-  await calmBig.shot("13-fallback-sk-text2");
-  const lostCalm = await calmBig.ev(layout);
-  check(lostCalm.length === 0, "text size 2: everything on the calm screen can be read", lostCalm.join("; "));
-  await calmBig.close();
-
-  // ---------------------------------------------------------------- listing pictures at High detail
-  if (SHOTS) {
-    // a phone's landscape page (915 x 412) at its own pixel ratio (2.625), with touch
-    const hi = await open({
-      lang: "en",
-      dpr: 2.625,
-      inject: `try{localStorage['abyssal.settings']=JSON.stringify({t:Date.now(),q:'0',hint:12})}catch{}`,
-    });
-    await hi.waitFor(`${state} === 'm'`, 90000);
-    await sleep(1500);
-    await hi.shot("shot-menu", "webp");
-    await hi.tap("#d");
-    await sleep(9000);
-    await hi.shot("shot-auto-dive", "webp");
-    for (const i of [1, 2, 5]) {
-      await hi.ev(`__ag.takeover(); __ag.lookAt(...__ag.POSES[${i}])`);
-      await sleep(2500);
-      await hi.shot(`shot-pose-${i}`, "webp");
-    }
-    await hi.close();
-  }
-
-  // ---------------------------------------------------------------- a GPU that answers late
-  // The adapter counts its requests in __asks and is null for the first `first` of them (or until __gpuBack is set);
-  // __amb counts what the 2D ambience draws.
-  const flaky = (first) =>
-    `if (navigator.gpu) { const real = navigator.gpu.requestAdapter.bind(navigator.gpu); window.__asks = 0; navigator.gpu.requestAdapter = (o) => (++window.__asks > ${first} || window.__gpuBack ? real(o) : Promise.resolve(null)); }`;
-  const ambCount = `window.__amb = 0; { const f = CanvasRenderingContext2D.prototype.fillRect; CanvasRenderingContext2D.prototype.fillRect = function (...a) { if (this.canvas.id === 'amb') window.__amb++; return f.apply(this, a); }; }`;
-  const ended = `/^(m|f|l e)$/.test(${state}) && ${state}`;
-  const late = await open({ lang: "en", inject: flaky(2) + ambCount });
-  const lateEnd = await late.waitFor(ended, 90000);
-  check(
-    lateEnd === "m",
-    "an adapter that is null twice, then there: the scene loads with no touch",
-    `state ${lateEnd}, ${await late.ev("window.__asks")} requests`,
-  );
-  const amb0 = await late.ev("window.__amb");
-  await sleep(800);
-  check(amb0 > 0, "the wait for it shows the 2D ambience", `${amb0} ambience draws`);
-  check((await late.ev("window.__amb")) === amb0, "the ambience stops drawing once the scene is there");
-  await late.close();
-  const lateDevice = await open({
-    lang: "en",
-    inject: `if (window.GPUAdapter) { const rd = GPUAdapter.prototype.requestDevice; let k = 0; GPUAdapter.prototype.requestDevice = function (d) { return ++k === 1 ? Promise.reject(new Error('not yet')) : rd.call(this, d); }; }`,
-  });
-  const lateDeviceEnd = await lateDevice.waitFor(ended, 90000);
-  check(
-    lateDeviceEnd === "m",
-    "a device refused at the first request: the scene loads with no touch",
-    `state ${lateDeviceEnd}`,
-  );
-  await lateDevice.close();
-  const hang = await open({
-    lang: "en",
-    font: 2,
-    inject: `if (navigator.gpu) navigator.gpu.requestAdapter = () => new Promise(() => {});`,
-  });
-  const hang0 = Date.now();
-  // the quiet status line, on the screen
-  const startingShown = `(() => { const s = document.getElementById('s'), r = s.getBoundingClientRect(); return s.textContent === ${JSON.stringify(TX.en.starting)} && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; })()`;
-  check(
-    await hang.waitFor(`${state} === 'l w'`, 12000),
-    "a request that never answers: the page waits over the 2D ambience",
-  );
-  check(
-    (await hang.ev(`document.getElementById('s').textContent`)) === TX.en.starting &&
-      (await hang.ev(`getComputedStyle(document.getElementById('amb')).display`)) === "block",
-    "it says Starting… meanwhile",
-  );
-  await sleep(400);
-  await hang.shot("14-starting-en-text2");
-  const hangEnd = await hang.waitFor(`${state} === 'f'`, 25000);
-  check(hangEnd, "it never hangs: the calm screen follows", `after ${((Date.now() - hang0) / 1000).toFixed(1)} s`);
-  check(
-    (await hang.ev(`getComputedStyle(document.getElementById('p')).visibility`)) === "hidden",
-    "the loading bar stays hidden while the calm screen fades in",
-  );
-  // text size 2: the calm screen scrolls; scrolled to its end (the language switch), a tap on Try again must still
-  // show Starting… on the screen
+  const lock = await open({ lang: "sk", inject: exitBridge + noGraphics + "delete window.AudioContext;" });
+  const lightReady = `${state} === "m" && document.body.dataset.renderer === "light"`;
+  check(await lock.waitFor(lightReady, 4000), "no WebAssembly or Web Audio still opens a playable light reef");
+  await sleep(950);
+  await tryExit(lock, "Light menu", "Ukončiť");
+  await lock.tap("#d");
+  check(await lock.waitFor("window.__ag?.auto", 1800), "a silent dive still starts");
   await sleep(900);
-  await hang.ev(`document.getElementById('m').scrollTop = 1e6`);
-  await hang.tap("#fr");
   check(
-    (await hang.waitFor(`${state} === 'l w'`, 3000)) && (await hang.ev(startingShown)),
-    "text size 2: Try again from the scrolled calm screen shows Starting… on the screen",
-    `menu scrolled to ${await hang.ev(`document.getElementById('m').scrollTop`)} px`,
+    await lock.ev(
+      "document.getElementById('u').disabled && getComputedStyle(document.getElementById('u')).display === 'none'",
+    ),
+    "no unusable sound control when audio is missing",
   );
+  await lock.tap("#o");
   await sleep(900);
-  await hang.shot("15-retry-starting-en-text2");
-  await hang.close();
-
-  // ---------------------------------------------------------------- the calm screen, Try again
-  // what Try again looks like: shown, its name, its size
-  const retryBox = `(() => { const b = document.getElementById('fr'); if (!b) return null; const r = b.getBoundingClientRect(), s = getComputedStyle(b); return { shown: s.display !== 'none' && getComputedStyle(document.getElementById('fb')).visibility === 'visible', name: b.getAttribute('aria-label') || b.textContent, w: r.width, h: r.height }; })()`;
-  const retryOk = (r, lang) => !!r && r.shown && r.name === TX[lang].retry && r.w >= 48 && r.h >= 48;
-  const retryInfo = (r) =>
-    r ? `${r.shown ? "shown" : "hidden"}, "${r.name}", ${r.w.toFixed(0)} × ${r.h.toFixed(0)} px` : "none";
-  const gone = await open({ lang: "sk", inject: flaky("Infinity") });
-  const gone0 = Date.now();
-  check(await gone.waitFor(`${state} === 'f'`, 30000), "an adapter that stays away: the calm screen shows");
-  const goneS = (Date.now() - gone0) / 1000;
-  const asks = await gone.ev("window.__asks");
-  check(
-    asks >= 3 && goneS <= 20,
-    "it asked again by itself, for about 15 s at most",
-    `${asks} requests, ${goneS.toFixed(1)} s`,
-  );
-  check(
-    (await gone.ev(`document.getElementById('fb2').textContent`)) === TX.sk.fbAdapter,
-    "it says the device gave no graphics chip, in Slovak",
-  );
-  check(
-    (await gone.ev(`document.getElementById('fb4').textContent`)) === TX.sk.fbReopen,
-    "it says that closing the app and opening it again often helps, in Slovak",
-  );
-  await sleep(900); // the calm screen fades in
-  const goneRetry = await gone.ev(retryBox);
-  check(retryOk(goneRetry, "sk"), "it offers Try again, named in Slovak, at least 48 px", retryInfo(goneRetry));
-  await gone.shot("12-fallback-adapter-sk");
-  if (goneRetry?.shown) {
-    await gone.ev("window.__gpuBack = true; window.__same = 1");
-    await gone.tap("#fr");
-    const goneEnd = await gone.waitFor(ended, 90000);
-    check(goneEnd === "m", "Try again starts the scene once the adapter is there", `state ${goneEnd}`);
-    check((await gone.ev("window.__same")) === 1, "… without reloading the page");
-  }
-  await gone.close();
-  const noGpu = await open({
-    lang: "en",
-    inject: `{ const g = Object.getOwnPropertyDescriptor(Navigator.prototype, 'gpu')?.get; Object.defineProperty(Navigator.prototype, 'gpu', { get() { return window.__gpuBack && g ? g.call(this) : undefined; }, configurable: true }); }`,
-  });
-  check(await noGpu.waitFor(`${state} === 'f'`, 10000), "without WebGPU the calm screen shows");
-  check((await noGpu.ev(`document.getElementById('fb1').textContent`)) === TX.en.fbLead, "it says why, in English");
-  check((await noGpu.ev(`document.getElementById('fb3').textContent`)).includes("WebGPU"), "it names what is missing");
-  await sleep(900); // the calm screen fades in
-  const noGpuRetry = await noGpu.ev(retryBox);
-  check(retryOk(noGpuRetry, "en"), "it offers Try again, named in English, at least 48 px", retryInfo(noGpuRetry));
-  await noGpu.shot("10-fallback-en");
-  const lostCalmNormal = await noGpu.ev(layout);
-  check(lostCalmNormal.length === 0, "everything on the calm screen can be read", lostCalmNormal.join("; "));
-  await noGpu.tap("#fb [data-l=sk]");
-  check((await noGpu.ev(`document.getElementById('fb1').textContent`)) === TX.sk.fbLead, "it switches to Slovak");
-  await noGpu.shot("11-fallback-sk");
-  if (noGpuRetry?.shown) {
-    await noGpu.ev("window.__gpuBack = true; window.__same = 1");
-    await noGpu.tap("#fr");
-    const noGpuEnd = await noGpu.waitFor(ended, 90000);
-    check(
-      noGpuEnd === "m" && (await noGpu.ev("window.__same")) === 1,
-      "Try again there starts the scene once WebGPU is there, without a reload",
-      `state ${noGpuEnd}`,
-    );
-  }
-  await noGpu.close();
-  const lock = await open({ lang: "en", inject: `delete globalThis.WebAssembly;` });
-  check(await lock.waitFor(`${state} === 'f'`, 10000), "without WebAssembly (Lockdown Mode) the calm screen shows");
-  const lockRetry = await lock.ev(retryBox);
-  check(
-    // a Mac user agent with touch counts as an iPad, so either wording
-    [TX.en.fbLock, TX.en.fbLockIos].includes(await lock.ev(`document.getElementById('fb2').textContent`)) &&
-      (await lock.ev(`document.getElementById('fb4').textContent`)) === "" &&
-      !lockRetry?.shown,
-    "it explains, with no Try again and no advice to change anything",
-    retryInfo(lockRetry),
-  );
+  await tryExit(lock, "Light pause", "Ukončiť");
   await lock.close();
+
+  const denied = await open({
+    inject:
+      noGraphics +
+      "window.AudioContext=class {constructor(){throw new Error('unavailable')}};navigator.getGamepads=()=>{throw new Error('unavailable')};",
+  });
+  check(await denied.waitFor(lightReady, 4000), "a device without gamepads can use touch");
+  await sleep(900);
+  await denied.tap("#d");
+  check(
+    await denied.waitFor("window.__ag?.auto && __ag.autoA > 0", 2500),
+    "a denied sound request does not interrupt the dive",
+  );
+  await denied.close();
+
+  const none = await open({ inject: noGraphics + exitBridge + "HTMLCanvasElement.prototype.getContext = () => null;" });
+  check(
+    await none.waitFor(`${state} === 'f'`, 3000),
+    "only a browser without Canvas and WebGPU gets a static explanation",
+  );
+  await sleep(900);
+  await tryExit(none, "No Canvas", "Exit");
+  await none.close();
+
+  if (!LIGHT) {
+    // ---------------------------------------------------------------- listing pictures at High detail
+    if (SHOTS) {
+      // a phone's landscape page (915 x 412) at its own pixel ratio (2.625), with touch
+      const hi = await open({
+        lang: "en",
+        dpr: 2.625,
+        inject: `try{localStorage['abyssal.settings']=JSON.stringify({t:Date.now(),q:'0',hint:12})}catch{}`,
+      });
+      await hi.waitFor(`${state} === 'm'`, 90000);
+      await sleep(1500);
+      await hi.shot("shot-menu", "webp");
+      await hi.tap("#d");
+      await sleep(9000);
+      await hi.shot("shot-auto-dive", "webp");
+      for (const i of [1, 2, 5]) {
+        await hi.ev(`__ag.takeover(); __ag.lookAt(...__ag.POSES[${i}])`);
+        await sleep(2500);
+        await hi.shot(`shot-pose-${i}`, "webp");
+      }
+      await hi.close();
+    }
+
+    // ---------------------------------------------------------------- a GPU that answers late
+    // The adapter counts its requests in __asks and is null for the first `first` of them (or until __gpuBack is set);
+    // __amb counts what the 2D ambience draws.
+    const flaky = (first) =>
+      `if (navigator.gpu) { const real = navigator.gpu.requestAdapter.bind(navigator.gpu); window.__asks = 0; navigator.gpu.requestAdapter = (o) => (++window.__asks > ${first} || window.__gpuBack ? real(o) : Promise.resolve(null)); }`;
+    const ambCount = `window.__amb = 0; { const f = CanvasRenderingContext2D.prototype.fillRect; CanvasRenderingContext2D.prototype.fillRect = function (...a) { if (this.canvas.id === 'amb') window.__amb++; return f.apply(this, a); }; }`;
+    const ended = `/^(m|f|l e)$/.test(${state}) && ${state}`;
+    const late = await open({ lang: "en", inject: flaky(2) + ambCount });
+    const lateEnd = await late.waitFor(ended, 90000);
+    check(
+      lateEnd === "m",
+      "an adapter that is null twice, then there: the scene loads with no touch",
+      `state ${lateEnd}, ${await late.ev("window.__asks")} requests`,
+    );
+    const amb0 = await late.ev("window.__amb");
+    await sleep(800);
+    check(amb0 > 0, "the wait for it shows the 2D ambience", `${amb0} ambience draws`);
+    check((await late.ev("window.__amb")) === amb0, "the ambience stops drawing once the scene is there");
+    await late.close();
+    const lateDevice = await open({
+      lang: "en",
+      inject:
+        exitBridge +
+        `if (window.GPUAdapter) { const rd = GPUAdapter.prototype.requestDevice; let k = 0; GPUAdapter.prototype.requestDevice = function (d) { return ++k === 1 ? Promise.reject(new Error('not yet')) : rd.call(this, d); }; }`,
+    });
+    const lateDeviceEnd = await lateDevice.waitFor(ended, 90000);
+    check(
+      lateDeviceEnd === "m",
+      "a device refused at the first request: the scene loads with no touch",
+      `state ${lateDeviceEnd}`,
+    );
+    if (lateDeviceEnd === "m") {
+      await sleep(900);
+      await lateDevice.shot("15-exit-home");
+      await tryExit(lateDevice, "Home", "Exit");
+      await lateDevice.tap("#d");
+      await lateDevice.waitFor(`${state} === "g"`, 3000);
+      await sleep(900);
+      check(!(await lateDevice.ev(exitTarget)), "Exit stays clear of the swimming controls");
+      await lateDevice.tap("#o");
+      check(await lateDevice.waitFor(`${state} === "m"`, 3000), "the menu button pauses the dive");
+      await sleep(900);
+      await lateDevice.shot("16-exit-paused");
+      await tryExit(lateDevice, "Pause", "Exit");
+    }
+    await lateDevice.close();
+    const hang = await open({
+      lang: "en",
+      font: 2,
+      inject: exitBridge + `if (navigator.gpu) navigator.gpu.requestAdapter = () => new Promise(() => {});`,
+    });
+    const hang0 = Date.now();
+    // the quiet status line, on the screen
+
+    check(
+      await hang.waitFor(`${state} === 'l w'`, 12000),
+      "a request that never answers: the page waits over the 2D ambience",
+    );
+    check(
+      (await hang.ev(`document.getElementById('s').textContent`)) === TX.en.starting &&
+        (await hang.ev(`getComputedStyle(document.getElementById('amb')).display`)) === "block",
+      "it says Starting… meanwhile",
+    );
+    await sleep(400);
+    await hang.shot("14-starting-en-text2");
+    await tryExit(hang, "Waiting for graphics", "Exit");
+    check(
+      await hang.waitFor(lightReady, 25000),
+      "a hanging adapter gives way to a playable reef",
+      ((Date.now() - hang0) / 1000).toFixed(1) + " s",
+    );
+    await sleep(900);
+    await hang.shot("15-light-en-text2");
+    await hang.close();
+
+    for (const [mode, inject] of [
+      ["adapter", flaky("Infinity")],
+      [
+        "gpu",
+        `{ const g = Object.getOwnPropertyDescriptor(Navigator.prototype, 'gpu')?.get;
+    Object.defineProperty(Navigator.prototype, 'gpu', { get() { return window.__gpuBack && g ? g.call(this) : undefined; }, configurable: true }); }`,
+      ],
+    ]) {
+      const gone = await open({ lang: "sk", inject: exitBridge + inject });
+      check(await gone.waitFor(lightReady, 22000), "no " + mode + " starts the light reef");
+      if (mode === "adapter") check(await gone.ev("window.__asks >= 3"), "a missing adapter is retried");
+      await sleep(900);
+      await tryExit(gone, mode, "Ukončiť");
+      await gone.tap("#d");
+      await sleep(1100);
+      check(await gone.ev("__ag.autoA > 0"), mode + " auto-dive moves");
+      await gone.tap("#o");
+      await sleep(950);
+      await gone.tap("#bs");
+      await sleep(950);
+      const retry = await gone.ev(`(() => {
+      const b=document.getElementById("upgrade"), r=b.getBoundingClientRect();
+      return b.textContent === ${JSON.stringify(TX.sk.upgrade)} && r.width>=48 && r.height>=48;
+    })()`);
+      check(retry, "Settings offers WebGPU with a 48 px target");
+      await gone.tap("#upgrade");
+      check(
+        await gone.waitFor(
+          `${lightReady} && document.body.dataset.p === 's' && document.getElementById('quality').textContent === ${JSON.stringify(TX.sk.offlineGpu)}`,
+          6000,
+        ),
+        "unavailable " + mode + " leaves the light reef and settings intact",
+      );
+      await sleep(950);
+      await gone.ev("window.__gpuBack=true; window.__same=1");
+      await gone.tap("#upgrade");
+      check(
+        await gone.waitFor(`${state}==='m' && document.body.dataset.renderer==='webgpu' && window.__same`, 90000),
+        "WebGPU starts without reloading after " + mode + " returns",
+      );
+      await gone.close();
+    }
+  }
 } catch (e) {
   check(false, `stopped: ${e.message}`);
 } finally {
