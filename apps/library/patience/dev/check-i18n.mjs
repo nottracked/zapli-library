@@ -1,19 +1,19 @@
-// Development only (not shipped): checks that every text the game shows has English and Slovak words.
+// Development only (not shipped): checks that every text the game shows has English, Slovak and Czech words.
 //
 //   node apps/library/patience/dev/check-i18n.mjs
 //
-// 1. English and Slovak have the same keys, of the same kind (text, list, plural forms or a function).
-// 2. Plural forms: English has one and other, Slovak one, few and other; each has its "#".
+// 1. English, Slovak and Czech have the same keys, of the same kind (text, list, plural forms or a function).
+// 2. Plural forms: English has one and other, Slovak and Czech one, few and other; each has its "#".
 // 3. Every key the page names (data-t, data-t-label, data-t-keys in index.html) and every key the scripts ask for
 //    (t("…") and tn("…") in js/) exists; tn() keys are plural forms.
-// 4. Every function gives a text for the arguments the scripts pass, in both languages.
-// 5. The app's name is the same in both languages.
+// 4. Every function gives a text for the arguments the scripts pass, in all languages.
+// 5. The app's name is the same in all languages.
 // Exit code 0 when everything holds, 1 otherwise.
 import { readFileSync, readdirSync } from "node:fs";
 
 globalThis.window = {};
 globalThis.document = { documentElement: {}, querySelectorAll: () => [] };
-const { STRINGS } = await import("../package/js/i18n.js");
+const { STRINGS, setLang, lang, tn, t } = await import("../package/js/i18n.js");
 
 const problems = [];
 const check = (ok, what) => {
@@ -28,24 +28,37 @@ const kind = (v) => {
 };
 
 const en = STRINGS.en;
-const sk = STRINGS.sk;
-for (const k of new Set([...Object.keys(en), ...Object.keys(sk)])) {
-  check(k in en, `"${k}" has no English words`);
-  check(k in sk, `"${k}" has no Slovak words`);
-  if (k in en && k in sk) {
-    check(kind(en[k]) === kind(sk[k]), `"${k}" is a ${kind(en[k])} in English, ${kind(sk[k])} in Slovak`);
-    if (kind(en[k]) === "table")
-      check(Object.keys(en[k]).join() === Object.keys(sk[k]).join(), `"${k}" has the same entries in both`);
+const { sk, cs } = STRINGS;
+for (const [locale, words] of Object.entries(STRINGS)) {
+  check(en.appName === words.appName, locale + " app name");
+  for (const k of new Set([...Object.keys(en), ...Object.keys(words)])) {
+    check(k in en && k in words && kind(en[k]) === kind(words[k]), locale + " missing or invalid " + k);
+    if (kind(en[k]) === "table" || kind(en[k]) === "list") {
+      check(Object.keys(en[k]).join() === Object.keys(words[k] || {}).join(), locale + " entries of " + k);
+    }
+    if (kind(en[k]) === "plural") {
+      const forms = locale === "en" ? ["one", "other"] : ["one", "few", "other"];
+      check(
+        forms.every((form) => words[k]?.[form]?.includes("#")),
+        locale + " plural " + k,
+      );
+    }
   }
 }
-for (const [k, v] of Object.entries(en))
-  if (kind(v) === "plural")
-    check(v.one && v.other && v.one.includes("#") && v.other.includes("#"), `English plural "${k}"`);
-for (const [k, v] of Object.entries(sk))
-  if (kind(v) === "plural")
-    check(v.one && v.few && v.other && [v.one, v.few, v.other].every((f) => f.includes("#")), `Slovak plural "${k}"`);
-check(en.appName === sk.appName, "the app's name is the same in both languages");
-
+for (const locale of ["cs", "cs-CZ", "CS_cz"]) {
+  window.zapli = { app: { locale: () => locale } };
+  setLang("auto");
+  check(lang() === "cs" && document.documentElement.lang === "cs", "Czech from " + locale);
+  check(t("card", { s: 1, r: 12, rank: t("ranks")[12] }) === "srdcová dáma", "Czech card agreement");
+  check([1, 3, 5].map((n) => tn("nCards", n)).join() === "1 karta,3 karty,5 karet", "Czech plurals");
+  setLang("sk");
+  check(lang() === "sk", "explicit Slovak overrides device");
+}
+window.zapli = { app: { locale: () => "de" } };
+setLang("auto");
+check(lang() === "en", "unknown language falls back to English");
+setLang("cs");
+check(lang() === "cs", "explicit Czech overrides device");
 const pkg = new URL("../package/", import.meta.url);
 const html = readFileSync(new URL("index.html", pkg), "utf8");
 for (const m of html.matchAll(/data-t(?:-label|-keys|-rich)?="([^"]+)"/g))
@@ -63,7 +76,7 @@ for (const [prefix, keys] of Object.entries(SHORT)) {
   const shown = (html.match(new RegExp(`id="ex-${prefix}-\\d"`, "g")) || []).length;
   check(shown >= 3 && shown <= 4, `${prefix}: the short start has ${shown} rules`);
   rules += shown;
-  for (const lang of [en, sk])
+  for (const lang of [en, sk, cs])
     for (const k of [
       ...keys,
       "tldrTitle",
@@ -85,7 +98,7 @@ for (const [prefix, keys] of Object.entries(SHORT)) {
       }
     }
 }
-for (const lang of [en, sk]) {
+for (const lang of [en, sk, cs]) {
   const line = lang.firstHelp({ game: "«game»" });
   check(line.includes("«game»"), "the first start's line names the game");
   for (const g of ["pyramid", "golf", "peaks"]) {
@@ -130,7 +143,7 @@ const sample = new Proxy(
               : `«${String(p)}»`,
   },
 );
-for (const lang of [en, sk])
+for (const lang of [en, sk, cs])
   for (const [k, v] of Object.entries(lang))
     if (typeof v === "function") {
       let out = "";
@@ -146,4 +159,4 @@ if (problems.length) {
   console.log(problems.join("\n"));
   process.exit(1);
 }
-console.log(`i18n ok: ${Object.keys(en).length} keys in English and Slovak, short starts with ${rules} rules`);
+console.log(`i18n ok: ${Object.keys(en).length} keys in English, Slovak and Czech, short starts with ${rules} rules`);

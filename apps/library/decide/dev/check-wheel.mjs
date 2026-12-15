@@ -386,9 +386,17 @@ for (let round = 0; round < 1500; round++) {
     `its options in Slovak: ${JSON.stringify(w.options)}`,
   );
   check(same({ ...w.wins }, { Áno: 3, Nie: 1 }) && same(w.drawn, ["Nie"]), "the counts or the order did not follow");
+  check(
+    followLanguage(w, "cs") &&
+      w.name === "Ano, nebo ne" &&
+      same({ ...w.wins }, { Ano: 3, Ne: 1 }) &&
+      same(w.drawn, ["Ne"]),
+    "Czech starter counts and order",
+  );
   check(followLanguage(w, "en") && w.name === "Yes or no" && w.options[1].label === "No", "back to English");
   STARTERS.en.forEach((s, k) => {
     const x = starterWheel(fair, s);
+    check(followLanguage(x, "cs") && starterOf(x) === k && x.name === STARTERS.cs[k].name, `starter ${k} in Czech`);
     check(followLanguage(x, "sk") && starterOf(x) === k && x.name === STARTERS.sk[k].name, `starter ${k} in Slovak`);
   });
   const edited = starterWheel(fair, STARTERS.en[1]);

@@ -38,7 +38,7 @@ import { countUp, countTime } from "./render/motion.mjs";
 import { createSound } from "./audio/sound.mjs";
 
 /** The app's version, as in manifest.json (dev/check-page.mjs holds them together). */
-export const VERSION = "1.1.0";
+export const VERSION = "1.2.0";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -114,7 +114,7 @@ function uiLang() {
   return pickLang(settings.ui === "auto" ? null : settings.ui, phone);
 }
 
-const locale = () => (i18n.lang === "sk" ? "sk-SK" : "en-GB");
+const locale = () => (i18n.lang === "en" ? "en-GB" : i18n.lang);
 const num = (n) => new Intl.NumberFormat(locale()).format(n);
 const sizeText = (n) => t("sizeLabel", { n });
 

@@ -1,5 +1,5 @@
 // Every text the game shows or speaks, by language, and the helpers that pick the language and fill the page.
-// Counts use plural forms ({one, few, other}: Slovak has "few" for 2-4).
+// Counts use plural forms ({one, few, other}: Slovak and Czech have "few" for 2-4).
 
 const COMMON = {
   en: {
@@ -321,6 +321,178 @@ const COMMON = {
     turnTip: "Otočte telefón na šírku a karty budú väčšie",
     sidewaysNote: "Najväčšie karty budú, keď telefón otočíte na šírku.",
   },
+  cs: {
+    moves: "Tahy",
+    time: "Čas",
+    statistics: "Statistiky",
+    howToPlay: "Jak hrát",
+    settings: "Nastavení",
+    cardTable: "Herní stůl",
+    gameBar: "Hra",
+    newGame: "Nová hra",
+    undo: "Zpět",
+    hint: "Nápověda",
+    finish: "Dokončit",
+    newTitle: "Opustit rozdání?",
+    newBody: "Pokud začnete znovu nebo si necháte rozdat nové karty, tato hra se započítá jako prohra.",
+    keepPlaying: "Hrát dál",
+    replayDeal: "Začít znovu",
+    newDeal: "Nové rozdání",
+    done: "Hotovo",
+    close: "Zavřít",
+    tabLook: "Vzhled",
+    tabGame: "Hra",
+    cardSize: "Velikost karet",
+    sizeNormal: "Běžné",
+    sizeLarge: "Velké",
+    sizeLargest: "Největší",
+    sizeAuto: "Podle velikosti písma v telefonu. Pokud si vyberete jinou velikost, uloží se.",
+    sizeKept: "Zvolená velikost zůstane stejná, i když v telefonu změníte velikost písma.",
+    colours: "Barvy",
+    four: "Čtyři barvy",
+    contrast: "Vysoký kontrast",
+    contrastSub: "Čistě bílé karty, silnější okraje a tmavší barvy.",
+    theme: "Světlý nebo tmavý režim",
+    themeDevice: "Podle telefonu",
+    themeLight: "Světlý",
+    themeDark: "Tmavý",
+    helpers: "Pomůcky",
+    gamesPlayed: "Odehrané hry",
+    gamesWon: "Vyhrané hry",
+    winRate: "Úspěšnost",
+    bestTime: "Nejlepší čas",
+    fewestMoves: "Nejméně tahů",
+    winStreak: "Série výher",
+    longestStreak: "Nejdelší série",
+    statsNote: "Hra se započítá po prvním tahu. Statistiky zůstávají jen v tomto zařízení.",
+    resetYes: "Smazat statistiky",
+    resetNo: "Ponechat",
+    reset: "Vynulovat…",
+    statsCleared: "Statistiky byly smazány.",
+    helpMoving: "Přesouvání karet",
+    helpKeys: "Klávesnice",
+    helpStorage: "Rozehraná hra, nastavení a statistiky se ukládají jen v tomto zařízení.",
+    solved: "Vyhráli jste!",
+    newBestTime: "Nový nejlepší čas",
+    fewestYet: "Zatím nejméně tahů",
+    suits: ["piky", "srdce", "kříže", "káry"],
+    ranks: [
+      "",
+      "eso",
+      "dvojka",
+      "trojka",
+      "čtyřka",
+      "pětka",
+      "šestka",
+      "sedmička",
+      "osmička",
+      "devítka",
+      "desítka",
+      "kluk",
+      "dáma",
+      "král",
+    ],
+    card: (a) => {
+      const forms = [
+        ["pikové", "pikový", "piková"],
+        ["srdcové", "srdcový", "srdcová"],
+        ["křížové", "křížový", "křížová"],
+        ["kárové", "kárový", "kárová"],
+      ][a.s];
+      return `${forms[a.r === 1 ? 0 : a.r === 11 || a.r === 13 ? 1 : 2]} ${a.rank}`;
+    },
+    nCards: { one: "# karta", few: "# karty", other: "# karet" },
+    nMoves: { one: "# tah", few: "# tahy", other: "# tahů" },
+    nWins: { one: "# výhra", few: "# výhry", other: "# výher" },
+    nGames: { one: "# hra", few: "# hry", other: "# her" },
+    nGamesOf: { one: "# hry", few: "# her", other: "# her" },
+    columnEmptyLabel: (a) => `Sloupec ${a.i} je prázdný`,
+    placeColumn: (a) => `sloupec ${a.i}`,
+    moved: (a) => `${a.card}${a.more ? ` a ${a.more}` : ""} na ${a.place}.`,
+    undone: "Poslední tah byl vrácen.",
+    noMove: (a) => `${a.Card}: žádný možný tah.`,
+    noFit: (a) => `${a.Card} nepatří na ${a.place}.`,
+    hintMove: (a) => `Zkuste tento tah: ${a.card} na ${a.place}.`,
+    solvedSr: (a) => `Vyhráli jste za ${a.time}. Počet tahů: ${a.n}.`,
+    winRecord: (a) => `${a.mode}${a.wins} z ${a.gamesOf}, série výher: ${a.streak}.`,
+    picked: (a) => `Zvednutá karta: ${a.card}. Klepněte, kam ji chcete dát.`,
+    pickedRun: (a) => `Zvednuté karty: ${a.card} a ${a.more}. Klepněte, kam je chcete dát.`,
+    putBack: "Karta je zpátky na místě.",
+    cardShape: "Tvar karet",
+    cardBack: "Rub karet",
+    tableLabel: "Stůl",
+    language: "Jazyk",
+    langAuto: "Automaticky",
+    tapMode: "Klepnutí na kartu",
+    tapSelect: "Zvedne ji",
+    tapSend: "Přesune ji na nejlepší místo",
+    tapNote:
+      "Zvednutou kartu přesunete klepnutím na cílové místo. Když je zapnuté zvýraznění cílů, dalším klepnutím na kartu ji pošlete na nejlepší místo.",
+    shape_rect: "Obdélník",
+    shape_heart: "Srdce",
+    shape_lace: "Krajka",
+    shape_ticket: "Lístek",
+    shape_pebble: "Oblázek",
+    shape_flower: "Květ",
+    shapeSmaller: (a) => `${a.names}: při této velikosti jsou čísla o něco menší, aby se na kartu vešla.`,
+    shapeNone: (a) => `${a.names}: při této velikosti karet nelze použít.`,
+    back_stripes: "Pruhy",
+    back_hearts: "Srdíčka",
+    back_flowers: "Květy",
+    back_stars: "Hvězdy",
+    back_checks: "Kostky",
+    back_waves: "Vlny",
+    back_zigzag: "Cikcak",
+    back_contrast: "Vysoký kontrast",
+    table_felt: "Zelené sukno",
+    table_seed: "Barva aplikace",
+    table_blue: "Modrý",
+    table_wine: "Vínový",
+    table_grey: "Světle šedý",
+    table_black: "Klidný kontrastní",
+    daily: "Denní hra",
+    playToday: "Hrát dnešní hru",
+    prevMonth: "Předchozí měsíc",
+    nextMonth: "Další měsíc",
+    nDaysSolved: {
+      one: "Tento měsíc máte vyřešený # den.",
+      few: "Tento měsíc máte vyřešené # dny.",
+      other: "Tento měsíc máte vyřešeno # dní.",
+    },
+    dayLabel: (a) => `${a.date}${a.won ? ", vyřešeno" : ""}${a.today ? ", dnes" : ""}`,
+    dailyOf: (a) => `Denní hra ${a.date}`,
+    dailyWon: (a) => `Denní hra ${a.date} je vyřešená.`,
+    hintsOpt: "Nápověda",
+    autoFinish: "Automaticky dohrát",
+    showTargets: "Ukázat, kam karta patří",
+    showTargetsSub: "Když zvednete kartu, vhodná místa se rozsvítí. Dalším klepnutím ji přesunete na nejlepší z nich.",
+    clock: "Zobrazovat čas",
+    clockSub: "Pro osobní rekordy se čas měří, i když ho nevidíte.",
+    undoNote: "Vždy můžete vrátit libovolný počet tahů.",
+    deckStyle: "Styl karet",
+    deck_bold: "Výrazný",
+    deck_crisp: "Jednoduchý",
+    lightOpt: "Upozornit, když už nelze vyhrát",
+    lightWin: "Stále lze vyhrát",
+    lightLost: "Už nelze vyhrát",
+    lightUnsure: "Není jisté, zda ještě lze vyhrát",
+    lightChecking: "Ověřuji, zda ještě lze vyhrát",
+    lightOff: "Ověřování je vypnuté",
+    lostNotice: "Z této pozice už nelze vyhrát.",
+    backWinnable: (a) => `Zpět o ${a.moves} do pozice, ze které lze vyhrát`,
+    backDone: "Z této pozice můžete zase vyhrát.",
+    hintThinking: "Hledám tah, který vede k výhře…",
+    hintLost: "Odtud už žádný tah k výhře nevede.",
+    keepLooking: "Hledat dál",
+    noMovesLeft: "Žádný další tah není možný. Vraťte několik tahů nebo začněte novou hru.",
+    tldrTitle: "Za 15 sekund",
+    goalLabel: "Cíl:",
+    tipLabel: "Tip:",
+    moreRules: "Více o pravidlech",
+    tldrTip2: "Otočte telefon *na šířku* a karty budou větší.",
+    turnTip: "Otočte telefon na šířku a karty budou větší",
+    sidewaysNote: "Největší karty uvidíte, když telefon otočíte na šířku.",
+  },
 };
 
 // The game's own words.
@@ -455,11 +627,79 @@ const GAME = {
     hintNone: "Ťah k výhre sa nepodarilo nájsť včas. Hra sa možno ešte dá vyhrať.",
     lostAtStart: "Toto rozdanie sa nedá vyhrať, nech hráte akokoľvek.",
   },
+  cs: {
+    foundLabel: (a) => `Základna: ${a.suit}, nahoře ${a.card}`,
+    placeFound: "základnu",
+    wentUp: (a) => `Přesun na základny: ${a.cards}.`,
+    appName: "Free Cells",
+    tldrGoal: "Přesuňte všechny karty na *čtyři základny*. Na každou patří jedna barva od esa po krále.",
+    tldr1: "Ve sloupcích skládejte karty *sestupně a střídejte barvy*. Červená 7 patří na černou 8.",
+    tldr2: "Na *volné políčko* můžete odložit jednu libovolnou kartu.",
+    tldr3: "Do *prázdného sloupce* můžete dát libovolnou kartu.",
+    tldrTip: "Snažte se nechat *volná políčka prázdná* co nejdéle.",
+    firstHelp: "Free Cells · Jak hrát",
+    firstMove: "Zkuste třeba položit červenou sedmičku na černou osmičku.",
+    dealLabel: "Rozdání",
+    dealButton: (a) => `Rozdání č. ${a.n}. Vybrat číslo rozdání`,
+    dealTitle: "Číslo rozdání",
+    dealIntro:
+      "Každé číslo od 1 do 1 000 000 označuje jedno rozdání podle klasického číslování. Pod stejným číslem dostanete vždy stejné karty.",
+    dealField: "Číslo rozdání",
+    dealRange: "Zadejte celé číslo od 1 do 1 000 000.",
+    playDeal: "Hrát toto rozdání",
+    randomDeal: "Náhodné rozdání",
+    dealCannot: "Jen několik rozdání z milionu nelze vyhrát. Toto je jedno z nich.",
+    dealN: (a) => `Rozdání č. ${a.n}`,
+    fourSub: "Kříže budou zelené a káry modré. Pravidla zůstávají stejná. Červené karty patří na černé a naopak.",
+    autoPlay: "Automaticky přesouvat bezpečné karty na základny",
+    autoPlaySub: "Na základny se přesunou esa, dvojky a karty, na které už nelze nic položit.",
+    hintsOptSub: "Tlačítko Nápověda ukáže tah, který vede k výhře.",
+    autoFinishSub: "Jakmile jsou karty ve všech sloupcích seřazené, hra se sama dohraje.",
+    lightOptSub:
+      "Když už nelze vyhrát, tečka u počtu tahů se zbarví oranžově. Tlačítkem Zpět se vrátíte do řešitelné pozice.",
+    cellsRight: "Volná políčka vpravo",
+    cellsRightSub: "Základny se přesunou doleva.",
+    dailyIntro:
+      "Každý den nové řešitelné rozdání, stejné na všech telefonech. Můžete si zahrát i vynechané dny z tohoto a minulého měsíce.",
+    resetAsk: "Smazat všechny statistiky? Tento krok nelze vrátit.",
+    helpGoal:
+      "Na každou ze čtyř základen skládejte karty jedné barvy od esa po krále. Vyhrajete, jakmile bude na základnách všech 52 karet. Všechny karty od začátku vidíte, takže můžete plánovat dopředu.",
+    helpColumns: "Osm sloupců",
+    helpColumns1:
+      "Karty skládejte sestupně a střídejte červenou s černou. Na černou sedmičku patří červená šestka, na červenou desítku černá devítka.",
+    helpColumns2: "Do prázdného sloupce můžete dát libovolnou kartu.",
+    helpCells: "Volná políčka",
+    helpCells1: "Na každé ze čtyř volných políček můžete dočasně odložit jednu kartu.",
+    helpCells2:
+      "Seřazené karty můžete přesunout společně, pokud máte dost místa na přesun po jedné. K jedné kartě připočtěte jednu za každé neobsazené políčko. Za každý prázdný sloupec tento počet zdvojnásobte.",
+    helpMoving1:
+      "Klepnutím zvednete kartu i s kartami na ní. Potom klepněte na cílový sloupec, volné políčko nebo základnu. Dalším klepnutím na zvednutou kartu ji vrátíte.",
+    helpMoving2: "Tlačítkem Zpět vrátíte libovolný počet tahů. Nápověda ukáže tah, který vede k výhře.",
+    helpMoving3:
+      "Když je ukazatel zapnutý, zbarví se oranžově, jakmile už nelze vyhrát. Jeho tlačítko vás vrátí do poslední pozice, ze které se ještě dalo vyhrát.",
+    helpMoving4:
+      "Karty na základnách už zůstanou. Jakmile jsou sloupce seřazené, tlačítkem Dokončit dohrajete zbytek hry.",
+    helpKeys1:
+      "Klávesou [Tab] přejdete na kartu. Klávesou [Enter] ji zvednete nebo přesunete. [1]–[8] ji pošlou do sloupce, [C] na volné políčko a [F] na základnu. [Esc] ji vrátí.",
+    helpKeys2: "[U] vrátí tah, [H] zobrazí nápovědu a [N] spustí novou hru.",
+    cellLabel: (a) => `Volné políčko ${a.i}: ${a.card}`,
+    cellEmptyLabel: (a) => `Volné políčko ${a.i} je prázdné`,
+    foundEmptyLabel: (a) => `Prázdná základna: ${a.suit}`,
+    columnLabel: (a) => `Sloupec ${a.i}: ${a.cards}`,
+    placeCell: "volné políčko",
+    notRun: "Společně lze přesunout jen seřazené karty, na kterých se střídá červená a černá.",
+    tooMany: (a) =>
+      `Najednou teď nelze přesunout ${a.n}. Přesunout lze nejvýše ${a.cap}. K jedné kartě přičtěte jednu za každé volné políčko a za každý prázdný sloupec počet zdvojnásobte.`,
+    newGameSr: (a) => `Nová hra, rozdání č. ${a.n}.`,
+    hintNone: "V časovém limitu se nepodařilo najít tah, který zaručí výhru. Možná ještě můžete vyhrát.",
+    lostAtStart: "Toto rozdání nelze vyhrát ani při nejlepší hře.",
+  },
 };
 
 export const STRINGS = {
   en: Object.assign({}, COMMON.en, GAME.en),
   sk: Object.assign({}, COMMON.sk, GAME.sk),
+  cs: Object.assign({}, COMMON.cs, GAME.cs),
 };
 
 let current = "en";
@@ -473,14 +713,14 @@ export function t(key, args) {
   return v === undefined ? key : v;
 }
 
-// A count with its noun: {one: "# card", other: "# cards"} (Slovak adds few and many).
+// A count with its noun: {one: "# card", other: "# cards"} (Slovak and Czech add few).
 export function tn(key, n) {
   const forms = t(key);
   let cat = "other";
   try {
     cat = new Intl.PluralRules(current).select(n);
   } catch (e) {
-    cat = n === 1 ? "one" : "other";
+    cat = n === 1 ? "one" : current !== "en" && n >= 2 && n <= 4 ? "few" : "other";
   }
   const form = forms[cat] || forms.other;
   return form.replace("#", String(n));
@@ -528,8 +768,9 @@ export function translatePage() {
 }
 
 // The language: the player's choice, else the phone's (Zapli tells the page; a browser has its own).
+export const isLanguage = (choice) => Object.keys(STRINGS).includes(choice);
 function pickLang(choice) {
-  if (choice === "en" || choice === "sk") return choice;
+  if (isLanguage(choice)) return choice;
   let loc = "";
   try {
     const app = window.zapli && window.zapli.app;
@@ -538,7 +779,8 @@ function pickLang(choice) {
     loc = "";
   }
   if (!loc) loc = navigator.language || "en";
-  return /^sk([-_]|$)/i.test(loc) ? "sk" : "en";
+  const code = loc.split(/[-_]/, 1)[0].toLowerCase();
+  return isLanguage(code) ? code : "en";
 }
 
 export function setLang(choice) {

@@ -4,7 +4,7 @@
     "id": "library/free-cells",
     "kind": "web",
     "name": "Free Cells",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "icon": "grid_view",
     "category": "game_card",
     "ageRating": "everyone",
@@ -17,14 +17,14 @@
     "orientation": "any",
     "files": {
       "css/styles.css": { "sha256": "18b25ee3f0523fdf8e8f2d8a8d50643f9c5671d59cc413cf6e0963078d92a113", "size": 44630 },
-      "index.html": { "sha256": "93ecdbac9f4a71957b04ea86873053e39f6e1195477b0e3f33075bce07827f2b", "size": 31296 },
+      "index.html": { "sha256": "71b401b33fb450637a2d08f8adb282c140d718e754cec0ea9f2c12fdff7553bd", "size": 31562 },
       "js/cards.js": { "sha256": "16edc853589d8b567ed7d4f4c3d2ab0df55c210de1d41764199002d8f3311ded", "size": 20131 },
       "js/dialogs.js": { "sha256": "a02c7945ac1ef635608560ac2ca890d661659c67f0ddea300178fee6635d3221", "size": 7768 },
-      "js/i18n.js": { "sha256": "0f2092078ce0c9f147f9ff4f256707344d60786b3975fa49a303dc789d6c5d9f", "size": 25067 },
+      "js/i18n.js": { "sha256": "0d930b53ccfb93ebea114566f83b059e48ca8efbe9ad645898a60347216a75cb", "size": 37328 },
       "js/rules.js": { "sha256": "48d89a413389f55932d1e4981a1d9040293542a5809edbc281f11bed05101fcb", "size": 13143 },
       "js/solver.js": { "sha256": "0fc6525f581462e211586f664df95eef94d49c0429baca18ef781400b13f4523", "size": 14669 },
       "js/store.js": { "sha256": "86d55055a6f4860327863a67e1bf861b5144078dba415c5e16b061fb77dc77fa", "size": 4175 },
-      "js/ui.js": { "sha256": "7853ff4916b5abbf9fc12b072fa8843dc2660f47fb9cb48d3c8bad34cba08fb7", "size": 64093 },
+      "js/ui.js": { "sha256": "fe58505073051039b112d682920b04689a93db3f2dfb2516a90f513c95c3a803", "size": 64108 },
       "js/worker.js": { "sha256": "068b5af1dbfa7574e4263baa032a43f5f2608804a6c6507d48a44d4367083a7d", "size": 1911 }
     }
   }

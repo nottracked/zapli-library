@@ -17,7 +17,7 @@ node dev/check-arena.mjs    # computer snakes never move illegally or crash whil
                             # measured; no deadlock; the scripted player reaches the top (--rounds n)
 node dev/check-modes.mjs    # scoring per mode, Rush's combo, multiplier and clock, stars, records, missions, rank,
                             # achievements and every look unlocked by play, the daily challenge and its streak
-node dev/check-i18n.mjs     # English and Slovak complete, alike and all used; number groups; the manifest's purpose
+node dev/check-i18n.mjs     # English, Slovak and Czech complete, alike and all used; number groups; the manifest's purpose
 node dev/check-page.mjs     # ids, version, no network, saving and resuming through the store in every mode, every
                             # control's name and size, level numbers that never break, and the draw loop on a
                             # stand-in page (a resumed run waits after Resume, Back and the app coming back)
@@ -35,7 +35,7 @@ the level's star targets from the bot's run, and the Puzzle boards (generated fr
 kept only when the greedy way fails or is longer than the minimum).
 
 `node dev/shots.mjs --out <dir>` takes screenshots of every screen in a headless Chromium (light, dark, 200 % text,
-English and Slovak) and reports script errors, overflow and small targets; `--film` films the moments that move (a
+English, Slovak and Czech) and reports script errors, overflow and small targets; `--film` films the moments that move (a
 bite, a crash, a rival cut off, a level cleared). It always closes the browser.
 
 After a change to any file of `package/`, run `zapli library inventory apps/library/snake --write`.

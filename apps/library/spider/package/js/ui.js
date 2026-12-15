@@ -21,7 +21,7 @@ import {
   measureTextScale,
   autoSize,
 } from "./cards.js";
-import { t, tn, cap, setLang } from "./i18n.js";
+import { t, tn, cap, setLang, isLanguage } from "./i18n.js";
 import { createStore } from "./store.js";
 import {
   todayKey,
@@ -72,7 +72,7 @@ function normSettings(raw) {
     shape: SHAPE_IDS.includes(s.shape) ? s.shape : "rect",
     back: BACK_IDS.includes(s.back) ? s.back : "stripes",
     table: TABLE_IDS.includes(s.table) ? s.table : "felt",
-    lang: s.lang === "sk" || s.lang === "en" ? s.lang : "auto",
+    lang: isLanguage(s.lang) ? s.lang : "auto",
     deck: s.deck === "crisp" ? "crisp" : "bold",
     // The defaults: one suit, winnable deals, every helper but the lit places, no clock.
     suits: SUITS.includes(s.suits) ? s.suits : 1,
@@ -1160,9 +1160,10 @@ function askNewGame(opts) {
   if (game.started && !game.won && game.history.length > 0) {
     const next = pendingNew.deal;
     $("new-progress").textContent = `${t("suitsMode")[game.deal.suits]} · ${tn("nMoves", game.history.length)}`;
-    $("new-deal").textContent = next?.kind === "daily"
-      ? t("dailyOf", { date: formatDay(next.day) })
-      : `${t("newDeal")} · ${t("suitsMode")[settings.suits]}`;
+    $("new-deal").textContent =
+      next?.kind === "daily"
+        ? t("dailyOf", { date: formatDay(next.day) })
+        : `${t("newDeal")} · ${t("suitsMode")[settings.suits]}`;
     openDialog($("dlg-new"));
   } else newGame(pendingNew);
 }
@@ -1947,7 +1948,7 @@ $("dlg-settings").addEventListener("change", (e) => {
     saveSettings();
     lookChanged();
   } else if (input.name === "lang") {
-    settings.lang = v === "sk" || v === "en" ? v : "auto";
+    settings.lang = isLanguage(v) ? v : "auto";
     saveSettings();
     setLang(settings.lang);
     describePiles();

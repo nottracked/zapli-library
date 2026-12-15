@@ -13,7 +13,7 @@ import { createSound } from "./ui/sound.mjs";
 import { createBoard, whenThree, canDraw3d } from "./ui/board.mjs";
 import { BOARD_IDS, PIECE_IDS } from "./ui/looks.mjs";
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -64,7 +64,7 @@ function pick(v, list, fallback) {
 function normSettings(raw) {
   const s = raw && typeof raw === "object" ? raw : {};
   return {
-    ui: pick(s.ui, ["auto", "en", "sk"], "auto"),
+    ui: pick(s.ui, ["auto", "en", "sk", "cs"], "auto"),
     theme: pick(s.theme, ["device", "light", "dark"], "device"),
     board: pick(s.board, BOARD_IDS, "walnut"),
     pieces: pick(s.pieces, PIECE_IDS, "ebony"),

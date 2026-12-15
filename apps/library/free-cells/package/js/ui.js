@@ -19,7 +19,7 @@ import {
   measureTextScale,
   autoSize,
 } from "./cards.js";
-import { t, tn, cap, setLang } from "./i18n.js";
+import { t, tn, cap, setLang, isLanguage } from "./i18n.js";
 import { createStore } from "./store.js";
 import {
   todayKey,
@@ -70,7 +70,7 @@ function normSettings(raw) {
     shape: SHAPE_IDS.includes(s.shape) ? s.shape : "rect",
     back: BACK_IDS.includes(s.back) ? s.back : "stripes",
     table: TABLE_IDS.includes(s.table) ? s.table : "felt",
-    lang: s.lang === "sk" || s.lang === "en" ? s.lang : "auto",
+    lang: isLanguage(s.lang) ? s.lang : "auto",
     deck: s.deck === "crisp" ? "crisp" : "bold",
     hints: s.hints !== false,
     autoFinish: s.autoFinish !== false,
@@ -1073,9 +1073,12 @@ function askNewGame(opts) {
   if (game.started && !game.won && game.history.length > 0) {
     const next = pendingNew.deal;
     $("new-progress").textContent = `${t("dealN", { n: game.deal.n })} · ${tn("nMoves", game.history.length)}`;
-    $("new-deal").textContent = next?.kind === "daily"
-      ? t("dailyOf", { date: formatDay(next.day) })
-      : next ? t("dealN", { n: next.n }) : t("newDeal");
+    $("new-deal").textContent =
+      next?.kind === "daily"
+        ? t("dailyOf", { date: formatDay(next.day) })
+        : next
+          ? t("dealN", { n: next.n })
+          : t("newDeal");
     openDialog($("dlg-new"));
   } else newGame(pendingNew);
 }
@@ -1879,7 +1882,7 @@ $("dlg-settings").addEventListener("change", (e) => {
     saveSettings();
     lookChanged();
   } else if (input.name === "lang") {
-    settings.lang = v === "sk" || v === "en" ? v : "auto";
+    settings.lang = isLanguage(v) ? v : "auto";
     saveSettings();
     setLang(settings.lang);
     describePiles();

@@ -622,7 +622,7 @@ if (scenario === "settings") {
   input("ed-options", "Yes\nNo\nMaybe");
   $("btn-editor-close").click();
   doc.querySelectorAll(".js-settings")[0].click();
-  check($("dlg-settings").open && text("version") === "Decide 1.0.1", `the version line is "${text("version")}"`);
+  check($("dlg-settings").open && text("version") === "Decide 1.1.0", `the version line is "${text("version")}"`);
   check($("opt-shake").hidden, "the shake switch shows where the page gets no motion");
   const radio = (name, value) => doc.querySelectorAll(`input[name="${name}"]`).find((r) => r.value === value);
   check(
@@ -644,7 +644,7 @@ if (scenario === "settings") {
       .list.map((w) => w.name)
       .join(" | ");
   radio("ui", "sk").click();
-  check(text("spin-label") === "Točiť" && text("version") === "Decide 1.0.1", "Slovak is not applied at once");
+  check(text("spin-label") === "Točiť" && text("version") === "Decide 1.1.0", "Slovak is not applied at once");
   check(
     radio("motion", "device").getAttribute("aria-label") === "Podľa telefónu" &&
       radio("motion", "full").getAttribute("aria-label") === "Naplno",
@@ -667,6 +667,11 @@ if (scenario === "settings") {
     entryWords() === "Yes or no: Yes | Čo na jedlo: Polievka",
     `in Slovak the history says ${entryWords()} (a starter's entry follows, the changed wheel's stays)`,
   );
+  radio("ui", "cs").click();
+  check(text("spin-label") === "Točit" && saved("settings").ui === "cs", "Czech was not applied and saved");
+  check(wheelNames() === "Yes or no | Co k jídlu | Kdo začíná | Domácí práce", "Czech starters");
+  check(saved("names").lists[0].name === "Můj seznam", "Czech first list");
+  check(entryWords() === "Yes or no: Yes | Co k jídlu: Polévka", "Czech starter history");
   radio("ui", "en").click();
   check(wheelNames() === "Yes or no | What to eat | Who goes first | Chores", `back in English: ${wheelNames()}`);
   check(entryWords() === "Yes or no: Yes | What to eat: Soup", `back in English the history says ${entryWords()}`);

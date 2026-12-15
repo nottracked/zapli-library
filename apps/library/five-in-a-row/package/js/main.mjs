@@ -28,7 +28,7 @@ import * as M from "./game/match.mjs";
 import { answer, solveFours } from "./game/ai.mjs";
 import { PUZZLES, PUZZLE_SIZE } from "./game/puzzles.mjs";
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -88,7 +88,7 @@ function normSettings(raw) {
   const su = r.setup && typeof r.setup === "object" ? r.setup : {};
   const du = r.duo && typeof r.duo === "object" ? r.duo : {};
   return {
-    ui: pickOne(r.ui, ["auto", "en", "sk"], "auto"),
+    ui: pickOne(r.ui, ["auto", "en", "sk", "cs"], "auto"),
     theme: pickOne(r.theme, ["device", "light", "dark"], "device"),
     style: pickOne(r.style, ["stones", "paper"], "stones"),
     confirm: bool(r.confirm, true), // two taps: the first only shows the point (earlier builds saved the same key)
@@ -274,7 +274,7 @@ function duration(seconds) {
 
 function shortDate(ms) {
   try {
-    return new Intl.DateTimeFormat(i18n.lang === "sk" ? "sk-SK" : "en-GB", { day: "numeric", month: "short" }).format(
+    return new Intl.DateTimeFormat(i18n.lang === "en" ? "en-GB" : i18n.lang, { day: "numeric", month: "short" }).format(
       new Date(ms),
     );
   } catch (e) {

@@ -21,26 +21,26 @@ const between = (rng, lo, hi) => lo + rng() * (hi - lo);
  * and all.
  */
 export const SHAPES = {
-  curtain: { name: { en: "Curtain", sk: "Záves" }, sym: true, has: () => true },
-  funnel: { name: { en: "Funnel", sk: "Lievik" }, sym: true, has: (u, v) => Math.abs(u) <= 1.08 - 0.82 * v },
-  arch: { name: { en: "Arch", sk: "Oblúk" }, sym: true, has: (u, v) => Math.abs(u) >= 0.4 || v <= 0.36 },
+  curtain: { name: { en: "Curtain", sk: "Záves", cs: "Závěs" }, sym: true, has: () => true },
+  funnel: { name: { en: "Funnel", sk: "Lievik", cs: "Trychtýř" }, sym: true, has: (u, v) => Math.abs(u) <= 1.08 - 0.82 * v },
+  arch: { name: { en: "Arch", sk: "Oblúk", cs: "Oblouk" }, sym: true, has: (u, v) => Math.abs(u) >= 0.4 || v <= 0.36 },
   pillars: {
-    name: { en: "Pillars", sk: "Stĺpy" },
+    name: { en: "Pillars", sk: "Stĺpy", cs: "Sloupy" },
     sym: true,
     has: (u, v) => Math.abs(Math.abs(u) - 0.58) <= 0.3 || v <= 0.22,
   },
   swallow: {
-    name: { en: "Swallow", sk: "Lastovička" },
+    name: { en: "Swallow", sk: "Lastovička", cs: "Vlaštovka" },
     sym: true,
     has: (u, v) => v <= 0.2 || Math.abs(Math.abs(u) - (1 - v)) <= 0.3,
   },
   waves: {
-    name: { en: "Waves", sk: "Vlny" },
+    name: { en: "Waves", sk: "Vlny", cs: "Vlny" },
     sym: true,
     has: (u, v) => v <= 0.42 + 0.5 * tri(Math.abs(u) * 1.5 + 0.25),
   },
   moon: {
-    name: { en: "Moon", sk: "Mesiac" },
+    name: { en: "Moon", sk: "Mesiac", cs: "Měsíc" },
     sym: true,
     has: (u, v) => {
       const d = len(u / 0.78, (v - 0.56) / 0.44);
@@ -48,12 +48,12 @@ export const SHAPES = {
     },
   },
   hourglass: {
-    name: { en: "Hourglass", sk: "Presýpacie hodiny" },
+    name: { en: "Hourglass", sk: "Presýpacie hodiny", cs: "Přesýpací hodiny" },
     sym: true,
     has: (u, v) => Math.abs(u) <= 0.2 + 0.85 * Math.abs(2 * v - 1),
   },
   chimes: {
-    name: { en: "Chimes", sk: "Zvonkohra" },
+    name: { en: "Chimes", sk: "Zvonkohra", cs: "Zvonkohra" },
     sym: true,
     prep: (rng) => {
       const side = between(rng, 0.55, 0.85);
@@ -66,12 +66,12 @@ export const SHAPES = {
       ),
   },
   zigzag: {
-    name: { en: "Zigzag", sk: "Cikcak" },
+    name: { en: "Zigzag", sk: "Cikcak", cs: "Cikcak" },
     sym: false,
     has: (u, v) => v <= 0.1 || Math.abs(v - (0.22 + 0.56 * tri(u * 1.25 + 0.5))) <= 0.22,
   },
   heart: {
-    name: { en: "Heart", sk: "Srdce" },
+    name: { en: "Heart", sk: "Srdce", cs: "Srdce" },
     sym: true,
     has: (u, v) => {
       const a = Math.abs(u);
@@ -80,9 +80,9 @@ export const SHAPES = {
       return lobe || point;
     },
   },
-  gate: { name: { en: "Gate", sk: "Brána" }, sym: true, has: (u, v) => Math.abs(u) >= 0.56 || v <= 0.3 },
+  gate: { name: { en: "Gate", sk: "Brána", cs: "Brána" }, sym: true, has: (u, v) => Math.abs(u) >= 0.56 || v <= 0.3 },
   clouds: {
-    name: { en: "Clouds", sk: "Oblaky" },
+    name: { en: "Clouds", sk: "Oblaky", cs: "Mraky" },
     sym: false,
     prep: (rng) => ({
       blobs: Array.from({ length: 4 }, () => ({
@@ -94,14 +94,14 @@ export const SHAPES = {
     }),
     has: (u, v, r, c, p) => v <= 0.12 || p.blobs.some((b) => len((u - b.x) / b.rx, (v - b.y) / b.ry) <= 1),
   },
-  stairs: { name: { en: "Stairs", sk: "Schody" }, sym: false, has: (u, v) => v <= 0.18 + 0.82 * ((u + 1) / 2) },
+  stairs: { name: { en: "Stairs", sk: "Schody", cs: "Schody" }, sym: false, has: (u, v) => v <= 0.18 + 0.82 * ((u + 1) / 2) },
   cross: {
-    name: { en: "Cross", sk: "Kríž" },
+    name: { en: "Cross", sk: "Kríž", cs: "Kříž" },
     sym: true,
     has: (u, v) => Math.abs(u) <= 0.24 || Math.abs(v - 0.42) <= 0.15,
   },
   icicles: {
-    name: { en: "Icicles", sk: "Cencúle" },
+    name: { en: "Icicles", sk: "Cencúle", cs: "Rampouchy" },
     sym: true,
     prep: (rng) => {
       const half = Array.from({ length: 6 }, () => between(rng, 0.25, 1));
@@ -110,12 +110,12 @@ export const SHAPES = {
     has: (u, v, r, c, p) => v <= p.len[Math.max(0, Math.min(10, Math.round((u + 1) * 5)))],
   },
   comb: {
-    name: { en: "Honeycomb", sk: "Plást" },
+    name: { en: "Honeycomb", sk: "Plást", cs: "Plástev" },
     sym: false,
     has: (u, v, r, c) => r < 1 || !(r % 3 === 2 && c % 3 === 1),
   },
   wings: {
-    name: { en: "Wings", sk: "Krídla" },
+    name: { en: "Wings", sk: "Krídla", cs: "Křídla" },
     sym: true,
     has: (u, v) => {
       const a = Math.abs(u);
@@ -124,23 +124,23 @@ export const SHAPES = {
     },
   },
   bridge: {
-    name: { en: "Bridge", sk: "Most" },
+    name: { en: "Bridge", sk: "Most", cs: "Most" },
     sym: true,
     has: (u, v) => Math.abs(u) >= 0.6 || Math.abs(v - 0.78) <= 0.14 || v <= 0.12,
   },
-  lace: { name: { en: "Lace", sk: "Čipka" }, sym: false, has: (u, v, r, c) => r < 1 || (r + 2 * c) % 4 !== 3 },
+  lace: { name: { en: "Lace", sk: "Čipka", cs: "Krajka" }, sym: false, has: (u, v, r, c) => r < 1 || (r + 2 * c) % 4 !== 3 },
   kite: {
-    name: { en: "Kite", sk: "Šarkan" },
+    name: { en: "Kite", sk: "Šarkan", cs: "Drak" },
     sym: true,
     has: (u, v) => Math.abs(u) / 0.86 + Math.abs(v - 0.55) / 0.46 <= 1 || (Math.abs(u) <= 0.12 && v <= 0.2),
   },
   shelves: {
-    name: { en: "Shelves", sk: "Police" },
+    name: { en: "Shelves", sk: "Police", cs: "Police" },
     sym: true,
     has: (u, v) => Math.floor(v * 4.99) % 2 === 0 || Math.abs(u) >= 0.8,
   },
   lanterns: {
-    name: { en: "Lanterns", sk: "Lampióny" },
+    name: { en: "Lanterns", sk: "Lampióny", cs: "Lampiony" },
     sym: true,
     prep: (rng) => ({ depth: between(rng, 0.62, 0.82) }),
     has: (u, v, r, c, p) => {
@@ -150,7 +150,7 @@ export const SHAPES = {
       );
     },
   },
-  crown: { name: { en: "Crown", sk: "Koruna" }, sym: true, has: (u, v) => v <= 0.34 + 0.62 * tri(Math.abs(u) * 2) },
+  crown: { name: { en: "Crown", sk: "Koruna", cs: "Koruna" }, sym: true, has: (u, v) => v <= 0.34 + 0.62 * tri(Math.abs(u) * 2) },
 };
 
 export const SHAPE_KEYS = Object.keys(SHAPES);

@@ -1,5 +1,5 @@
 // Development only (not shipped): starts the real page (index.html with js/ui.js) on the stand-in document of
-// fake-dom.mjs and plays it with clicks, in English and Slovak, to catch mistakes in the page's code paths that the
+// fake-dom.mjs and plays it with clicks, in English, Slovak and Czech, to catch mistakes in the page's code paths that the
 // rules checks cannot reach. It checks behaviour, not looks: nothing is laid out or drawn.
 //
 //   node apps/library/free-cells/dev/check-page.mjs
@@ -85,7 +85,10 @@ for (const m of path) {
   if (i === 2) {
     const moves = $("moves").textContent;
     $("btn-new").click();
-    check($("dlg-new").open && $("new-progress").textContent.includes("2 moves"), "the warning names the moves at risk");
+    check(
+      $("dlg-new").open && $("new-progress").textContent.includes("2 moves"),
+      "the warning names the moves at risk",
+    );
     $("new-keep").click();
     check(!$("dlg-new").open && $("moves").textContent === moves, "keeping the deal preserves progress");
   }
@@ -209,9 +212,12 @@ check(
 );
 check($("verdict").hidden, "the verdict bar is gone after going back");
 
-// ---- 8. settings: Slovak, every look, the switches
+// ---- 8. settings: Czech, Slovak, every look, the switches
 $("btn-settings").click();
 check($("dlg-settings").open, "the settings open");
+$("lang-cs").click();
+check(document.documentElement.lang === "cs", "Czech is chosen");
+check($("btn-undo").textContent.includes("Zpět"), "the toolbar speaks Czech");
 $("lang-sk").click();
 check(document.documentElement.lang === "sk", "Slovak is chosen");
 check($("btn-new").textContent.includes("Nová hra"), "the toolbar speaks Slovak");

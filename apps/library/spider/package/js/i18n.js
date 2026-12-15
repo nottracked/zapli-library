@@ -1,5 +1,5 @@
 // Every text the game shows or speaks, by language, and the helpers that pick the language and fill the page.
-// Counts use plural forms ({one, few, other}: Slovak has "few" for 2-4).
+// Counts use plural forms ({one, few, other}: Slovak and Czech have "few" for 2-4).
 
 const COMMON = {
   en: {
@@ -321,6 +321,178 @@ const COMMON = {
     turnTip: "Otočte telefón na šírku a karty budú väčšie",
     sidewaysNote: "Najväčšie karty budú, keď telefón otočíte na šírku.",
   },
+  cs: {
+    moves: "Tahy",
+    time: "Čas",
+    statistics: "Statistiky",
+    howToPlay: "Jak hrát",
+    settings: "Nastavení",
+    cardTable: "Herní stůl",
+    gameBar: "Hra",
+    newGame: "Nová hra",
+    undo: "Zpět",
+    hint: "Nápověda",
+    finish: "Dokončit",
+    newTitle: "Opustit rozdání?",
+    newBody: "Pokud začnete znovu nebo si necháte rozdat nové karty, tato hra se započítá jako prohra.",
+    keepPlaying: "Hrát dál",
+    replayDeal: "Začít znovu",
+    newDeal: "Nové rozdání",
+    done: "Hotovo",
+    close: "Zavřít",
+    tabLook: "Vzhled",
+    tabGame: "Hra",
+    cardSize: "Velikost karet",
+    sizeNormal: "Běžné",
+    sizeLarge: "Velké",
+    sizeLargest: "Největší",
+    sizeAuto: "Podle velikosti písma v telefonu. Pokud si vyberete jinou velikost, uloží se.",
+    sizeKept: "Zvolená velikost zůstane stejná, i když v telefonu změníte velikost písma.",
+    colours: "Barvy",
+    four: "Čtyři barvy",
+    contrast: "Vysoký kontrast",
+    contrastSub: "Čistě bílé karty, silnější okraje a tmavší barvy.",
+    theme: "Světlý nebo tmavý režim",
+    themeDevice: "Podle telefonu",
+    themeLight: "Světlý",
+    themeDark: "Tmavý",
+    helpers: "Pomůcky",
+    gamesPlayed: "Odehrané hry",
+    gamesWon: "Vyhrané hry",
+    winRate: "Úspěšnost",
+    bestTime: "Nejlepší čas",
+    fewestMoves: "Nejméně tahů",
+    winStreak: "Série výher",
+    longestStreak: "Nejdelší série",
+    statsNote: "Hra se započítá po prvním tahu. Statistiky zůstávají jen v tomto zařízení.",
+    resetYes: "Smazat statistiky",
+    resetNo: "Ponechat",
+    reset: "Vynulovat…",
+    statsCleared: "Statistiky byly smazány.",
+    helpMoving: "Přesouvání karet",
+    helpKeys: "Klávesnice",
+    helpStorage: "Rozehraná hra, nastavení a statistiky se ukládají jen v tomto zařízení.",
+    solved: "Vyhráli jste!",
+    newBestTime: "Nový nejlepší čas",
+    fewestYet: "Zatím nejméně tahů",
+    suits: ["piky", "srdce", "kříže", "káry"],
+    ranks: [
+      "",
+      "eso",
+      "dvojka",
+      "trojka",
+      "čtyřka",
+      "pětka",
+      "šestka",
+      "sedmička",
+      "osmička",
+      "devítka",
+      "desítka",
+      "kluk",
+      "dáma",
+      "král",
+    ],
+    card: (a) => {
+      const forms = [
+        ["pikové", "pikový", "piková"],
+        ["srdcové", "srdcový", "srdcová"],
+        ["křížové", "křížový", "křížová"],
+        ["kárové", "kárový", "kárová"],
+      ][a.s];
+      return `${forms[a.r === 1 ? 0 : a.r === 11 || a.r === 13 ? 1 : 2]} ${a.rank}`;
+    },
+    nCards: { one: "# karta", few: "# karty", other: "# karet" },
+    nMoves: { one: "# tah", few: "# tahy", other: "# tahů" },
+    nWins: { one: "# výhra", few: "# výhry", other: "# výher" },
+    nGames: { one: "# hra", few: "# hry", other: "# her" },
+    nGamesOf: { one: "# hry", few: "# her", other: "# her" },
+    columnEmptyLabel: (a) => `Sloupec ${a.i} je prázdný`,
+    placeColumn: (a) => `sloupec ${a.i}`,
+    moved: (a) => `${a.card}${a.more ? ` a ${a.more}` : ""} na ${a.place}.`,
+    undone: "Poslední tah byl vrácen.",
+    noMove: (a) => `${a.Card}: žádný možný tah.`,
+    noFit: (a) => `${a.Card} nepatří na ${a.place}.`,
+    hintMove: (a) => `Zkuste tento tah: ${a.card} na ${a.place}.`,
+    solvedSr: (a) => `Vyhráli jste za ${a.time}. Počet tahů: ${a.n}.`,
+    winRecord: (a) => `${a.mode}${a.wins} z ${a.gamesOf}, série výher: ${a.streak}.`,
+    picked: (a) => `Zvednutá karta: ${a.card}. Klepněte, kam ji chcete dát.`,
+    pickedRun: (a) => `Zvednuté karty: ${a.card} a ${a.more}. Klepněte, kam je chcete dát.`,
+    putBack: "Karta je zpátky na místě.",
+    cardShape: "Tvar karet",
+    cardBack: "Rub karet",
+    tableLabel: "Stůl",
+    language: "Jazyk",
+    langAuto: "Automaticky",
+    tapMode: "Klepnutí na kartu",
+    tapSelect: "Zvedne ji",
+    tapSend: "Přesune ji na nejlepší místo",
+    tapNote:
+      "Zvednutou kartu přesunete klepnutím na cílové místo. Když je zapnuté zvýraznění cílů, dalším klepnutím na kartu ji pošlete na nejlepší místo.",
+    shape_rect: "Obdélník",
+    shape_heart: "Srdce",
+    shape_lace: "Krajka",
+    shape_ticket: "Lístek",
+    shape_pebble: "Oblázek",
+    shape_flower: "Květ",
+    shapeSmaller: (a) => `${a.names}: při této velikosti jsou čísla o něco menší, aby se na kartu vešla.`,
+    shapeNone: (a) => `${a.names}: při této velikosti karet nelze použít.`,
+    back_stripes: "Pruhy",
+    back_hearts: "Srdíčka",
+    back_flowers: "Květy",
+    back_stars: "Hvězdy",
+    back_checks: "Kostky",
+    back_waves: "Vlny",
+    back_zigzag: "Cikcak",
+    back_contrast: "Vysoký kontrast",
+    table_felt: "Zelené sukno",
+    table_seed: "Barva aplikace",
+    table_blue: "Modrý",
+    table_wine: "Vínový",
+    table_grey: "Světle šedý",
+    table_black: "Klidný kontrastní",
+    daily: "Denní hra",
+    playToday: "Hrát dnešní hru",
+    prevMonth: "Předchozí měsíc",
+    nextMonth: "Další měsíc",
+    nDaysSolved: {
+      one: "Tento měsíc máte vyřešený # den.",
+      few: "Tento měsíc máte vyřešené # dny.",
+      other: "Tento měsíc máte vyřešeno # dní.",
+    },
+    dayLabel: (a) => `${a.date}${a.won ? ", vyřešeno" : ""}${a.today ? ", dnes" : ""}`,
+    dailyOf: (a) => `Denní hra ${a.date}`,
+    dailyWon: (a) => `Denní hra ${a.date} je vyřešená.`,
+    hintsOpt: "Nápověda",
+    autoFinish: "Automaticky dohrát",
+    showTargets: "Ukázat, kam karta patří",
+    showTargetsSub: "Když zvednete kartu, vhodná místa se rozsvítí. Dalším klepnutím ji přesunete na nejlepší z nich.",
+    clock: "Zobrazovat čas",
+    clockSub: "Pro osobní rekordy se čas měří, i když ho nevidíte.",
+    undoNote: "Vždy můžete vrátit libovolný počet tahů.",
+    deckStyle: "Styl karet",
+    deck_bold: "Výrazný",
+    deck_crisp: "Jednoduchý",
+    lightOpt: "Upozornit, když už nelze vyhrát",
+    lightWin: "Stále lze vyhrát",
+    lightLost: "Už nelze vyhrát",
+    lightUnsure: "Není jisté, zda ještě lze vyhrát",
+    lightChecking: "Ověřuji, zda ještě lze vyhrát",
+    lightOff: "Ověřování je vypnuté",
+    lostNotice: "Z této pozice už nelze vyhrát.",
+    backWinnable: (a) => `Zpět o ${a.moves} do pozice, ze které lze vyhrát`,
+    backDone: "Z této pozice můžete zase vyhrát.",
+    hintThinking: "Hledám tah, který vede k výhře…",
+    hintLost: "Odtud už žádný tah k výhře nevede.",
+    keepLooking: "Hledat dál",
+    noMovesLeft: "Žádný další tah není možný. Vraťte několik tahů nebo začněte novou hru.",
+    tldrTitle: "Za 15 sekund",
+    goalLabel: "Cíl:",
+    tipLabel: "Tip:",
+    moreRules: "Více o pravidlech",
+    tldrTip2: "Otočte telefon *na šířku* a karty budou větší.",
+    turnTip: "Otočte telefon na šířku a karty budou větší",
+    sidewaysNote: "Největší karty uvidíte, když telefon otočíte na šířku.",
+  },
 };
 
 // The game's own words.
@@ -466,11 +638,83 @@ const GAME = {
     hintNone: "Istý ťah k výhre sa nepodarilo nájsť včas. Hra sa možno ešte dá vyhrať.",
     lostAtStart: "Táto hra sa už nedá vyhrať.",
   },
+  cs: {
+    appName: "Spider",
+    tldrGoal: "Odložte všech 104 karet v *8 řadách*. Každá vede od krále po eso v jedné barvě.",
+    tldr1: "Kartu položte na libovolnou kartu *o stupeň vyšší*, třeba 7 na 8 bez ohledu na barvu.",
+    tldr2: "Společně lze přesunout jen *řadu jedné barvy*.",
+    tldr3: "Do *prázdného sloupce* můžete dát libovolnou kartu.",
+    tldr4: "Nevíte, jak dál? *Klepnutím na balíček* rozdáte řadu. Žádný sloupec nesmí být prázdný.",
+    tldr5: "Úplná řada od *krále po eso* v jedné barvě se odloží sama.",
+    tldrTip: "Začněte s *jednou barvou* (Nastavení → Hra). Je to nejjednodušší.",
+    firstHelp: "Spider · Jak hrát",
+    firstMove: "Sedmičku můžete položit na kteroukoli osmičku.",
+    fourSub: "Kříže budou zelené a káry modré. Každý karetní znak tak má vlastní barvu.",
+    suitsLabel: "Počet barev",
+    suits1: "Jedna",
+    suits2: "Dvě",
+    suits4: "Čtyři",
+    suitsNote: "Nejsnazší je hra s jednou barvou, nejtěžší se čtyřmi.",
+    suitsMode: { 1: "Jedna barva", 2: "Dvě barvy", 4: "Čtyři barvy" },
+    dealsLabel: "Rozdání",
+    dealsWinnable: "Řešitelná",
+    dealsAny: "Libovolná",
+    dealsNote: "Řešitelné rozdání už počítač dokázal vyhrát. Možná ale budete potřebovat tlačítko Zpět.",
+    nextGameNote: "Změny počtu barev a typu rozdání se projeví od další hry.",
+    hintsOptSub: "Když hra včas najde řešení, tlačítko Nápověda ukáže tah, který vede k výhře.",
+    autoFinishSub:
+      "Jakmile je balíček prázdný, všechny karty jsou lícem nahoru a hra zná cestu k výhře, sama se dohraje.",
+    lightOptSub:
+      "Pokud už určitě nelze vyhrát, tečka u počtu tahů se zbarví oranžově. Tlačítkem Zpět se vrátíte do řešitelné pozice. Spider má tolik možností, že výsledek někdy zůstane nejistý.",
+    stockRight: "Balíček vpravo",
+    stockRightSub: "Snáze na něj dosáhnete pravým palcem.",
+    dailyIntro:
+      "Každý den nové řešitelné rozdání se zvoleným počtem barev. Můžete si zahrát i vynechané dny z tohoto a minulého měsíce.",
+    resetAsk: "Smazat všechny statistiky pro všechny počty barev? Tento krok nelze vrátit.",
+    helpGoal:
+      "Sestavte osm řad od krále po eso, každou v jedné barvě. Dokončená řada se sama odloží. Vyhrajete, jakmile odložíte všech 104 karet.",
+    helpColumns: "Deset sloupců",
+    helpColumns1: "Skládejte karty sestupně bez ohledu na barvu. Kterákoli šestka patří na kteroukoli sedmičku.",
+    helpColumns2:
+      "Seřazené karty stejné barvy se přesouvají společně. Karty různých barev přesouvejte po jedné. Karta pod nimi se otočí.",
+    helpColumns3: "Do prázdného sloupce můžete dát libovolnou kartu nebo řadu karet jedné barvy.",
+    helpStock: "Balíček",
+    helpStock1: "Klepnutím na balíček rozdáte po jedné kartě do každého sloupce. Balíček vystačí na pět rozdání.",
+    helpStock2: "Rozdat můžete, jen když žádný sloupec není prázdný.",
+    helpMoving1:
+      "Klepnutím zvednete kartu i s kartami na ní. Potom klepněte na cílový sloupec. Dalším klepnutím na zvednutou kartu ji vrátíte.",
+    helpMoving2: "Tlačítkem Zpět vrátíte libovolný počet tahů. Nápověda ukáže tah, který vede k výhře.",
+    helpMoving3:
+      "Když je ukazatel zapnutý, zbarví se oranžově, jakmile už nelze vyhrát. Jeho tlačítkem se vrátíte zpět. Prázdný kroužek značí nejistotu. Spider má příliš mnoho možností, než aby šlo vždy najít řešení.",
+    helpKeys1:
+      "Klávesou [Tab] přejdete na kartu. Klávesou [Enter] ji zvednete nebo přesunete, klávesami [1]–[9] a [0] ji pošlete do sloupce. [Esc] ji vrátí.",
+    helpKeys2: "[D] rozdá z balíčku, [U] vrátí tah, [H] zobrazí nápovědu a [N] spustí novou hru.",
+    nFaceDown: { one: "# karta lícem dolů", few: "# karty lícem dolů", other: "# karet lícem dolů" },
+    nDeals: { one: "# rozdání", few: "# rozdání", other: "# rozdání" },
+    stockLabel: (a) => `Balíček, zbývá ${a.deals}. Rozdat řadu`,
+    stockEmptyLabel: "Balíček je prázdný",
+    doneLabel: (a) => `Odložené řady: ${a.n} z 8`,
+    columnLabel: (a) => `Sloupec ${a.i}: ${a.down ? `${a.down}, pak ` : ""}${a.cards}`,
+    notRun: "Společně lze přesunout jen seřazené karty jedné barvy.",
+    dealt: "Rozdána jedna řada.",
+    turnedUp: (a) => `Otočená karta: ${a.card}.`,
+    putAway: (a) => `Odložená řada: ${a.suit}.`,
+    noDealEmpty: "Před rozdáním zaplňte všechny prázdné sloupce.",
+    stockIsEmpty: "Balíček je prázdný.",
+    hintDeal: "Rozdejte řadu z balíčku.",
+    newGameSr: (a) => `Nová hra, ${a.suits}.`,
+    suitsSr: { 1: "jedna barva", 2: "dvě barvy", 4: "čtyři barvy" },
+    dealEasy: (a) => `Řešitelné rozdání, ${a.suits}`,
+    dealAny: (a) => `Libovolné rozdání, ${a.suits}`,
+    hintNone: "V časovém limitu se nepodařilo najít tah, který zaručí výhru. Možná ještě můžete vyhrát.",
+    lostAtStart: "Tuto hru už nelze vyhrát.",
+  },
 };
 
 export const STRINGS = {
   en: Object.assign({}, COMMON.en, GAME.en),
   sk: Object.assign({}, COMMON.sk, GAME.sk),
+  cs: Object.assign({}, COMMON.cs, GAME.cs),
 };
 
 let current = "en";
@@ -484,14 +728,14 @@ export function t(key, args) {
   return v === undefined ? key : v;
 }
 
-// A count with its noun: {one: "# card", other: "# cards"} (Slovak adds few and many).
+// A count with its noun: {one: "# card", other: "# cards"} (Slovak and Czech add few).
 export function tn(key, n) {
   const forms = t(key);
   let cat = "other";
   try {
     cat = new Intl.PluralRules(current).select(n);
   } catch (e) {
-    cat = n === 1 ? "one" : "other";
+    cat = n === 1 ? "one" : current !== "en" && n >= 2 && n <= 4 ? "few" : "other";
   }
   const form = forms[cat] || forms.other;
   return form.replace("#", String(n));
@@ -539,8 +783,9 @@ export function translatePage() {
 }
 
 // The language: the player's choice, else the phone's (Zapli tells the page; a browser has its own).
+export const isLanguage = (choice) => Object.keys(STRINGS).includes(choice);
 function pickLang(choice) {
-  if (choice === "en" || choice === "sk") return choice;
+  if (isLanguage(choice)) return choice;
   let loc = "";
   try {
     const app = window.zapli && window.zapli.app;
@@ -549,7 +794,8 @@ function pickLang(choice) {
     loc = "";
   }
   if (!loc) loc = navigator.language || "en";
-  return /^sk([-_]|$)/i.test(loc) ? "sk" : "en";
+  const code = loc.split(/[-_]/, 1)[0].toLowerCase();
+  return isLanguage(code) ? code : "en";
 }
 
 export function setLang(choice) {

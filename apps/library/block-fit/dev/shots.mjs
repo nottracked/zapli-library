@@ -1,7 +1,7 @@
 // Screenshots of the page in a headless Chromium (Playwright's cached headless shell, or any Chrome named in CHROME),
 // driven over the DevTools protocol with nothing but Node: the start screen, play with a piece in hand and its
 // shadow, a challenge, the end of a game, the calendar, statistics, settings and How to play, in light and dark, at
-// 100 % and 200 % text, upright and sideways, in English and Slovak. It reports script errors and any element wider
+// 100 % and 200 % text, upright and sideways, in English, Slovak and Czech. It reports script errors and any element wider
 // than the screen, and always closes the browser. Not a check: the integrator's device check is the real test.
 // The games on show are made here from fictional boards and seeds.
 //
@@ -340,6 +340,7 @@ const filmDrag = (slot, row, col, w, h) => `window.__fd = (() => {
 const saved = (key, g) => ({ saved: { [key]: { game: G.snapshot(g), counted: false } } });
 
 const SCENES = [
+  ["home-200-cs", { width: 360, height: 800, text: 200, lang: "cs" }, (p) => p.open("#/")],
   [
     "home-light",
     { width: 412, height: 915 },
@@ -414,6 +415,15 @@ const SCENES = [
   [
     "settings-200",
     { width: 412, height: 915, text: 200 },
+    async (p) => {
+      await p.open("#/");
+      await p.evaluate(`document.getElementById("btn-settings").click()`);
+      await sleep(700);
+    },
+  ],
+  [
+    "settings-200-cs",
+    { width: 360, height: 800, text: 200, lang: "cs" },
     async (p) => {
       await p.open("#/");
       await p.evaluate(`document.getElementById("btn-settings").click()`);

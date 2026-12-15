@@ -33,7 +33,7 @@ export function normSettings(s) {
   if (CONTROLS.includes(x.controls)) out.controls = x.controls;
   if (["auto", "full", "calm"].includes(x.effects)) out.effects = x.effects;
   if (["device", "light", "dark"].includes(x.theme)) out.theme = x.theme;
-  if (["auto", "en", "sk"].includes(x.ui)) out.ui = x.ui;
+  if (["auto", "en", "sk", "cs"].includes(x.ui)) out.ui = x.ui;
   if (SKINS.some((c) => c.key === x.skin)) out.skin = x.skin;
   if (TRAILS.some((c) => c.key === x.trail)) out.trail = x.trail;
   if (BOARDS.some((c) => c.key === x.board)) out.board = x.board;

@@ -4,7 +4,7 @@
     "id": "library/snake",
     "kind": "web",
     "name": "Snake",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "icon": "sports_esports",
     "category": "game_arcade",
     "ageRating": "everyone",
@@ -17,7 +17,8 @@
     "strings": {
       "vibratePurpose": {
         "en": "A short vibration when your snake eats, crashes or cuts another snake off",
-        "sk": "Krátke zavibrovanie, keď váš had je, narazí alebo odreže iného hada"
+        "sk": "Krátke zavibrovanie, keď váš had je, narazí alebo odreže iného hada",
+        "cs": "Krátká vibrace, když váš had něco sní, narazí nebo zkříží cestu jinému hadovi"
       }
     }
   },
@@ -37,7 +38,7 @@
     },
     "files": {
       "css/app.css": { "sha256": "bb34562566e7e8774a229836a479a12dff7a60d891b3bbfd529f9a94aefa254c", "size": 22714 },
-      "index.html": { "sha256": "9dce33c073e1501915caa12dabbdccce793fda5989bb63810563d4ec52cd6dfe", "size": 40738 },
+      "index.html": { "sha256": "ea3409ca36bc1886559fd47f327f189560bd861b317a658a92797a709cc076a4", "size": 41085 },
       "js/audio/sound.mjs": {
         "sha256": "57153e76576a1feda60d0becfe291c207a107a05659b0e187f722f6557d7a10e",
         "size": 5957
@@ -47,8 +48,8 @@
         "size": 2141
       },
       "js/core/i18n.mjs": {
-        "sha256": "74062520d866aedd1e51353007644da5c27e890cb444a84ed6e5dd21acc5ce3d",
-        "size": 2401
+        "sha256": "390e4eb85ab9bf4c1f56037a68cc48a8db36428236c9c11e8d8a3fc0e15a603f",
+        "size": 2505
       },
       "js/core/rng.mjs": { "sha256": "b0f5ddfbc0e213d14c7e0634e197cc5a6964a4a0f1c3ef28cb5de0a136af4200", "size": 1446 },
       "js/core/store.mjs": {
@@ -84,10 +85,10 @@
         "size": 9767
       },
       "js/game/progress.mjs": {
-        "sha256": "46e99a3d1c7286dea0ded243c8a98ee5781f22d668508e535da11032c4ed6c75",
-        "size": 14131
+        "sha256": "dc5d5af1d73f10a25774e2593c8a2571551503f7dcda093a4588a18db0209448",
+        "size": 14137
       },
-      "js/main.mjs": { "sha256": "ee1cdf564c5a0050bdbad0b83dceba1d8cb852b813700b9032f9900197b7b4b0", "size": 64087 },
+      "js/main.mjs": { "sha256": "3f8102dd3baa37a8efd7c53167ec912eeab7de449b876a1ced1dd86ae9d561b9", "size": 64260 },
       "js/render/palette.mjs": {
         "sha256": "3f4f961123ba11119bf7a3b07ced05747d90bc776605b2c2742a47c686e1c827",
         "size": 6078
@@ -105,8 +106,8 @@
         "size": 1465
       },
       "js/ui/strings.mjs": {
-        "sha256": "5d0c8a9ad352a1676d57d135e6bc92c4e5508067d97f20bd885641646fe7b1b7",
-        "size": 35861
+        "sha256": "0d9c99cbaa28bd75a6e2bc4887f12897b9616ce2e699e25e3de69e6b11ce6676",
+        "size": 55616
       },
       "js/ui/swipe.mjs": { "sha256": "2a6a01a6cda57cb90cc6520c669c46e21bba08f4f99a81d0f640fa2b82f8b053", "size": 2825 }
     }

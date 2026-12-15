@@ -177,7 +177,8 @@ if (!scenario) {
     const a = n.attrs;
     const kind = a.role || (n.tag === "input" ? a.type || "text" : n.tag);
     const which = a.id ? `#${a.id}` : `${n.tag}[name=${a.name}][value=${a.value}]`;
-    for (const lang of ["en", "sk"]) if (!nameOf(n, lang)) problems.push(`${kind} ${which} has no name in ${lang}`);
+    for (const lang of ["en", "sk", "cs"])
+      if (!nameOf(n, lang)) problems.push(`${kind} ${which} has no name in ${lang}`);
     if (n.tag === "input" && (a.type === "radio" || a.type === "checkbox")) {
       const label = labelOf(n);
       const refs = (a["aria-labelledby"] || "").split(/\s+/).filter(Boolean);
@@ -185,7 +186,8 @@ if (!scenario) {
         problems.push(`${kind} ${which} is not named by the words in its row`);
     }
   }
-  if (problems.length === before) console.log(`names: ${controls.length} controls, each named in English and Slovak`);
+  if (problems.length === before)
+    console.log(`names: ${controls.length} controls, each named in English, Slovak and Czech`);
 
   // Touch targets in the CSS: 48 px at least, and radios and switches cover their rows (border included).
   const css = readFileSync(join(pkg, "css", "app.css"), "utf8");
@@ -574,6 +576,14 @@ if (scenario === "settings") {
   const radio = (name, value) => env.doc.querySelectorAll(`input[name="${name}"]`).find((r) => r.value === value);
   radio("style", "paper").click();
   radio("theme", "dark").click();
+  radio("ui", "cs").click();
+  await advance(50);
+  check(
+    env.doc.documentElement.lang === "cs" &&
+      $("settings-title").textContent === "Nastavení" &&
+      saved("settings").ui === "cs",
+    "Czech was not applied and saved",
+  );
   radio("ui", "sk").click();
   await advance(50);
   check(env.doc.documentElement.dataset.theme === "dark", "the dark look");

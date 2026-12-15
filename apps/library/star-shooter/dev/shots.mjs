@@ -1,7 +1,7 @@
 // Screenshots of the page in a headless Chromium (Playwright's cached headless shell, or any Chrome named in CHROME),
 // driven over the DevTools protocol with nothing but Node: the start screen, sectors, hangar, almanac, play mid-wave
 // and mid-boss, pause, a result, settings and How to play, in light and dark, at 100 % and 200 % text, upright and
-// sideways, in English and Slovak. It reports script errors, anything wider than the screen, switches and choices
+// sideways, in English, Slovak and Czech. It reports script errors, anything wider than the screen, switches and choices
 // under 48 × 48 px and button labels on more than two lines, and always closes the browser. Not a check: the device
 // run is the real test.
 //
@@ -352,6 +352,7 @@ const resume = async (p) => {
 const withRun = (snap, mode = "campaign") => ({ saved: { [mode]: { snap, day: snap.day } } });
 
 const SCENES = [
+  ["home-200-cs", { width: 360, height: 800, text: 200, lang: "cs" }, (p) => p.open("#/")],
   ["home-light", { width: 412, height: 915 }, (p) => p.open("#/", 1400)],
   ["home-dark", { width: 412, height: 915, look: "dark" }, (p) => p.open("#/", 1400)],
   ["home-first", { width: 412, height: 915, fresh: true }, (p) => p.open("#/", 1400)],
@@ -408,6 +409,15 @@ const SCENES = [
   [
     "settings-200",
     { width: 412, height: 915, text: 200 },
+    async (p) => {
+      await p.open("#/");
+      await p.evaluate(click("btn-settings"));
+      await sleep(400);
+    },
+  ],
+  [
+    "settings-200-cs",
+    { width: 360, height: 800, text: 200, lang: "cs" },
     async (p) => {
       await p.open("#/");
       await p.evaluate(click("btn-settings"));
