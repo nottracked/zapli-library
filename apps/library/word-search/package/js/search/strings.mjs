@@ -23,7 +23,7 @@ export const STRINGS = {
     // the play area
     endlessLabel: "Puzzle {n} · {size}",
     dailyLabel: "Daily · {date} · {size}",
-    sizeLabel: "{n} × {n}",
+    sizeLabel: "{n}\u00a0×\u00a0{n}",
     toToday: "Today's puzzle",
     toEndless: "Endless play",
     progressAria: "{found} of {total} words found",
@@ -203,7 +203,7 @@ export const STRINGS = {
     langNowEn: "Teraz anglické slová. Slovenský postup zostáva.",
     endlessLabel: "Osemsmerovka {n} · {size}",
     dailyLabel: "Osemsmerovka dňa · {date} · {size}",
-    sizeLabel: "{n} × {n}",
+    sizeLabel: "{n}\u00a0×\u00a0{n}",
     toToday: "Dnešná osemsmerovka",
     toEndless: "Voľná hra",
     progressAria: "Nájdené {found} z {total} slov",
