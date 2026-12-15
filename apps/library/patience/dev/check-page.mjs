@@ -155,7 +155,8 @@ const s0 = fromSave("pyramid");
 click(cardEl(s0.pyr[0]));
 check($("notice").hidden, "a covered card cannot be clicked (it is no button)");
 // A tap on a free card picks it up; a tap again puts it back.
-const free0 = s0.pyr[21];
+// A king clears on the first tap. Pick one of the other bottom cards for the selection check.
+const free0 = s0.pyr.slice(21, 28).find((card) => Rules.rankOf(card) !== 13);
 click(cardEl(free0));
 check(cardEl(free0).classList.contains("sel"), "a tap picks a Pyramid card up");
 click(cardEl(free0));

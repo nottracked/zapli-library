@@ -4,7 +4,7 @@
     "id": "library/patience",
     "kind": "web",
     "name": "Patience",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "icon": "sports_esports",
     "category": "game_card",
     "ageRating": "everyone",
@@ -23,19 +23,19 @@
     "routes": { "picker": "#/", "pyramid": "#/pyramid", "golf": "#/golf", "peaks": "#/peaks" },
     "files": {
       "css/patience.css": {
-        "sha256": "2dde0b7b5cea7896f62622a6d343c56b4affa18aab41ed299ace13fe4c7ad5ce",
-        "size": 11111
+        "sha256": "5a86a88cc2057273763a06c5f5f02affde96374b9cd2e96eb9e0f0d67533e152",
+        "size": 11214
       },
-      "css/styles.css": { "sha256": "3ad6f8d3f7ccbf5b39825ab533615560ffc91463c23a8d84eedfe33e73fdcb55", "size": 44226 },
-      "index.html": { "sha256": "ea0856f655488b11373c16e22a599a96086f1575de60ab965bc719a0fe20e0f7", "size": 43175 },
+      "css/styles.css": { "sha256": "79b8c5e8ad6cf149b4c6c093e666cbdb6c7900a7e1d415f983109f32a7cec2a5", "size": 44344 },
+      "index.html": { "sha256": "964ef2f1bbe7babdf4f44745701929e2f718ceefb88ccc211ba3945f840df226", "size": 43764 },
       "js/cards.js": { "sha256": "16edc853589d8b567ed7d4f4c3d2ab0df55c210de1d41764199002d8f3311ded", "size": 20131 },
       "js/deals.js": { "sha256": "900a369aebcb71e385ce1df7ee8b8f346119a2b6b9d46184c0bd4f0a9da1862b", "size": 33659 },
       "js/dialogs.js": { "sha256": "a02c7945ac1ef635608560ac2ca890d661659c67f0ddea300178fee6635d3221", "size": 7768 },
-      "js/i18n.js": { "sha256": "499bb4da7d8c9e5ff4d2c17a83ae8a53a0827ff3cd9f6a3de47f4873f289c86b", "size": 37676 },
+      "js/i18n.js": { "sha256": "c346e7c9a99a037fbdfe7e352e012a6027db993932e2b904347d7009db44f699", "size": 37725 },
       "js/rules.js": { "sha256": "41bc1c5f7c5a441dbb6ce40c16c861b3a93abd2dc19e333fad7f8bb527726b6d", "size": 13436 },
       "js/solver.js": { "sha256": "3df6d2aee8d159c3e53dede58f6e0964e054200e7182ef0d1fc32cc5ac294498", "size": 14424 },
       "js/store.js": { "sha256": "86d55055a6f4860327863a67e1bf861b5144078dba415c5e16b061fb77dc77fa", "size": 4175 },
-      "js/ui.js": { "sha256": "56fdf1e20a3bc5a1506cdaa00921b71401a9d3a3b17b0a7db92aeac0816ec115", "size": 90427 },
+      "js/ui.js": { "sha256": "be30889c7d425bee23cd71d4312acb39afa400c5696c2a07707f889a25939162", "size": 91066 },
       "js/worker.js": { "sha256": "a76cfdc35f20bf9476a956bf452e6e7b6268618a8b4e114a7110fe35a692bfc4", "size": 1992 }
     }
   }
