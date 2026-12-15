@@ -12,7 +12,7 @@
           "id": "library/render-lab",
           "kind": "web",
           "name": "Render Lab",
-          "version": "1.1.1",
+          "version": "1.2.0",
           "icon": "category",
           "category": "tools",
           "ageRating": "everyone",
@@ -115,6 +115,11 @@
       .hero { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius); padding: 1.75rem 1.25rem 1.25rem; background: #0a0914; color: #fff; }
       .hero-art { position: absolute; inset: 0; z-index: -1; }
       .hero-art svg { width: 100%; height: 100%; display: block; }
+      .heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+      .exit, .copy-switch { padding: 0.5rem 1rem; border: 0; border-radius: 12px; min-height: max(48px, var(--target)); font: inherit; font-weight: 650; }
+      .exit { background: rgba(255,255,255,0.16); color: white; }
+      .copy-switch { background: var(--primary); color: var(--on-primary); }
+      .exit:active, .copy-switch:active { opacity: 0.8; }
       .hero h1 { margin: 0 0 0.5rem; font-size: clamp(2.2rem, 10vw, 3.25rem); line-height: 1.02; letter-spacing: -0.03em; }
       .lede { margin: 0 0 1rem; max-width: 34rem; color: rgba(255, 255, 255, 0.88); }
       .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -321,7 +326,10 @@
             <rect width="400" height="220" fill="url(#hgrid)" />
           </svg>
         </div>
-        <h1>Render Lab</h1>
+        <div class="heading">
+          <h1>Render Lab</h1>
+          <button type="button" class="exit" id="exit" data-zapli-exit hidden>Exit</button>
+        </div>
         <p class="lede">Eight live scenes that push your phone's graphics chip, audio and touch screen. Everything renders on the device, offline.</p>
         <ul class="chips" id="caps" aria-label="This device"></ul>
       </header>
@@ -331,6 +339,10 @@
       </section>
       <section class="panel" aria-labelledby="settingsTitle">
         <h2 id="settingsTitle">Settings</h2>
+        <div class="group" id="earlier" hidden>
+          <p id="copyLabel" class="group-hint" aria-live="polite"></p>
+          <button id="switchCopy" type="button" class="copy-switch">Open earlier copy</button>
+        </div>
         <p class="panel-lede">For every scene. Each scene's Options button changes the quality too.</p>
         <fieldset class="group" id="qualitySeg">
           <legend class="group-label">Quality</legend>
@@ -429,10 +441,21 @@
       }
 
       const store = (() => {
-        const mem = new Map();
-        const kv = () => (window.zapli && window.zapli.data && window.zapli.data.kv) || null;
+        const native = window.zapli?.data?.kv;
+        const copies = [new Map(), new Map()];
+        let local = false;
+        const kv = () => local ? null : native;
         return {
+          hasEarlierCopy() {
+            try {
+              return !!native && ["settings", "bench"].some((key) => localStorage.getItem("render-lab:" + key) != null);
+            } catch { return false; }
+          },
+          selectLocal(on) {
+            local = on;
+          },
           async get(key, fallback) {
+            const mem = copies[Number(local)];
             try {
               const k = kv();
               const raw = k ? await k.get(key) : localStorage.getItem("render-lab:" + key);
@@ -443,7 +466,7 @@
             }
           },
           async set(key, value) {
-            mem.set(key, value);
+            copies[Number(local)].set(key, value);
             try {
               const k = kv();
               const text = JSON.stringify(value);
@@ -455,7 +478,8 @@
       })();
 
       // opts holds each scene's picks by "scene.option" (fluid.colors, sound.tempo, …)
-      const settings = { quality: "high", showFps: true, pCount: -1, pMode: "attractor", shape: 0, opts: {} };
+      const defaults = () => ({ quality: "high", showFps: true, pCount: -1, pMode: "attractor", shape: 0, opts: {} });
+      const settings = defaults();
       const saveSettings = () => store.set("settings", settings);
       const isIndex = (n) => (v) => Number.isInteger(v) && v >= 0 && v < n;
       const isBool = (v) => typeof v === "boolean";
@@ -3485,14 +3509,8 @@ void main(){
       }
       document.addEventListener("visibilitychange", () => (document.hidden ? onPause() : onResume()));
 
-      (async () => {
-        if (Z) {
-          try { await Z.ready.catch(() => null); } catch { /* keep going */ }
-          zOk = true;
-          try {
-            if (Z.app && Z.app.on) { Z.app.on("pause", onPause); Z.app.on("resume", onResume); }
-          } catch { /* lifecycle events are optional */ }
-        }
+      async function readSettings() {
+        Object.assign(settings, defaults());
         const saved = await store.get("settings", {});
         if (saved && typeof saved === "object") {
           if (["eco", "high", "max"].includes(saved.quality)) settings.quality = saved.quality;
@@ -3504,6 +3522,53 @@ void main(){
           if (saved.opts && typeof saved.opts === "object" && !Array.isArray(saved.opts)) {
             for (const [k, v] of Object.entries(saved.opts)) if (typeof v === "number" || typeof v === "boolean") settings.opts[k] = v;
           }
+        }
+      }
+
+      (async () => {
+        if (Z) {
+          try { await Z.ready.catch(() => null); } catch { /* keep going */ }
+          zOk = true;
+          try {
+            if (Z.app && Z.app.on) { Z.app.on("pause", onPause); Z.app.on("resume", onResume); }
+          } catch { /* lifecycle events are optional */ }
+        }
+        if (typeof Z?.app?.close === "function" && can("app.close")) {
+          const close = $("exit");
+          close.textContent = /^sk(?:-|$)/i.test(Z.app.locale?.() || navigator.language) ? "Ukončiť" : "Exit";
+          close.hidden = false;
+          close.addEventListener("click", async () => {
+            if (close.disabled) return;
+            close.disabled = true;
+            try {
+              await Z.app.close();
+            } catch {
+              close.disabled = false;
+              say("Render Lab is still open. Try again.");
+            }
+          });
+        }
+        await readSettings();
+        if (store.hasEarlierCopy()) {
+          let earlier = false;
+          const control = $("switchCopy");
+          const updateCopy = () => {
+            $("copyLabel").textContent = earlier
+              ? "Using earlier settings and benchmarks on this phone until you leave. Your current copy stays separate."
+              : "This phone also has earlier settings and benchmarks. You can open them without replacing this copy.";
+            control.textContent = earlier ? "Back to current copy" : "Open earlier copy";
+          };
+          control.addEventListener("click", async () => {
+            control.disabled = true;
+            earlier = !earlier;
+            store.selectLocal(earlier);
+            await readSettings();
+            syncSettingsUI();
+            updateCopy();
+            control.disabled = false;
+          });
+          updateCopy();
+          $("earlier").hidden = false;
         }
         buildHome();
         syncSettingsUI();
