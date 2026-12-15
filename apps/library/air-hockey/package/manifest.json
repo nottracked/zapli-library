@@ -4,7 +4,7 @@
     "id": "library/air-hockey",
     "kind": "web",
     "name": "Air Hockey",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "icon": "sports_esports",
     "category": "game_arcade",
     "ageRating": "everyone",
@@ -33,7 +33,7 @@
     },
     "files": {
       "css/app.css": { "sha256": "891451fcff1d04ba647f64af10d53c54dc201cd682acc52726ba8f3b89d96249", "size": 30726 },
-      "index.html": { "sha256": "7ff7377197cb11bae470f20556293815326eabf6dc5ec2e4572de04e632d7363", "size": 37707 },
+      "index.html": { "sha256": "148995686a16fc3c38ee7b77d309d124f13c208d735275f249cd1185cda11e25", "size": 37928 },
       "js/audio/sound.mjs": {
         "sha256": "7565f6d5b02aaf7ff45e4a8be8d2b298cee396a9771e82062c7bc8a5cfc34cbb",
         "size": 7787
@@ -60,7 +60,7 @@
         "sha256": "1e9d53ef12d239e699cd3617f4e1f9cf6527c097c6c8701949aa7679ed59d94a",
         "size": 4776
       },
-      "js/main.mjs": { "sha256": "f6d7fa4de40af35fe51930627f17730b1997caed0cfc75a12572ca4b68cef015", "size": 51118 },
+      "js/main.mjs": { "sha256": "5239fc9aa8d096cf83b21d0734bd788e4c8b5b5983d55aeeee69230aedf5cdb4", "size": 51691 },
       "js/render/art.mjs": {
         "sha256": "c67bd6181e1f0596651cbfd7b48759de7aaf70f7e1098eddb4c78acda6325e6f",
         "size": 15166
@@ -82,8 +82,8 @@
         "size": 4084
       },
       "js/ui/strings.mjs": {
-        "sha256": "bf26fdb2790a1c30f4c8c5138f1dce63b7fe351f3ccbb055e4fe3fb77bd6a1e2",
-        "size": 16280
+        "sha256": "f799288925bf34dc1947d94963ec9355d95ff987d660d0c00c726813661f8705",
+        "size": 16340
       }
     }
   }
