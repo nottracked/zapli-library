@@ -18,7 +18,7 @@
                     "id": "library/gridfire",
                     "kind": "web",
                     "name": "Litadlo",
-                    "version": "2.1.0",
+                    "version": "2.2.0",
                     "icon": "my_location",
                     "category": "game_arcade",
                     "ageRating": "everyone",
@@ -365,6 +365,11 @@
             .home-head {
                 display: flex;
                 justify-content: flex-end;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+            .home-head [data-zapli-exit] {
+                margin-inline-end: auto;
             }
             .home-head .btn {
                 width: auto;
@@ -1767,6 +1772,9 @@
                 <circle cx="15.5" cy="7" r="2.3" />
                 <circle cx="8.5" cy="17" r="2.3" />
             </symbol>
+            <symbol id="i-exit" viewBox="0 0 24 24">
+                <path d="M10 4H4v16h6M10 12h11m-5-5 5 5-5 5" />
+            </symbol>
             <symbol id="i-help" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 17.2v.1" />
@@ -1795,6 +1803,10 @@
             <section id="screen-home" class="screen home" data-route="" aria-labelledby="home-h" hidden>
                 <div class="wrap home-wrap stagger">
                     <div class="home-head">
+                        <button class="btn" type="button" data-zapli-exit hidden>
+                            <svg class="ico" aria-hidden="true"><use href="#i-exit" /></svg>
+                            <span data-t="exit">Exit</span>
+                        </button>
                         <a class="btn" href="#/help"><svg class="ico"><use href="#i-help" /></svg>
                             <span data-t="howToPlay">How to play</span></a>
                     </div>
@@ -1856,6 +1868,9 @@
                             ><svg class="ico"><use href="#i-tune" /></svg><span data-t="settings">Settings</span></a
                         >
                     </div>
+                    <p class="hint" id="save-hint" data-t="saveHint" hidden>
+                        Two saves found. You can switch between them in Settings.
+                    </p>
                     <div class="pilot" id="home-pilot">
                         <div class="pilot-head"><b id="pilot-l"></b><span id="pilot-n"></span></div>
                         <div class="xp-bar" aria-hidden="true"><span id="pilot-bar"></span></div>
@@ -2123,13 +2138,24 @@
                         <h2 id="g-data" data-t="progress">Progress</h2>
                         <p class="s-desc" id="storage-line"></p>
                         <div class="stack">
+                            <p class="s-desc" id="other-save" hidden></p>
+                            <button
+                                class="btn"
+                                type="button"
+                                id="btn-switch"
+                                aria-describedby="other-save"
+                                data-t="switchSave"
+                                hidden
+                            >
+                                Switch saves
+                            </button>
                             <button class="btn danger" type="button" id="btn-reset" data-t="erase">
                                 Erase progress…
                             </button>
                         </div>
                     </section>
                     <p class="about" id="about" data-t="about">
-                        Litadlo 2.0.1, one HTML file that runs entirely offline.
+                        Litadlo 2.2.0, one HTML file that runs entirely offline.
                     </p>
                 </div>
             </section>
@@ -2285,8 +2311,14 @@
                         Restart sector
                     </button>
                     <button class="btn" type="button" data-close="settings" data-t="settings">Settings</button>
-                    <button class="btn" type="button" data-close="exit" data-t="saveExit">Save and exit</button>
+                    <button class="btn" type="button" data-close="exit" data-t="saveExit">
+                        Save and return to sectors
+                    </button>
                     <button class="btn" type="button" data-close="end" data-t="endRun">End run</button>
+                    <button class="btn" type="button" data-zapli-exit hidden>
+                        <svg class="ico" aria-hidden="true"><use href="#i-exit" /></svg>
+                        <span data-t="exit">Exit</span>
+                    </button>
                 </div>
             </div>
         </dialog>
@@ -2370,7 +2402,7 @@
                 /* =========================================================
    Platform and small helpers
    ========================================================= */
-                const host = window.zapli; // the Zapli bridge; undefined in a plain browser
+                let host = window.zapli; // the Zapli bridge; undefined in a plain browser
                 const can = (f) => {
                     try {
                         return Boolean(host && typeof host.supports === "function" && host.supports(f));
@@ -2439,7 +2471,7 @@
                         oneThumbSub: "Your ship aims and fires at the nearest enemy by itself.",
                         progress: "Progress",
                         erase: "Erase progress…",
-                        about: (a) => `Litadlo ${a.version || "2.1.0"}, one HTML file that runs entirely offline.`,
+                        about: (a) => `Litadlo ${a.version || "2.2.0"}, one HTML file that runs entirely offline.`,
                         twoThumbs: "Two thumbs",
                         help1: "Put a thumb down anywhere on the **left half** and drag to fly.",
                         help2: "Drag on the **right half** to aim. Your ship fires for as long as that thumb is down.",
@@ -2466,7 +2498,18 @@
                         resume: "Resume",
                         restartSector: "Restart sector",
                         restartRun: "Restart run",
-                        saveExit: "Save and exit",
+                        saveExit: "Save and return to sectors",
+                        exit: "Exit",
+                        exitRetry: "Couldn’t exit. Try again.",
+                        saveFailed: "Couldn’t save your game.",
+                        exitWarning: "Try saving again by cancelling and tapping Exit. If you leave now, you may lose your latest progress.",
+                        exitAnyway: "Exit without saving",
+                        saveHint: "Two saves found. You can switch between them in Settings.",
+                        otherSave: (a) => `Other save · ${a.sectors} of ${a.total} sectors cleared · ${a.xp} XP`,
+                        switchSave: "Switch saves",
+                        switchTitle: "Open the other save?",
+                        switchDetail: "Your current game and settings will be kept. You can switch back here.",
+                        eraseBoth: "This clears both saves, including all sectors, scores, pilots and runs. Your current settings stay as they are.",
                         endRun: "End run",
                         sectorClear: "Sector clear",
                         runOver: "Run over",
@@ -2655,7 +2698,7 @@
                         progress: "Postup",
                         erase: "Vymazať postup…",
                         about: (a) =>
-                            `Litadlo ${a.version || "2.1.0"}, jeden súbor HTML, ktorý funguje úplne bez internetu.`,
+                            `Litadlo ${a.version || "2.2.0"}, jeden súbor HTML, ktorý funguje úplne bez internetu.`,
                         twoThumbs: "Dva palce",
                         help1: "Položte palec kdekoľvek na **ľavú polovicu** a ťahaním leťte.",
                         help2: "Ťahaním na **pravej polovici** mierite. Loď strieľa, kým tento palec držíte na obrazovke.",
@@ -2682,7 +2725,18 @@
                         resume: "Pokračovať",
                         restartSector: "Začať sektor odznova",
                         restartRun: "Začať odznova",
-                        saveExit: "Uložiť a odísť",
+                        saveExit: "Uložiť a vrátiť sa k sektorom",
+                        exit: "Ukončiť",
+                        exitRetry: "Hru sa nepodarilo ukončiť. Skúste to znova.",
+                        saveFailed: "Hru sa nepodarilo uložiť.",
+                        exitWarning: "Ak chcete uloženie zopakovať, zrušte túto voľbu a znova ťuknite na Ukončiť. Ak odídete teraz, môžete prísť o posledný postup.",
+                        exitAnyway: "Ukončiť bez uloženia",
+                        saveHint: "Našli sa dve uložené hry. Môžete medzi nimi prepínať v nastaveniach.",
+                        otherSave: (a) => `Druhá hra · ${a.sectors} z ${a.total} sektorov · ${a.xp} skúseností`,
+                        switchSave: "Prepnúť uloženú hru",
+                        switchTitle: "Otvoriť druhú uloženú hru?",
+                        switchDetail: "Aktuálna hra aj nastavenia zostanú uložené. Tu sa k nim môžete vrátiť.",
+                        eraseBoth: "Vymažú sa obe hry vrátane všetkých sektorov, skóre, pilotov a pokusov. Aktuálne nastavenia zostanú tak, ako sú.",
                         endRun: "Ukončiť pokus",
                         sectorClear: "Sektor vyčistený",
                         runOver: "Koniec pokusu",
@@ -3187,63 +3241,120 @@
                     }
                     return base;
                 }
+                // Read a complete run from one place. Mixing two copies can join a pilot to another run,
+                // or bring back a snapshot after the player deliberately ended it.
+                function readGame(value) {
+                    if (!value || value.v !== 1) return null;
+                    const { progress } = value;
+                    if (!progress || typeof progress !== "object" || Array.isArray(progress)) return null;
+                    return merge(clone(DEFAULTS), value);
+                }
+                function readSave(value) {
+                    const game = readGame(value);
+                    if (!game) return null;
+                    // Ignore impossible dates, but tolerate a small clock adjustment and rapid successive saves.
+                    const at = value.savedAt;
+                    const stamp = Number.isSafeInteger(at) && at > 0 && at <= Date.now() + 86400000 ? at : 0;
+                    return { game, stamp, alternate: readGame(value.alternate) };
+                }
                 const Store = {
                     data: clone(DEFAULTS),
+                    alternate: null,
+                    stamp: 0,
                     ls: null,
                     kv: null,
                     where: "memory",
+                    pending: Promise.resolve(),
+                    switching: false,
                     async init() {
+                        let device = null, app = null;
                         try {
-                            const t = "__gf_probe";
-                            localStorage.setItem(t, "1");
-                            localStorage.removeItem(t);
+                            const raw = localStorage.getItem(SAVE_KEY);
+                            if (raw) device = readSave(JSON.parse(raw));
                             this.ls = localStorage;
-                            this.where = "device";
-                        } catch (e) {
-                            this.ls = null;
-                        }
-                        if (this.ls) {
-                            try {
-                                const raw = this.ls.getItem(SAVE_KEY);
-                                if (raw) merge(this.data, JSON.parse(raw));
-                            } catch (e) {
-                                /* corrupt: keep defaults */
-                            }
+                        } catch {
+                            // A failed read does not give us permission to overwrite the unread copy.
                         }
                         const kv = host && host.data && host.data.kv;
                         if (kv && typeof kv.set === "function" && avail(["data.kv", "data.kv.get", "data"], kv.get)) {
                             try {
-                                const v = await withTimeout(kv.get(SAVE_KEY), 1500);
+                                app = readSave(await withTimeout(kv.get(SAVE_KEY), 1500));
                                 this.kv = kv;
-                                this.where = "app";
-                                if (v && typeof v === "object") merge(this.data, v);
-                                else this.save();
-                            } catch (e) {
-                                this.kv = null;
+                            } catch {
+                                // Keep playing from the device copy while the app store is unavailable.
                             }
                         }
+                        const [first, second] = !device || (app && app.stamp > device.stamp)
+                            ? [app, device] : [device, app];
+                        if (!first) return;
+                        this.data = first.game;
+                        this.stamp = first.stamp;
+                        this.alternate = first.alternate;
+                        // Older games had no save date. Prefer the device in a tie and keep both games
+                        // together under the same key, so a failed write cannot lose the other pilot.
+                        if (
+                            second &&
+                            !this.alternate &&
+                            (!second.stamp || first.stamp === second.stamp) &&
+                            JSON.stringify(first.game) !== JSON.stringify(second.game)
+                        ) {
+                            this.alternate = second.game;
+                            // If only one store accepts the pair, prefer its complete copy next time.
+                            this.stamp = Math.max(this.stamp + 1, Date.now());
+                        }
                     },
-                    save() {
+                    async save({ unchanged = false } = {}) {
+                        if (this.switching) return false;
+                        return this.write(this.data, this.alternate, unchanged);
+                    },
+                    async write(game, alternate, unchanged) {
+                        // Simply opening an older copy while the other store is offline must not make it newer.
+                        if (!unchanged) this.stamp = Math.max(Date.now(), this.stamp + 1);
                         let json;
                         try {
-                            json = JSON.stringify(this.data);
-                        } catch (e) {
-                            return;
+                            json = JSON.stringify({ ...game, savedAt: this.stamp, alternate });
+                        } catch {
+                            return false;
                         }
+                        let local = false;
                         if (this.ls) {
                             try {
                                 this.ls.setItem(SAVE_KEY, json);
-                            } catch (e) {
-                                /* quota or blocked */
+                                local = true;
+                            } catch {
+                                // The app store may still be writable.
                             }
                         }
-                        if (this.kv) {
+                        this.where = local ? "device" : "memory";
+                        if (!this.kv) return local;
+                        // Serialize immutable snapshots. A slow earlier write must never undo a later one.
+                        const write = this.pending.then(async () => {
                             try {
-                                const r = this.kv.set(SAVE_KEY, JSON.parse(json));
-                                if (r && r.catch) r.catch(() => {});
-                            } catch (e) {
-                                /* ignore */
+                                await this.kv.set(SAVE_KEY, JSON.parse(json));
+                                return true;
+                            } catch {
+                                return false;
                             }
+                        });
+                        this.pending = write;
+                        const saved = await write;
+                        if (saved && this.pending === write) this.where = "app";
+                        return saved || local;
+                    },
+                    async switchSave() {
+                        if (!this.alternate || this.switching) return false;
+                        const before = this.stamp;
+                        this.switching = true;
+                        try {
+                            // Keep the old run active until the complete pair has been saved in its new order.
+                            if (!(await this.write(this.alternate, this.data, false))) {
+                                this.stamp = before;
+                                return false;
+                            }
+                            [this.data, this.alternate] = [this.alternate, this.data];
+                            return true;
+                        } finally {
+                            this.switching = false;
                         }
                     },
                 };
@@ -8309,6 +8420,7 @@ void main(){
                     c.y += (ty - c.y) * k;
                 }
                 function saveSnapshot() {
+                    if (Store.switching) return;
                     if (!run || run.done || run.state === "clear" || run.state === "over") return;
                     const p = world.p;
                     Store.data.snapshot = {
@@ -9309,6 +9421,7 @@ void main(){
                     return `rgb(${Math.round(t[0] * 255 * k)},${Math.round(t[1] * 255 * k)},${Math.round(t[2] * 255 * k)})`;
                 }
                 function renderHome() {
+                    $("#save-hint").hidden = !Store.alternate;
                     const snap = Store.data.snapshot,
                         live = run && !run.done ? run : null;
                     const c = $("#btn-continue"),
@@ -9621,6 +9734,15 @@ void main(){
                     // VIBRATION: grey out the toggle where the device has no vibration
                     // const hp = $('[data-setting="haptics"]');
                     // if (hp && typeof navigator.vibrate !== "function") { hp.disabled = true; $("#haptics-desc").textContent = "This device does not offer vibration to apps like this one."; }
+                    const other = Store.alternate;
+                    $("#btn-switch").hidden = $("#other-save").hidden = !other;
+                    if (other) {
+                        $("#other-save").textContent = t("otherSave", {
+                            sectors: other.progress.cleared.length,
+                            total: NSECT,
+                            xp: fmt(other.meta.xp),
+                        });
+                    }
                     $("#storage-line").textContent =
                         Store.where === "app"
                             ? t("storageApp")
@@ -9904,7 +10026,8 @@ void main(){
                     dp.addEventListener("close", () => {
                         const v = dp.returnValue;
                         needsRender = true;
-                        if (v === "route" || !run) return;
+                        // A refused Exit may have reopened Pause before the old close event arrives.
+                        if (dp.open || v === "route" || !run) return;
                         if (v === "restart") {
                             // A restarted run still earns its experience.
                             P.kills += run.kills;
@@ -9964,10 +10087,35 @@ void main(){
                         renderTalents();
                         toast(t("respecDone"));
                     });
+                    $("#btn-switch").addEventListener("click", async () => {
+                        if (!Store.alternate) return;
+                        const confirmed = await ownConfirm({
+                            title: t("switchTitle"),
+                            message: t("switchDetail"),
+                            confirmLabel: t("switchSave"),
+                        });
+                        if (!confirmed) return;
+                        const settings = $("#screen-settings");
+                        settings.inert = true;
+                        const switched = await Store.switchSave();
+                        settings.inert = false;
+                        if (!switched) {
+                            localToast(t("saveFailed"));
+                            return;
+                        }
+                        run = null;
+                        pendingStart = null;
+                        bindProgress();
+                        applyTheme();
+                        applyMotion();
+                        Sound.apply();
+                        syncRoster();
+                        go("#/");
+                    });
                     $("#btn-reset").addEventListener("click", async () => {
                         const ok = await confirmBox({
                             title: t("eraseTitle"),
-                            message: t("eraseMessage"),
+                            message: t(Store.alternate ? "eraseBoth" : "eraseMessage"),
                             confirmLabel: t("eraseOk"),
                             danger: true,
                         });
@@ -9979,9 +10127,11 @@ void main(){
                         for (const k of Object.keys(M)) delete M[k];
                         Object.assign(M, pilot, { v: 1 });
                         Store.data.snapshot = null;
+                        Store.alternate = null;
                         run = null;
-                        Store.save();
-                        toast(t("erased"));
+                        const saved = await Store.save();
+                        renderSettings();
+                        toast(t(saved ? "erased" : "saveFailed"));
                     });
                     $("#screen-home").addEventListener("pointerdown", (e) => {
                         if (e.target.closest("a,button,svg.logo,p,h1")) return;
@@ -10038,6 +10188,35 @@ void main(){
                     lastNow = 0;
                     needsRender = true;
                 }
+                let leaving = false;
+                async function exitGame(event) {
+                    if (leaving) return;
+                    leaving = true;
+                    const trigger = event.currentTarget;
+                    const stillHere = () => !document.hidden && trigger.getClientRects().length > 0;
+                    const pause = $("#dlg-pause");
+                    const wasPaused = pause.open;
+                    try {
+                        // Pause already captured the live run. Finish the writes before leaving the page.
+                        const saved = await withTimeout(Store.save({ unchanged: true }), 1800).catch(() => false);
+                        if (!saved && stillHere()) {
+                            const confirmed = await ownConfirm({
+                                title: t("saveFailed"),
+                                message: t("exitWarning"),
+                                confirmLabel: t("exitAnyway"),
+                            });
+                            if (!confirmed) return;
+                        }
+                        if (!stillHere() || (wasPaused && !pause.open)) return;
+                        if (wasPaused) pause.close("route");
+                        await window.zapli.app.close();
+                    } catch {
+                        if (wasPaused && route === "play" && run && run.paused) pauseGame(t("exitRetry"));
+                        else localToast(t("exitRetry"));
+                    } finally {
+                        leaving = false;
+                    }
+                }
                 function wirePlatform() {
                     document.addEventListener("visibilitychange", () => {
                         if (document.hidden) onBackground();
@@ -10045,6 +10224,12 @@ void main(){
                     });
                     window.addEventListener("pagehide", saveSnapshot);
                     const app = host && host.app;
+                    if (app && typeof app.close === "function" && can("app.close")) {
+                        for (const button of $$("[data-zapli-exit]")) {
+                            button.hidden = false;
+                            button.addEventListener("click", exitGame);
+                        }
+                    }
                     if (app && avail(["app.on", "app.events", "app"], app.on)) {
                         try {
                             app.on("pause", onBackground);
@@ -10131,14 +10316,24 @@ void main(){
                 /* =========================================================
    Boot
    ========================================================= */
-                async function boot() {
-                    translatePage();
-                    await Store.init();
+                function bindProgress() {
                     S = Store.data.settings;
                     P = Store.data.progress;
                     M = Store.data.meta;
                     settleMeta();
-                    Store.save();
+                }
+                async function boot() {
+                    translatePage();
+                    if (host) {
+                        try {
+                            await withTimeout(host.ready, 1500);
+                        } catch {
+                            host = null;
+                        }
+                    }
+                    await Store.init();
+                    bindProgress();
+                    Store.save({ unchanged: true });
                     applyTheme();
                     setupRenderer();
                     applyMotion();
