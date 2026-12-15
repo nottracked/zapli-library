@@ -4,7 +4,7 @@
     "id": "library/word-search",
     "kind": "web",
     "name": "Word Search",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "icon": "search",
     "category": "game_word",
     "ageRating": "everyone",
@@ -23,37 +23,41 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "d830fd53b72a8fc84d251420718f83da0973e82700bcaa712c8a282309425f63", "size": 37908 },
-      "index.html": { "sha256": "9230f6f08d71aec08e890b92327b0cbf94971c4c7158ae5f7ced37dc70ca0983", "size": 21943 },
+      "css/app.css": { "sha256": "920abc93c9d1ee8b4e28d9f7c8ca1ebb8b10e1e390675cf20f7b4c4ce84ae040", "size": 38087 },
+      "index.html": { "sha256": "7b8c57f6c7807781bdafcb04332117ac49b414fabdab7622f5a182e5f8bd59b4", "size": 22568 },
       "js/core/dates.mjs": {
         "sha256": "738fac189c229c43f61b84e331d289bdc3eb0bcce43ed34b16edeb7454061358",
         "size": 2516
       },
       "js/core/i18n.mjs": {
-        "sha256": "74062520d866aedd1e51353007644da5c27e890cb444a84ed6e5dd21acc5ce3d",
-        "size": 2401
+        "sha256": "390e4eb85ab9bf4c1f56037a68cc48a8db36428236c9c11e8d8a3fc0e15a603f",
+        "size": 2505
       },
       "js/core/letters.mjs": {
-        "sha256": "2b0486a91aea4372e4ae32a4c243e47838ff33d7ccc7f41a02f3f35f27f55849",
-        "size": 2867
+        "sha256": "39a5698ae0ca7f395024de16a24f65c335ba5bb584afee829bf8a58dd9190fb0",
+        "size": 2926
       },
       "js/core/rng.mjs": { "sha256": "c631ef30c1bd84f2e1110a696d796a045c9ac3f17132a1590f543a3c69643f18", "size": 1446 },
       "js/core/store.mjs": {
         "sha256": "1e20c6c858fb13268623f2183a4cf991f406a7253cd112ec9dd724b85b280b44",
         "size": 4103
       },
+      "js/data/themes-cs.mjs": {
+        "sha256": "5c385a2be08b01f7c9215b239a808b5e2f5a2c92e863525e21d21b3823c64ba8",
+        "size": 20150
+      },
       "js/data/themes-en.mjs": {
         "sha256": "760653dba5fb93f9ff621c997fdcbd58cfb26b666fb91c96453c46c0d66264bc",
         "size": 17703
       },
       "js/data/themes-sk.mjs": {
-        "sha256": "211174a5adef127ea3bcfa50ff3e53cc4bb332b2768afa7ee3010b205f21f0e5",
-        "size": 20522
+        "sha256": "6fa479f40579be407762dd23e9a88e3e7c327337a58b0b95f48890e3026e5ada",
+        "size": 20530
       },
-      "js/main.mjs": { "sha256": "9262e03c0eb9a302e24028e8437a16545661c3d05f0719a09a841a3e48ce896b", "size": 47955 },
+      "js/main.mjs": { "sha256": "399ce59d87519efbcd283497a6a457cd729d5ce89c640ae3efa63c5456afc12b", "size": 48765 },
       "js/search/filler.mjs": {
-        "sha256": "0ec4103cea5c24d39c43330e78f582409de627ec6ce6e11649837263d8aed1ad",
-        "size": 2053
+        "sha256": "9a23f9c7c10614576f6e35b0054ee0e7b63abfb866e06c47f61eaa551056b717",
+        "size": 2438
       },
       "js/search/generator.mjs": {
         "sha256": "fe88edc1366a58242a171984ec2c15e73c99f94c513a47b74d5afd9923b8ea9f",
@@ -68,12 +72,12 @@
         "size": 4571
       },
       "js/search/strings.mjs": {
-        "sha256": "1ceee8712be0b14b8fa7cc5b59a030cef98a23b35e2bb63c3f26b9cab8c355c0",
-        "size": 20089
+        "sha256": "558264909b63a21d8c10116cb7361a35de3803b0acefb039654b87bb4f418a6f",
+        "size": 30856
       },
       "js/search/themes.mjs": {
-        "sha256": "f22dfe27ab2171be094bafc685ed69ea02a452eba4b345618031d694dfb35086",
-        "size": 2919
+        "sha256": "1cc557afd0c06e24ec24f07abef82d52662cb0049419da1d1f10f99cdd6ddd72",
+        "size": 2984
       },
       "js/ui/board-view.mjs": {
         "sha256": "596eda64a3727903a11a75fc884b6d17deabe29a6a67de5f78cc9ea6837c49fd",

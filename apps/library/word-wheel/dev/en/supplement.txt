@@ -1,0 +1,37 @@
+# Additional English guesses, including newer words missing from ENABLE. CC0 1.0.
+# These count as extra words only.
+app
+apps
+bitmap
+blog
+blogged
+blogger
+blogs
+daycare
+dongle
+email
+emailed
+emails
+emoji
+emojis
+halal
+hashtag
+inbox
+login
+logins
+logout
+offline
+online
+pho
+podcast
+ramen
+scammer
+selfie
+selfies
+signup
+spam
+spammer
+texting
+webcam
+webpage
+website

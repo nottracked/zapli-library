@@ -20,19 +20,19 @@ kontinent pevnina svetadiel rovník pól obratník poludník rovnobežka prítok
 prieliv súostrovie savana džungľa tundra tajga gejzír magma
 
 # building
-murivo priečka krokva dyha preglejka fošňa hobliny tmel malta tvárnica obklad pánt
+murivo priečka krokva dyha preglejka fošňa tmel malta tvárnica obklad pánt
 potrubie poistka svietidlo
 
 # verbs
-bádať bažiť bedákať beliť blyšťať brodiť búriť cengať ceriť cupkať čeliť čnieť čvirikať
+bádať bažiť bedákať blyšťať brodiť búriť cengať ceriť cupkať čeliť čnieť čvirikať
 dáviť deptať dierovať drevenieť drgnúť driapať drkotať dudrať dumať dvoriť fňukať frflať
-fučať gánať hájiť hašteriť hladkať hltať hmýriť hrdiť hrešiť hromadiť hromžiť hustnúť
+fučať hájiť hašteriť hladkať hltať hmýriť hrdiť hrešiť hromadiť hromžiť hustnúť
 hutoriť chladiť chrliť chrúmať chvastať iskriť jasať jedovať kalkulovať kamarátiť karhať
 kaziť klebetiť klepať klíčiť klipkať kmitať kľučkovať kolísať kopírovať kotúľať krívať
-krotiť kŕčiť kuchtiť kukať kúriť lapať lemovať lenošiť lichotiť lipnúť mámiť maškrtiť
-mdlieť meditovať mihať mľaskať mrholiť mračiť mrviť mumlať mútiť nadávať napodobniť
+krotiť kuchtiť kukať kúriť lapať lemovať lenošiť lichotiť lipnúť mámiť maškrtiť
+meditovať mihať mľaskať mrholiť mračiť mrviť mumlať mútiť nadávať napodobniť
 nariekať nútiť obdivovať ochkať páchať páchnuť pachtiť papať pariť pečatiť pichať
-pichnúť pípnuť pľaskať plieniť plytvať pľuvať pohnúť pokúšať poliehať potiť práskať
+pichnúť pípnuť plieniť plytvať pľuvať pohnúť pokúšať poliehať potiť práskať
 prášiť predstierať prihovárať pripomínať prskať pukať pustošiť pykať rachotiť radiť
 rapotať rehotať rinčať rmútiť rozkazovať rušiť rúcať ryčať sipieť skučať slintať snoriť
 stískať šantiť šibať šikanovať škrabať škriepiť škrtať šľahať šliapať šmatlať šokovať

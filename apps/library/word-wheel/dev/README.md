@@ -5,35 +5,35 @@ script that builds the lists the game reads, and the checks that run without a b
 
 ## The word lists
 
-The game reads two files, `package/data/words-sk.txt` and `package/data/words-en.txt` (format:
-`package/js/core/wordlist.mjs`). Each has two tiers:
+Each language has a file in `package/data/` (`words-cs.txt`, `words-sk.txt` and `words-en.txt`).
+The format in `package/js/core/wordlist.mjs` distinguishes two tiers.
 
 - **answer words** (`[answers]`): common words a puzzle may ask for;
 - **accepted words** (`[accepted]`): more real words the game accepts as extra words, but never asks for. A word of
   the first tier is not repeated in the second.
 
-Both files hold the words of 3 to 7 letters, what a wheel can hold. `dev/build-lists.mjs` writes them; never edit
+All three files hold the words of 3 to 7 letters, what a wheel can hold. `dev/build-lists.mjs` writes them; never edit
 them by hand. The next word games can build lists of other lengths from the same sources (`--min`, `--max`).
 
-### Slovak: our own list, CC0 1.0
+### Czech and Slovak vocabulary under CC0 1.0
 
-No Slovak word list under a licence that allows this use was found: the spell-checking dictionaries are GPL, LGPL or
-MPL, and the corpus frequency lists come with terms of their own. So the Slovak list was written for this game,
-word by word, in `dev/sk/`:
+The hand-written sources in `dev/cs/` and `dev/sk/` also feed Hidden Word. Files named `answers-*.txt` hold
+possible puzzle words. Files named `accepted-*.txt` hold extra guesses, including less familiar terms.
+Word Search has its own themes. Its review sheet flags short words missing from Word Wheel.
 
-- `answers-*.txt`: the answer tier, by theme (people, home, nature, town, ideas, verbs, adjectives, other words, and
-  more words gathered letter by letter);
-- `accepted-*.txt`: the accepted tier (function words, verbs with prefixes, rarer nouns, diminutives, adjectives,
-  adverbs).
+The words and definitions are original. We checked spelling and common-word coverage against reference data.
+[The vocabulary review](VOCABULARY.md) gives the samples, method and results. The reference files stay outside
+the app and the build.
 
-It was not copied from, filtered through or checked against any other word list.
+The Czech and Slovak sources and the two lists built from them are dedicated to the public domain under
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The game's code is under the GNU
+General Public License, version 3 or later (`LICENSES/GPL-3.0-or-later.txt`).
 
-**Licence.** The Slovak word list (the files in `dev/sk/` and the Slovak list built from them,
-`package/data/words-sk.txt`) is dedicated to the public domain under
-[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/): to the extent possible under law, its
-authors have waived all copyright and related or neighbouring rights to it. Anyone may copy, change and use it, for
-any purpose, without asking. The game's code and its other files are under the GNU General Public License, version 3 or later
-(`LICENSES/GPL-3.0-or-later.txt`); the English lists keep their public-domain status.
+Both languages distinguish accents and count CH as one tile. For example, Czech `chléb` takes four tiles and
+Slovak `chlieb` takes five. Czech has 42 tiles including ě, ř and ů. Czech uses the same base-form rules as
+Slovak. A noun normally uses the nominative singular (`stůl`), a verb the infinitive without `se` or `si`
+(`dělat`), and an adjective the masculine nominative singular (`pěkný`). Familiar sets like `karty` can
+count as extra words. Plural-only nouns such as `dveře` can also be answers.
 
 **What a Slovak word is here:**
 
@@ -55,8 +55,8 @@ any purpose, without asking. The game's code and its other files are under the G
   long syllables in a row (the rhythmic rule; loanwords and nouns in -ie are exceptions, which is why these are
   warnings), and a letter three times in a row.
 
-A native speaker reviews the list before each release: `node dev/review-sheet.mjs <file.md>` writes every answer word
-of the first 30 daily wheels and a random sample of 300 accepted words, numbered, to tick.
+For native-speaker review, run `node dev/review-sheet.mjs <file.md> cs` (or `sk`, the default, or `en`).
+The sheet shows the first 30 daily puzzles and a sample of up to 300 extra words with their available meanings.
 
 ### English: public-domain sources
 
@@ -78,11 +78,11 @@ of the first 30 daily wheels and a random sample of 300 accepted words, numbered
   that at least two learners' dictionaries mark as essential; the file used is `Special/2of5core.txt`, SHA-256
   `c89531e451a4841da4452618201d7d6ccb88aafee62fa829fdcdc73ed29bdc62`. The English file lists the answer words it has
   in a third section, `[common]`: they are the hidden words a wheel counts ("Hidden 2 of 6"), so the count stays one a
-  player can finish; every other word a wheel makes is a bonus word. The Slovak list has no such section: every Slovak
-  answer word is common, so every answer word a wheel makes outside its grid is a hidden word.
+  player can finish; every other word a wheel makes is a bonus word. In Czech and Slovak,
+  every possible answer that fits the wheel but is outside the grid is a hidden word.
 - The answer tier is the 3esl words in lower case, of letters a to z only, that ENABLE also has. The accepted tier is
-  the rest of ENABLE. Neither download is kept here: the build script checks their SHA-256 and builds the shipped
-  file from them.
+  the rest of ENABLE plus `dev/en/supplement.txt`, an original CC0 list of additional guesses such as
+  `email`, `online` and `website`. The English downloads are verified by SHA-256 and are not kept here.
 - **Left out:** `dev/en/blocked-sha256.txt` drops slurs and swear words from both tiers; `dev/en/not-answers-sha256.txt`
   keeps crude, sexual and grim words, some body parts, abbreviations and short forms, names, rare or odd words a learner
   would not know, and forms of another word that 3esl lists as words of their own (past tenses, plurals, comparatives:
@@ -99,29 +99,32 @@ shows it at any time. The meanings were written for this game:
 
 - `package/data/meanings-en.txt`: every English answer word (and some words that were answer words before), with a
   short meaning in simple English and its everyday Slovak translation, which shows where the game speaks Slovak.
+- `package/data/meanings-cs.txt` covers both Czech tiers with short explanations in Czech.
 - `package/data/meanings-sk.txt`: every Slovak word of both tiers, with a short meaning in Slovak.
 
 Format: one word a line, a TAB and the meaning, and for English a second TAB and the Slovak translation; lines starting
 with `#` are comments. A meaning has at most 80 characters, a translation at most 40. The game reads a language's file
-the first time it needs a meaning (`package/js/core/meanings.mjs`). Both files are dedicated to the public domain under
-[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/), like the Slovak word list.
+the first time it needs a meaning (`package/js/core/meanings.mjs`). All three files are dedicated to the public domain under
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/), like the Czech and Slovak word lists.
 `node dev/check-meanings.mjs` checks that every word that needs a meaning has one, that every word with a meaning is in
-its list, and the format. A native speaker reads them along with the word list before a release.
+its list, and the format. Review their accuracy alongside the words before release.
 
 ### Building and checking
 
 From the app's folder (`apps/library/word-wheel/`), with Node 22:
 
 ```sh
+node dev/build-lists.mjs cs                     # writes package/data/words-cs.txt from dev/cs/
 node dev/build-lists.mjs sk                     # writes package/data/words-sk.txt from dev/sk/
 node dev/build-lists.mjs en --enable <enable1.txt> --esl <3esl.txt> --core <2of5core.txt>
 node dev/build-lists.mjs sk --check             # fails when the shipped file is not what the sources build
 node dev/check-game.mjs                         # letters, dates, a year of daily wheels, endless wheels, hints
-node dev/check-i18n.mjs                         # English and Slovak texts complete and alike
+node dev/check-i18n.mjs                         # English, Czech and Slovak texts complete and alike
 node dev/check-page.mjs                         # ids the code looks up, and the wheel's swipe and taps
 node dev/check-taps.mjs                         # when a tapped word counts by itself, and what the next tap does
 node dev/check-meanings.mjs                     # every word that needs a meaning has one, in the right format
-node dev/review-sheet.mjs <file.md>             # the review sheet for a native speaker
+node dev/check-vocabulary.mjs                   # shared guesses, targets and selected meanings
+node dev/review-sheet.mjs <file.md> cs          # the review sheet for a native speaker
 ```
 
 After a change to any file of `package/`, run `zapli library inventory apps/library/word-wheel --write`.
@@ -132,7 +135,7 @@ The game is split so that the next word games can reuse its parts:
 
 - `package/js/core/`: shared by word games: letters and alphabets (`letters.mjs`), the word list format
   (`wordlist.mjs`), repeatable randomness (`rng.mjs`), days and streaks (`dates.mjs`), saved values in Zapli's store
-  with a local copy (`store.mjs`) and texts in two languages (`i18n.mjs`).
+  with a local copy (`store.mjs`) and texts in three languages (`i18n.mjs`).
 - `package/js/wheel/`: this game: the generator (`generator.mjs`) and the crossword layout (`layout.mjs`), the state
   of a puzzle (`puzzle.mjs`), the word made by tapping letters and when it counts by itself (`taps.mjs`), the puzzle
   source (`source.mjs`) and the texts (`strings.mjs`).

@@ -1,5 +1,5 @@
 // The on-screen keyboard: three rows of letter keys on the dark tray. A key carries the mark its letter has earned
-// (filled for a letter in its place, an outline for one elsewhere in the word, faded for one not in it). A Slovak key
+// (filled for a letter in its place, an outline for one elsewhere in the word, faded for one not in it). A Czech or Slovak key
 // with accented letters shows a small corner tab; holding it opens its letters above the key, and sliding to one and
 // letting go types it. A short tap types the plain letter. Screen readers and switch access activate keys with a
 // click, which types the plain letter; their accents come from the strip above the keyboard (main.mjs).
@@ -8,7 +8,8 @@ import { VARIANTS } from "../game/draft.mjs";
 
 const ROWS = {
   en: ["qwertyuiop", "asdfghjkl", "zxcvbnm"],
-  // Slovak keyboards have Z and Y swapped.
+  // Czech and Slovak keyboards have Z and Y swapped.
+  cs: ["qwertzuiop", "asdfghjkl", "yxcvbnm"],
   sk: ["qwertzuiop", "asdfghjkl", "yxcvbnm"],
 };
 
@@ -21,7 +22,7 @@ export function createKeyboard(root, { onKey, label, onHoldStart }) {
   let swallowClick = null;
 
   function build(code) {
-    lang = code === "sk" ? "sk" : "en";
+    lang = ROWS[code] ? code : "en";
     root.textContent = "";
     ROWS[lang].forEach((row, r) => {
       const line = document.createElement("div");

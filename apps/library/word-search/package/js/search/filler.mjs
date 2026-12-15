@@ -4,7 +4,21 @@
 // English: the usual shares of letters in English text, in percent. Slovak: shares of letters in Slovak text,
 // rounded, with "ch" as one letter; the letters of foreign words (q, w, x) are left out.
 
+// Czech uses the actual distribution of tiles in the Czech themes, including CH.
+import { library } from "./themes.mjs";
+
+function themeWeights(lang) {
+  const weights = {};
+  for (const { words } of library(lang).themes) {
+    for (const { t } of words) {
+      for (const tile of t) weights[tile] = (weights[tile] || 0) + 1;
+    }
+  }
+  return weights;
+}
+
 const WEIGHTS = {
+  cs: themeWeights("cs"),
   en: {
     e: 12.7,
     t: 9.1,

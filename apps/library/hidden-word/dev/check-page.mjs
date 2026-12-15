@@ -8,7 +8,9 @@
 //  - vibration through a stand-in for Zapli's haptics: the faintest kind only for keys, a firmer one for every guess
 //    and the hint, and a found word felt as "heavy" then "success";
 //  - Slovak: the Slovak keyboard, C and H typed as CH, the accent strip, a held key's accent, another form of a word
-//    refused with its base form offered, and the game's texts in Slovak.
+//    refused with its base form offered, and the game's texts in Slovak;
+//  - Czech: language switching and the Czech keyboard, missing accents, base forms, stats and a complete game.
+//    Also check that removing an answer from a word list never makes a saved game impossible.
 // Run: node dev/check-page.mjs
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -89,8 +91,18 @@ const { isoDay } = await import("../package/js/core/dates.mjs");
 const words = {
   en: createWords("en", readFileSync(join(pkg, "data/words-en.txt"), "utf8")),
   sk: createWords("sk", readFileSync(join(pkg, "data/words-sk.txt"), "utf8")),
+  cs: createWords("cs", readFileSync(join(pkg, "data/words-cs.txt"), "utf8")),
 };
 
+const today = isoDay(new Date());
+// Simulate an update that removed an old answer from the list. Only this one saved game may accept it.
+const retired = "zzzzzz";
+storage.set(
+  "hidden-word/games-cs",
+  JSON.stringify({
+    daily: { [`${today}|6`]: { day: today, kind: "daily", len: 6, answer: retired, guesses: [], max: 6 } },
+  }),
+);
 await import("../package/js/main.mjs");
 const $ = (id) => doc.getElementById(id);
 const tick = (ms = 5) => new Promise((r) => setTimeout(r, ms));
@@ -120,8 +132,6 @@ async function guess(word) {
   $("btn-try").click();
   await tick(20);
 }
-const today = isoDay(new Date());
-
 const mode = () => `${$("mode-kind").textContent} · ${$("mode-what").textContent}`;
 await until(() => $("mode-what").textContent, "the first word");
 
@@ -347,17 +357,18 @@ eq($("lang-code").textContent, "EN", "opening the picker changes nothing");
 eq($("lang-title").textContent, "Word language", "the picker's title");
 eq(
   rows().map((r) => r.textContent.trim()),
-  ["Slovenčina", "English"],
+  ["Slovenčina", "Čeština", "English"],
   "a row for each language, in its own name",
 );
 eq(
   rows().map((r) => r.querySelector("span").lang),
-  ["sk", "en"],
+  ["sk", "cs", "en"],
   "each name is marked with its language",
 );
 eq(
   rows().map((r) => [r.classList.contains("on"), r.getAttribute("aria-current")]),
   [
+    [false, null],
     [false, null],
     [true, "true"],
   ],
@@ -386,7 +397,7 @@ eq(cards().length, 0, "the Slovak word has no guesses yet");
 $("btn-lang").click();
 eq(
   rows().map((r) => r.classList.contains("on")),
-  [true, false],
+  [true, false, false],
   "the picker ticks Slovak now",
 );
 row("en").click();
@@ -475,7 +486,7 @@ eq(
 );
 eq(
   rows().map((r) => r.textContent.trim()),
-  ["Slovenčina", "English"],
+  ["Slovenčina", "Čeština", "English"],
   "the languages' names stay as they are",
 );
 eq($("btn-lang").getAttribute("aria-label"), "Jazyk slov: slovenčina. Klepnutím ho zmeníte.", "the pill in Slovak");
@@ -491,9 +502,94 @@ eq(
 );
 check(storage.has("hidden-word/stats-en") && storage.has("hidden-word/games-sk"), "games and statistics are saved");
 
+// ---- Czech words and menus are independent, with their own keyboard, progress and statistics.
+const skCards = cards().length;
+$("btn-lang").click();
+row("cs").click();
+await until(() => $("lang-code").textContent === "CS", "Czech words");
+eq($("notice").textContent, "Teraz české slová s českou klávesnicou.", "Slovak menus with Czech words");
+eq(cards().length, 0, "Czech has its own game");
+eq(
+  doc
+    .querySelectorAll(".row")[0]
+    .children.map((k) => k.dataset.key)
+    .join(""),
+  "qwertzuiop",
+  "Czech first row",
+);
+check(key("e").getAttribute("aria-label").includes("Ě, É"), "the Czech E key offers both accents");
+check(key("u").getAttribute("aria-label").includes("Ů, Ú"), "the Czech U key offers both accents");
+await type("chr");
+eq(slots().slice(0, 2), ["CH", "R"], "Czech CH occupies one place");
+eq(
+  doc.querySelectorAll(".accent").map((b) => b.textContent),
+  ["Ř"],
+  "Czech R offers Ř",
+);
+doc.querySelector(".accent").click();
+eq(slots()[1], "Ř", "the Czech accent strip changes R to Ř");
+$("btn-settings").click();
+doc.querySelector('input[name="ui"][value="cs"]').click();
+$("settings-done").click();
+eq(doc.documentElement.lang, "cs", "the page's Czech language tag");
+eq(doc.querySelector("#btn-try span").textContent, "Zkusit", "Czech menus");
+eq($("btn-lang").getAttribute("aria-label"), "Jazyk slov: čeština. Klepnutím ho změníte.", "the Czech language pill");
+$("btn-settings").click();
+doc.querySelector('input[name="words"][value="sk"]').click();
+await until(() => $("lang-code").textContent === "SK", "return to Slovak words");
+eq(cards().length, skCards, "Slovak guesses are kept");
+if (skCards) check(cards()[0].getAttribute("aria-label").startsWith("Pokus 1"), "Czech guess labels");
+doc.querySelector('input[name="words"][value="cs"]').click();
+await until(() => $("lang-code").textContent === "CS", "return to Czech words");
+$("settings-done").click();
+eq(slots().slice(0, 2), ["CH", "Ř"], "returning to Czech restores the draft");
+await guess("knihy");
+eq(cards().length, 0, "Czech inflections do not use a guess");
+eq(doc.querySelector(".suggest-btn")?.textContent, "KNIHA", "the suggested Czech base form");
+$("btn-length").click();
+doc.querySelector('#length-options .len[data-n="4"]').click();
+await until(() => $("btn-length").textContent === "4 písmena", "four Czech letters");
+await guess("stul");
+eq(cards().length, 0, "missing a Czech accent does not use a guess");
+eq(doc.querySelector(".suggest-btn")?.textContent, "STŮL", "Czech offers the missing ring");
+doc.querySelector(".suggest-btn")?.click();
+await tick(20);
+eq(cards().length, 1, "a corrected Czech word can be tried");
+const csAnswer = dailyWord(words.cs, 4, today);
+if (csAnswer !== "stůl") {
+  await clearDraft();
+  for (const k of [...csAnswer, "Enter"]) {
+    doc.dispatchEvent(Object.assign(new StandInEvent("keydown"), { key: k, target: doc.body }));
+  }
+  await tick(20);
+}
+check($("tray").classList.contains("ended"), "the Czech word can be solved from a physical keyboard");
+check($("r-head").textContent.startsWith("Uhodnuto na"), "Czech result");
+$("btn-share").click();
+check($("share-text").value.includes("pokus ze 4."), "Czech result uses the correct preposition");
+$("btn-stats").click();
+eq($("st-played").textContent, "1", "one completed Czech game");
+doc.querySelector('input[name="st-lang"][value="sk"]').click();
+eq($("st-played").textContent, "0", "Slovak statistics are separate");
+doc.querySelector('input[name="st-lang"][value="cs"]').click();
+eq($("st-played").textContent, "1", "Czech statistics can be selected");
+$("stats-done").click();
+check(storage.has("hidden-word/stats-cs") && storage.has("hidden-word/games-cs"), "Czech saves are separate");
+const csSaved = JSON.parse(storage.get("hidden-word/settings"));
+eq([csSaved.ui, csSaved.words], ["cs", "cs"], "both Czech language settings are saved");
+
+$("btn-length").click();
+doc.querySelector('#length-options .len[data-n="6"]').click();
+await until(() => $("btn-length").textContent === "6 písmen", "old saved word");
+check(!words.cs.isValid(retired), "the old answer is not in this edition");
+await guess(retired);
+check($("r-head").textContent === "Uhodnuto na první pokus!", "a saved answer can still be found");
+
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log("page: ids, an English game from first start to statistics, and the Slovak keyboard all check out");
+console.log(
+  "page: ids, an English game from first start to statistics, Slovak and Czech keyboards and games all check out",
+);
 process.exit(0);

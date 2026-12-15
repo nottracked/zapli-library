@@ -1,0 +1,3701 @@
+# Word Wheel: Czech words and their short meanings. Answers first, then additional accepted words.
+# Written for the library’s word games. Dedicated to the public domain under CC0 1.0 (dev/README.md).
+# One word, a TAB and its meaning in Czech.
+adresa	údaj, který říká, kam doručit zásilku
+advokát	právník, který zastupuje klienty
+ahoj	pozdrav při setkání nebo loučení
+akce	pořádaná událost nebo časově omezená nabídka
+akord	souzvuk několika různě vysokých tónů
+aktivní	činný nebo sám projevující zájem
+aktivně	s vlastním přičiněním nebo úsilím
+aktovka	pevná taška na školní potřeby
+alej	cesta lemovaná stromy
+alespoň	nejméně, přinejmenším
+analýza	rozbor celku na části, který pomáhá pochopit, jak celek funguje
+ananas	tropický plod s tuhou slupkou a chocholem listů
+anděl	nebeská bytost často zobrazovaná s křídly
+angrešt	kulaté bobule rostoucí na trnitém keři
+aniž	uvádí něco, co se při jiném ději nestalo
+ano	kladná odpověď
+anýz	koření s nasládlou vůní používané do pečiva
+areál	vymezený prostor s budovami ke společnému účelu
+armáda	vojenské síly státu
+asi	přibližně nebo pravděpodobně
+aspekt	jedna stránka věci nebo úhel pohledu
+astra	zahradní květina s úzkými barevnými lístky kolem středu
+ateliér	dílna malíře, sochaře či fotografa
+atlas	soubor map nebo obrazových přehledů
+atom	základní částice chemického prvku
+atomový	týkající se nejmenších částic chemických prvků
+auto	motorové vozidlo na čtyřech kolech
+autobus	velké silniční vozidlo pro mnoho cestujících
+autor	tvůrce díla, třeba knihy
+autorka	žena, která vytvořila dílo nebo přišla s nápadem
+avokádo	plod s máslovitou dužinou a velkou peckou
+ačkoliv	uvádí okolnost, přes kterou se něco přesto stalo
+babička	matka jednoho z rodičů
+badatel	člověk, který se věnuje výzkumu
+bahno	mokrá rozměklá zemina
+bajka	krátké vyprávění s ponaučením, často o mluvících zvířatech
+balada	báseň s ponurým dějem nebo pomalá píseň
+balit	dávat věci do obalu nebo do zavazadla
+balkon	plošina se zábradlím vyčnívající z domu
+balon	nafukovací míč nebo létající plavidlo s plynovým obalem
+balonek	nafukovací hračka nebo malý míč
+balvan	velký těžký kámen
+balík	zabalená zásilka
+banjo	strunný nástroj s kulatým tělem potaženým blánou
+banka	instituce, která vede účty a půjčuje peníze
+bankéř	člověk, který se zabývá bankovnictvím
+banán	podlouhlé zahnuté ovoce se žlutou slupkou
+bar	pult, u kterého se podávají nápoje
+barevný	mající různé barvy
+barva	vlastnost rozlišující třeba modrou od červené nebo nátěrová hmota
+barvit	dávat něčemu jinou barvu
+basa	hluboce znějící strunný nástroj nebo přepravka na lahve
+baterie	zdroj elektrické energie pro přenosné přístroje
+baterka	přenosná svítilna nebo malý zdroj elektřiny
+batoh	zavazadlo nošené na zádech
+batole	malé dítě, které se učí chodit
+bavit	přinášet někomu radost nebo zábavu
+bazalka	aromatická bylinka používaná do pesta
+bazén	umělá nádrž na koupání či plavání
+bažina	rozbahněné místo se stojatou vodou
+bdít	být vzhůru nebo na někoho dohlížet
+benzín	kapalné palivo pro motory aut
+berle	opora při chůzi s poraněnou nohou
+beruška	malý brouk s tečkami na krovkách, slunéčko
+beseda	společný rozhovor na určité téma
+bivak	provizorní přenocování ve volné přírodě
+bizon	mohutný americký příbuzný skotu s hrbem
+blecha	malý skákavý parazit sající krev
+bledý	málo výrazný v barvě nebo nezvykle světlý v obličeji
+blesk	jasný elektrický výboj při bouřce
+blikat	střídavě svítit a zhasínat
+blok	svazek listů papíru nebo skupina domů
+bloudit	hledat cestu a nevědět kudy dál
+bláznit	chovat se nerozumně nebo příliš divoce
+blízko	v malé vzdálenosti
+blízký	nepříliš vzdálený nebo důvěrně známý
+blížit	zmenšovat vzdálenost, třeba k cíli cesty
+blýskat	zářit krátkými záblesky, třeba při bouřce
+bobr	hlodavec s plochým ocasem, který staví hráze
+bod	přesné místo v prostoru nebo jednotka skóre
+bodat	působit ostrou bolest v jednom místě
+bohatý	mající mnoho peněz, majetku nebo jiných hodnot
+bohužel	slovo vyjadřující lítost nad tím, co následuje
+boj	zápas protivníků nebo snaha něco překonat
+bok	postranní část trupu
+bolavý	působící bolest, třeba po zranění
+bolest	nepříjemný pocit třeba při poranění
+bolet	působit tělesné nebo duševní trápení
+bonbon	drobná sladkost na cucání či kousání
+borůvka	drobná modrá lesní bobule
+bosý	bez bot na nohou
+bota	obuv na jednu nohu
+bourat	rozebírat nebo ničit stavbu
+bouře	prudká nepohoda se silným větrem
+bouřka	prudká změna počasí s blesky a hřměním
+box	sportovní souboj v rukavicích nebo uzavřený oddíl
+bořit	ničit stavbu nebo se propadat do měkkého povrchu
+brada	spodní část obličeje pod ústy
+branka	cíl, do něhož se hráči snaží dostat míč či puk
+bratr	sourozenec mužského pohlaví
+brigáda	krátkodobá práce na přivýdělek
+brk	dutá spodní část ptačího pera
+brodit	procházet vodou, blátem nebo sněhem
+broskev	šťavnaté ovoce s jemnými chloupky a velkou peckou
+brouk	hmyz s předním párem křídel přeměněným v tvrdé krovky
+brousit	hladit povrch nebo ostřit hranu třením
+brusle	bota s kovovým ostřím pro jízdu po ledě
+bručet	vydávat hluboký tlumený zvuk
+brzda	část vozidla, která ho zpomaluje nebo zastavuje
+brzdit	zpomalovat pohyb nebo postup
+brzký	přicházející zanedlouho nebo časně
+brzy	za krátkou dobu nebo v časnou hodinu
+brána	široký vjezd do dvora nebo do města
+bránit	chránit před nebezpečím nebo něčemu překážet
+brát	sahat po něčem a dávat to k sobě
+brýle	dvojice skel v obroučkách k úpravě zraku či ochraně očí
+brčko	tenká trubička na pití
+buben	hudební nástroj s napnutou blánou, do které se tluče
+buchta	kynuté pečivo s náplní uvnitř
+budit	vyrušovat někoho ze spánku
+budoucí	přicházející teprve později
+budova	stavba se zdmi a střechou
+budovat	vytvářet něco postupně, třeba dům nebo vztah
+budík	hodiny, které ve zvolený čas zazvoní
+buk	strom s hladkou šedou kůrou a bukvicemi
+bunda	kratší svrchní oděv do chladu či deště
+bučet	vydávat hluboký hlas jako kráva
+bydlet	mít někde domov
+bystrý	rychle chápající nebo dobře vnímající
+byt	několik místností, kde někdo bydlí
+bytost	živý tvor nebo postava z příběhu
+bytový	týkající se bytů a bydlení
+bzučet	vydávat táhlý zvuk jako včela
+bábovka	moučník z vysoké formy s otvorem uprostřed
+báj	dávné vyprávění o bozích nebo hrdinech
+báseň	literární útvar psaný často ve verších
+básník	člověk, který tvoří poezii
+bát	mít z něčeho strach
+báze	základ, ze kterého něco vychází
+bázeň	pocit obavy nebo hlubokého respektu
+bída	velká chudoba
+bílý	mající barvu čerstvého sněhu
+bít	zasazovat rány nebo pravidelně tlouct jako srdce
+bóje	plovoucí značka na vodní hladině
+býk	dospělý samec skotu
+být	existovat nebo se někde nacházet
+bývalý	takový, který už není tím, čím byl dříve
+bývat	často někde být nebo mít nějakou vlastnost
+běh	rychlý pohyb střídavými kroky, kdy se obě nohy na okamžik zvednou ze země
+běhat	pohybovat se rychlými kroky, třeba při sportu
+běžec	sportovec, který závodí v běhu
+běžet	pohybovat se rychle po vlastních nohou
+běžný	obvyklý, vyskytující se často
+běžně	tak, jak je obvyklé
+břeh	okraj souše u vody
+březen	třetí měsíc roku
+břečťan	stálezelená popínavá rostlina
+břicho	část trupu mezi hrudníkem a pánví
+bříza	strom s nápadně bílou kůrou
+bůh	nejvyšší bytost uctívaná v náboženství
+cedník	děrovaná nádoba na slévání vody z jídla
+celek	všechny části dohromady
+celer	aromatická zelenina s bulvou nebo masitými řapíky
+celkem	po sečtení všech částí nebo docela
+celkový	zahrnující všechny části dohromady
+celnice	místo, kde se kontroluje dovážené zboží
+celý	úplný, se všemi částmi
+cement	jemný prášek, který po smíchání s vodou tvrdne
+cena	částka za zboží nebo odměna za úspěch
+cenit	považovat něco za hodnotné
+cenný	mající velkou hodnotu
+cenovka	štítek s údajem, kolik stojí zboží
+centrum	střed města nebo místo soustředění činnosti
+cesta	pruh země určený k chůzi nebo jízdě
+chaos	velký zmatek
+chata	menší dům určený k rekreaci
+chemie	věda o složení látek a jejich přeměnách
+chlad	mírná zima, pocit nízké teploty
+chladit	snižovat teplotu něčeho
+chladný	poměrně studený nebo málo přátelský
+chlap	hovorově dospělý muž
+chlapec	dítě mužského pohlaví
+chléb	pečivo z mouky a vody, často ve tvaru bochníku
+chlév	místnost pro hospodářská zvířata
+chmel	popínavá rostlina používaná při vaření piva
+chod	způsob, jak něco funguje nebo jde
+chodba	úzký prostor spojující místnosti
+chodec	člověk, který jde pěšky
+chodidlo	spodní část nohy, na kterou došlapujeme
+chodit	pohybovat se krok za krokem po nohou
+chodník	upravená cesta pro pěší podél silnice
+chov	péče o zvířata a jejich rozmnožování
+chovat	starat se o zvířata nebo držet dítě v náručí
+chovatel	člověk, který pečuje o zvířata a jejich potomky
+chování	způsob, jakým člověk jedná
+chroust	hnědý brouk s vějířovitými tykadly
+chrpa	modrá polní květina často rostoucí mezi obilím
+chrám	velká budova určená k bohoslužbám
+chránit	pečovat o bezpečí někoho nebo něčeho
+chrápat	hlasitě dýchat ve spánku
+chtít	mít přání nebo úmysl
+chudý	mající málo peněz nebo jiných prostředků
+chutnat	být někomu příjemné k jídlu nebo pití
+chutný	příjemný k jídlu
+chuť	smysl, kterým poznáváme třeba sladké a slané
+chválit	říkat, co někdo udělal dobře
+chvíle	kratší doba bez přesně určené délky
+chvět	jemně a rychle se třást
+chyba	něco, co jsme udělali nesprávně
+chybný	obsahující omyl nebo neodpovídající pravidlům
+chybět	scházet na očekávaném místě
+chystat	připravovat něco předem
+chytat	snažit se něco zachytit a udržet
+chytnout	zachytit a nepustit
+chytrý	rychle chápající a umějící si poradit
+chápat	rozumět tomu, co něco znamená
+chřest	zelenina pěstovaná pro mladé bílé nebo zelené výhonky
+chřipka	virové onemocnění často provázené horečkou a únavou
+chůze	pohyb pěšky krok za krokem
+cibule	zelenina složená z vrstev, při jejímž krájení slzí oči
+cibulka	podzemní zásobní část rostliny, třeba tulipánu
+cihla	pevný stavební díl, často z pálené hlíny
+cikáda	hmyz, jehož samci za tepla hlasitě cvrčí
+cit	vnitřní prožitek nebo schopnost vnímat dotyk
+citlivý	snadno vnímající i jemné podněty
+citron	žlutý citrus s velmi kyselou šťávou
+cizinec	člověk z jiné země
+cizrna	světlá kulatá luštěnina používaná na hummus
+cizí	patřící někomu jinému nebo pocházející odjinud
+couvat	pohybovat se dozadu
+cuketa	podlouhlá tykev podobná okurce
+cukr	sladké krystalky z řepy či třtiny
+cukroví	drobné sladké pečivo, často vánoční
+cvik	pohyb prováděný při tréninku
+cvičit	provádět pohyby pro zdraví nebo něco nacvičovat
+cvrček	hmyz, který večer cvrká třením křídel
+cyklus	řada dějů, které se pravidelně opakují
+cákat	rozstřikovat vodu do okolí
+cár	utržený kus látky nebo papíru
+cíl	místo, kam směřujeme, nebo výsledek, kterého chceme dosáhnout
+cín	měkký stříbřitý kov používaný třeba při pájení
+cíp	špičatý konec látky nebo výběžek území
+císař	panovník v čele říše
+cítit	vnímat vůni, dotek nebo nějaký pocit
+daleko	ve velké vzdálenosti
+daleký	nacházející se ve velké vzdálenosti
+další	následující v řadě nebo přidaný navíc
+dar	věc věnovaná někomu nebo vrozená schopnost
+darovat	věnovat někomu něco bez placení
+data	údaje, které lze ukládat a zpracovávat
+datel	pták, který silným zobákem tesá do kmenů stromů
+datle	sladký podlouhlý plod palmy
+datum	označení dne, měsíce a roku
+dav	velké množství lidí na jednom místě
+daň	povinná platba státu
+dařit	mít úspěch nebo dobře růst
+dbát	věnovat něčemu pozornost a péči
+dcera	potomek ženského pohlaví
+debata	rozhovor o určitém tématu
+dech	vzduch, který vdechujeme a vydechujeme
+deka	teplá textilní přikrývka
+delfín	vodní savec, který se dorozumívá pískáním
+den	doba mezi dvěma půlnocemi nebo světlá část této doby
+denní	týkající se dne nebo se opakující každý den
+denně	každý den
+deník	osobní zápisky po dnech nebo noviny vycházející denně
+deset	počet prstů na obou rukou
+deska	plochý kus pevného materiálu nebo nosič hudby
+desátý	v pořadí za devátým
+desítka	číslo deset nebo skupina deseti
+devátý	v pořadí za osmým
+devět	číslo o jedna menší než deset
+deštivý	s častým nebo vydatným deštěm
+deštník	rozevírací ochrana před deštěm
+diktát	cvičení, při kterém žáci píší slyšený text
+diskuse	rozhovor, při kterém si lidé vyměňují názory
+displej	plocha přístroje, na níž se zobrazují údaje
+div	něco neobyčejného, co budí úžas
+divadlo	místo, kde herci hrají před diváky
+divit	pociťovat překvapení
+divný	nezvyklý a těžko pochopitelný
+divoký	volně žijící v přírodě nebo těžko ovladatelný
+divočák	divoké prase
+divák	člověk, který sleduje představení nebo zápas
+diář	zápisník s kalendářem na plánování
+dlaň	vnitřní plocha ruky mezi zápěstím a prsty
+dlouho	po velkou část času
+dlouhý	mající velkou délku nebo trvající mnoho času
+dluh	to, co máme někomu vrátit nebo zaplatit
+dlužit	mít někomu něco vrátit nebo zaplatit
+dláto	ostrý nástroj k vyřezávání do dřeva
+dnes	v tento den
+dnešek	den, který právě probíhá
+dnešní	týkající se právě probíhajícího dne
+dno	nejnižší část nádoby nebo vodní plochy
+doba	časový úsek s určitým začátkem a koncem
+dobro	to, co prospívá a pomáhá
+dobrý	vyhovující, kvalitní nebo laskavý
+dobře	správně nebo příjemně
+docela	celkem nebo úplně
+docházet	pravidelně někam chodit nebo pomalu ubývat
+dodat	dopravit něco na místo nebo ještě něco říct
+dodnes	až do dnešního dne
+dodržet	splnit slib nebo jednat podle pravidla
+dodávat	pravidelně dopravovat zboží nebo přidávat něco navíc
+dodávka	menší nákladní auto nebo doručení zboží
+dohnat	dostat se na úroveň někoho, kdo byl napřed
+dohoda	společné rozhodnutí dvou nebo více stran
+dojem	pocit nebo představa, kterou v nás něco zanechá
+dojet	dostat se jízdou až k cíli
+dojit	získávat mléko z vemene
+dojíst	sníst zbytek jídla
+dojít	dorazit pěšky nebo se spotřebovat do konce
+doklad	listina nebo záznam, který něco potvrzuje
+dokázat	zvládnout něco nebo ukázat, že to platí
+dolar	jednotka měny například ve Spojených státech
+dole	na nižším místě
+dolina	údolí mezi horami
+dolní	umístěný níže nebo dole
+dolévat	přidávat do nádoby další tekutinu
+dolů	směrem k nižšímu místu
+doma	ve vlastním bydlišti
+domino	hra s destičkami, které se přikládají stejnými počty teček
+domov	místo, kde žijeme a cítíme, že tam patříme
+domovní	patřící k domu nebo k jeho správě
+domácí	týkající se domova nebo vlastní země
+domů	do vlastního bydliště
+donést	přinést něco až na místo
+dopis	psaná zpráva adresovaná jiné osobě
+doplnit	přidat to, co chybí
+doplněk	věc, která se přidává k celku pro užitek nebo ozdobu
+doprava	přemísťování lidí nebo zboží
+dopsat	napsat poslední část textu nebo něco připsat
+dopít	vypít zbytek nápoje
+dopřát	umožnit někomu zažít něco příjemného
+dort	slavnostní moučník zdobený často krémem
+dortík	malý zdobený moučník s krémem
+dosah	vzdálenost, na kterou lze působit nebo něčeho dosáhnout
+dospělý	člověk, který už není dítětem
+dospět	dorůst nebo dojít k nějakému závěru
+dost	tolik, kolik je třeba
+dostat	přijmout něco od někoho
+dosud	až do této chvíle
+dotaz	otázka položená s cílem něco zjistit
+dovnitř	směrem do vnitřního prostoru
+dovolit	dát někomu souhlas
+dovoz	přivážení zboží ze zahraničí
+dovést	přivést k cíli nebo něco umět
+dovézt	dopravit něco někam vozidlem
+dočíst	přečíst poslední část textu
+drahý	stojící hodně peněz nebo velmi milovaný
+drak	pohádkový tvor nebo létající hračka na provázku
+drobit	dělit něco na malé kousky
+drobný	malý velikostí nebo málo významný
+drozd	zpěvný pták často se skvrnitou hrudí
+drsný	nerovný na dotek nebo tvrdý v jednání
+druh	společník nebo skupina podobných věcí
+druhý	následující hned po prvním
+družice	těleso, které obíhá kolem planety
+drzý	chovající se bez úcty k ostatním
+dráha	cesta pohybujícího se tělesa nebo trať pro závody
+drát	tenké dlouhé kovové vlákno
+dráždit	vzbuzovat nepříjemný pocit nebo někoho provokovat
+držet	mít něco v ruce a nepouštět to
+dub	listnatý strom, na kterém rostou žaludy
+duben	čtvrtý měsíc roku
+duch	nehmotná bytost nebo přízrak
+duha	barevný oblouk na obloze vznikající v kapkách vody
+duna	písečný přesyp vytvořený větrem
+dupat	hlasitě našlapovat
+dusit	vařit jídlo pod pokličkou v troše tekutiny
+dusík	plyn tvořící většinu vzduchu
+dutý	mající uvnitř prázdný prostor
+duše	vnitřní život člověka nebo pružná vložka v pneumatice
+dva	číslo 2
+dvacet	dvakrát deset
+dvakrát	ve dvou případech nebo na dvojnásobek
+dvanáct	počet měsíců v roce
+dveře	pohyblivý uzávěr vstupu do místnosti
+dvojice	dva lidé nebo dvě věci pohromadě
+dvojí	ve dvou různých podobách
+dvojče	jedno ze dvou dětí narozených při jednom porodu
+dvůr	volné prostranství obklopené budovami nebo plotem
+dál	do větší vzdálenosti nebo bez přestávky
+dálnice	rychlostní komunikace s oddělenými směry jízdy
+dáma	desková hra nebo silná šachová figura, královna
+dárek	věc věnovaná někomu pro radost
+dát	předat něco někomu nebo položit na místo
+dávat	opakovaně někomu něco předávat
+dávka	množství určené k jednomu použití
+dávno	před dlouhou dobou
+dávný	pocházející z doby před mnoha lety
+délka	vzdálenost mezi konci nebo doba trvání
+déšť	kapky vody padající z mraků
+dík	vyjádření vděčnosti
+díky	vyjádření poděkování nebo označení příznivé příčiny
+díl	samostatná část většího celku
+dílna	místnost na výrobu a opravy
+dílo	výsledek tvůrčí práce
+díra	otvor nebo prohlubeň
+dít	odehrávat se nebo nastávat
+dítě	malý člověk nebo potomek rodičů
+dívat	zaměřovat na něco zrak
+dívka	děvče nebo mladá žena
+dóza	uzavíratelná nádoba na potraviny
+dýchat	nabírat vzduch do plic a vypouštět ho ven
+dým	kouř vznikající při hoření
+dýně	velký kulatý plod s tvrdou slupkou a mnoha semeny
+děd	otec jednoho z rodičů
+děda	důvěrné pojmenování dědečka
+dědeček	otec jednoho z rodičů
+dědit	získávat po příbuzném majetek nebo vlastnosti
+děj	sled událostí v příběhu
+dějepis	školní předmět o minulosti lidstva
+dějiny	události z minulosti a jejich zkoumání
+děkovat	vyjadřovat někomu vděčnost
+dělat	vykonávat nějakou činnost
+dělit	rozdělovat celek na části
+dělník	člověk, který pracuje převážně rukama
+dění	to, co se kolem nás odehrává
+děsit	vyvolávat velký strach
+dětský	určený dětem nebo pro ně typický
+dětství	období života od narození do dospívání
+děvče	dítě ženského pohlaví
+dřep	cvik, při němž pokrčíme kolena a spustíme tělo dolů
+dřevo	pevná hmota tvořící kmen a větve stromů
+dřevěný	vyrobený ze dřeva
+dřez	kuchyňská nádoba s odpadem na mytí nádobí
+dřít	těžce pracovat nebo něco třít o drsný povrch
+důchod	pravidelný příjem například po skončení pracovního života
+důchodce	člověk, který pobírá důchod
+důkaz	něco, co potvrzuje pravdivost tvrzení
+důl	místo, kde se pod zemí těží třeba uhlí
+dům	stavba určená například k bydlení
+důvod	to, proč se něco děje nebo proč něco děláme
+důvěra	přesvědčení, že se na někoho můžeme spolehnout
+džbán	vyšší nádoba s uchem na nalévání nápojů
+džem	sladká zavařenina s kousky ovoce
+džus	nápoj z ovocné či zeleninové šťávy
+džíny	kalhoty z pevné bavlněné látky, obvykle modré
+efekt	účinek, který něco vyvolá
+elipsa	uzavřená křivka ve tvaru protáhlé kružnice
+emu	velký nelétavý pták z Austrálie
+energie	schopnost konat práci, také chuť do činnosti
+etapa	ucelená část cesty, závodu nebo vývoje
+euro	společná měna řady evropských zemí
+ešus	kovová jídelní nádoba používaná na výletech
+fakt	ověřená skutečnost
+faktor	okolnost, která ovlivňuje výsledek
+faktura	doklad s vyúčtováním dodaného zboží či služeb
+fakulta	část vysoké školy zaměřená na příbuzné obory
+falešný	nepravý nebo neupřímný
+fandit	povzbuzovat oblíbené hráče nebo tým
+farma	hospodářství, kde se chovají zvířata nebo pěstují plodiny
+farmář	člověk, který hospodaří na statku
+fazole	luštěnina s podlouhlými lusky a ledvinovitými semeny
+fenykl	rostlina s nasládlou vůní připomínající anýz
+fialka	drobná jarní květina s voňavými fialovými květy
+fialový	mající barvu květu fialky
+film	příběh nebo záznam v pohyblivých obrazech
+filmový	související s filmem a jeho tvorbou
+filtr	pomůcka k oddělení nežádoucích částic nebo údajů
+finále	rozhodující poslední část soutěže
+firma	obchodní společnost
+flétna	dechový nástroj s otvory pro prsty nebo s klapkami
+folklór	lidové písně, tance, vyprávění a zvyky
+fond	peníze shromážděné pro určitý účel
+forma	způsob uspořádání nebo nádoba na pečení
+fotbal	hra dvou mužstev, která kopou míč do soupeřovy branky
+fotit	pořizovat snímky fotoaparátem
+fotka	obrázek pořízený fotoaparátem
+foukat	hnát vzduch jedním směrem
+fronta	řada čekajících lidí
+funkce	úloha, kterou něco plní, nebo pracovní postavení
+funkční	schopný dobře sloužit svému účelu
+fyzika	věda o pohybu, energii a dalších přírodních jevech
+fáze	jedna část delšího děje
+fík	sladký plod fíkovníku s mnoha drobnými semínky
+fňukat	stěžovat si plačtivým hlasem
+galaxie	obrovská soustava hvězd, plynu a prachu
+galerie	výstavní prostor pro obrazy a další umělecká díla
+garáž	krytý prostor pro auto
+gauč	měkká pohovka k sezení i ležení
+gel	hmota podobná rosolu
+gepard	štíhlá skvrnitá šelma, nejrychlejší běžec na souši
+glóbus	kulový model Země
+golf	sport, při kterém se míček údery hole dopravuje do jamek
+gorila	největší lidoop žijící v Africe
+graf	znázornění údajů pomocí čar, bodů nebo sloupců
+gram	tisícina kilogramu
+grep	velký hořkosladký citrus, grapefruit
+gril	zařízení s roštem na opékání jídla
+guláš	dušené maso s cibulí a paprikou
+guma	pružný materiál nebo pomůcka k mazání tužky
+gól	bod za dopravení míče či puku do branky
+had	plaz s protáhlým tělem bez nohou
+hadice	ohebná trubice třeba na zalévání
+hala	velký zastřešený prostor
+halenka	lehký dámský oděv podobný košili
+haléř	setina české koruny
+haló	zvolání pro upoutání pozornosti
+harfa	velký nástroj se strunami v trojúhelníkovém rámu
+hasič	člověk, který zdolává požáry a zachraňuje lidi
+havran	černý pták se světlým kořenem zobáku, příbuzný vrány
+herec	člověk, který ztvárňuje role na jevišti či ve filmu
+heslo	tajné slovo pro přístup nebo položka ve slovníku
+hezky	pěkným nebo milým způsobem
+hezký	pěkný nebo příjemný na pohled
+hit	velmi oblíbená píseň nebo věc
+hlad	pocit, že potřebujeme jíst
+hladina	horní plocha vody nebo jiné kapaliny
+hladit	jemně přejíždět rukou po povrchu
+hladký	bez nerovností na povrchu
+hladový	cítící potřebu jíst
+hlas	zvuk, který vydáváme při mluvení nebo zpěvu
+hlasitý	dobře slyšitelný pro velkou sílu zvuku
+hlasitě	silným hlasem nebo zvukem
+hlava	část těla, ve které je mozek
+hlavní	nejdůležitější nebo největší ze všech
+hlavně	především, z větší části
+hledat	snažit se něco najít
+hledět	dívat se na něco
+hlemýžď	plž s ulitou, který po dešti vylézá na zahradě
+hliník	lehký kov, ze kterého se vyrábějí plechovky
+hloubit	kopat do země, třeba jámu
+hloubka	vzdálenost od povrchu ke dnu
+hloupý	málo chytrý nebo nerozumný
+hltat	polykat jídlo příliš rychle
+hluboce	do velké hloubky nebo s velmi silným citem
+hluboko	daleko pod povrchem
+hluboký	sahající daleko pod povrch nebo daleko dovnitř
+hluchý	neslyšící nebo nereagující na zvuky
+hluk	hlasitý a nepříjemný zvuk
+hlásat	veřejně oznamovat nebo šířit názor
+hlásit	oznamovat někomu zprávu
+hlídat	dávat pozor, aby se nic nestalo
+hlídač	člověk, který střeží budovu nebo věci
+hlína	zemina nebo tvárná hmota na výrobu keramiky
+hmat	smysl, který vnímá dotyk a tlak
+hmatat	poznávat věci dotekem
+hmota	látka, ze které jsou věci složené
+hmyz	skupina živočichů, kteří mají v dospělosti šest nohou
+hned	bez čekání
+hnout	změnit polohu nějaké věci
+hnát	nutit k rychlému pohybu vpřed
+hnízdo	místo, kde ptáci vysedávají vejce a krmí mláďata
+hnědý	mající barvu kaštanu nebo čokolády
+hněv	silná nelibost vyvolaná třeba křivdou
+hoblík	nástroj na zarovnávání povrchu dřeva
+hoboj	dřevěný dechový nástroj s dvojitým plátkem
+hoch	chlapec
+hod	vržení předmětu rukou
+hodina	šedesát minut nebo jedna část vyučování
+hodinky	malý přístroj na měření času, často na zápěstí
+hodiny	přístroj ukazující čas
+hodinář	řemeslník, který vyrábí a opravuje hodiny
+hodit	vyslat něco rukou vzduchem
+hodlat	mít něco v úmyslu
+hodnota	údaj o velikosti, ceně nebo důležitosti něčeho
+hodný	laskavý k ostatním nebo poslušný
+hodně	velké množství nebo velkou měrou
+hojit	uzdravovat zranění
+hokej	týmová hra s hokejkami a pukem na ledě
+holič	řemeslník, který stříhá vlasy a upravuje vousy
+holka	hovorově dívka
+holub	pták, který vrká a dříve doručoval zprávy
+holý	bez obvyklé pokrývky, třeba listí nebo vlasů
+hon	společný lov zvěře
+honit	běžet za někým a snažit se ho chytit
+hora	vysoká vyvýšenina v krajině
+horečka	výrazně zvýšená tělesná teplota
+horký	mající vysokou teplotu
+horní	umístěný nahoře
+horník	člověk pracující v dole
+host	člověk, který přijde na návštěvu
+hostina	slavnostní jídlo s bohatým výběrem pokrmů
+hostit	přijímat návštěvu a nabízet jí pohoštění
+hotel	budova, kde se hosté za úplatu ubytují
+hotový	dokončený a připravený k použití
+houba	organismus, který může tvořit plodnice s kloboukem
+houkat	vydávat táhlý hlasitý zvuk
+houpat	pohybovat něčím sem a tam
+houska	drobné pletené pečivo
+housle	smyčcový nástroj, který se při hře drží pod bradou
+houští	hustý porost keřů a mladých stromků
+hovořit	mluvit nebo si s někým povídat
+hořet	být v plamenech
+hořký	mající chuť neslazené kávy
+hořčice	pikantní pasta z mletých semínek
+hra	činnost pro zábavu často řízená pravidly
+hrabat	shromažďovat hráběmi nebo tlapkami třeba listí či zeminu
+hrad	opevněné sídlo s hradbami
+hrana	místo, kde se stýkají dvě stěny tělesa
+hranatý	mající výrazné rohy nebo hrany
+hranice	čára oddělující dva státy nebo krajní mez
+hranol	těleso se dvěma shodnými rovnoběžnými mnohoúhelníkovými podstavami
+hravý	mající chuť si hrát
+hračka	předmět, se kterým si děti hrají
+hrdina	hlavní postava příběhu nebo člověk, který prokázal odvahu
+hrdinka	statečná žena nebo hlavní postava příběhu
+hrdost	uspokojení z vlastního úspěchu nebo úspěchu blízkých
+hrdý	cítící oprávněnou radost z něčeho cenného
+hrnec	hluboká nádoba na vaření
+hrnek	nádoba s uchem na pití
+hrnout	tlačit před sebou větší množství věcí
+hrob	místo, kde je někdo pohřbený
+hroch	mohutný savec, který tráví den v afrických řekách
+hrom	rána nebo dunění, které slyšíme po blesku
+hrot	špičatý konec předmětu
+hroutit	rozpadat se nebo padat k zemi
+hrozen	trs bobulí vinné révy
+hrozný	velmi špatný nebo budící strach
+hrst	množství, které se vejde do dlaně
+hrubý	drsný na dotek nebo nezdvořilý v jednání
+hrubě	nezdvořile nebo jen přibližně
+hruď	přední část hrudníku
+hruška	sladké ovoce, které se ke stopce zužuje
+hrábě	nářadí se zuby na shrabování listí
+hrách	luštěnina s kulatými semeny v lusku
+hrát	věnovat se hře nebo vyluzovat hudbu
+hráz	stavba zadržující vodu nebo chránící před záplavou
+hráč	účastník hry či utkání
+hrůza	mimořádně silný strach, děs
+hubnout	ztrácet tělesnou hmotnost
+hudba	umění vytvářet skladby z tónů, zvuků a rytmů
+hudební	týkající se hudby
+humor	schopnost vidět v situacích něco veselého
+humr	velký mořský korýš se silnými klepety
+hurá	zvolání radosti nebo nadšení
+husa	velký vodní pták s dlouhým krkem a plovacími blánami
+hustota	hmotnost látky v určitém objemu
+hustý	obsahující mnoho věcí těsně u sebe nebo málo tekutý
+huť	závod na zpracování kovů nebo skla
+hvízdat	vydávat vysoký pronikavý zvuk
+hvězda	žhavé kosmické těleso, které samo září, nebo slavná osobnost
+hymna	slavnostní píseň státu či jiné skupiny
+hádanka	otázka se skrytým řešením
+hádat	zkoušet přijít na správnou odpověď
+hádka	hlasitý spor mezi lidmi
+háj	menší světlý les
+hájit	bránit někoho nebo se zastávat určitého názoru
+hák	zahnutý předmět k zavěšení věcí
+házená	týmová hra, ve které se míč hází rukama do branky
+házet	posílat něco rukou vzduchem
+háček	zahnutá část udice nebo znaménko nad písmenem
+hýbat	měnit polohu těla nebo nějaké věci
+hřbitov	místo s hroby zemřelých
+hřeben	řada horských vrcholů nebo pomůcka na česání
+hřebík	špičatý kovový kolík s hlavičkou
+hřejivý	dávající příjemné teplo
+hřib	houba s kloboukem, která má zespodu rourky
+hřiště	plocha upravená pro hry nebo sport
+hřát	vydávat příjemné teplo
+hříbě	mládě koně
+hůl	dlouhá tyč k opírání při chůzi
+ideální	přesně odpovídající představám nebo potřebám
+iglú	kopulovitý příbytek ze sněhových kvádrů
+ihned	bez čekání, okamžitě
+ikona	malý obrázek označující aplikaci či funkci
+injekce	podání tekutiny do těla pomocí jehly
+inkoust	barevná tekutina na psaní nebo tisk
+inženýr	odborník s vysokoškolským vzděláním například v technice
+jablko	kulaté ovoce s jádřincem, plod jabloně
+jabloň	ovocný strom, na kterém rostou jablka
+jachta	loď pro sportovní či rekreační plavbu
+jaderný	týkající se jádra atomu
+jaguár	velká skvrnitá kočkovitá šelma z Ameriky
+jahoda	červené ovoce s drobnými zrníčky na povrchu
+jak	otázka na způsob nebo vlastnost
+jakmile	hned poté, co se něco stane
+jako	uvádí přirovnání nebo příklad
+jakost	míra toho, jak je něco dobré
+jaký	otázka na vlastnost
+jakýsi	blíže neurčený nebo neznámý
+jarmark	slavnostní trh se stánky
+jarní	týkající se období po zimě
+jaro	roční období mezi zimou a létem
+jas	množství světla, které vnímáme
+jasan	listnatý strom se zpeřenými listy a pružným dřevem
+jasmín	keř s výrazně vonícími bílými květy
+jasný	světlý nebo snadno pochopitelný
+jasně	srozumitelně nebo ve výrazném světle
+javor	strom s dlanitými listy a křídlatými plody
+jazyk	pohyblivý orgán v ústech nebo způsob dorozumívání
+jed	látka, která může způsobit otravu
+jeden	číslo 1
+jedinec	samostatný příslušník určitého druhu
+jediný	právě jeden a žádný další
+jedině	pouze tímto způsobem nebo výhradně
+jedle	jehličnan se šiškami rostoucími vzhůru
+jednat	nějak se chovat nebo o něčem s někým mluvit
+jednota	vzájemná shoda a soudržnost
+jednou	jedenkrát nebo někdy v budoucnu
+jednání	rozhovor s cílem na něčem se dohodnout
+jehla	tenká špičatá pomůcka s ouškem k šití
+jehlan	těleso, jehož trojúhelníkové stěny se sbíhají v jednom vrcholu
+jehličí	úzké špičaté listy jehličnanů
+jehně	mládě ovce
+jeho	vyjadřuje, že něco patří jemu
+jejich	vyjadřuje, že něco patří jim
+její	vyjadřuje, že něco patří jí
+jelen	lesní kopytník s rozvětveným parožím
+jemný	příjemný na dotek nebo ohleduplný v chování
+jen	pouze, nic víc
+jeskyně	přirozená dutina ve skále
+jestřáb	lesní dravec s krátkými křídly a dlouhým ocasem
+jet	pohybovat se dopravním prostředkem
+jetel	luční rostlina s trojlístky a kulatými květenstvími
+jev	něco, co můžeme pozorovat
+jevit	působit určitým dojmem nebo projevovat zájem
+jeviště	místo v divadle, na kterém hrají herci
+jez	nízká příčná stavba zvedající hladinu řeky
+jezdec	člověk na koni nebo šachová figura ve tvaru koně
+jezdit	opakovaně se pohybovat autem, vlakem nebo třeba na kole
+jezero	větší vodní plocha obklopená pevninou
+jezevec	šelma s černobílými pruhy na hlavě, která žije v noře
+jezírko	malá vodní plocha v zahradě či přírodě
+ještě	dosud nebo navíc
+ježek	malý savec s bodlinami, který se stáčí do klubíčka
+jih	světová strana proti severu
+jilm	listnatý strom s nápadně nesouměrnými listy
+jinak	jiným způsobem
+jinde	na jiném místě
+jindy	v jinou dobu
+jiný	odlišný od toho, o kom nebo o čem byla řeč
+jistit	zajišťovat někomu bezpečí, třeba při lezení
+jistota	přesvědčení bez pochybností
+jistý	bez pochyb nebo spolehlivě známý
+jistě	bez pochyb
+jizva	stopa na kůži po zhojení rány
+jiřina	hlíznatá rostlina s velkými pestrými květy
+jižní	ležící na jihu nebo směřující k jihu
+jmelí	stálezelená rostlina s bílými bobulemi rostoucí na stromech
+jméno	slovo, kterým někoho oslovujeme nebo označujeme
+jogurt	mléčný výrobek zkvašený pomocí bakterií
+judo	japonský úpolový sport s hody a chvaty
+jádro	vnitřní část atomu, buňky nebo semene
+jáma	větší prohlubeň v zemi
+jásat	hlasitě projevovat velkou radost
+jídlo	to, co jíme, nebo doba, kdy se k tomu sejdeme
+jíl	jemná zemina, která se za mokra dobře tvaruje
+jíst	přijímat potravu ústy
+jít	pohybovat se pěšky
+jízda	pohyb na kole, autem nebo jiným dopravním prostředkem
+jízdní	určený pro jízdu nebo s ní související
+kabel	izolovaný svazek vodičů na přenos dat nebo elektřiny
+kabina	oddělený prostor pro posádku nebo cestující
+kabinka	malý oddělený prostor třeba na zkoušení oblečení
+kabát	dlouhý svrchní oděv do chladného počasí
+kachna	vodní pták s plochým zobákem, který kváká
+kajak	úzká loď ovládaná oboustranným pádlem
+kakao	hnědý prášek z kakaových bobů nebo nápoj z něj
+kal	jemná usazenina na dně kapaliny
+kalhoty	oděv se dvěma nohavicemi
+kam	otázka na cíl pohybu
+kamarád	člověk, se kterým se rádi vídáme a rozumíme si
+kamenný	zhotovený z kamene
+kamera	přístroj na pořizování pohyblivých záběrů
+kamna	zařízení na vytápění místnosti
+kamzík	horský kopytník se zahnutými růžky
+kapela	skupina hudebníků, kteří hrají společně
+kapka	malé množství kapaliny v podobě kuličky
+kaple	menší stavba nebo místnost určená k modlitbě
+kapr	sladkovodní ryba s vousky u tlamy
+kapradí	výtrusné rostliny s velkými členěnými listy
+kapsa	všitý prostor na drobnosti v oděvu
+kapuce	část bundy nebo mikiny k zakrytí hlavy
+kapusta	zelenina s hlávkou ze zelených zvlněných listů
+karamel	hnědá sladká hmota z rozehřátého cukru
+karate	japonské bojové umění s údery a kopy
+kari	směs koření nebo pokrm s kořeněnou omáčkou
+karta	lístek se znaky ke hře nebo destička k placení
+kavka	menší příbuzná vrány se šedým týlem
+kavárna	podnik, kam se chodí na kávu a zákusky
+kaz	vada materiálu nebo poškození zubu
+kazit	způsobovat, že něco přestává dobře sloužit
+kaňon	hluboké údolí se strmými skalními stěnami
+kaše	hustý měkký pokrm třeba z brambor či obilí
+kašel	opakované prudké vypuzení vzduchu z dýchacích cest
+kašlat	prudce vyrážet vzduch z dýchacích cest
+kašna	ozdobná nádrž s tekoucí vodou, třeba na náměstí
+každý	kterýkoli ze všech bez výjimky
+kbelík	otevřená nádoba s uchem na přenášení vody
+kde	otázka na místo
+kdo	otázka na osobu
+kdoule	žlutý vonný plod kdouloně, vhodný na zavařování
+kdy	otázka na čas
+kdysi	někdy v dávné minulosti
+kemp	místo pro stany a karavany
+kečup	hustá ochucená rajčatová omáčka
+keř	dřevina větvící se hned u země
+kino	sál, kde se divákům promítají filmy
+kiwi	ovoce s hnědou slupkou a drobnými černými semínky
+klacek	kratší kus větve
+kladivo	nástroj na zatloukání hřebíků
+kladný	vyjadřující souhlas nebo větší než nula
+klamat	vyvolávat u někoho mylnou představu
+klavír	nástroj, v němž po stisku kláves udeří kladívka do strun
+klepat	opakovaně lehce udeřit, třeba na dveře
+klesat	pohybovat se níž nebo se zmenšovat
+kleště	nástroj se dvěma čelistmi k uchopení nebo stříhání
+klid	stav bez ruchu, napětí a rozčilení
+klidný	bez hluku, spěchu nebo rozčilení
+klient	člověk, který využívá něčí služby
+klikat	ovládat počítač stisknutím tlačítka myši
+klobouk	pokrývka hlavy s okrajem kolem dokola
+klobása	kořeněná uzenina plněná do střívka
+klokan	vačnatec se silnými zadními nohami, který se pohybuje skoky
+klouzat	hladce se pohybovat po povrchu
+klub	spolek lidí se společným zájmem
+kluk	hovorově chlapec
+klást	dávat něco na místo nebo se na něco ptát
+klášter	sídlo společenství mnichů nebo jeptišek
+klíč	předmět k odemykání nebo řešení záhady
+klíště	drobný členovec, který se přisaje ke kůži a saje krev
+kmen	hlavní dřevnatá část stromu nebo skupina příbuzných lidí
+kmitat	rychle se pohybovat tam a zpět
+kmín	koření s podlouhlými zahnutými plody, často v chlebu
+knedlík	vařený kus těsta podávaný jako příloha či s náplní
+kniha	svázané listy s textem či obrázky
+knoflík	drobný předmět k zapnutí oděvu
+kníže	šlechtic s vysokým titulem
+knížka	menší kniha nebo sešit pro určité záznamy
+kněz	duchovní, který vede bohoslužby
+koala	australský vačnatec živící se listy blahovičníku
+koberec	textilní pokrývka podlahy
+kobliha	kulaté smažené pečivo často plněné džemem
+kobylka	skákavý hmyz s dlouhými tykadly nebo malá klisna
+kohout	samec slepice, který ráno kokrhá
+kojenec	dítě v prvním roce života
+kokos	plod palmy s tvrdou skořápkou a bílou dužinou
+kolega	člověk, se kterým pracujeme
+kolej	dráha pro vlak nebo studentská ubytovna
+koleno	kloub mezi stehnem a bércem
+kolečko	zahradní vozík s jedním kolem nebo malý kruh
+kolik	otázka na počet nebo množství
+kolo	jízdní prostředek s pedály nebo otáčivá část vozidla
+kolotoč	pouťová atrakce se sedadly otáčejícími se dokola
+koláč	sladké pečivo s ovocem, mákem či tvarohem
+koláž	obraz sestavený z různých nalepených materiálů
+kometa	ledové těleso, kterému se poblíž Slunce tvoří ohon
+komiks	příběh vyprávěný obrázky, často s textem v bublinách
+kominík	řemeslník, který čistí a kontroluje komíny
+komise	skupina lidí pověřená posouzením určité věci
+kompas	přístroj se střelkou ukazující sever
+kompost	hnojivo z rozložených rostlinných zbytků
+komár	drobný bzučivý hmyz, jehož samičky často sají krev
+komín	svislý průduch odvádějící kouř
+konat	vykonávat činnost nebo se odehrávat
+koncert	veřejné hudební vystoupení
+konec	závěrečná část něčeho
+konev	nádoba s dlouhou hubicí na zalévání
+konečný	poslední v řadě nebo už uzavřený
+konečně	po dlouhém čekání
+konfety	drobné barevné papírky rozhazované při oslavě
+kontakt	spojení mezi lidmi nebo dotyk dvou věcí
+kontext	souvislosti potřebné k pochopení sdělení
+konvice	nádoba s hubičkou na vaření nebo nalévání vody
+končit	blížit se ke konci nebo přestávat s činností
+kopat	hloubit zem nebo narážet do něčeho nohou
+kopec	menší vyvýšenina v krajině
+kopie	další exemplář stejného textu, obrazu nebo souboru
+kopr	voňavá bylina používaná do omáček a nakládaných okurek
+kopírka	přístroj na pořizování kopií dokumentů
+kopřiva	rostlina se žahavými chloupky na listech a stonku
+koruna	česká měnová jednotka nebo ozdoba hlavy panovníka
+korál	mořský živočich, jehož kolonie mohou tvořit útesy
+kos	pěvec, jehož samec je černý se žlutým zobákem
+kosatec	květina s mečovitými listy a nápadnými květy
+kosmos	vesmír, prostor se všemi hvězdami a planetami
+kost	tvrdá součást kostry
+kostel	křesťanská stavba určená k bohoslužbám
+kostka	těleso se šesti čtvercovými stěnami, při hře často s tečkami
+kostým	oděv pro divadlo či maškarní ples nebo dámský komplet
+kotlík	kovová nádoba na vaření nad ohněm
+kotník	kostní výstupek u kloubu nad chodidlem
+kotva	těžké zařízení, které drží loď na místě
+koule	kulaté těleso ve tvaru míče
+koupat	mýt tělo ve vodě
+koupit	získat něco za peníze
+kousat	oddělovat nebo drtit jídlo zuby
+kousek	malá část něčeho nebo krátká vzdálenost
+kout	místo, kde se stýkají dvě stěny
+kouzlit	předvádět triky jako kouzelník
+kouř	viditelná směs plynů a částic při hoření
+kov	materiál, který dobře vede teplo a elektřinu
+kovový	vyrobený z kovu nebo připomínající kov
+kovář	řemeslník, který tvaruje rozžhavený kov kladivem
+koza	rohaté domácí zvíře s bradkou
+kozačka	vysoká bota sahající na lýtko či výš
+kočka	domácí šelma, která mňouká a chytá myši
+kořen	část rostliny přijímající vodu z půdy
+koření	části rostlin používané k dochucení jídel
+koš	pletená nádoba nebo nádoba na odpadky
+košile	oděv s límcem a knoflíky vpředu
+košík	menší pletená nádoba nebo pomůcka na nákup
+kožich	teplý oděv z kožešiny nebo hustá srst zvířete
+kra	kus ledu plující po vodě
+krab	korýš s klepety, který často chodí bokem
+kraj	větší území nebo vnější část něčeho
+krajina	část zemského povrchu tak, jak ji vidíme
+krajka	ozdobná děrovaná tkanina
+krajský	týkající se kraje nebo jeho správy
+kravata	úzký pruh látky vázaný pod límec košile
+krb	otevřené nebo prosklené ohniště v místnosti
+krejčí	řemeslník, který šije a upravuje oděvy
+kresba	obrázek vytvořený čarami, třeba tužkou
+kreslit	vytvářet obrázek pomocí čar
+krev	červená tekutina proudící v cévách člověka
+kreveta	drobný korýš s dlouhými tykadly a zahnutým tělem
+kritika	posouzení předností a nedostatků
+krize	velmi obtížná situace
+krk	část těla spojující hlavu s trupem
+krmit	dávat někomu nebo zvířeti najíst
+krmivo	potrava pro zvířata
+krocan	velký domácí pták s červeným lalokem pod zobákem
+kroj	tradiční lidový oděv typický pro určitý kraj
+krok	pohyb jedné nohy při chůzi
+krotit	mírnit prudké chování nebo uklidňovat zvíře
+kroupa	ledová kulička padající z mraků nebo oloupané zrno obilí
+kroutit	otáčet nebo stáčet něco do oblouku
+kroužek	malý kruh nebo skupina lidí se stejným zájmem
+kroužit	pohybovat se dokola
+krtek	malý savec, který pod zemí vyhrabává chodby
+kruh	rovinná plocha ohraničená kružnicí
+krystal	pevná látka s pravidelně uspořádanými částicemi
+kryt	část, která něco zakrývá nebo chrání
+krájet	dělit jídlo na menší kousky
+král	panovník nebo nejdůležitější šachová figura
+králík	ušatý savec, který si vyhrabává nory
+krása	vlastnost, která se nám líbí a působí potěšení
+krásný	vyvolávající obdiv nebo velké potěšení
+krásně	velmi pěkně
+krást	brát cizí věci bez dovolení
+krátce	po malou dobu nebo stručně
+kráter	kruhová prohlubeň po dopadu tělesa nebo ústí sopky
+krátký	mající malou délku nebo trvající jen chvíli
+kráva	dospělá samice skotu
+kráčet	jít pravidelnými kroky
+krém	jemná náplň do dortů nebo přípravek na kůži
+krýt	zakrývat něco nebo poskytovat ochranu
+který	tázací nebo vztažné zájmeno pro výběr z více možností
+kuchař	člověk, který připravuje jídla
+kuchyň	místnost na přípravu jídla
+kufr	pevné cestovní zavazadlo s držadlem
+kufřík	malé pevné zavazadlo s držadlem
+kukačka	pták, který klade vejce do cizích hnízd
+kukla	vývojové stadium hmyzu mezi larvou a dospělcem
+kulatý	mající tvar kruhu nebo koule
+kulhat	chodit nerovnoměrně kvůli bolavé noze
+kulisa	část výpravy, která vytváří pozadí scény
+kulička	malá koule, třeba skleněná na hraní
+kultura	umění, zvyky a způsob života určité společnosti
+kupovat	pořizovat něco za peníze
+kurkuma	sytě žluté koření z oddenku tropické rostliny
+kurník	domek pro slepice
+kurz	řada lekcí nebo hodnota jedné měny v jiné měně
+kurzor	značka ukazující, kde na obrazovce píšeme nebo vybíráme
+kurýr	člověk, který doručuje zásilky
+kus	jednotlivá věc nebo oddělená část
+kuře	mládě slepice
+kužel	těleso s kruhovou podstavou zužující se do špičky
+kvalita	úroveň vlastností výrobku nebo služby
+kvést	vytvářet květy
+kvílet	vydávat táhlý vysoký zvuk
+kvíz	soutěž v odpovídání na otázky
+květ	část rostliny, z níž po opylení může vzniknout plod
+květen	pátý měsíc roku
+květina	rostlina pěstovaná pro krásné květy
+květák	zelenina s bílou hlávkou složenou z růžiček
+kyblík	malý kbelík třeba na písek
+kyselý	mající chuť podobnou citronu
+kyslík	plyn ze vzduchu, který potřebujeme k dýchání
+kytara	strunný nástroj s dlouhým krkem a obvykle šesti strunami
+kytice	svazek řezaných květin
+kácet	porážet stromy
+kámen	pevný kus horniny
+kánoe	úzká loď ovládaná jednostranným pádlem
+kápat	padat dolů po malých kapkách
+kárat	vyčítat někomu špatné chování
+káva	nápoj z pražených a mletých zrn kávovníku
+kávovar	přístroj na přípravu kávy
+káča	hračka, která se roztáčí na špičce
+kód	soustava znaků pro zápis informací nebo pokynů
+kýchání	prudké vypuzení vzduchu nosem a ústy při podráždění nosu
+kývat	pohybovat hlavou nebo jinou částí těla sem a tam
+křehký	snadno se lámající nebo rozbitný
+křen	rostlina s bílým kořenem ostré chuti
+křeslo	pohodlné sedadlo s opěradlem a područkami
+křik	hlasitý projev člověka nebo zvířete
+křivka	čára měnící směr
+křivý	ohnutý nebo nerovný
+křičet	mluvit velmi hlasitě
+křupat	vydávat zvuk jako při kousnutí do jablka
+křída	měkká bílá nebo barevná tyčinka na psaní
+křídlo	část těla ptáka nebo letadla, která umožňuje let
+kříž	tvar dvou protínajících se čar
+křížit	protínat jinou cestu nebo spojovat různé odrůdy
+kůl	silná tyč zasazená do země
+kůlna	malá stavba na nářadí nebo dřevo
+kůra	ochranná vnější vrstva kmene a větví
+kůň	zvíře s hřívou, na kterém se dá jezdit
+kůže	ochranný povrch těla
+labuť	velký vodní pták s prohnutým krkem
+ladit	upravovat výšku zvuku nebo spolu dobře souznít
+lak	hladký ochranný nátěr
+lampa	svítidlo na stole, na stěně či na stropě
+lampion	svítící ozdoba s papírovým stínítkem
+lano	silný provaz
+lanovka	dopravní zařízení s kabinami nebo sedačkami na laně
+larva	nedospělé stadium živočicha, třeba housenka motýla
+laskavý	milý a ochotný druhým pomoci
+lavice	dlouhé sedadlo nebo školní stolek pro žáky
+lavina	masa sněhu řítící se po svahu
+lavička	dlouhé sedadlo v parku či zahradě
+laň	samice jelena
+lať	úzká dřevěná tyč
+led	voda ztuhlá mrazem
+leden	první měsíc roku
+lednice	spotřebič na chlazení potravin
+ledovec	mohutná masa ledu vzniklá ze sněhu
+ledový	ze zmrzlé vody nebo velmi studený
+lehce	bez námahy nebo jen mírně
+lehký	s malou hmotností nebo snadný
+lehátko	skládací sedátko k odpočinku vleže
+leknín	vodní rostlina s kulatými listy plovoucími na hladině
+lektor	člověk, který vede kurz nebo přednáší
+lem	založený okraj látky
+lepidlo	látka ke spojování povrchů
+lepit	spojovat věci pomocí lepidla
+les	rozsáhlý porost stromů
+lesk	odraz světla na hladkém povrchu
+lesklý	odrážející světlo od povrchu
+lesní	vyskytující se v lese nebo k němu patřící
+let	pohyb vzduchem nebo cesta letadlem
+letadlo	létající dopravní prostředek s křídly
+letiště	místo, kde startují a přistávají letadla
+letní	týkající se nejteplejšího ročního období
+letos	v tomto roce
+letošní	týkající se tohoto roku
+letět	pohybovat se vzduchem
+lev	velká kočkovitá šelma, jejíž samci mívají hřívu
+levhart	skvrnitá kočkovitá šelma, která výborně šplhá
+levný	stojící málo peněz
+levý	na straně, kde má většina lidí srdce
+lezení	zdolávání stěn nebo skal pomocí rukou a nohou
+lež	vědomě nepravdivé tvrzení
+ležet	spočívat na podložce ve vodorovné poloze
+lhát	úmyslně říkat nepravdu
+lhůta	stanovená doba na splnění úkolu
+libeček	výrazně vonící bylina používaná do polévek
+libra	britská měnová jednotka nebo jednotka hmotnosti
+lichý	nedělitelný dvěma beze zbytku nebo bez páru
+lid	obyvatelé země jako celek
+lidový	pocházející z tradic obyčejných lidí
+lidský	patřící lidem nebo projevující soucit
+lidstvo	všichni lidé na světě
+liga	soutěž, ve které se týmy pravidelně utkávají
+lilek	zelenina s lesklou fialovou slupkou, baklažán
+lilie	vysoká květina s velkými vonnými květy
+limetka	malý zelený citrus s kyselou šťávou
+limit	nejvyšší nebo nejnižší povolená hodnota
+linie	čára, řada nebo směr vývoje
+linka	tenká čára nebo pravidelná dopravní trasa
+lis	stroj, který něco stlačuje
+list	zelená část rostliny nebo kus papíru
+litovat	cítit lítost nad něčím nebo soucit s někým
+litr	jednotka objemu odpovídající jednomu krychlovému decimetru
+lišit	mít jiné vlastnosti než něco druhého
+liška	rezavá šelma s huňatým ocasem
+logický	dávající smysl a vyplývající z daných skutečností
+logika	nauka o správném uvažování nebo vnitřní řád věci
+loket	kloub mezi paží a předloktím
+loknout	jednou polknout trochu nápoje
+lom	místo, kde se v otevřené jámě těží kámen
+lopata	nářadí s širokou čepelí na nabírání sněhu či zeminy
+lopatka	malá lopata nebo plochá kost v horní části zad
+los	velký kopytník s lopatovitým parožím nebo lístek do loterie
+louka	travnatá plocha plná lučních květin
+loupat	odstraňovat slupku nebo vrchní vrstvu
+louskat	rozbíjet skořápky ořechů a vybírat jádra
+loutka	figurka ovládaná hercem
+loučit	pozdravit před odchodem
+louže	mělká voda v prohlubni po dešti
+lov	získávání volně žijících zvířat jejich chytáním
+lovit	snažit se chytit zvíře nebo rybu
+loď	větší plavidlo na přepravu lidí nebo nákladu
+loďka	malé plavidlo, často na vesla
+loňský	týkající se předchozího roku
+ložnice	místnost na spaní
+lucerna	svítilna s chráněným zdrojem světla a držadlem
+luk	pružné rameno s tětivou ke sportovní střelbě
+lupič	člověk, který násilím bere cizí majetek
+luštit	hledat řešení, třeba u křížovky
+lyže	dlouhá úzká deska připevněná k botě pro jízdu na sněhu
+láhev	nádoba s úzkým hrdlem, obvykle na nápoje
+lákat	vzbuzovat chuť něco zkusit
+lámat	dělit pevnou věc ohnutím nebo tlakem
+lán	velké pole
+láska	hluboký cit náklonnosti k někomu nebo něčemu
+látat	zašívat díry v látce
+látka	tkanina, materiál nebo obsah vyučování
+láva	roztavená hornina vytékající ze sopky
+lék	přípravek určený k léčení či prevenci nemocí
+lékař	odborník, který rozpoznává a léčí nemoci
+lékárna	místo, kde se vydávají léky
+létat	opakovaně se pohybovat ve vzduchu
+léto	nejteplejší roční období
+lézt	pohybovat se po čtyřech nebo šplhat vzhůru
+léčba	péče o nemocného s cílem vrátit mu zdraví
+léčit	pomáhat někomu zbavit se nemoci
+líbat	dávat někomu polibky
+líbit	působit na někoho příjemně
+líc	přední strana látky nebo mince
+líce	měkká část obličeje mezi ústy a uchem
+líh	alkohol používaný i jako palivo nebo rozpouštědlo
+líhnout	dostávat se na svět z vajíčka
+límec	část oděvu kolem krku
+líný	neochotný pracovat nebo se hýbat
+lípa	listnatý strom se srdčitými listy a vonnými květy
+lístek	malý list rostliny nebo vstupenka
+lít	přelévat tekutinu proudem
+líto	s pocitem smutku, lítosti nebo soucitu
+lítost	smutek nad neštěstím nebo nad vlastní chybou
+lízat	přejíždět jazykem po povrchu
+lízátko	tvrdá sladkost na tyčce
+líčit	popisovat děj nebo nanášet barvy na obličej
+lžička	malá lžíce na míchání čaje či kávy
+lžíce	část příboru na polévku
+maceška	zahradní květina příbuzná fialce s pestrými květy
+majetek	všechno, co někomu patří
+majitel	člověk, kterému něco patří
+maják	věž se světlem, která pomáhá lodím při plavbě
+malba	obraz vytvořený nanášením barev
+malina	měkké červené ovoce, které je po utržení uvnitř duté
+malovat	vytvářet obrazy barvami nebo natírat stěny
+malta	směs na spojování cihel nebo kamenů při stavbě
+malíř	člověk, který maluje obrazy nebo natírá stěny
+malý	mající nevelké rozměry nebo nízký věk
+maminka	milé označení pro matku
+mango	tropické ovoce s velkou plochou peckou
+manžel	muž spojený s někým sňatkem
+mapa	zmenšené zakreslení krajiny nebo města
+maska	převlek nebo zakrytí obličeje
+maso	svalovina zvířat používaná jako potravina
+matice	součástka se závitem, která se nasazuje na šroub
+matka	žena, která má dítě, máma
+matný	bez lesku nebo málo zřetelný
+maximum	největší možné množství nebo nejvyšší hodnota
+mazat	roztírat po povrchu nebo odstraňovat napsané
+mačkat	působit tlakem, třeba mezi prsty
+mašle	stuha zavázaná do ozdobných smyček
+mech	drobná zelená rostlina tvořící měkké polštáře
+med	sladká hustá látka, kterou vyrábějí včely
+medaile	kovová plaketa udělovaná za úspěch
+meduňka	bylinka s citronovou vůní často používaná na čaj
+medvěd	mohutná šelma s hustým kožichem a krátkým ocasem
+medúza	rosolovitý vodní živočich se žahavými chapadly
+melodie	sled tónů tvořící nápěv
+meloun	velký šťavnatý plod s pevnou slupkou
+menšina	méně než polovina celku nebo menší skupina lidí
+meruňka	oranžové peckovité ovoce menší než broskev
+meteor	světelná stopa po průletu částice z vesmíru atmosférou
+metla	pomůcka na šlehání nebo svazek proutí na zametání
+metoda	způsob, jak něco zjistit nebo udělat
+metr	jednotka délky odpovídající stu centimetrů nebo měřidlo
+metro	městská dráha vedená hlavně pod zemí
+mez	hranice nebo pruh země mezi poli
+mečík	vysoká květina s řadou nápadných květů na stonku
+mikina	pohodlný oděv s dlouhými rukávy, často s kapucí
+milion	číslo zapsané jako jednička a šest nul
+milovat	mít někoho nebo něco velmi rád
+milý	příjemný a vlídný k ostatním
+miminko	velmi malé dítě
+mince	kovové platidlo
+minimum	nejmenší možné množství nebo nejnižší hodnota
+ministr	člen vlády, který řídí určitý resort
+minout	projít kolem nebo netrefit cíl
+minulý	předcházející tomu současnému
+minuta	šedesát sekund
+mistr	člověk, který dokonale ovládá svůj obor
+mixér	spotřebič na rozmělňování a míchání potravin
+mladík	mladý muž
+mladý	nízkého věku nebo vzniklý před krátkou dobou
+mlha	shluk drobných kapek vody ve vzduchu u země, který zhoršuje viditelnost
+mluvit	sdělovat něco pomocí řeči
+mládež	mladí lidé jako skupina
+mládí	období života před dospělostí
+mléko	bílá tekutina, kterou savci živí mláďata
+mléčný	vyrobený z mléka nebo je připomínající
+mlít	drtit něco na drobná zrnka nebo prášek
+mlýn	stavba se zařízením na mletí obilí
+mlčet	nic neříkat
+mnich	muž žijící v klášteře podle pravidel řádu
+mnohdy	při řadě příležitostí, často
+mnohem	o hodně, při porovnání dvou věcí
+mnoho	velké množství
+mnohý	nejeden z velkého počtu
+mobil	přenosný telefon
+moc	možnost rozhodovat a ovlivňovat druhé
+moci	mít možnost nebo sílu něco udělat
+model	zmenšená napodobenina nebo zjednodušený popis
+moderní	odpovídající současným zvyklostem nebo trendům
+modrý	mající barvu jasné oblohy
+modřín	jehličnan, jehož jehlice na podzim opadají
+mohutný	velký a silný
+mokrý	pokrytý nebo nasáklý vodou
+mol	drobný motýl, jehož larvy mohou poškodit oblečení
+moment	krátká chvíle nebo určitý okamžik
+monitor	obrazovka připojená k počítači
+most	stavba vedoucí přes řeku nebo jinou překážku
+motiv	důvod k jednání nebo opakující se prvek díla
+motor	stroj, který přeměňuje energii v pohyb
+motorka	motorové vozidlo na dvou kolech
+motyka	nářadí na kypření půdy a odstraňování plevele
+motýl	hmyz s křídly pokrytými drobnými šupinkami
+moucha	běžný létavý hmyz s jedním párem křídel
+moudrý	s dobrým úsudkem a životními zkušenostmi
+mouka	jemně rozemletá zrna obilí
+mozaika	obrazec složený z malých barevných dílků
+mozek	orgán v hlavě, který řídí činnost těla
+moře	velká plocha slané vody při okraji oceánu
+mořský	žijící v moři nebo k němu patřící
+možnost	jedna z věcí, které se mohou stát nebo které lze udělat
+možná	je možné, že se to stane
+možný	takový, který může nastat nebo se dá uskutečnit
+mrak	shluk kapek vody nebo krystalků ledu na obloze
+mrazit	působit pocit chladu nebo ochlazovat pod bod mrazu
+mrazák	spotřebič na uchovávání potravin pod bodem mrazu
+mračit	stahovat obočí a projevovat nespokojenost
+mrholit	drobně a řídce pršet
+mrkat	krátce zavírat a otvírat oči
+mrkev	zelenina s dlouhým oranžovým kořenem
+mrož	velký mořský savec se dvěma dlouhými kly
+mručet	vydávat tichý hluboký zvuk
+mrzet	být někomu líto
+mrznout	měnit se v led nebo pociťovat silný chlad
+mráz	stav, kdy teplota klesne pod nulu
+muset	být povinen nebo nucen něco udělat
+muzeum	instituce, která uchovává a vystavuje cenné sbírky
+mušle	pevná schránka mořského měkkýše
+muž	dospělá osoba mužského pohlaví
+mužský	týkající se mužů nebo pro ně typický
+mylný	založený na omylu
+mysl	vnitřní svět myšlenek a představ
+myslet	uvažovat nebo mít určitý názor
+myš	drobný hlodavec nebo zařízení k ovládání kurzoru
+myšlení	činnost mysli, když něco zvažujeme nebo řešíme
+mzda	peníze za vykonanou práci
+máchat	máčet a propírat ve vodě nebo něčím mávat
+mák	rostlina s tobolkami plnými drobných jedlých semen
+málo	nevelké množství
+máma	důvěrné pojmenování matky
+máslo	tuk získaný stloukáním smetany
+máta	voňavá bylinka s chladivou mentolovou chutí
+mávat	pohybovat rukou ze strany na stranu
+mávnout	udělat krátký pohyb rukou, třeba na pozdrav
+máčet	ponořovat něco na čas do tekutiny
+míchat	spojovat různé složky nebo jimi pohybovat v nádobě
+míjet	procházet nebo projíždět kolem něčeho
+mír	stav bez války nebo sváru
+míra	stupeň nebo rozsah něčeho
+mírný	nepříliš silný nebo klidný v jednání
+mísa	široká hluboká nádoba na jídlo nebo těsto
+místní	pocházející z daného místa nebo k němu patřící
+místo	část prostoru, kde se něco nachází
+mít	vlastnit něco nebo být v určitém stavu
+mívat	opakovaně něco mít
+míč	kulatá nebo oválná pomůcka k míčovým hrám
+mířit	směřovat k určitému cíli
+móda	to, co se právě nosí nebo je v oblibě
+módní	oblíbený podle současného vkusu
+mýlit	mít nesprávnou představu nebo někoho uvádět v omyl
+mýt	zbavovat nečistot vodou
+mýtina	otevřené místo v lese bez stromů
+mýtus	staré vyprávění o bozích či vzniku světa
+mýval	šelma s tmavou maskou kolem očí a pruhovaným ocasem
+měkký	snadno podléhající tlaku, třeba jako polštář
+mělký	málo hluboký, třeba u břehu rybníka
+měna	peníze, kterými se v určité zemi platí
+měnit	dělat něco jinak nebo vyměňovat jednu věc za druhou
+město	větší sídlo s ulicemi, domy a službami
+městský	týkající se města nebo jeho obyvatel
+měsíc	přirozená družice planety nebo jedna z dvanácti částí roku
+měsíček	léčivá rostlina s oranžovými květy nebo malý měsíc
+měsíčně	za jeden měsíc nebo každý měsíc
+měď	načervenalý kov používaný na elektrické vodiče
+měření	zjišťování velikosti nebo hodnoty pomocí určité jednotky
+měřit	zjišťovat délku, velikost či jinou hodnotu
+měřítko	poměr velikosti na mapě ke skutečné velikosti
+mřížka	síť křížících se čar nebo tyček
+mšice	drobný hmyz sající šťávu z rostlin
+můj	vyjadřuje, že něco patří mně
+nabrat	naložit něco na lopatu, lžíci nebo do nádoby
+nabídka	to, co můžeme získat nebo koupit
+nabíjet	doplňovat elektrickou energii do baterie
+nabít	doplnit energii do baterie
+nabízet	dávat někomu možnost něco získat
+nabýt	získat něco nebo zvětšit svůj objem
+nabývat	postupně získávat nebo zvětšovat objem
+nacházet	objevovat něco nebo se někde vyskytovat
+nadále	i v další době
+naděje	víra, že se může stát něco dobrého
+nadšení	velká radost spojená s chutí něco dělat
+nafta	kapalné palivo pro některé motory
+nahlas	tak, aby to bylo slyšet
+nahoru	směrem výš
+nahoře	na vyšším místě
+nahrát	pořídit záznam nebo přenést soubor na jiné zařízení
+najmout	získat za úplatu službu nebo dočasné užívání věci
+najít	objevit někoho nebo něco
+nakonec	po všem ostatním nebo po delším váhání
+nalézt	objevit něco hledaného
+nalít	naplnit nádobu tekutinou
+namazat	pokrýt povrch tenkou vrstvou, třeba máslem
+naopak	obráceně, v opačném smyslu
+naplnit	dát do něčeho tolik, kolik se tam vejde
+naproti	na protější straně nebo směrem k přicházejícímu
+napsat	zaznamenat slova písmem
+napít	polknout trochu nápoje
+napětí	stav při očekávání něčeho nebo elektrická veličina
+narazit	udeřit do překážky nebo na něco náhodou přijít
+narcis	jarní květina se žlutou nebo bílou trubkovitou korunkou
+narůst	zvětšit se růstem nebo přibýváním
+nastat	začít probíhat, třeba v určitou dobu
+naučit	předat znalost nebo si osvojit dovednost
+navázat	připojit další část nebo se s někým dát do řeči
+navést	ukázat někomu směr nebo ho k něčemu přimět
+navíc	nad obvyklé nebo potřebné množství
+nazvat	dát někomu nebo něčemu jméno
+nazývat	dávat někomu či něčemu jméno
+načíst	získat data, třeba ze souboru
+nařídit	dát pokyn, který má někdo splnit
+nebe	prostor nad zemí, kde vidíme mraky a hvězdy
+nechat	ponechat něco na místě nebo někomu něco dovolit
+nedávno	před krátkou dobou
+neděle	poslední den týdne
+nehet	tvrdá destička na konci prstu
+nejasný	těžko pochopitelný nebo málo zřetelný
+nejprve	jako úplně první krok
+nemoc	porucha zdraví
+nemocný	trpící zdravotními potížemi
+nepřát	nechtít, aby se někomu dařilo
+nerv	svazek vláken přenášející signály v těle
+neteř	dcera bratra či sestry
+netopýr	létající savec, který se ve tmě orientuje podle ozvěny
+nevěsta	žena, která se vdává
+nic	ani jediná věc
+nikam	na žádné místo
+nikde	na žádném místě
+nikdo	ani jediný člověk
+nikdy	v žádné době
+nit	tenké vlákno používané k šití
+ničit	způsobovat zkázu nebo velkou škodu
+noc	doba od večera do rána
+noha	dolní končetina sloužící k chůzi
+norma	stanovené pravidlo nebo požadované množství
+nos	část obličeje sloužící k dýchání a čichu
+nosit	mít něco na sobě nebo s sebou
+nosič	pomůcka k přepravě věcí nebo člověk nesoucí zavazadla
+nota	značka určující výšku a délku tónu
+nouze	nedostatek toho, co člověk potřebuje
+novinka	nová věc nebo čerstvá zpráva
+noviny	pravidelně vycházející zprávy a články na papíře
+novinář	člověk, který vyhledává a zveřejňuje zprávy
+nový	vzniklý teprve nedávno nebo dosud nepoužitý
+nově	teprve nedávno nebo jiným způsobem než dřív
+noční	týkající se doby po setmění
+nuda	pocit, že nás nic nezajímá a čas se vleče
+nudle	těstoviny ve tvaru úzkých proužků
+nugát	sladká hmota z ořechů a cukru
+nula	číslo mezi minus jedničkou a jedničkou
+nulový	mající hodnotu nula
+nutit	přimět někoho k něčemu i proti jeho vůli
+nutnost	něco, čemu se nelze vyhnout
+nutný	takový, bez kterého se nelze obejít
+nyní	právě v této době
+náboj	elektrická vlastnost částic nebo střed kola
+nádraží	místo, odkud odjíždějí vlaky či autobusy
+náhle	nečekaně, znenadání
+náhlý	přicházející rychle a nečekaně
+náhoda	setkání událostí bez předchozího plánu
+náhrada	něco, co dostaneme místo jiné věci
+nájem	právo užívat cizí věc nebo byt za úplatu
+náklad	zboží naložené k přepravě nebo výdaj na určitou činnost
+nákup	pořízení zboží za peníze nebo zakoupené věci
+nálada	momentální duševní rozpoložení
+nález	věc, kterou někdo našel, nebo výsledek vyšetření
+náležet	patřit někomu nebo být součástí něčeho
+námraza	vrstva ledu na prochladlém povrchu
+náměstí	volné prostranství obklopené domy
+nápad	myšlenka, která nám přijde na mysl
+náplast	lepicí proužek na zakrytí drobné rány
+nápoj	tekutina určená k pití
+náraz	prudké střetnutí dvou těles
+národ	společenství lidí se společnou kulturou a minulostí
+národní	týkající se národa nebo celé země
+nárok	právo něco získat nebo požadovat
+náročný	vyžadující hodně úsilí, času nebo péče
+nástroj	pomůcka k práci nebo k hraní hudby
+nástup	vstup do dopravního prostředku nebo začátek nové práce
+návnada	něco, čím se láká ryba či jiné zvíře
+návod	rady, jak něco udělat nebo používat
+návrat	cesta zpátky na původní místo
+návrh	nápad předložený k posouzení
+název	jméno díla nebo označení věci
+názor	to, co si o něčem myslíme
+nářadí	soubor nástrojů k práci
+náš	vyjadřuje, že něco patří nám
+nést	přenášet něco v rukou nebo na těle
+nízko	v malé výšce
+nízký	dosahující malé výšky nebo hodnoty
+nížina	krajina v malé nadmořské výšce
+nýt	kovový díl k pevnému spojení dvou částí
+něco	blíže neurčená věc
+něha	jemný projev lásky nebo blízkosti
+nějaký	blíže neurčený
+někam	na blíže neurčené místo
+někde	na blíže neurčeném místě
+někdo	blíže neurčená osoba
+někdy	v blíže neurčené době nebo občas
+několik	více než jeden, ale málo
+některý	jeden z několika, blíže neurčený
+německý	týkající se Německa nebo jeho jazyka
+němý	neschopný mluvit nebo beze slov
+něžný	jemný a laskavý
+nůž	kuchyňská pomůcka na krájení
+nůžky	nástroj se dvěma čepelemi na stříhání
+oba	jeden i druhý
+obal	vrstva, která něco zakrývá nebo chrání
+obalit	pokrýt něčím ze všech stran
+obava	strach z toho, co by se mohlo stát
+obchod	prodejna nebo nákup a prodej zboží
+obchodní	související s nákupem, prodejem nebo podnikáním
+obdiv	uznání něčích mimořádných schopností nebo krásy
+období	časový úsek s určitými vlastnostmi
+obdržet	dostat zásilku, zprávu nebo jinou věc
+obec	město nebo vesnice s vlastní samosprávou
+obecný	platící pro mnoho případů
+obecně	bez ohledu na jednotlivé zvláštní případy
+obejít	projít kolem něčeho nebo se bez něčeho zařídit
+objekt	jednotlivá věc, budova nebo předmět zkoumání
+objem	velikost prostoru, který něco zabírá
+objet	jet kolem něčeho nebo navštívit postupně více míst
+objetí	vřelé přivinutí druhého člověka do náruče
+objev	nalezení něčeho dosud neznámého
+objevit	najít něco nového nebo dosud skrytého
+oblak	shluk vodních kapek či ledu na obloze, mrak
+oblast	část území nebo okruh činností
+oblek	sladěná souprava saka a kalhot
+obleva	oteplení, při kterém taje sníh
+obloha	prostor nad námi, na kterém vidíme mraky a hvězdy
+oblouk	část kružnice nebo prohnutá část stavby
+oblázek	hladký zaoblený kámen, často z řeky
+obléct	dát si na sebe oděv
+oblékat	dávat na sebe nebo někomu oděv
+oblý	zakulacený, bez ostrých hran
+obměnit	částečně nahradit nebo změnit
+obnos	určité množství peněz
+obnovit	uvést něco znovu do původního stavu
+obor	oblast práce nebo studia
+obout	dát si na nohy boty
+obočí	oblouk chloupků nad okem
+obr	pohádková bytost mimořádného vzrůstu
+obrana	snaha ochránit sebe nebo něco před útokem
+obrat	změna směru, výše tržeb nebo zbavit někoho majetku
+obraz	výtvarné dílo nebo to, co vidíme na obrazovce
+obrazec	tvar nakreslený nebo vyznačený na ploše
+obruč	pevný kruh na cvičení nebo hraní
+obrátit	otočit na druhou stranu nebo změnit směr
+obrázek	menší kresba nebo vyobrazení něčeho
+obsadit	zabrat volné místo
+obsah	to, co je uvnitř, nebo to, o čem se píše či mluví
+obsluha	lidé, kteří se starají o hosty nebo zákazníky
+obtížný	takový, který dá hodně práce
+obuv	boty všeho druhu
+obvaz	pruh látky k ošetření poranění
+obvod	délka hranice obrazce nebo část města
+obvykle	tak, jak to bývá nejčastěji
+obvyklý	často se vyskytující nebo běžně dělaný
+obzor	čára, kde se zdánlivě setkává obloha se zemí
+obálka	papírový obal na dopis nebo vnější strana knihy
+obávat	mít strach, že se něco stane
+občan	člověk s příslušností k určitému státu
+občas	čas od času
+oběd	hlavní jídlo uprostřed dne
+obědvat	jíst hlavní denní jídlo kolem poledne
+oběh	pohyb po uzavřené dráze
+oběť	člověk, kterému někdo nebo něco ublížilo
+ocas	prodloužená zadní část těla zvířete
+ocel	pevná slitina železa s uhlíkem
+ocenit	určit cenu nebo vyjádřit uznání
+ocet	kyselá tekutina k dochucování a nakládání
+oceán	obrovská plocha slané vody mezi světadíly
+ochotný	připravený s něčím pomoci
+ochrana	péče, která má někoho nebo něco uchránit před škodou
+ochutnat	zkusit trochu jídla nebo pití
+odbor	oddělení úřadu nebo jiné organizace
+odborný	vyžadující znalosti určitého oboru
+odběr	převzetí zboží nebo odebírání něčeho v pravidelných dávkách
+odchod	chvíle, kdy někdo opouští místo
+oddíl	část větší skupiny, třeba sportovního klubu
+odejít	vzdálit se pěšky z místa
+odečíst	zmenšit číslo o danou hodnotu nebo zjistit údaj na měřidle
+odhad	přibližné určení hodnoty bez přesného měření
+odhalit	objevit něco skrytého nebo sejmout pokrývku
+odjet	opustit místo v dopravním prostředku
+odjezd	okamžik, kdy dopravní prostředek vyráží
+odkaz	adresa, která otevře stránku nebo soubor
+odklad	přesunutí něčeho na později
+odkud	otázka na výchozí místo nebo původ
+odliv	pravidelné klesání hladiny moře
+odlišit	poznat podle rozdílu, co je co
+odlišný	jiný v jednom nebo více ohledech
+odložit	položit stranou nebo přesunout na později
+odmítat	dávat najevo nesouhlas nebo nechtít něco přijmout
+odměna	něco, co dostaneme za práci nebo dobrý čin
+odnést	vzít něco s sebou na jiné místo
+odpor	nesouhlas nebo síla působící proti pohybu
+odpověď	reakce na otázku
+odraz	návrat světla, zvuku nebo míče od překážky
+odstín	jedna z podob určité barvy
+odsud	z tohoto místa
+odtud	z tohoto místa
+odvaha	schopnost jednat i přes strach
+odvést	doprovodit někoho pryč nebo vykonat práci
+odvézt	dopravit někoho nebo něco jinam vozidlem
+odvětví	určitá část hospodářství nebo vědy
+oděv	to, co si člověk obléká
+oheň	plameny vydávající světlo a teplo
+ohled	pozornost věnovaná potřebám jiných
+ohlásit	dát zprávu o příchodu nebo události
+ohniště	upravené místo pro rozdělání ohně
+ohrada	ohrazený prostor pro zvířata
+ohýbat	měnit tvar něčeho rovného do oblouku
+ohřát	zvýšit teplotu něčeho
+okamžik	velmi krátký časový úsek
+okno	prosklený otvor ve zdi, kterým dovnitř proudí světlo
+oko	orgán zraku, kterým vnímáme světlo a barvy
+okolí	prostor kolem určitého místa
+okraj	krajní část nějaké plochy nebo věci
+okres	územní celek menší než kraj
+okruh	uzavřená trasa nebo skupina příbuzných témat
+okrást	vzít někomu něco, co mu patří, bez dovolení
+okurka	podlouhlá zelená zelenina, která se často nakládá
+olej	tekutý tuk třeba ze slunečnicových semen
+oliheň	mořský hlavonožec s protáhlým tělem a deseti rameny
+oliva	drobný plod, z něhož se lisuje olej
+olše	strom rostoucí u vody s drobnými dřevnatými šištičkami
+omeleta	placka z rozšlehaných vajec
+omezení	pravidlo nebo překážka, která zužuje možnosti
+omezený	platící jen do určité míry, doby nebo počtu
+omezit	zmenšit rozsah nebo počet možností
+omluvit	vysvětlit nepřítomnost nebo požádat o odpuštění
+omyl	nesprávná představa nebo neúmyslná chyba
+omáčka	tekutá či hustá součást jídla k masu nebo těstovinám
+omýt	spláchnout špínu vodou
+omývat	oplachovat vodou
+ona	zájmeno pro ženu nebo věc ženského rodu
+onen	ukazuje na vzdálenější osobu nebo věc
+oni	zájmeno pro skupinu osob
+ono	zájmeno pro osobu nebo věc středního rodu
+opak	něco zcela protikladného
+opar	lehký zákal vzduchu omezující výhled
+opatrně	tak, aby se předešlo škodě nebo nebezpečí
+opatřit	obstarat něco potřebného nebo něčím vybavit
+opačný	mířící na druhou stranu nebo vyjadřující protiklad
+opera	divadelní dílo, v němž se děj převážně zpívá
+operace	zákrok chirurga nebo určitý početní úkon
+opice	savec s chápavými prsty, často žijící na stromech
+oplatka	tenký křehký plátek těsta, často s náplní
+opona	závěs, který odděluje jeviště od diváků
+opora	něco nebo někdo, na koho se lze spolehnout
+oprava	odstranění chyby nebo závady
+opravdu	ve skutečnosti, doopravdy
+opravit	uvést do pořádku nebo odstranit chybu
+opírat	pokládat něco na oporu nebo vycházet z určitých údajů
+opřít	přiložit k něčemu pro získání opory
+orat	obracet zeminu na poli pluhem
+orchestr	větší soubor hudebníků hrajících na různé nástroje
+orchidej	často tropická rostlina s pestrými souměrnými květy
+oregano	voňavé koření z dobromysli, často na pizze
+orel	mohutný dravý pták se zahnutým zobákem
+orgán	část těla s určitou funkcí nebo výkonný sbor
+osa	přímka, kolem které se něco otáčí
+osamění	stav, kdy je člověk sám a postrádá společnost
+osel	příbuzný koně s dlouhýma ušima, který hýká
+oslava	slavnostní setkání třeba k narozeninám
+oslavit	projevit radost ze zvláštní události
+oslovit	promluvit k někomu jako první
+osm	dvakrát čtyři
+osmý	v pořadí za sedmým
+osoba	jednotlivý člověk
+osobní	týkající se konkrétního člověka
+osobně	vlastní přítomností nebo z vlastního hlediska
+osolit	přidat do jídla sůl
+ostatní	ti, kteří zbývají
+ostrov	pevnina ze všech stran obklopená vodou
+ostrý	dobře krájející nebo výrazný a pronikavý
+osud	běh událostí, které člověka v životě potkají
+otec	muž, který má dítě, táta
+otevřít	zpřístupnit něco zavřeného
+otisk	stopa, která zůstane po přitisknutí předmětu
+otočit	změnit natočení nebo směr
+otvírat	zpřístupňovat vchod nebo obsah něčeho
+otázka	to, na co se někoho ptáme
+otáčet	měnit polohu pohybem kolem osy
+otřít	setřít z povrchu vlhkost nebo nečistotu
+ovce	domácí zvíře s hustou vlnou, které bečí
+ovládat	řídit chod něčeho nebo něco dobře umět
+ovoce	jedlé plody rostlin, třeba jablka a hrušky
+ovál	protáhlý zaoblený tvar podobný vejci
+ověřit	přesvědčit se, zda něco platí
+ozdobit	zkrášlit třeba květinami nebo stuhou
+označit	opatřit značkou nebo pojmenovat
+ozvat	dát o sobě vědět hlasem nebo zprávou
+ozvěna	zvuk, který se po odrazu vrátí
+ořech	plod s tvrdou skořápkou a jedlým jádrem
+pach	to, co poznáme čichem
+pacient	člověk, který je v péči lékaře
+padat	pohybovat se volně dolů
+padesát	polovina ze sta
+padnout	klesnout k zemi
+pak	potom, v další chvíli
+palec	nejsilnější prst ruky či nohy
+paleta	destička na míchání barev nebo podložka na přepravu zboží
+palivo	látka poskytující energii třeba k topení nebo jízdě
+palác	velká honosná budova
+palčák	rukavice, která má oddělený jen palec
+památka	historicky cenná stavba nebo předmět na vzpomínku
+paměť	schopnost uchovat si informace nebo úložiště v počítači
+panda	černobílý medvěd živící se bambusem
+panenka	hračka v podobě dítěte nebo zornice oka
+pant	kovový závěs, na kterém se otáčejí dveře
+paní	zdvořilé oslovení ženy
+paprika	plodová zelenina nebo červené mleté koření
+papája	tropický plod s oranžovou dužinou a černými semínky
+papír	tenký materiál na psaní, balení a tisk
+park	upravená zelená plocha s cestami a lavičkami
+parta	skupina kamarádů nebo spolupracovníků
+partner	člověk, se kterým někdo žije nebo spolupracuje
+pas	cestovní doklad nebo nejužší část trupu
+paseka	místo v lese po vykácení stromů
+pastel	barevná kreslicí tyčinka nebo kresba jí vytvořená
+pata	zadní část chodidla
+patrný	dobře viditelný nebo zřejmý
+patro	soubor místností v jedné výšce nad přízemím budovy
+patřit	být něčím vlastnictvím nebo náležet do skupiny
+pauza	krátké přerušení činnosti
+pavouk	osminohý živočich, který umí spřádat vlákna
+pařez	zbytek kmene po pokácení stromu
+paže	část horní končetiny mezi ramenem a loktem
+pažitka	bylinka s dutými stonky a jemnou cibulovou chutí
+pec	zařízení na pečení nebo vytápění
+pecka	tvrdý obal semene uvnitř plodu, například třešně
+pekař	řemeslník, který peče chléb a pečivo
+pekárna	provozovna, kde se peče chléb a pečivo
+pelikán	vodní pták s vakem pod zobákem
+penzion	menší ubytovací zařízení rodinného rázu
+penál	pouzdro na tužky a pera
+peníze	mince, bankovky nebo prostředky na účtu
+pepř	štiplavé koření z usušených bobulí
+perla	lesklá kulička, která vzniká v lastuře
+perník	pečivo vonící po medu a koření
+pero	psací nástroj s inkoustem nebo část ptačího peří
+pes	domácí zvíře, které štěká a často hlídá dům
+petržel	bylina pěstovaná pro nať a světlý kořen
+pevnost	odolnost proti poškození nebo pevně chráněná stavba
+pevný	dobře držící tvar nebo odolávající tlaku
+pevně	tak, aby se něco nepohnulo nebo neuvolnilo
+pečeně	kus masa upečený vcelku
+pečlivě	s velkou pozorností k podrobnostem
+peřina	teplá přikrývka plněná třeba peřím
+peří	pokryv těla ptáků
+piknik	společné jídlo venku v přírodě
+pila	nástroj s řadou zubů na řezání
+pilník	nástroj s drsným povrchem na ubírání materiálu
+pilný	pracující vytrvale a pečlivě
+pilot	člověk, který řídí letadlo
+pivo	nápoj ze sladu a chmele
+pivoňka	zahradní rostlina s velkými růžovými či bílými květy
+pixel	jeden obrazový bod
+pizza	kulatá italská placka se zapečenou oblohou
+plachta	pevná látka, do níž se opírá vítr a pohání loď
+plakat	ronit slzy, třeba ze smutku
+planeta	velké kulaté těleso obíhající kolem hvězdy
+planina	rozsáhlá otevřená rovná krajina
+plast	umělý materiál, ze kterého se vyrábějí třeba lahve
+plat	pravidelná odměna za práci
+platba	předání nebo odeslání peněz
+platit	dávat za něco peníze nebo být v účinnosti
+platný	takový, který má stále účinek nebo se dá použít
+plavat	pohybovat se ve vodě nebo se držet na hladině
+plavba	cesta po vodě
+plavec	člověk, který se pohybuje ve vodě vlastními silami
+plavky	oděv na koupání
+plavání	pohyb těla ve vodě pomocí paží a nohou
+plech	tenká kovová deska
+ples	slavnostní taneční večer
+pleso	horské jezero ledovcového původu
+pletení	tvoření úpletu propojováním oček z příze
+plevel	rostlina, která roste tam, kde ji nechceme
+pleť	pokožka obličeje
+plnit	dávat obsah do nádoby nebo vykonávat úkol
+plný	obsahující tolik, kolik se vejde
+plně	v celém rozsahu, bez omezení
+plocha	povrch něčeho nebo jeho velikost
+plochý	s rovným povrchem a malou výškou
+plod	část rostliny, ve které vznikají semena
+plot	ohrada kolem pozemku
+plout	pohybovat se po vodě jako loď
+pluh	nářadí, které při orbě obrací půdu
+plyn	látka, která vyplní celý prostor nádoby
+plynout	postupovat plynule jako voda nebo čas
+plán	představa, co a jak uděláme, nebo nákres místa
+plást	vosková deska se šestihrannými buňkami v úlu
+plátno	pevná tkanina používaná třeba jako podklad pro obraz
+pláč	projev smutku, bolesti nebo radosti provázený slzami
+plášť	delší svrchní oděv nebo vnější vrstva něčeho
+pláž	písčitý nebo kamenitý břeh vhodný ke koupání
+plést	spojovat vlákna do oček nebo zaměňovat různé věci
+plíce	orgán, kterým dýcháme
+pobavit	vyvolat u někoho dobrou náladu
+poblíž	v malé vzdálenosti od místa nebo člověka
+pobyt	doba strávená na určitém místě
+pobřeží	pruh pevniny podél moře
+pochopit	porozumět něčemu
+pochvala	slova uznání za dobrý výkon
+pocit	to, co člověk právě prožívá
+poctivý	jednající čestně a bez podvodu
+podat	předat někomu něco do ruky
+podařit	skončit úspěchem podle přání
+podchod	cesta pro pěší pod silnicí nebo tratí
+podivný	vyvolávající údiv nebo pochybnosti
+podklad	informace potřebné k rozhodnutí nebo spodní vrstva
+podlaha	plocha místnosti, po které se chodí
+podnik	organizace, která vyrábí zboží nebo poskytuje služby
+podnět	něco, co vyvolá činnost nebo nový nápad
+podoba	vzhled něčeho nebo podobnost mezi lidmi
+podobný	mající některé stejné vlastnosti jako někdo jiný
+podobně	přibližně stejným způsobem
+podpis	vlastní rukou napsané jméno
+podpora	pomoc nebo povzbuzení
+podržet	chvíli něco držet nebo někoho podpořit
+podzim	roční období mezi létem a zimou
+podávat	nosit jídlo na stůl nebo někomu něco předávat
+podíl	část celku, která na někoho připadá
+podílet	účastnit se společné činnosti
+podívat	obrátit na něco pohled
+pohled	zaměření očí určitým směrem nebo názor na věc
+pohnout	změnit polohu nebo někoho dojmout
+pohoda	příjemný stav klidu a spokojenosti
+pohovka	měkké sedadlo pro více lidí
+pohyb	změna polohy v čase
+pohádka	vyprávění, v němž se objevují kouzla a nadpřirozené bytosti
+pohár	nádoba na pití nebo sportovní trofej
+pojem	obecná představa vyjádřená slovem
+poklad	cenné věci ukryté na jednom místě
+pokles	snížení hodnoty nebo polohy
+pokoj	obytná místnost nebo klid
+pokrok	posun k lepšímu
+pokrýt	rozprostřít něco po celém povrchu
+pokus	zkouška, zda se něco podaří
+pokusit	zkusit něco udělat
+pokuta	peněžní trest za porušení pravidel
+pokyn	sdělení, jak má někdo postupovat
+pole	pozemek, kde se pěstují plodiny
+poledne	čas kolem dvanácté hodiny přes den
+poleno	kus dřeva připravený na topení
+poleva	sladká vrstva na povrchu moučníku
+polibek	dotek rty na znamení náklonnosti
+police	vodorovná deska k odkládání věcí
+poloha	místo, kde se něco nachází, nebo způsob držení těla
+poloměr	vzdálenost středu kružnice od jejího libovolného bodu
+položit	umístit něco na podložku nebo vyslovit otázku
+polévka	tekuté jídlo podávané často jako první chod
+polít	vylít na něco tekutinu
+polštář	měkká podložka pod hlavu
+pomalu	malou rychlostí
+pomalý	pohybující se malou rychlostí nebo trvající dlouho
+pomník	stavba, která připomíná osobu nebo událost
+pomoc	podpora někoho, kdo si sám neporadí
+pomoci	přispět k tomu, aby někdo něco zvládl
+pomocný	sloužící jako podpora při hlavní činnosti
+pomoct	usnadnit někomu práci nebo řešení potíží
+pomáhat	usnadňovat někomu práci nebo řešení potíží
+poměr	vztah dvou množství vyjádřený dělením
+pondělí	den po neděli a před úterým
+ponožka	pletená část oděvu na chodidlo do boty
+poněkud	do určité míry, trochu
+popis	zachycení vlastností slovy
+poprvé	při první příležitosti, nikdy předtím
+popsat	vylíčit slovy, jak něco vypadá nebo proběhlo
+popřát	říct někomu, že mu přejeme něco dobrého
+porada	pracovní schůzka k projednání společné věci
+poradit	říct někomu, co by mohl udělat
+porazit	zvítězit nad někým nebo skácet strom
+portrét	vyobrazení konkrétního člověka
+porucha	závada bránící správnému chodu
+porušit	nedodržet dohodu nebo pravidlo
+poryv	náhlé krátké zesílení větru
+posadit	umístit někoho do sedu
+poslat	zařídit, aby něco nebo někdo dorazil jinam
+postava	lidské tělo jako celek nebo osoba z příběhu
+postel	kus nábytku na spaní
+postoj	způsob, jak někdo stojí, nebo jeho názor
+postup	pořadí kroků, které vedou k cíli
+posun	přemístění o kousek dál
+posílat	zařizovat dopravu věcí nebo zpráv k příjemci
+pot	tekutina, která ochlazuje tělo při námaze nebo horku
+potichu	bez hluku nebo tichým hlasem
+potit	vylučovat kůží tekutinu při námaze nebo horku
+potkat	náhodou někoho na cestě zastihnout
+potlesk	projev uznání tleskáním
+potok	menší přirozený vodní tok
+potom	po něčem, co bylo dřív
+potopit	dostat něco pod hladinu vody
+potrubí	spojené trubky vedoucí třeba vodu nebo plyn
+potvora	zlobivý tvor nebo rošťák
+potápěč	člověk, který se s výstrojí vydává pod hladinu
+potíž	problém, který je třeba překonat
+potěšit	udělat někomu radost
+potřeba	něco, bez čeho se neobejdeme
+pouhý	jen takový nebo jen v tak malém množství
+poupě	dosud nerozvitý květ
+poutník	člověk na dlouhé pěší cestě
+pouze	jen, výhradně
+poušť	velmi suchá krajina s řídkým porostem
+pouť	cesta na posvátné místo nebo slavnost s atrakcemi
+použití	uplatnění věci k určitému účelu
+použít	využít něco k určitému účelu
+povaha	soubor vlastností, které určují, jak se člověk chová
+povinný	nařízený pravidlem nebo zákonem
+povodeň	zaplavení krajiny vodou z řeky nebo po deštích
+povolit	dát souhlas nebo uvolnit napětí
+povrch	vnější část předmětu
+povídat	mluvit s někým nebo něco vyprávět
+povědět	sdělit něco slovy
+pověst	staré vyprávění spojené s místem nebo mínění lidí o někom
+pozadí	to, co vidíme za hlavním předmětem, nebo okolnosti děje
+pozdní	přicházející až ke konci nějakého období
+pozdrav	slova nebo gesto při setkání či loučení
+pozdě	po správném čase
+pozice	umístění nebo pracovní postavení
+poznat	zjistit, o koho nebo o co jde
+poznání	pochopení toho, jak něco je
+pozor	varování před nebezpečím nebo výzva k soustředění
+pozvat	vyzvat někoho, aby přišel na návštěvu nebo na akci
+počasí	stav vzduchu a oblohy na určitém místě v danou dobu
+počet	údaj o tom, kolik něčeho je
+počin	významný nebo nápaditý čin
+počkat	zůstat chvíli na místě nebo něco na chvíli odložit
+počátek	okamžik, kdy něco začíná
+počítat	zjišťovat počet nebo provádět výpočty
+počítač	zařízení, které zpracovává data podle programu
+pořad	část televizního nebo rozhlasového vysílání
+pořadí	místo, které někdo nebo něco zaujímá v řadě
+pořádek	stav, kdy je všechno na svém místě
+pořídit	obstarat něco, třeba koupí
+pošta	služba doručující zásilky nebo její pobočka
+pošťák	člověk, který doručuje dopisy a zásilky
+požádat	obrátit se na někoho s prosbou
+prach	velmi jemné částečky pevné hmoty
+pramen	místo, kde vyvěrá voda, nebo zdroj informací
+prase	zvíře se zahnutým ocáskem a širokým rypákem
+praskat	vydávat ostré zvuky nebo se začínat trhat
+pravda	to, co odpovídá skutečnosti
+pravý	skutečný nebo na opačné straně než levý
+praxe	skutečné používání znalostí nebo zkušenosti z práce
+pračka	spotřebič na praní prádla
+prchnout	rychle utéct
+princ	syn krále nebo královny
+princip	základní pravidlo, podle kterého něco funguje
+prkno	dlouhý plochý kus dřeva
+prkénko	podložka na krájení potravin
+problém	obtíž nebo otázka, kterou je třeba vyřešit
+proces	sled dějů nebo soudní řízení
+prodat	přenechat někomu něco za peníze
+prodej	předání zboží za peníze
+produkt	výsledek práce nebo výroby
+profese	povolání, jemuž se člověk věnuje
+program	soubor příkazů pro počítač nebo plán akce
+prohra	neúspěch ve hře či soutěži
+projekt	plán práce, která má vést k určitému výsledku
+projet	dostat se jízdou přes určité místo
+projev	řeč před posluchači nebo vnější známka něčeho
+projít	dostat se pěšky přes určité místo
+prosba	žádost o pomoc nebo laskavost
+prosit	zdvořile žádat o pomoc nebo laskavost
+prostor	místo, kam se něco vejde nebo kde se pohybujeme
+prostý	jednoduchý, bez ozdob či složitostí
+proud	pohyb vody nebo elektrického náboje určitým směrem
+proudit	pohybovat se souvisle jedním směrem
+provoz	chod zařízení, podniku nebo dopravy
+provést	uskutečnit nějakou činnost nebo někomu ukázat cestu
+proč	otázka na důvod
+prst	pohyblivý článek na konci ruky či nohy
+pruh	úzká dlouhá část plochy
+prut	pružná tyč k chytání ryb nebo tenká větev
+pružný	schopný po ohnutí získat zpět původní tvar
+prvek	základní část celku nebo chemická látka z jednoho druhu atomů
+první	na začátku řady, před všemi ostatními
+prvý	první v pořadí
+pryč	směrem odtud
+práce	činnost, kterou něco vytváříme nebo si vyděláváme
+prádlo	oblečení a další textil určený k praní
+práh	spodní část dveřního otvoru u podlahy
+prát	mýt prádlo ve vodě
+právem	z dobrého důvodu, zaslouženě
+právní	týkající se zákonů, práv a povinností
+právník	odborník na zákony a jejich uplatnění
+právo	soubor pravidel státu nebo oprávnění něco dělat
+právě	zrovna teď nebo přesně
+prázdný	nic neobsahující nebo neobsazený
+pršet	padat z oblohy v podobě kapek vody
+průběh	sled toho, co se děje od začátku do konce
+průchod	místo, kudy lze projít
+průkaz	doklad potvrzující totožnost nebo oprávnění
+průmysl	výroba zboží a zpracování surovin ve velkém
+průměr	dvojnásobek poloměru nebo součet hodnot dělený jejich počtem
+průvod	skupina lidí kráčejících společně při slavnosti
+psaní	zaznamenávání slov pomocí písmen
+psaný	zachycený písmem
+pstruh	skvrnitá ryba chladných čistých vod
+psát	zaznamenávat slova písmeny
+pták	živočich s peřím, křídly a zobákem
+ptát	pokládat otázky
+pud	vrozený sklon k určitému chování
+pudink	jemný dezert z mléka a škrobu
+puknout	prudce se rozdělit nebo prasknout
+pult	dlouhá deska, přes kterou se obsluhují zákazníci
+pumpa	zařízení na čerpání vody nebo huštění pneumatik
+punčocha	tenký přiléhavý oděv na nohu až nad koleno
+pusa	ústa nebo polibek
+pustit	přestat držet nebo dovolit vstup
+pyl	jemný prášek z tyčinek květů
+pytel	velký měkký obal s otvorem nahoře
+pyšný	hrdý na něco nebo příliš zahleděný do sebe
+pyžamo	oblečení na spaní
+pád	rychlý pohyb dolů
+pádit	pohybovat se velmi rychle
+pádlo	nástroj k pohonu člunu držený volně v rukou
+páka	jednoduchý stroj, který se otáčí kolem pevného bodu
+pálit	vydávat silné teplo nebo působit štiplavý pocit
+pálka	sportovní náčiní k odpalování míčku
+pán	muž nebo zdvořilé označení muže
+pánev	nízká nádoba s držadlem na smažení
+pár	dvě osoby nebo věci, které patří k sobě
+pára	voda v plynném skupenství
+pás	dlouhý úzký pruh materiálu nebo část území
+pásek	pruh materiálu k upevnění kalhot v pase
+páska	úzký pruh materiálu třeba na lepení
+pásmo	oblast s určitými společnými znaky nebo dlouhý měřicí pás
+pást	nechávat zvířata spásat trávu
+pátek	den před sobotou
+pátrat	usilovně hledat někoho nebo něco
+pátý	v pořadí za čtvrtým
+páv	pták, jehož samec roztahuje pestrá pera do vějíře
+péct	připravovat pokrm suchým teplem, třeba v troubě
+péče	starost o někoho nebo o něco
+písek	drobounká zrnka rozpadlých hornin
+písemka	písemná zkouška ve škole
+písemný	zaznamenaný pomocí písma
+píseň	hudební skladba určená ke zpívání
+pískat	vydávat vysoký tón ústy nebo píšťalkou
+písmeno	znak abecedy, kterým zapisujeme slova
+písmo	soustava znaků k zápisu řeči
+pít	polykat tekutinu
+pódium	vyvýšené místo pro účinkující
+pól	jeden ze dvou protilehlých konců zemské osy
+pór	zelenina podobná dlouhé cibuli
+pórek	zelenina s dlouhými zelenými listy a bílým spodkem
+pýcha	přehnaná hrdost na sebe
+pěkný	příjemný na pohled nebo vydařený
+pěkně	příjemně nebo hezky
+pěna	vrstva jemných bublinek na hladině
+pěnkava	pěvec s bílými proužky na křídlech
+pět	počet prstů na jedné ruce
+pěšec	šachová figura, která postupuje vpřed a bere šikmo
+pěšky	po vlastních nohou
+přechod	místo určené k přecházení silnice
+předat	odevzdat něco jiné osobě
+předem	ještě před začátkem události
+předmět	věc nebo oblast vyučovaná ve škole
+přední	umístěný vpředu nebo patřící k nejlepším
+předpis	závazné pravidlo nebo poukaz od lékaře
+předsíň	první místnost za vstupními dveřmi bytu
+předtím	dříve než v daném okamžiku
+přehled	stručné uspořádání důležitých informací
+přehrát	pustit záznam zvuku nebo obrazu
+přejet	dostat se jízdou na druhou stranu
+přejít	dostat se pěšky na druhou stranu
+překlad	převedení textu nebo řeči do jiného jazyka
+přeměna	výrazná změna podoby nebo vlastností
+přenos	doprava informací či energie nebo vysílání události
+přenést	dopravit něco na jiné místo v rukou
+přesný	odpovídající skutečnosti nebo správné míře
+přesně	bez odchylky nebo chyby
+přespat	strávit někde noc
+přestat	ukončit činnost nebo děj
+přesto	i přes zmíněnou překážku
+převod	přesun peněz, vlastnictví nebo pohybu z místa na místo
+převzít	přijmout něco od někoho jiného
+převést	doprovodit přes překážku nebo změnit do jiné podoby
+přečin	méně závažný trestný čin
+přečíst	dozvědět se obsah napsaného textu
+přežít	zůstat naživu navzdory nebezpečí
+přidat	dát něco navíc nebo zvýšit rychlost
+přijet	dorazit dopravním prostředkem
+přijít	dorazit někam pěšky nebo něco ztratit
+přikrýt	položit něco přes povrch, třeba deku
+přilba	pevná ochrana hlavy
+přinést	dopravit něco na místo v rukou nebo na těle
+přispět	pomoci svým dílem, třeba penězi nebo nápadem
+přivést	doprovodit někoho na místo
+přivézt	dopravit někoho nebo něco na místo vozidlem
+přiznat	říct pravdu o něčem, co člověk tajil
+přání	vyjádření toho, co chceme nebo co někomu přejeme
+přát	chtít, aby se něco splnilo
+příboj	nárazy mořských vln na pobřeží
+příbor	souprava lžíce, vidličky a nože
+příběh	vyprávění o tom, co se stalo
+příchod	okamžik, kdy někdo dorazí
+příjem	peníze, které získáme, nebo převzetí něčeho
+příjezd	okamžik, kdy vozidlo dorazí na místo
+příkaz	pokyn, který je třeba splnit
+příklad	ukázka, která pomáhá něco pochopit
+přílet	okamžik, kdy letadlo dorazí do cíle
+příliv	pravidelné stoupání hladiny moře
+příliš	víc, než je vhodné
+příloha	doplněk k dokumentu nebo k hlavnímu jídlu
+přímo	bez odbočení nebo bez prostředníka
+přímý	vedoucí bez zatáček nebo řečený otevřeně
+přínos	to dobré, co z něčeho získáme
+případ	jednotlivá událost nebo věc k řešení
+příroda	živý i neživý svět kolem nás
+přísný	vyžadující pečlivé dodržování pravidel
+přístav	chráněné místo u vody, kde přistávají lodě
+přístup	možnost dostat se někam nebo způsob jednání
+přít	hádat se o tom, kdo má pravdu
+přítel	blízký člověk, kterému důvěřujeme
+přívoz	doprava lodí z jednoho břehu na druhý
+příze	dlouhé vlákno na pletení či tkaní
+příčina	to, co něco vyvolalo
+příští	následující po právě probíhajícím
+pštros	největší žijící pták, rychle běhá, ale nelétá
+půda	zemina nebo prostor pod střechou
+půjčit	dát někomu něco na čas s tím, že to vrátí
+půjčka	peníze nebo věc, kterou je nutné vrátit
+půl	jedna ze dvou stejných částí
+půlkruh	polovina kruhu rozděleného podél průměru
+půlnoc	okamžik, kdy končí jeden den a začíná další
+působit	mít na něco vliv nebo vyvolávat dojem
+původ	místo nebo okolnosti, z nichž něco vzešlo
+původní	takový, jaký byl na začátku
+původně	na samém začátku, před pozdější změnou
+racek	bílošedý pták žijící u moří i řek
+rada	doporučení, co dělat, nebo skupina lidí pověřená řízením
+radit	dávat někomu návrhy, jak něco vyřešit
+radnice	budova, v níž sídlí vedení města
+radost	příjemný pocit, když nás něco těší
+radovat	mít z něčeho potěšení
+raději	s větší chutí nebo ochotou
+ragby	týmová hra se šišatým míčem
+rajče	šťavnatý plod, ve zralosti obvykle červený
+raketa	výplet v rámu k odbíjení míčku nebo stroj pro let do vesmíru
+rameno	část těla, kde se paže spojuje s trupem
+rampouch	špičatý kus ledu vzniklý zmrznutím stékající vody
+ranní	týkající se první části dne
+razítko	pomůcka k otištění názvu či značky na dokument
+reakce	odezva na určitou událost nebo podnět
+realita	to, co skutečně existuje nebo se děje
+recept	návod na přípravu jídla nebo předpis na lék
+regál	sestava polic na zboží nebo jiné věci
+ret	horní nebo dolní okraj úst
+rez	hnědočervená vrstva na vlhkém železe
+reálný	skutečný nebo uskutečnitelný
+režim	způsob fungování nebo ustálený denní pořádek
+režisér	člověk, který vede natáčení filmu nebo zkoušky divadelní hry
+robot	stroj, který samostatně vykonává zadané úkoly
+rod	lidé se společným předkem
+rodina	skupina lidí spojených příbuzenstvím nebo sňatkem
+rodinný	týkající se rodiny a jejích členů
+rodit	přivádět dítě na svět nebo dávat plody
+rodič	matka nebo otec
+roh	místo, kde se stýkají dvě stěny, nebo výrůstek na hlavě zvířete
+rohlík	podlouhlé pečivo, často zahnuté
+roháč	velký brouk, jehož samec má kusadla podobná paroží
+roj	velké množství hmyzu letícího pohromadě
+rok	dvanáct měsíců, doba jednoho oběhu Země kolem Slunce
+rokle	úzké hluboké údolí
+role	úloha herce nebo svitek papíru
+roláda	plát těsta či masa stočený s náplní
+román	rozsáhlé literární vyprávění v próze
+ropa	tmavá kapalina, ze které se vyrábí benzin
+rosa	kapky vody, které se srážejí na chladných površích
+rovina	plochá krajina bez výrazných kopců
+rovnat	dávat věci do pořádku nebo do řady
+rovnice	rovnost dvou výrazů s neznámou
+rovný	bez záhybů nebo se stejnou hodnotou
+rozbor	podrobné zkoumání jednotlivých částí
+rozbít	poškodit nárazem nebo rozdělit na kusy
+rozdat	rozdělit něco mezi více lidí
+rozdíl	to, čím se dvě věci liší, nebo výsledek odčítání
+rozhlas	vysílání zvukových pořadů pro veřejnost
+rozinka	usušená bobule vinné révy
+rozjet	uvést vozidlo do pohybu
+rozměr	velikost v jednom směru, třeba délka nebo výška
+rozpad	rozdělení celku na menší části
+rozpor	neshoda mezi dvěma tvrzeními či názory
+rozsah	vzdálenost nebo rozdíl mezi krajními mezemi
+roztok	kapalina, v níž se rovnoměrně rozpustila jiná látka
+rozum	schopnost přemýšlet a správně posuzovat věci
+rozumět	chápat význam slov nebo souvislosti
+rozvod	právní ukončení manželství
+rozvoj	postupné zvětšování nebo zlepšování
+rozvrh	plán vyučovacích hodin
+roční	trvající jeden rok nebo opakující se každý rok
+ročník	skupina lidí narozených ve stejném roce nebo rok studia
+ročně	za rok nebo jednou každý rok
+rošt	mřížka z latí pod matrací nebo z kovu na opékání
+rub	zadní strana látky nebo mince
+ruch	hluk a pohyb na rušném místě
+rudý	sytě červený
+ruka	horní končetina nebo její část s prsty
+rukáv	část oděvu zakrývající paži
+ruční	prováděný nebo ovládaný rukou
+ručník	savý kus látky na osušení těla
+rušit	vytrhovat někoho z klidu nebo odvolávat platnost
+rušný	plný pohybu, lidí a hluku
+ryba	vodní obratlovec s ploutvemi a žábrami
+rybník	umělá vodní nádrž, často k chovu ryb
+rybář	člověk, který chytá ryby
+rybíz	drobné kyselé bobule rostoucí v hroznech
+rychle	velkou rychlostí nebo za krátkou dobu
+rychlost	vzdálenost uražená za jednotku času
+rychlý	pohybující se velkou rychlostí nebo trvající krátce
+rys	kočkovitá šelma se štětičkami na uších nebo typická vlastnost
+rytmus	střídání zvuků a důrazů v čase
+rytíř	středověký bojovník ve zbroji
+ryzí	čistý, bez příměsí nebo přetvářky
+rád	s potěšením nebo s náklonností k někomu
+rádio	přijímač rozhlasového vysílání
+ráj	místo dokonalého štěstí
+rákos	vysoká tráva rostoucí na březích vod
+rám	pevný okraj obrazu či okna
+rámec	vymezení toho, do čeho něco patří
+rána	poranění nebo prudký úder a jeho zvuk
+ráno	část dne po probuzení nebo po východu slunce
+ráz	charakter nebo vzhled místa či věci
+rým	zvuková shoda na konci veršů
+rýma	zánět nosní sliznice, při kterém často smrkáme
+rýpat	vrývat se do povrchu nebo někoho škádlit
+rýsovat	kreslit přesné čáry podle pravítka
+rýč	zahradní nářadí na obracení půdy
+rýže	obilovina s drobnými zrnky, oblíbená příloha
+růst	zvětšovat se nebo přibývat na výšce
+různý	lišící se od ostatních
+různě	nejedním způsobem
+růže	voňavá květina s ostny na stoncích
+růžový	mající světlou barvu mezi bílou a červenou
+sad	pozemek osázený ovocnými stromy
+sada	několik věcí, které patří k sobě
+sako	vrchní díl obleku s límcem a klopami
+salát	listová zelenina nebo pokrm ze smíchaných surovin
+samotný	bez ostatních nebo bez dalších věcí
+sandál	lehká otevřená bota s pásky
+sanitka	vozidlo určené k přepravě nemocných a zraněných
+sankce	postih za porušení dohody nebo zákona
+saně	dopravní prostředek na skluznicích do sněhu
+satelit	družice obíhající kolem planety
+savec	živočich, jehož mláďata pijí mateřské mléko
+saxofon	kovový dechový nástroj s plátkem a klapkami
+sbor	skupina lidí, kteří zpívají společně
+sbírat	shromažďovat předměty nebo sklízet plody
+sbírka	soubor předmětů nebo peníze získané pro určitý účel
+sběr	shromažďování jednotlivých věcí, třeba hub nebo ovoce
+schod	jeden stupeň schodiště
+schody	stupně spojující různá patra
+schopný	mající potřebné vlastnosti k tomu, aby něco zvládl
+schovat	uložit něco tak, aby to nebylo vidět
+schválit	vyjádřit souhlas s návrhem
+scházet	jít dolů nebo někde chybět
+schůze	setkání členů skupiny kvůli společným záležitostem
+schůzka	předem dohodnuté setkání
+scéna	část představení nebo místo, kde herci hrají
+sdílet	mít něco společně nebo to zpřístupnit druhým
+sdělení	zpráva předaná druhému člověku
+sebe	zájmeno odkazující zpět na toho, kdo jedná
+sebrat	zvednout ze země nebo někomu něco vzít
+sed	poloha těla na židli nebo na zemi
+sedadlo	místo k sezení třeba ve vlaku nebo v kině
+sedat	zaujímat polohu vsedě
+sedlo	snížené místo mezi vrcholy nebo sedátko na koni
+sedlák	hospodář, který obdělává půdu
+sedm	počet dní v týdnu
+sedmý	v pořadí za šestým
+sednout	posadit se nebo klesnout na povrch
+sedět	spočívat na židli nebo jiné podložce
+sehnat	obstarat něco potřebného
+sejít	jít z vyššího místa dolů nebo se s někým setkat
+sekat	oddělovat údery, třeba při úpravě trávy
+sekačka	stroj na sekání trávy
+sekera	nástroj na štípání dřeva
+sekunda	šedesátá část minuty, vteřina
+sele	mládě prasete
+sem	na toto místo
+semafor	světelné zařízení řídící dopravu
+seminář	setkání, při kterém účastníci probírají určité téma
+semínko	malý zárodek nové rostliny v ochranném obalu
+sen	příběh nebo obraz, který se nám zdá ve spánku
+sendvič	náplň mezi dvěma krajíci chleba
+senior	starší člověk, obvykle v důchodovém věku
+seno	usušená tráva na krmení zvířat
+senátor	člen horní komory parlamentu
+sepsat	dát něco písemně dohromady
+sestra	sourozenec ženského pohlaví nebo zdravotnice
+setkat	potkat se s někým
+setkání	chvíle, kdy se lidé sejdou
+sever	světová strana, ke které míří střelka kompasu
+severní	ležící na severu nebo směřující k severu
+seznam	položky sepsané pod sebou
+sečíst	zjistit součet čísel
+sešit	spojené listy papíru na poznámky a úkoly
+sféra	oblast činnosti či vlivu nebo kulová plocha
+shon	rychlý pohyb a spěch mnoha lidí
+signál	znamení nebo přenášená informace
+silnice	zpevněná cesta pro vozidla
+silný	mající hodně síly nebo působící výrazně
+silně	s velkou intenzitou nebo silou
+sirotek	dítě, kterému zemřeli rodiče
+sirup	hustá sladká tekutina na ochucení nápojů
+situace	okolnosti, ve kterých se právě nacházíme
+sjet	dostat se jízdou dolů
+sjezd	setkání zástupců organizace nebo jízda z kopce
+skener	přístroj na převod předloh do digitální podoby
+skica	rychlý předběžný náčrt
+sklad	prostor, ve kterém se uchovává zboží nebo materiál
+skladba	hudební dílo nebo uspořádání částí celku
+skleník	prosklená stavba na pěstování rostlin
+sklep	místnost pod úrovní terénu
+sklidit	sesbírat úrodu nebo odnést věci ze stolu
+sklizeň	sběr zralých plodin nebo množství sebraných plodů
+sklo	tvrdý a obvykle průhledný materiál na výrobu oken
+skládat	sestavovat z částí nebo ukládat věci na hromadu
+skok	pohyb, při kterém se odrazíme od země
+skončit	dospět ke konci nebo přestat něco dělat
+skoro	téměř, jen o málo méně
+skot	domácí zvířata jako krávy, býci a telata
+skočit	odrazit se od země a dopadnout jinam
+skořice	voňavé koření ze sušené stromové kůry
+skrytý	umístěný mimo dohled
+skrýt	umístit mimo dohled ostatních
+skupina	několik lidí nebo věcí, které mají něco společného
+skvělý	výborný, mimořádně dobrý
+skákat	odrážet se od země do vzduchu
+skála	velký útvar z pevné horniny
+skóre	průběžný nebo konečný stav bodů v utkání
+skútr	lehké motorové vozidlo se sedadlem a prostorem pro nohy
+skřivan	pěvec, který zpívá vysoko nad poli
+skříň	vysoký nábytek s dvířky na ukládání věcí
+slabý	mající málo síly nebo málo výrazný
+sladký	mající chuť podobnou cukru
+slanina	solený nebo uzený kus vepřového sádla s masem
+slaný	obsahující sůl nebo chutnající po soli
+slatina	mokřad s vrstvou rašeliny
+slavit	radovat se společně při zvláštní příležitosti
+slavný	známý mnoha lidem pro své úspěchy
+slavík	drobný pták známý krásným nočním zpěvem
+sled	pořadí, v jakém jdou věci za sebou
+slepice	domácí pták chovaný pro vejce
+slepý	neschopný vidět nebo bez východu
+sleva	snížení původní ceny
+slečna	oslovení dívky nebo mladé ženy
+slib	ujištění, že něco uděláme nebo dodržíme
+slitina	kovový materiál tvořený dvěma nebo více prvky
+sloh	způsob vyjadřování nebo školní písemná práce
+slon	velký savec s chobotem
+sloužit	být užitečný nebo pracovat pro někoho
+slovní	vyjádřený slovy nebo se jich týkající
+slovník	příručka s výklady nebo překlady slov
+slovo	jednotka řeči, která nese význam
+složení	to, z čeho se nějaký celek skládá
+složený	sestavený z více částí nebo přeložený přes sebe
+složit	sestavit celek nebo dát dohromady části
+složitý	skládající se z více částí a obtížný na pochopení
+složka	obal na dokumenty nebo místo pro skupinu souborů
+sluch	smysl, díky kterému slyšíme
+slunce	hvězda, kolem níž obíhá Země
+slušný	chovající se zdvořile nebo celkem dobrý
+služba	práce vykonávaná pro druhé
+slyšet	vnímat zvuk ušima
+slza	kapka tekutiny vytékající z oka
+sláma	suché stonky obilí po vymlácení zrna
+slíbit	zavázat se k tomu, že něco uděláme
+smazat	odstranit zápis nebo data
+smažit	připravovat jídlo v rozpáleném tuku
+smetana	tučná část mléka
+smlouva	závazná dohoda dvou nebo více stran
+smog	znečištěný vzduch s kouřem a dalšími škodlivinami
+smrk	jehličnan s pichlavými jehlicemi a visícími šiškami
+smrt	konec života
+smutek	pocit, když je nám něco líto
+smutný	pociťující nebo vyvolávající zármutek
+smysl	význam něčeho nebo schopnost vnímat okolí
+smát	projevovat veselí úsměvem nebo hlasem
+smích	hlasitý projev veselí
+smíchat	spojit různé složky v jeden celek
+smělý	odvážný, nebojící se překážek
+směna	pracovní doba jedné skupiny zaměstnanců
+směr	to, kam něco míří
+směs	několik látek promíchaných dohromady
+smět	mít dovoleno něco udělat
+snad	vyjadřuje naději nebo nejistotu
+snadno	bez velké námahy
+snadný	takový, který nevyžaduje velkou námahu
+snaha	úsilí vynaložené na dosažení cíle
+snažit	vynakládat úsilí, aby se něco povedlo
+snést	vydržet něco nepříjemného nebo přenést něco dolů
+snídat	jíst první jídlo dne
+sníh	bílé ledové vločky padající z oblohy
+snímek	fotografie nebo jeden obrázek z filmu
+sníst	spotřebovat jídlo
+snít	mít ve spánku sny nebo si něco toužebně představovat
+snížení	změna na nižší hodnotu
+snížit	udělat něco nižší nebo zmenšit jeho hodnotu
+sněžit	padat z oblohy v podobě sněhových vloček
+sněžný	žijící ve sněhu nebo určený k pohybu po sněhu
+sob	severský příbuzný jelena, který bývá zapřažen do saní
+sobota	den mezi pátkem a nedělí
+socha	prostorové umělecké dílo třeba z kamene
+sojka	lesní pták s modrými pírky na křídlech
+sokol	dravec proslulý rychlým střemhlavým letem
+sonda	zařízení vyslané k průzkumu neznámého prostředí
+sopka	hora s otvorem, z něhož může vytékat láva
+sorbet	mražený dezert z ovoce, vody a cukru
+sotva	jen s obtížemi nebo právě před malou chvílí
+soubor	celek uložený v počítači nebo skupina účinkujících
+soucit	účast s někým, kdo prožívá trápení
+soud	instituce, která podle zákonů rozhoduje spory
+soudce	člověk, který rozhoduje spory u soudu
+soudit	posuzovat něčí jednání nebo rozhodovat spor
+souhlas	vyjádření, že jsme pro
+soulad	stav, kdy se věci shodují nebo se k sobě hodí
+soumrak	ubývání denního světla po západu slunce
+soupeř	ten, s kým se utkáváme ve hře či soutěži
+soupis	seznam všech položek
+soused	člověk, který bydlí vedle nás nebo poblíž
+soutěž	porovnání výkonů s cílem vybrat nejlepšího
+součet	výsledek sčítání
+součást	jedna věc, která patří do většího celku
+sova	noční dravec s velkýma očima, který houká
+spacák	teplý vak na spaní venku
+spirála	křivka, která se při otáčení kolem bodu od něj vzdaluje
+splnit	udělat to, co bylo slíbeno nebo požadováno
+splnění	uskutečnění přání nebo dokončení úkolu
+spodní	umístěný dole nebo pod něčím
+spoj	pravidelná jízda dopravního prostředku mezi místy
+spojení	propojení dvou míst, věcí nebo lidí
+spojit	dát několik částí dohromady
+spolek	sdružení lidí se společným cílem
+spolu	společně, jeden s druhým
+sponka	malá pomůcka ke spojení listů papíru nebo sepnutí vlasů
+spor	střet různých názorů nebo zájmů
+sport	pohybová činnost pro zábavu, zdraví nebo soutěžení
+sporák	kuchyňský spotřebič s plotýnkami či hořáky
+správa	řízení záležitostí nebo péče o majetek
+správce	ten, kdo se o něco stará a dohlíží na to
+správný	odpovídající pravdě nebo pravidlům
+správně	bez chyby, v souladu s pravidly
+spustit	uvést do chodu nebo posunout níž
+spánek	přirozený stav odpočinku, při kterém se nám zdají sny
+spát	odpočívat ve stavu, ve kterém se nám mohou zdát sny
+spěchat	snažit se něco stihnout co nejrychleji
+sraz	domluvené setkání
+srazit	přivést pádem k zemi nebo snížit cenu
+srdce	orgán, který rozhání krev po těle
+srna	samice srnce
+srovnat	porovnat věci nebo je uspořádat
+srp	zahnutý ruční nástroj na sečení
+srpen	osmý měsíc roku
+srst	chlupy pokrývající tělo zvířete
+sršeň	velká příbuzná vosy s mohutným žihadlem
+stadion	velké sportoviště s hledištěm
+stan	přenosný látkový přístřešek na přespání
+stanice	místo, kde zastavují vlaky nebo jiné spoje
+starat	pečovat o někoho nebo něco
+starost	obava o něco nebo péče o někoho
+starý	vysokého věku nebo existující už dlouho
+statek	zemědělská usedlost s obytným domem a hospodářskými budovami
+stav	to, jak na tom něco nebo někdo právě je
+stavba	budova nebo činnost, při které vzniká
+stavit	zastavit se na krátkou návštěvu
+stavět	budovat nebo umísťovat do svislé polohy
+stačit	být dostatečný nebo něco včas stihnout
+stejný	shodný s někým nebo něčím jiným
+stejně	týmž způsobem nebo ve stejné míře
+stesk	smutek po někom nebo něčem vzdáleném
+stezka	úzká cesta pro pěší
+sto	desetkrát deset
+stodola	hospodářská budova na seno a obilí
+stojan	podpěra, na kterou malíř staví plátno
+století	období sta let
+stonek	část rostliny nesoucí listy a květy
+stopa	znamení, že tudy někdo prošel
+stopky	přístroj měřící čas od spuštění do zastavení
+stoupat	pohybovat se směrem vzhůru nebo se zvětšovat
+stovka	číslo sto nebo skupina sta
+strach	nepříjemný pocit z hrozícího nebezpečí
+straka	černobílý pták s dlouhým ocasem
+strana	jedna plocha listu knihy nebo politická skupina
+strašák	figura na poli, která má plašit ptáky
+stroj	zařízení, které vykonává práci
+strom	dřevina s kmenem a korunou
+strop	horní vnitřní plocha místnosti
+stručný	vyjadřující se krátce a výstižně
+stručně	málo slovy a k věci
+stránka	jedna strana knihy nebo dokument na webu
+strávit	prožít čas nebo zpracovat jídlo v těle
+stráž	člověk nebo skupina lidí, kteří něco hlídají
+strýc	bratr jednoho z rodičů nebo manžel tety
+strčit	krátce zatlačit nebo něco někam rychle dát
+stud	nepříjemný pocit, když se člověk za něco stydí
+student	ten, kdo se vzdělává na střední nebo vysoké škole
+studený	mající nízkou teplotu
+studie	práce, která se podrobně zabývá určitým tématem
+studium	získávání vědomostí nebo důkladné zkoumání
+stuha	úzký ozdobný pruh látky
+stupeň	jednotka na teploměru nebo jeden schod
+stydět	cítit rozpaky kvůli svému chování
+styk	spojení nebo vzájemný kontakt
+styl	příznačný způsob vyjadřování nebo tvorby
+stáj	budova, kde se chovají třeba koně
+stále	bez přerušení nebo opakovaně
+stálý	trvající bez větších změn
+stánek	malá prodejna třeba na tržišti
+stát	země s vlastní vládou, být na nohou nebo mít určitou cenu
+státní	patřící státu nebo jím řízený
+stávat	opakovaně se dít nebo měnit stav
+stáří	pozdní období života
+stíhat	zvládat něco včas nebo někoho pronásledovat
+stín	místo, kam kvůli překážce nedopadá světlo
+stý	v pořadí po devadesátém devátém
+stěna	svislá plocha oddělující místnosti
+střecha	horní kryt stavby chránící před deštěm
+střed	bod stejně vzdálený od obou konců úsečky nebo od všech bodů kružnice
+středa	den mezi úterým a čtvrtkem
+střední	umístěný uprostřed nebo mezi dvěma krajními hodnotami
+střelec	šachová figura pohybující se po úhlopříčkách
+stříbro	bílý drahý kov s vysokým leskem
+střídat	měnit jedno za druhé v určitém pořadí
+stříhat	oddělovat nůžkami části látky, vlasů nebo papíru
+stůl	kus nábytku s deskou na jídlo nebo práci
+sucho	delší období s nedostatkem vody
+suchý	bez vlhkosti nebo bez deště
+sud	velká válcovitá nádoba na tekutiny
+sudý	dělitelný dvěma beze zbytku
+suk	tvrdé místo ve dřevě po větvi
+sukně	oděv od pasu dolů bez nohavic
+suma	celková částka
+sumec	velká sladkovodní ryba s nápadnými vousy
+sup	velký dravec živící se mršinami
+suvenýr	předmět přivezený na památku z cesty
+sušenka	drobné křupavé pečivo
+sušit	zbavovat něco vlhkosti
+suť	úlomky kamení nebo zdiva
+svah	šikmá část kopce
+sval	tkáň, která se stahuje a umožňuje pohyb
+svatba	slavnost, při níž dva lidé uzavírají manželství
+svatý	považovaný za posvátný
+svaz	organizace, která sdružuje lidi nebo menší spolky
+svazek	několik věcí spojených k sobě nebo jeden díl knihy
+svetr	pletený oděv s dlouhými rukávy
+svišť	horský hlodavec, který varuje ostatní pískáním
+svléct	sundat oblečení z těla
+svoboda	možnost rozhodovat o sobě a jednat podle své vůle
+svorka	pomůcka, která drží díly u sebe
+svátek	významný den v kalendáři nebo den něčího jména
+svézt	vzít někoho s sebou do vozidla
+svítit	vydávat světlo
+svítání	první světlo na začátku dne
+svíčka	váleček třeba z vosku s knotem na svícení
+svědek	člověk, který byl u nějaké události
+svědčit	vypovídat o tom, co člověk viděl nebo zažil
+svěrák	dílenské zařízení k pevnému uchycení obrobku
+svět	všechno kolem nás, celá naše planeta
+světlo	záření, díky kterému vidíme
+světlý	plný světla nebo málo tmavý
+světový	týkající se celého světa
+svěřit	dát někomu něco na starost nebo mu říct tajemství
+svěží	příjemně chladný nebo plný energie
+svůj	vyjadřuje, že něco patří tomu, kdo jedná
+symbol	znak zastupující určitý pojem nebo myšlenku
+syn	potomek mužského pohlaví
+synovec	syn bratra či sestry
+sypat	nechávat padat drobná zrnka nebo kousky
+syrový	neupravený vařením, pečením ani smažením
+systém	uspořádaný celek vzájemně propojených částí
+sytý	bez pocitu hladu nebo výrazný v barvě
+sádra	hmota tuhnoucí po smíchání s vodou nebo pevný obvaz z ní
+sáhnout	natáhnout ruku a něčeho se dotknout
+sál	velká místnost určená pro mnoho lidí
+sám	bez dalších lidí nebo bez cizí pomoci
+sázet	dávat do země sazenice nebo uzavírat sázky
+sázka	dohoda, při níž výsledek rozhodne, kdo co získá
+sáňky	malé vozítko na dvou skluznicích pro jízdu na sněhu
+série	řada věcí nebo událostí, které k sobě patří
+sídlo	místo, odkud působí některá organizace
+síla	schopnost něčím pohnout nebo změnit jeho tvar
+sít	ukládat semena do země
+sítko	pomůcka s drobnými otvory na prosévání či cezení
+síň	větší místnost třeba pro slavnostní setkání
+síť	pletenina s oky nebo soustava propojených zařízení
+sýkora	malý pěvec, který v zimě často přilétá na krmítko
+sýr	potravina ze sraženého mléka
+sňatek	uzavření manželství
+sůl	bílé krystalky používané k dochucení jídla
+tablet	přenosný počítač s dotykovou obrazovkou
+tableta	malá lisovaná dávka léku
+tabule	plocha ve třídě, na kterou učitel píše
+tabulka	přehled údajů v řádcích a sloupcích
+tady	na tomto místě
+tah	jeden pohyb ve hře nebo sezónní přesun ptáků
+tahat	přitahovat něco silou nebo opakovaně nosit
+tajný	známý jen omezenému okruhu lidí
+tak	tímto způsobem nebo do takové míry
+takový	mající právě popsanou vlastnost
+takt	pravidelné členění hudby nebo ohleduplnost
+takto	právě tímto způsobem
+také	stejně tak, navíc
+talíř	plochá nádoba, ze které se jí
+tam	na jiném místě
+tanec	pohyb těla v rytmu hudby
+tančit	pohybovat se v rytmu hudby
+taxi	auto s řidičem, které vás za peníze odveze na zvolené místo
+taxík	auto s řidičem, které vás za peníze odveze na zvolené místo
+taška	zavazadlo s uchy nebo popruhem
+tchyně	matka manžela či manželky
+tchán	otec manžela či manželky
+technik	odborník, který se stará o stroje nebo zařízení
+technika	stroje a přístroje nebo způsob provedení činnosti
+tehdy	v té době
+tekutý	schopný téct jako voda
+tele	mládě krávy
+telefon	přístroj k hovoru na dálku
+tempo	rychlost hry či jiné činnosti
+ten	ukazuje na určitou osobu nebo věc
+tenis	hra, při které se raketou odbíjí míček přes síť
+tenký	mající malou tloušťku
+tento	ukazuje na něco blízkého nebo právě zmíněného
+tentýž	úplně stejný jako ten, o kterém už byla řeč
+teorie	soubor myšlenek, které vysvětlují určité jevy
+tep	pravidelný úder srdce, který lze nahmatat na zápěstí
+tepelný	související s teplem nebo jeho přenosem
+teplo	příjemné počasí bez chladu nebo energie předávaná při zahřívání
+teplota	údaj o tom, jak je něco teplé nebo studené
+teplý	mající příjemně vyšší teplotu
+teprve	až nyní nebo až poté
+terasa	venkovní plocha u domu vhodná k posezení
+termín	určené datum nebo odborný výraz
+tesař	řemeslník, který staví dřevěné konstrukce, například krovy
+test	zkouška znalostí nebo vlastností
+teta	sestra jednoho z rodičů nebo manželka strýce
+text	souvislý celek napsaných nebo vytištěných slov
+teď	v tuto chvíli
+ticho	stav, kdy není nic slyšet
+tichý	vydávající málo zvuku nebo plný klidu
+tip	doporučení nebo odhad výsledku
+tis	stálezelený jehličnan s červenými míšky kolem semen
+tisk	přenášení textu a obrázků na papír nebo noviny a časopisy
+tisíc	deset stovek
+titul	název díla nebo označení dosažené kvalifikace
+tiše	bez hluku
+tkáň	skupina buněk s podobnou funkcí
+tlak	působení síly na plochu nebo naléhání
+tlačit	působit na něco silou nebo pohybovat před sebou
+tleskat	opakovaně narážet dlaní o dlaň
+tlustý	mající velkou tloušťku nebo objem
+tma	stav, kdy není dost světla
+tmavý	s malým množstvím světla nebo sytou barvou
+tok	pohyb kapaliny nebo plynutí času
+tolik	právě takové množství
+topení	soustava, která vyhřívá místnosti
+topinka	krajíc chleba opečený dokřupava
+topit	dodávat do místnosti teplo
+touha	silné přání něco mít nebo zažít
+toužit	velmi si něco přát
+továrna	velký podnik, kde se pomocí strojů vyrábí zboží
+točit	pohybovat něčím dokola nebo natáčet film
+tradice	zvyk předávaný z generace na generaci
+trajekt	loď přepravující lidi i vozidla mezi břehy
+traktor	silný stroj, který na poli táhne pluh
+tramvaj	městské vozidlo jedoucí po kolejích v ulicích
+trasa	směr a průběh cesty
+trať	cesta určená pro vlak nebo vyznačená trasa závodu
+trefit	zasáhnout cíl nebo najít správnou cestu
+trenér	člověk, který připravuje sportovce na výkon
+treska	mořská ryba s bílým masem a vouskem pod bradou
+trest	nepříjemný následek provinění
+trh	místo, kde prodejci nabízejí své zboží
+trhat	oddělovat tahem, třeba ovoce ze stromu
+tribuna	vyvýšená místa pro diváky nebo řečníka
+trik	šikovný postup nebo kouzelnický kousek
+tričko	lehké oblečení přes hlavu, většinou s krátkými rukávy
+trn	ostrý výrůstek na rostlině
+trochu	v malé míře
+trojice	skupina tří lidí nebo věcí
+trouba	vyhřívaný prostor na pečení
+trpět	snášet bolest nebo nepříjemnosti
+trs	skupina stébel nebo jiných věcí vyrůstajících z jednoho místa
+trubka	žesťový nástroj s jasným zvukem nebo dutá roura
+truhlář	řemeslník, který ze dřeva vyrábí třeba nábytek
+trvale	nepřetržitě nebo na dlouhou dobu
+trvalý	přetrvávající dlouhou dobu nebo bez časového omezení
+trvat	pokračovat po nějakou dobu nebo na něčem pevně stát
+trvání	doba od začátku děje do jeho konce
+tráva	zelená rostlina s úzkými listy pokrývající louky
+trávit	zpracovávat potravu nebo určitým způsobem využívat čas
+trávník	udržovaná plocha porostlá trávou
+tuba	hluboce znějící žesťový nástroj nebo obal na pastu
+tudy	touto cestou
+tuhý	málo ohebný nebo nesnadno roztíratelný
+tuk	živina obsažená například v másle a oleji
+tuleň	mořský savec s ploutvemi odpočívající na břehu
+tulipán	jarní květina s květem ve tvaru poháru
+tuna	tisíc kilogramů
+tunel	průjezd či průchod vedený pod zemí
+tupý	málo ostrý nebo nevýrazný
+turista	člověk, který cestuje pro radost nebo chodí po horách
+tučňák	nelétavý mořský pták s křídly podobnými ploutvím
+tuňák	velká rychlá mořská ryba s tmavým hřbetem
+tušit	mít pocit, že něco je nebo bude určitým způsobem
+tužka	psací nástroj s tuhou
+tvar	vnější obrys nebo podoba věci
+tvor	živá bytost
+tvorba	činnost, při které vzniká něco nového
+tvořit	vytvářet něco nového nebo být součástí celku
+tvrdit	říkat něco jako jistou věc
+tvrdý	odolávající tlaku nebo přísný a neústupný
+tvrz	menší opevněné sídlo
+tvář	obličej nebo jeho postranní část
+tvůj	vyjadřuje, že něco patří tobě
+tvůrce	člověk, který něco vymyslel a vytvořil
+tvůrčí	přinášející vlastní nové nápady
+tygr	velká pruhovaná kočkovitá šelma
+tykadlo	smyslový výběžek na hlavě hmyzu
+tymián	drobná aromatická bylinka příbuzná mateřídoušce
+typ	druh věci nebo člověka se společnými znaky
+typický	příznačný pro určitou věc nebo skupinu
+tyč	dlouhý rovný kus dřeva nebo kovu
+tábor	dočasné místo pobytu skupiny lidí nebo dětská letní akce
+táborák	večerní posezení kolem ohně pod širým nebem
+tác	podnos na přenášení jídla či nádobí
+táhnout	pohybovat něčím směrem k sobě nebo za sebou
+tání	přeměna ledu nebo sněhu na vodu
+tát	měnit se teplem z ledu nebo sněhu na vodu
+táta	důvěrné pojmenování otce
+téct	pohybovat se proudem jako voda
+téma	to, o čem se mluví nebo píše
+téměř	skoro, bezmála
+tíha	síla, kterou těleso tlačí na podložku nebo táhne za závěs
+tón	zvuk určité výšky
+túra	delší pěší výlet, často po horách
+týden	sedm dní po sobě
+týkat	mít vztah k někomu nebo k něčemu
+týl	zadní část hlavy nad krkem
+tým	skupina lidí, která hraje nebo pracuje společně
+týž	stejný, totožný
+tělesný	související s tělem a jeho pohybem
+těleso	hmotný objekt s určitým tvarem a objemem
+tělo	hmotná část člověka nebo zvířete
+těsný	přiléhající k tělu nebo ponechávající jen malou mezeru
+těsto	směs mouky a dalších surovin na pečení nebo vaření
+těšit	způsobovat radost nebo s radostí něco očekávat
+těžko	s obtížemi nebo málo pravděpodobně
+těžký	s velkou hmotností nebo vyžadující velkou námahu
+třeba	je zapotřebí nebo například
+třetina	jedna ze tří stejných částí
+třetí	v pořadí za druhým
+třešeň	sladké kulaté ovoce na dlouhé stopce
+tři	číslo 3
+třicet	třikrát deset
+třikrát	ve třech případech nebo na trojnásobek
+třást	rychle pohybovat něčím sem a tam
+třída	skupina žáků nebo místnost, kde probíhá výuka
+třídní	týkající se jedné školní třídy
+ucho	orgán sluchu nebo držadlo hrnku
+udržet	nepustit z ruky nebo zachovat v určitém stavu
+událost	něco, co se stalo
+udělat	vykonat určitou činnost nebo něco vytvořit
+uhlí	černé nebo hnědé palivo těžené ze země
+uhlík	prvek, ze kterého se skládá diamant i tuha
+uklidit	dát věci na místo a odstranit nepořádek
+ukládat	dávat na místo nebo uchovávat data pro pozdější použití
+uklízet	odstraňovat nepořádek
+ukázat	nechat někoho něco vidět nebo předvést postup
+ulice	městská cesta mezi domy
+ulička	malá úzká ulice
+uložený	daný na místo nebo uchovaný v paměti
+uložit	dát něco na bezpečné místo nebo uchovat data
+umožnit	zařídit, aby se něco dalo udělat
+umístit	dát něco na zvolené místo
+umýt	zbavit něco špíny pomocí vody
+umělec	člověk, který tvoří třeba obrazy, sochy nebo hudbu
+umělý	vytvořený člověkem jako náhrada něčeho přírodního
+umění	tvůrčí činnost, třeba malířství, hudba nebo divadlo
+umět	mít potřebné znalosti nebo dovednosti
+umřít	přestat žít
+unavený	potřebující odpočinek
+upravit	uvést do pořádku nebo změnit podle potřeby
+určení	stanovení účelu, místa nebo přesné povahy věci
+určit	stanovit, co má platit, nebo poznat, oč jde
+určitý	přesně daný nebo blíže nejmenovaný
+určovat	stanovovat pravidla nebo zjišťovat, o co jde
+usmát	naznačit radost zvednutím koutků úst
+usnout	přejít z bdění do spánku
+ustat	přestat probíhat, třeba u deště
+utéct	dostat se během pryč
+utíkat	rychle běžet, často pryč od něčeho
+utěrka	kus látky na osušení nádobí
+uvařit	připravit jídlo nebo nápoj zahřátím
+uvidět	zpozorovat něco očima
+uvnitř	ve vnitřní části
+uvádět	sdělovat, představovat nebo doprovázet pořadem
+uvázat	upevnit provázkem nebo udělat uzel
+uvést	začít představení nebo něco zmínit
+uvítat	pozdravit při příchodu nebo přijmout s radostí
+uzavřít	zavřít vstup nebo dokončit dohodu
+uzel	pevné propletení provazu
+uznat	připustit, že něco platí, nebo ocenit zásluhu
+uznání	vyjádření úcty k něčí práci nebo schopnostem
+učení	získávání nových dovedností nebo vědomostí
+učeň	mladý člověk, který se učí řemeslu
+učit	předávat znalosti nebo si je osvojovat
+učitel	člověk, který vyučuje žáky
+užitek	prospěch, který nám něco přináší
+užít	použít něco nebo zažít něco příjemného
+užívat	pravidelně používat nebo brát předepsaný lék
+vada	nedostatek, kvůli kterému něco není v pořádku
+vadit	překážet nebo být někomu nepříjemný
+vafle	pečivo s typickým mřížkovým vzorem
+vak	měkký obal na přenášení věcí
+val	navršený pás hlíny
+vana	nádoba na koupání
+vanilka	koření z podlouhlých plodů tropické orchideje
+var	stav, při kterém kapalina bublá a mění se v páru
+varhany	klávesový nástroj s píšťalami, často v kostele
+vaz	pevný pruh tkáně spojující kosti
+vazba	spojení dvou věcí nebo obal knihy
+vařečka	dřevěná pomůcka na míchání jídla
+vařit	připravovat teplé jídlo
+vařič	malý přístroj na ohřívání jídla
+vchod	místo, kudy se vstupuje dovnitř
+vdova	žena, které zemřel manžel
+vdovec	muž, kterému zemřela manželka
+vedení	lidé v čele organizace nebo soustava drátů přenášející proud
+vedoucí	člověk, který řídí práci ostatních
+vedro	velmi horké počasí
+vejce	útvar se skořápkou, z něhož se líhne ptáče
+vejít	vstoupit dovnitř nebo se někam prostorově vměstnat
+velice	ve velké míře, velmi
+veliký	velký rozměrem, množstvím nebo významem
+velký	mající značné rozměry, množství nebo význam
+velmi	ve velké míře
+velryba	obrovský mořský savec dýchající vzduch
+ven	směrem z uzavřeného prostoru
+venkov	krajina s vesnicemi mimo velká města
+venku	mimo budovu nebo uzavřený prostor
+verze	jedna z podob programu, textu nebo příběhu
+verš	jeden řádek básně
+ves	venkovské sídlo, vesnice
+veselí	radostná nálada doprovázená smíchem
+veselý	mající dobrou náladu nebo přinášející radost
+veslo	dlouhá lopatka opřená o bok lodě k jejímu pohonu
+vesmír	veškerý prostor se všemi hvězdami, planetami a další hmotou
+vesnice	menší sídlo na venkově
+vesta	oděv na horní část těla bez rukávů
+veverka	drobný hlodavec s huňatým ocasem, který šplhá po stromech
+večer	část dne mezi odpolednem a nocí
+večeře	jídlo na konci dne
+večírek	společenské setkání pro zábavu, obvykle večer
+veřejný	přístupný všem
+veškerý	úplně všechen, bez výjimky
+vhodný	hodící se k určitému účelu
+vichřice	velmi silný vítr, který může lámat stromy
+video	záznam pohyblivého obrazu, často i se zvukem
+vidle	nářadí s dlouhými hroty na přehazování sena
+vidět	vnímat svět očima
+vina	odpovědnost za něco špatného
+viník	ten, kdo něco zavinil
+viset	být zavěšen nad zemí
+vitamín	látka potřebná v malém množství pro správnou činnost těla
+višeň	kyselá příbuzná třešně
+vjet	dostat se jízdou dovnitř
+vjezd	místo, kudy se dá vjet vozidlem
+vkládat	dávat něco dovnitř
+vkus	schopnost vybírat, co se nám líbí a co se k sobě hodí
+vlak	souprava vozů jedoucí po kolejích
+vlas	jedno vlákno vyrůstající z pokožky hlavy
+vlast	země, kterou člověk považuje za svůj domov
+vlastní	patřící přímo danému člověku
+vlastně	ve skutečnosti nebo přesněji řečeno
+vlevo	na levé straně
+vlhkost	množství vody ve vzduchu nebo v látce
+vlhký	trochu mokrý
+vliv	působení, které může něco změnit
+vlk	divoký příbuzný psa žijící ve smečkách
+vlna	srst ovcí nebo pohybující se vyvýšenina na vodní hladině
+vlnka	malé zvlnění hladiny vody
+vloni	v minulém roce
+vločka	drobný sněhový krystal nebo plátek obilného zrna
+vložit	dát něco dovnitř
+vláda	skupina lidí, která řídí stát
+vláček	malý vlak, třeba na hraní
+vlídný	milý a přívětivý k ostatním
+vnitřní	nacházející se uvnitř
+vnouče	dítě vlastního syna nebo dcery
+vnuk	syn syna nebo dcery
+vnučka	dcera syna nebo dcery
+vnější	nacházející se na povrchu nebo mimo něco
+voda	bezbarvá tekutina nezbytná pro život
+vodní	žijící ve vodě nebo spojený s vodou
+vodopád	proud vody padající z výšky
+vodovod	síť trubek, která rozvádí vodu do domů
+vodárna	zařízení, které zajišťuje dodávku vody
+vodík	nejlehčí chemický prvek
+voják	příslušník armády
+volat	oslovovat někoho nahlas nebo telefonovat
+volavka	dlouhonohý pták lovící ryby na mělčině
+volba	výběr mezi možnostmi nebo hlasování o zástupci
+volební	související s hlasováním o zástupcích
+volit	vybírat z několika možností nebo hlasovat
+volno	čas, kdy nemusíme pracovat nebo chodit do školy
+volný	neobsazený nebo ničím neomezený
+volně	bez těsného upevnění nebo bez omezení
+vor	plavidlo ze svázaných kmenů
+vosa	žlutočerný hmyz se štíhlým pasem a žihadlem
+vosk	hmota používaná k výrobě svíček
+vousatý	mající vousy
+vozidlo	prostředek, který převáží lidi nebo náklad po zemi
+vozit	opakovaně někoho nebo něco dopravovat vozidlem
+vozovka	část silnice, po které jezdí auta
+vozík	malý vůz nebo pomůcka pro lidi s omezenou pohyblivostí
+voňavý	příjemně působící na čich
+vpravo	na pravé straně
+vpřed	směrem před sebe
+vrabec	drobný hnědavý pták žijící poblíž lidí
+vracet	dávat něco zpět původnímu majiteli
+vrba	strom s ohebnými pruty, často rostoucí u vody
+vrch	kopec nebo horní část něčeho
+vrchol	nejvyšší bod hory
+vrstva	souvislá část materiálu ležící na jiné
+vrt	hluboký úzký otvor vyhloubený v zemi
+vrtačka	nástroj na vytváření otvorů otáčivým pohybem
+vrták	otáčivá část vrtačky, která vytváří otvor
+vrána	černý nebo šedočerný pták, který kráká
+vrátit	dát něco zpět nebo přijít zpátky
+vrátný	člověk, který dohlíží na vstup do budovy
+vstup	možnost nebo místo, kudy lze vejít
+vstupní	určený pro příchod nebo potřebný na začátku
+vstát	zvednout se do stoje nebo opustit lůžko
+vstávat	zvedat se ze židle nebo z postele
+vteřina	šedesátá část minuty
+vtip	krátké zábavné vyprávění s překvapivým závěrem
+vtipný	schopný druhé pobavit nápaditým žertem
+vybrat	zvolit z více možností nebo vyzvednout peníze
+vycházet	jít ven nebo se objevovat nad obzorem
+vydat	zveřejnit knihu nebo někomu něco odevzdat
+vydra	vodní šelma s hustou srstí, která loví ryby
+vydržet	snést zátěž nebo pokračovat i přes potíže
+vydávat	zveřejňovat díla nebo utrácet peníze
+vyhodit	zbavit se nepotřebné věci nebo ji vrhnout do výšky
+vyhrát	dosáhnout vítězství ve hře či soutěži
+vyjet	vyrazit na cestu vozidlem
+vyjít	dostat se ven nebo mít dobrý výsledek
+vyložit	vyndat náklad nebo vysvětlit význam
+vymazat	odstranit text nebo údaje
+vynechat	přeskočit část nebo něco neudělat
+vynést	dopravit něco v rukou ven nebo nahoru
+vypadat	působit určitým dojmem
+vypnout	zastavit chod přístroje
+vyprat	zbavit prádlo nečistot
+vypít	spotřebovat nápoj ústy
+vyrobit	zhotovit věc z připravených surovin nebo dílů
+vyrábět	zhotovovat věci ze surovin
+vyrážka	skvrny nebo pupínky na kůži
+vyrůst	zvětšit se růstem nebo dospět
+vyslat	poslat někoho nebo něco určitým směrem
+vysoko	ve velké výšce
+vysoký	sahající daleko vzhůru nebo dosahující velké hodnoty
+vyspělý	dosahující vysoké úrovně vývoje
+využití	uplatnění něčeho, co máme k dispozici
+využít	uplatnit něco, co je k dispozici
+vyvolat	způsobit nějakou reakci nebo někoho vyzvat k odpovědi
+vyvíjet	postupně vytvářet něco nového nebo se měnit
+vyzvat	obrátit se na někoho s pobídkou
+vyřešit	najít odpověď nebo odstranit problém
+vyřídit	obstarat záležitost nebo předat vzkaz
+vzbudit	probrat ze spánku nebo vyvolat zájem
+vzduch	směs plynů, kterou dýcháme
+vzdát	přestat o něco usilovat
+vzestup	pohyb nahoru nebo zlepšení postavení
+vzhled	to, jak něco vypadá navenek
+vzkaz	krátké sdělení určené někomu jinému
+vznik	chvíle nebo proces, kdy něco začíná existovat
+vznikat	postupně se objevovat nebo začínat existovat
+vzor	opakující se motiv nebo příklad k napodobení
+vzorec	zápis vztahu pomocí značek
+vzorek	malá část celku určená ke zkoumání
+vzrůst	zvětšit se nebo zvýšit svou hodnotu
+vztah	pouto mezi lidmi nebo souvislost mezi věcmi
+vztek	prudký hněv
+vzácný	málo se vyskytující nebo velmi cenný
+vzít	uchopit nebo si něco ponechat
+váha	přístroj na měření hmotnosti
+váhat	nemoci se hned rozhodnout
+válec	těleso se dvěma kruhovými podstavami, třeba jako plechovka
+váleček	kuchyňská pomůcka na rozválení těsta
+válka	ozbrojený střet mezi státy nebo skupinami
+vánek	slabý příjemný vítr
+vánice	husté sněžení se silným větrem
+vápno	bílá látka používaná při stavbě a bílení stěn
+váza	nádoba na řezané květiny
+váš	vyjadřuje, že něco patří vám
+vášeň	silný cit nebo veliké zaujetí pro něco
+vážit	zjišťovat hmotnost nebo chovat k někomu úctu
+vážka	hmyz s dlouhým tělem a průhlednými křídly létající u vody
+vážný	vyžadující pozornost nebo působící důstojně
+vážně	bez žertu nebo ve velké míře
+vést	ukazovat cestu nebo řídit skupinu
+vézt	dopravovat někoho nebo něco vozidlem
+víkend	sobota a neděle na konci týdne
+víko	horní díl, kterým se zavírá nádoba
+víla	kouzelná dívka z pohádek
+víno	nápoj z kvašené hroznové šťávy
+vír	krouživý pohyb vody nebo vzduchu
+víra	přesvědčení nebo důvěra v něco
+vítat	zdravit někoho při příchodu
+vítr	pohyb vzduchu v přírodě
+vítěz	ten, kdo vyhrál soutěž
+vítězný	přinášející výhru nebo patřící tomu, kdo vyhrál
+výbor	skupina lidí zvolená k řízení společných záležitostí
+výborný	velmi dobrý nebo vynikající
+výběr	volba z více možností nebo vybraná skupina
+východ	světová strana, kde ráno vychází slunce
+výchova	vedení dítěte k samostatnosti a ohleduplnosti
+výdaj	částka, kterou zaplatíme
+výdělek	částka získaná za odvedenou práci
+výhled	pohled do dálky z určitého místa
+výhoda	něco, co nám usnadňuje situaci
+výhodný	přinášející prospěch nebo úsporu
+výhra	úspěch v soutěži nebo získaná odměna
+výjev	krátká situace zachycená v obraze nebo příběhu
+výjezd	místo, kudy se vyjíždí, nebo cesta mimo domov
+výjimka	případ, na který se běžné pravidlo nevztahuje
+výklad	vysvětlení, jak něčemu rozumět
+výkon	výsledek práce nebo sportovního úsilí
+výkonný	zvládající velké množství práce
+výlet	krátká cesta za zábavou či poznáním
+výloha	prosklený prostor, kde obchod ukazuje své zboží
+výmluva	vysvětlení, kterým se někdo snaží vyhnout povinnosti
+výměna	nahrazení jedné věci jinou
+výplata	peníze vyplacené za práci
+výpočet	zjištění výsledku pomocí čísel a početních pravidel
+výr	velká sova s nápadnými chomáčky peří nad očima
+výraz	slovo, slovní spojení nebo vzhled tváře
+výrazný	snadno rozpoznatelný nebo nápadný
+výrazně	tak, že lze změnu nebo rozdíl snadno poznat
+výroba	zhotovování zboží nebo jiných věcí
+výrobce	ten, kdo zhotovuje zboží
+výrobek	věc zhotovená ručně nebo strojem
+výrobní	týkající se zhotovování výrobků
+výrok	to, co někdo řekl
+výročí	den připomínající událost z minulých let
+výstava	veřejná přehlídka obrazů, výrobků nebo sbírek
+výstup	cesta nahoru nebo vystoupení z vozidla
+výuka	předávání znalostí a dovedností žákům
+vývoj	postupné změny v čase
+výzdoba	ozdoby zkrášlující místo nebo předmět
+výzkum	soustavné zkoumání s cílem zjistit něco nového
+význam	to, co slovo nebo sdělení vyjadřuje
+výzva	vybídnutí k činu nebo obtížný úkol
+výšivka	ozdoba vytvořená nitěmi na látce
+výška	vzdálenost od spodního okraje k hornímu
+včas	ještě před uplynutím lhůty
+včasný	přicházející ve správnou chvíli
+včela	hmyz, který opyluje květy a vyrábí med
+včera	den před dneškem
+věc	něco, co existuje, třeba předmět v našem okolí
+věcný	držící se podstaty věci a ověřitelných údajů
+věda	systematické poznávání světa
+vědec	člověk, který se zabývá výzkumem
+vědecký	založený na soustavném zkoumání a důkazech
+vědomí	schopnost vnímat sebe a okolí
+vědomý	provedený úmyslně nebo s plným uvědoměním
+vědět	mít o něčem jistou znalost
+vějíř	skládací pomůcka k ovívání
+věk	počet let od narození
+věneček	kruhový zákusek s krémem nebo ozdoba z květů
+věnovat	dát někomu dar nebo něčemu čas a pozornost
+věrný	oddaný někomu nebo přesně odpovídající předloze
+věta	jazykový celek, který vyjadřuje myšlenku
+větev	část stromu vyrůstající z kmene
+větrník	zákusek s krémem nebo hračka roztáčená větrem
+většina	více než polovina celku
+vězeň	člověk zbavený svobody
+věřit	považovat něco za pravdivé nebo se na někoho spoléhat
+věšet	upevňovat něco tak, aby to viselo
+věž	vysoká úzká stavba nebo šachová figura
+vřes	nízký keřík s drobnými fialovými kvítky
+všechen	celý, beze zbytku
+všechno	celý souhrn věcí bez výjimky
+všude	na všech místech
+vůbec	naprosto, případně obecně
+vůdce	člověk v čele skupiny
+vůle	odhodlání něco udělat
+vůně	příjemný vjem čichem
+vůz	vozidlo na kolech nebo část vlaku
+vůči	ve vztahu k někomu nebo k něčemu
+vždy	pokaždé, bez výjimky
+vždycky	při každé příležitosti
+zabalit	zakrýt obalem nebo uložit do zavazadla
+zabývat	ve spojení „zabývat se“ znamená věnovat něčemu čas a pozornost
+zachovat	udržet něco v původním stavu nebo dodržet pravidlo
+zadat	předat úkol nebo vložit údaje
+zadní	umístěný vzadu
+zahrada	pozemek u domu nebo místo pro pěstování rostlin
+zahrát	předvést hudební skladbu nebo si vyzkoušet hru
+zahájit	otevřít jednání nebo začít nějakou činnost
+zahřát	dodat teplo
+zajet	podniknout krátkou cestu nebo vjet dovnitř
+zajíc	rychlý polní savec s dlouhýma ušima
+zajímat	přitahovat něčí pozornost nebo vzbuzovat zvědavost
+zajít	na chvíli někam dojít, třeba na návštěvu
+zakrýt	dát na něco vrstvu, aby to nebylo vidět
+zakázat	nařídit, že se něco nesmí dělat
+založit	vytvořit něco nového nebo vložit na místo
+zalít	polít vodou, třeba květiny
+zaměřit	obrátit pozornost na určitou věc nebo změřit polohu
+zapnout	uvést přístroj do chodu nebo spojit části oděvu
+zapojit	připojit zařízení nebo přibrat někoho k činnosti
+zapsat	poznamenat si něco písemně
+zase	znovu nebo naopak
+zaspat	spát déle, než bylo v plánu
+zatmění	jev, kdy je Slunce či Měsíc zčásti nebo úplně zakryto
+zatím	do této chvíle nebo mezitím
+zatímco	v době, kdy se děje něco jiného
+zavolat	oslovit hlasem nebo navázat telefonní spojení
+zavést	někoho dovést na místo nebo začít něco používat
+zavřený	nepřístupný pro návštěvníky nebo se zakrytým otvorem
+zavřít	překrýt otvor nebo ukončit provoz
+zaznít	ozvat se, třeba jako tón
+začátek	první část něčeho
+začínat	pouštět se do práce nebo nastávat
+začít	pustit se do něčeho nebo nastat
+zařadit	dát na určité místo v řadě nebo ve skupině
+zbavit	odstranit něco nepříjemného nebo nepotřebného
+zboží	věci nabízené k prodeji
+zbytek	část, která zůstala po odebrání ostatního
+zbýt	zůstat po odebrání části
+zbývat	zůstávat po odebrání nebo uplynutí části
+zcela	úplně, beze zbytku
+zdaleka	z velké vzdálenosti nebo ani přibližně
+zde	na tomto místě
+zdraví	stav tělesné a duševní pohody
+zdravý	bez nemoci nebo prospívající tělu
+zdroj	místo, odkud něco pochází nebo odkud to čerpáme
+zdát	vzbuzovat určitý dojem nebo se objevovat ve snu
+zebra	africký příbuzný koně s černobílými pruhy
+zedník	řemeslník, který staví zdi
+zejména	především, zvláště
+zelený	mající barvu čerstvé trávy
+zelí	zelenina s pevnou hlávkou, často se nakládá
+země	pevnina, půda pod nohama nebo stát
+zeměpis	nauka o Zemi, její přírodě a obyvatelích
+zeptat	položit otázku s přáním dostat odpověď
+zeď	svislá část stavby, která odděluje prostory
+zhruba	přibližně, bez přesného určení
+zima	nejchladnější roční období nebo pocit chladu
+zimní	týkající se nejchladnějšího ročního období
+zip	zdrhovadlo se dvěma řadami zoubků a jezdcem
+zisk	to, co zbude z výdělku po odečtení nákladů
+zjistit	dozvědět se něco dosud neznámého
+zkoumat	podrobně si něčeho všímat a hledat vysvětlení
+zkouška	ověření znalostí nebo vyzkoušení funkce
+zkrátit	zmenšit délku nebo dobu trvání
+zkusit	podniknout pokus nebo něco ochutnat
+zkušený	znalý díky praxi
+zlato	žlutý drahý kov používaný na šperky
+zlatý	vyrobený ze zlata nebo mající jeho barvu
+zlepšit	zvýšit kvalitu nebo výkon
+zlo	to, co škodí nebo ubližuje
+zloba	silný hněv nebo nepřátelský postoj
+zlobit	chovat se neposlušně nebo někoho trápit
+zloděj	ten, kdo bere cizí věci bez dovolení
+zlomek	část celku vyjádřená podílem dvou čísel
+zlost	pocit silného rozčilení, vztek
+zločin	závažné porušení zákona
+zlý	ubližující druhým nebo působící něco špatného
+zmizet	přestat být vidět
+zmínit	krátce se o něčem vyjádřit
+změna	přechod do jiného stavu
+změnit	udělat něco jinak, než to bylo
+znak	značka, písmeno nebo vlastnost, podle níž něco poznáme
+znalost	to, co o něčem víme
+značka	znamení ukazující cestu nebo označení výrobku
+značný	dosti velký nebo důležitý
+značně	ve velké míře
+znovu	ještě jednou
+známka	školní hodnocení nebo nalepovací doklad na dopis
+známý	člověk, kterého známe, nebo něco, o čem už víme
+znát	vědět, o koho nebo o co jde
+znít	vydávat určitý zvuk nebo působit na sluch
+zobák	tvrdá přední část ptačí hlavy, kterou pták sbírá potravu
+zpráva	sdělení o události nebo krátký vzkaz
+zpátky	nazpět, do původního místa nebo stavu
+zpívat	vydávat hlasem tóny melodie
+zpět	do původního místa nebo stavu
+zpěv	vytváření melodie lidským hlasem
+zpěvák	člověk, který hlasem přednáší písně
+způsob	to, jak se něco děje nebo provádí
+zrak	smysl, který nám umožňuje vidět
+zralý	připravený ke sklizni nebo dostatečně vyspělý
+zrcadlo	hladká plocha, ve které vidíme svůj obraz
+zrnko	malé semeno nebo drobná částečka
+zrno	semeno obilí nebo malá částice
+zrod	počátek něčeho nového
+zrušit	odvolat to, co bylo v plánu nebo v platnosti
+ztratit	přijít o něco nebo nevědět, kde to je
+ztrácet	postupně přicházet o něco
+ztráta	stav, kdy jsme o něco přišli
+zub	tvrdý útvar v ústech ke kousání potravy
+zubař	lékař, který pečuje o chrup
+zubr	evropský příbuzný bizona
+zvedat	pohybovat něčím směrem vzhůru
+zvlášť	odděleně nebo zejména
+zvolit	vybrat si možnost nebo určit hlasováním
+zvon	kovový předmět, který se rozezní úderem
+zvonek	zařízení u dveří, kterým se ohlašuje návštěva
+zvonit	vydávat jasný kovový zvuk jako zvon
+zvuk	to, co slyšíme ušima
+zvyk	jednání, které pravidelně opakujeme
+zvíře	živý tvor, například pes nebo slon
+zvýšení	změna na vyšší hodnotu
+zvýšený	větší nebo výše umístěný než dřív
+zvýšit	zvětšit výšku, rozsah nebo hodnotu
+zvědavý	toužící něco se dozvědět
+zvětšit	zvýšit rozměry nebo množství
+zvěř	zvířata žijící volně v přírodě
+zábava	činnost pro potěšení nebo taneční večer
+zábavný	přinášející radost nebo pobavení
+záclona	lehká průsvitná látka zavěšená před oknem
+zácpa	kolona vozidel, která se skoro nehýbe
+záda	zadní strana trupu
+záhada	něco, co zatím nedokážeme vysvětlit
+záhon	upravený kus půdy pro pěstování rostlin
+zájem	chuť něco poznat nebo se něčemu věnovat
+zájezd	společná cesta, kterou pro skupinu někdo připravil
+zákaz	pravidlo, podle kterého se něco nesmí dělat
+základ	to, na čem něco stojí nebo z čeho vychází
+zákon	závazné pravidlo přijaté státem
+zákusek	malý moučník podávaný třeba ke kávě
+záležet	záviset na něčem nebo mít pro někoho význam
+záliv	část moře nebo jezera zasahující do pevniny
+záloha	část ceny zaplacená předem nebo bezpečnostní kopie
+záložka	proužek označující místo v knize
+zámek	zařízení na zamykání nebo šlechtické sídlo
+záminka	předstíraný důvod k nějakému jednání
+záměr	cíl, který chceme uskutečnit
+zápach	nepříjemný pach
+západ	světová strana, kde večer zapadá slunce
+západní	ležící na západě nebo směřující k západu
+zápalka	dřívko s hlavičkou, která se třením vznítí
+zápas	sportovní utkání dvou soupeřů
+zápis	písemný záznam nebo přihlášení do školy
+záporný	menší než nula nebo vyjadřující nesouhlas
+zápěstí	spojení předloktí a ruky
+zároveň	ve stejnou chvíli
+záruka	příslib, že někdo za něco ručí, třeba za kvalitu zboží
+záruční	související se zárukou na zboží nebo službu
+zásada	pravidlo, kterým se při jednání řídíme
+zásadní	velmi důležitý pro další vývoj nebo rozhodnutí
+zásilka	balík či dopis poslaný příjemci
+zásoba	množství věcí odložených pro pozdější potřebu
+zástěra	ochranný kus oděvu uvazovaný při vaření
+zásuvka	výsuvná část nábytku nebo místo pro zástrčku
+závada	chyba nebo poškození bránící běžnému provozu
+závazek	povinnost, kterou jsme na sebe vzali
+závažný	důležitý nebo mající vážné následky
+závin	zavinuté těsto s náplní, třeba jablečnou
+záviset	být ovlivňován něčím jiným
+závislý	odkázaný na něčí pomoc nebo podmíněný něčím jiným
+závist	nelibost nad tím, že druhý má něco, co bychom chtěli
+závod	soutěž v rychlosti nebo výrobní podnik
+závodní	určený pro soutěž nebo patřící k podniku
+závěr	poslední část nebo výsledek úvahy
+záznam	něco, co jsme zachytili písemně, zvukem nebo obrazem
+zázrak	neobyčejná událost, kterou si nedovedeme vysvětlit
+zázvor	štiplavý oddenek přidávaný do čaje a jídel
+záře	silné světlo viditelné z dálky
+záření	šíření energie v podobě vln nebo částic
+září	devátý měsíc roku
+zážitek	událost, kterou jsme sami prožili
+získat	dostat něco nebo dosáhnout úspěchu
+zítra	den po dnešku
+zítřek	den, který následuje po dnešku
+zóna	oblast s určitým účelem nebo pravidly
+zřejmý	snadno pochopitelný nebo očividný
+zřejmě	podle všeho, nejspíš
+zřídka	jen málokdy
+zůstat	setrvat na místě nebo v určitém stavu
+éra	období spojené s nějakou významnou změnou
+úcta	vážnost, kterou někomu projevujeme
+údaj	jednotlivá informace, třeba věk nebo cena
+úder	krátký silný náraz
+údiv	překvapení nad něčím nečekaným
+údolí	sníženina mezi kopci či horami
+údržba	pravidelná péče, která udržuje věci v dobrém stavu
+úhel	část roviny mezi dvěma polopřímkami se společným počátkem
+úhoř	ryba s dlouhým hadovitým tělem
+újma	ztráta nebo zhoršení něčí situace
+úklid	odstraňování nepořádku a nečistot
+úkol	práce, kterou má někdo splnit
+úkon	jednotlivý krok při nějaké činnosti
+úleva	příjemný pocit po odeznění bolesti či obav
+úloha	úkol k vyřešení nebo role v příběhu
+úmysl	to, co člověk plánuje udělat
+únava	pocit, že potřebujeme odpočinek
+únik	cesta pryč z nebezpečí nebo nechtěné vypuštění látky
+únor	druhý a nejkratší měsíc roku
+úplný	obsahující všechny potřebné části
+úplně	v plném rozsahu, beze zbytku
+úprava	drobná změna vzhledu nebo uspořádání
+úraz	náhlé poranění, například při pádu
+úroda	to, co se na poli nebo na zahradě vypěstovalo
+úrok	částka navíc, kterou platíme za půjčení peněz
+úroveň	výška, míra nebo obtížnost
+úsek	část cesty nebo určité období
+úsilí	snaha vynaložená k dosažení cíle
+úsměv	výraz tváře se zvednutými koutky úst
+úspora	to, co se podařilo ušetřit, třeba čas nebo peníze
+úspěch	dosažení žádoucího výsledku
+úspěšný	takový, který dosáhl cíle
+úspěšně	s dobrým výsledkem
+ústa	otvor v obličeji, kterým jíme a mluvíme
+ústav	pracoviště zaměřené například na výzkum nebo péči
+ústřice	jedlý mořský mlž s nepravidelnou lasturou
+úterý	den mezi pondělím a středou
+útes	strmá skála u vody nebo skalnatý útvar pod hladinou
+útok	pokus zasáhnout soupeře nebo získat převahu
+útrata	peníze vydané při nákupu
+útvar	celek určitého tvaru nebo oddíl organizace
+útěcha	pomoc přinášející úlevu ve smutku
+útěk	rychlé opuštění místa ve snaze dostat se do bezpečí
+úvaha	promyšlení otázky nebo kratší text o ní
+úvod	začátek textu nebo vystoupení
+úvěr	peníze, které někdo poskytne s podmínkou splacení
+území	část zemského povrchu vymezená hranicemi
+úzkost	tísnivý pocit nejistoty a strachu
+úzký	mající malou šířku
+účast	přítomnost na nějaké akci nebo zapojení do ní
+účel	to, k čemu má něco sloužit
+účet	vyúčtování útraty nebo záznam peněz v bance
+účetní	člověk, který eviduje příjmy a výdaje firmy
+účinek	změna vyvolaná nějakým působením
+účinný	přinášející požadovaný výsledek
+účtenka	doklad o zaplacení zboží nebo služby
+úřad	instituce vyřizující veřejné záležitosti
+úřední	související s činností úřadu
+úředník	pracovník vyřizující správní záležitosti
+čaj	nápoj z vylouhovaných lístků nebo bylin
+čarovat	dělat kouzla
+čas	to, co měří hodiny
+časopis	pravidelně vydávaná sbírka článků s obrázky
+časový	vztahující se k času
+často	mnohokrát v krátkém období
+častý	opakující se mnohokrát
+čekat	zůstávat na místě, než něco nastane
+čekárna	místnost, kde lidé čekají třeba na vyšetření
+čelit	postavit se obtížím nebo nebezpečí
+čelní	umístěný vpředu nebo stojící v čele
+čelo	část obličeje nad obočím
+čepice	měkká pokrývka hlavy
+černý	mající barvu uhlí
+čerpat	dostávat tekutinu ven, třeba ze studny
+čerstvý	nedávno vyrobený, utržený nebo připravený
+čert	pohádková bytost s rohy, ocasem a kopytem
+červen	šestý měsíc roku
+červený	mající barvu zralého rajčete
+česat	upravovat vlasy hřebenem nebo trhat ovoce
+český	pocházející z Česka nebo patřící k jeho jazyku
+česnek	aromatická zelenina složená ze stroužků
+čest	dobré jméno nebo poctivost
+čestný	jednající poctivě nebo udělený na znamení úcty
+četný	vyskytující se ve velkém počtu
+čeština	jazyk, kterým se mluví v Česku
+čich	smysl, kterým vnímáme pachy
+čichat	vnímat vůni nebo zápach nosem
+čili	jinými slovy, tedy
+čilý	činný, svěží a plný energie
+čin	něco, co někdo udělal
+činit	dělat něco nebo dosahovat určité výše
+činnost	to, čemu se někdo věnuje
+čip	drobná elektronická součástka s obvody
+čistit	zbavovat něco špíny
+čistota	stav bez špíny nebo příměsí
+čistý	bez špíny a skvrn
+čitelný	takový, který se dá snadno přečíst
+člen	jeden z lidí patřících do nějaké skupiny
+členit	rozdělovat celek na části
+členský	spojený s příslušností ke spolku nebo skupině
+člověk	lidská bytost, jednotlivec
+člun	menší otevřené plavidlo
+článek	kratší text v novinách nebo část řetězu
+čmelák	chlupatý bzučivý příbuzný včely
+čmárat	kreslit neuspořádané čáry
+čočka	malá plochá luštěnina nebo zakřivené optické sklo
+čtenář	člověk, který si čte třeba knihu
+čtení	sledování psaného textu a porozumění jeho obsahu
+čtverec	rovinný útvar se čtyřmi stejně dlouhými stranami a čtyřmi pravými úhly
+čtvrt	jedna ze čtyř stejných částí
+čtvrtek	den mezi středou a pátkem
+čtvrtý	v pořadí za třetím
+čtvrť	část města nebo čtvrtina celku
+čtyři	číslo 4
+čtít	vážit si někoho nebo dodržovat pravidla
+čáp	dlouhonohý pták, který klape zobákem
+čára	tenká nakreslená linie
+část	jeden úsek nebo díl celku
+částice	velmi malý díl hmoty
+částka	množství peněz vyjádřené číslem
+číhat	čekat v úkrytu na vhodnou chvíli
+číslice	jeden ze znaků, kterými zapisujeme čísla
+číslo	znak nebo skupina znaků vyjadřující množství či pořadí
+číst	poznávat význam napsaných slov
+číšnice	žena obsluhující hosty v restauraci
+číšník	muž, který obsluhuje hosty v restauraci
+řada	věci seřazené vedle sebe nebo za sebou
+řadit	dávat do určitého pořadí nebo měnit rychlostní stupeň
+řasa	jednoduchý vodní organismus nebo chloupek na víčku
+ředitel	člověk, který vede školu nebo podnik
+ředkev	zelenina s křupavým štiplavým kořenem
+řeka	větší přirozený vodní tok
+řemeslo	práce vyžadující zručnost a odborné dovednosti
+řepa	plodina s bulvou, z některých druhů se vyrábí cukr
+řev	velmi hlasitý křik nebo hlas zvířete
+řez	rovná stopa po noži nebo průřez něčím
+řezat	oddělovat části ostrým nástrojem
+řezník	řemeslník, který zpracovává maso
+řeč	způsob dorozumívání pomocí slov
+řešení	způsob, jak si poradit s problémem
+řešit	hledat odpověď na otázku nebo cestu z potíží
+řidič	člověk za volantem vozidla
+řidička	žena, která řídí vozidlo
+řád	pevně daný způsob uspořádání nebo soubor pravidel
+řádek	vodorovná řada slov nebo znaků
+řádně	pečlivě a podle pravidel
+říct	vyjádřit něco slovy
+řídit	ovládat vozidlo nebo vést činnost druhých
+řídký	málo hustý nebo málo častý
+říjen	desátý měsíc roku
+říkat	sdělovat něco řečí nebo někoho nazývat
+řízek	plátek masa, často obalený a smažený
+řízení	ovládání auta nebo vedení organizace
+říše	rozlehlý stát pod vládou panovníka
+šach	ohrožení krále v deskové hře
+šachy	desková hra s cílem dát soupeřovu králi mat
+šafrán	vzácné koření ze sušených částí květů krokusu
+šalotka	drobná cibule jemné chuti
+šalvěj	bylina s vonnými šedozelenými listy
+šampion	vítěz významné soutěže
+šaty	jednodílný oděv s horním dílem a sukní
+šedý	mající barvu mezi bílou a černou
+šelma	zvíře ze skupiny, do které patří třeba vlk nebo kočka
+šeptat	mluvit velmi tiše
+šerm	sportovní souboj s kordem, fleretem či šavlí
+šest	číslo mezi pěti a sedmi
+šestý	v pořadí za pátým
+šetřit	dávat něco stranou nebo spotřebovávat méně
+šev	spoj dvou kusů látky vytvořený nití
+šeřík	keř s vonnými hrozny bílých nebo fialových květů
+šikovný	umějící si dobře poradit nebo něco zručně vyrobit
+šimpanz	africký lidoop, který umí používat nástroje
+šipka	značka ukazující směr nebo malá střela do terče
+široký	mající velkou vzdálenost mezi protilehlými stranami
+šiška	útvar nesoucí semena jehličnanů
+škoda	ztráta nebo újma, třeba na majetku
+škola	místo, kde se žáci pod vedením učitelů vzdělávají
+školení	kurz, při kterém se učíme dovednosti potřebné k práci
+školka	místo, kam před nástupem do školy docházejí malé děti
+školní	související se školou nebo výukou
+školák	dítě, které chodí do školy
+škrábat	přejíždět po povrchu něčím ostrým, třeba nehty
+šlapat	došlapovat nohama nebo pohánět kolo pedály
+šlehat	rychle míchat třeba smetanu, až vznikne pěna
+šnek	běžné pojmenování plže se spirálovitou ulitou
+šok	silné překvapení nebo otřes
+šortky	krátké kalhoty nad kolena
+špatný	nevyhovující, nekvalitní nebo nesprávný
+špatně	nesprávně nebo nepříjemně
+špaček	lesklý tmavý pták, který napodobuje zvuky
+špenát	zelenina s tmavozelenými jedlými listy
+špinavý	pokrytý nečistotou
+špičatý	zakončený úzkým hrotem
+šplhat	lézt vzhůru s pomocí rukou a nohou
+šroub	kovová součástka se závitem ke spojení dílů
+šroubek	malý spojovací díl s hlavou a závitem
+štika	dravá sladkovodní ryba s protáhlou ozubenou tlamou
+štrúdl	závin z tenkého těsta, často s jablky
+štíhlý	mající úzkou a protáhlou postavu
+štípat	dělit dřevo na menší kusy nebo působit pálivý pocit
+štír	pavoukovec s klepety a jedovým bodcem na konci těla
+štít	špičatý vrchol hory nebo trojúhelníkový konec střechy
+štítek	malá cedulka s názvem či údajem
+štěkat	vydávat krátký ostrý zvuk jako pes
+štěstí	pocit velké spokojenosti nebo příznivá náhoda
+štětec	pomůcka se svazkem štětin na nanášení barvy
+šum	tichý souvislý zvuk, třeba ve větvích stromů
+šunka	masný výrobek obvykle z vepřové kýty
+švagr	bratr manžela či manželky nebo manžel sourozence
+švec	řemeslník, který vyrábí nebo opravuje boty
+švestka	modrofialové ovoce s podlouhlou peckou
+šál	pruh látky na zahřátí krku
+šála	dlouhý pruh látky k ovinutí krku
+šálek	menší nádoba s ouškem na kávu či čaj
+šéf	nadřízený pracovník
+šíp	dlouhá tenká střela s hrotem
+šípek	červený plod plané růže
+šít	spojovat látku pomocí jehly a nitě
+šířka	rozměr od jednoho boku k druhému
+šťastný	pociťující radost nebo mající štěstí
+žal	hluboký smutek, třeba po ztrátě blízkého člověka
+žalud	plod dubu v malé číšce
+žaludek	orgán, v němž se tráví potrava
+žampion	jedlá houba s bílým či hnědým kloboukem, pečárka
+žebřík	pomůcka s příčkami pro výstup do výšky
+železný	vyrobený ze železa nebo velmi pevný
+železo	kov, ze kterého se vyrábí ocel
+želva	plaz chráněný krunýřem
+želé	pružná rosolovitá sladkost
+žena	dospělá osoba ženského pohlaví
+ženich	muž, který se žení
+ženský	týkající se žen nebo pro ně typický
+žert	něco řečeného nebo udělaného pro pobavení
+židle	sedadlo pro jednoho s opěradlem
+žirafa	africký savec s dlouhým krkem a skvrnitou srstí
+živit	zajišťovat někomu jídlo a další potřeby
+život	doba od narození do smrti
+životní	týkající se života
+živý	mající v sobě život nebo plný pohybu
+žlab	dlouhá nádoba na krmení dobytka
+žlutý	mající barvu zralého citronu
+žralok	paryba s několika řadami zubů
+žvýkat	rozmělňovat potravu zuby před polknutím
+žába	obojživelník s dlouhými zadními nohami uzpůsobenými ke skákání
+žádat	obracet se na někoho s prosbou nebo požadavkem
+žádný	ani jeden
+žádost	vyslovené nebo napsané přání něco získat
+žádoucí	vítaný nebo potřebný pro dobrý výsledek
+žák	dítě, které chodí do školy
+žákyně	dívka, která chodí do školy
+žánr	druh literárního, hudebního nebo filmového díla
+žár	velmi silné teplo
+žíla	céva vedoucí krev k srdci
+žít	být naživu nebo trávit život určitým způsobem
+žízeň	pocit, že se potřebujeme napít
+žíznivý	pociťující potřebu napít se
+žížala	dlouhý růžový kroužkovec, který kypří půdu
+aby	uvádí účel nebo přání
+agent	člověk zastupující někoho jiného nebo pracující pro tajnou službu
+aha	slovo, kterým dáváme najevo, že jsme něco pochopili
+akorát	přesně tolik, kolik je třeba
+akt	jednotlivý čin nebo úkon
+ale	spojuje protikladná tvrzení
+ani	zdůrazňuje zápor nebo připojuje další zápornou větu
+aspoň	nejméně, v nejmenší možné míře
+avšak	ale, nicméně
+bez	vyjadřuje, že něco chybí
+beze	delší podoba předložky bez, například beze mě
+bezpečí	stav, kdy nám nehrozí nebezpečí
+bezva	hovorově výborný nebo výborně
+blog	internetová stránka s pravidelnými osobními příspěvky
+blázen	člověk, který se chová nerozumně
+bojovat	zápasit nebo usilovat o něco přes překážky
+boží	patřící k bohu, hovorově také skvělý
+brzo	za krátkou dobu nebo v časnou hodinu
+buď	uvádí jednu ze dvou možností
+bádání	podrobné zkoumání s cílem něco objevit
+během	v průběhu určité doby
+chabý	slabý nebo nedostatečný
+chat	rozhovor pomocí krátkých zpráv na internetu
+chemický	související se složením a přeměnami látek
+chlápek	hovorové označení muže
+chytit	zachytit a udržet něco nebo někoho
+cokoli	libovolná věc bez omezení
+cokoliv	naprosto libovolná věc
+copak	slovo na začátku otázky vyjadřující zájem nebo překvapení
+což	odkazuje na dříve zmíněnou skutečnost
+cože	otázka vyjadřující údiv nebo žádost o zopakování
+daný	předem určený nebo známý
+desky	pevný obal na dokumenty
+dle	podle, ve shodě s něčím
+dneska	v tento den
+dokonce	zdůrazňuje překvapivou skutečnost
+doktor	lékař nebo člověk s doktorským titulem
+dokud	až do chvíle, kdy něco nastane
+doslova	přesně podle znění
+dočkat	zažít něco, na co člověk čekal
+dále	ve větší vzdálenosti nebo v pokračování
+dílčí	týkající se jen části celku
+dřív	v dřívější době nebo před někým jiným
+fajn	příjemně nebo dobře
+fér	čestný a spravedlivý
+hej	zvolání, kterým na někoho voláme
+hele	zvolání upozorňující na něco zajímavého
+hlášení	krátká zpráva nebo veřejné oznámení
+hmotný	mající fyzickou podobu, třeba jako věc
+hnutí	organizované úsilí skupiny lidí o společný cíl
+honem	rychle, bez otálení
+hypnóza	stav hlubokého soustředění a zvýšené vnímavosti k návrhům
+ion	částice s elektrickým nábojem
+jednak	uvádí první z několika důvodů
+jehož	vztažné zájmeno vyjadřující příslušnost k němu
+jejichž	vztažné zájmeno vyjadřující příslušnost k nim
+jejíž	vztažné zájmeno vyjadřující příslušnost k ní
+jenom	pouze, výhradně
+jenž	který, vztažné zájmeno mužského rodu
+jenže	ale, avšak
+jestli	uvádí otázku nebo podmínku
+již	už, v tuto chvíli nebo dříve
+kafe	hovorové označení kávy
+kapitán	velitel lodi nebo vedoucí sportovního týmu
+karty	obdélníkové lístky se znaky ke hraní her
+kdyby	uvádí možnou podmínku nebo přání
+když	uvádí časovou okolnost nebo podmínku
+kolem	v okolí nebo podél obvodu
+kromě	s výjimkou nebo navíc k něčemu
+kroupy	ledové kuličky padající při bouřce
+kurs	jiný pravopis slova kurz, například řada lekcí
+kuželky	hra, při které se koulí porážejí stojící figurky
+kvůli	z určitého důvodu nebo v něčí prospěch
+kát	ve spojení „kát se“ znamená litovat špatného činu
+kéž	slovo na začátku věty vyjadřující přání
+leč	ale, avšak
+lze	je možné
+madam	zdvořilé oslovení ženy
+mezi	v prostoru oddělujícím dvě věci nebo uvnitř skupiny
+milión	tisíckrát tisíc, také psáno milion
+mimo	vně určitého prostoru nebo s výjimkou
+mluvený	vyjádřený hlasem, třeba při rozhovoru
+myslit	méně obvyklá podoba slovesa myslet
+mzdový	související s odměnou za práci
+málem	skoro, téměř
+míň	v menším množství
+nad	na vyšším místě vzhledem k něčemu
+navždy	na všechen další čas
+nazdar	neformální pozdrav při setkání nebo loučení
+naživu	ve stavu, kdy člověk nebo zvíře stále žije
+nebo	nabízí druhou možnost
+neboť	uvádí vysvětlení nebo důvod
+nehoda	nečekaná událost, při které dojde ke škodě nebo zranění
+nejen	ohlašuje, že k první věci přibude další
+nejspíš	velmi pravděpodobně
+nerad	s nechutí nebo proti své vůli
+než	uvádí srovnání nebo časovou hranici
+nicméně	přesto, avšak
+nikoliv	důrazné vyjádření záporu
+nositel	člověk, který má určitou vlastnost, titul nebo ocenění
+náhodou	bez záměru nebo plánu
+nýbrž	uvádí opravu po předchozím záporu
+nějak	neurčitým způsobem
+obdobný	podobný svými vlastnostmi nebo účelem
+obklad	kus látky přiložený na tělo nebo vrstva na povrchu stěny
+obličej	přední část hlavy s očima, nosem a ústy
+odbory	sdružení zaměstnanců na ochranu jejich práv
+ode	delší podoba předložky od, třeba ve spojení ode mě
+ohledně	pokud jde o něco nebo o někoho
+okolo	kolem něčeho nebo přibližně
+okresní	vztahující se na celý okres
+online	s připojením k internetu
+opustit	odejít od někoho nebo z nějakého místa
+opět	ještě jednou
+ovšem	jistě, případně ale
+pan	zdvořilé označení před jménem nebo povoláním muže
+pardon	krátká omluva nebo žádost o zopakování
+paráda	něco pěkného nebo projev nadšení
+patizon	tykev ve tvaru talíře se zvlněným okrajem
+perioda	doba, po které se nějaký děj pravidelně opakuje
+piliny	drobné částečky vznikající při řezání dřeva
+pití	nápoj nebo přijímání tekutiny ústy
+plnění	naplňování nádoby nebo vykonávání úkolu
+pod	na nižším místě vzhledem k něčemu
+podle	ve shodě s něčím nebo podél něčeho
+podél	po délce něčeho, poblíž okraje
+pojetí	způsob chápání určité věci
+pokaždé	při každé příležitosti, vždy
+pokud	uvádí podmínku nebo časové omezení
+policie	sbor, který dohlíží na dodržování zákonů a veřejný pořádek
+pomocí	prostřednictvím něčeho
+poměrně	v porovnání s něčím, do jisté míry
+ponětí	základní představa o něčem
+poté	potom, po nějaké události
+pořád	neustále nebo opakovaně
+pražský	týkající se hlavního města Česka
+pro	předložka vyjadřující účel nebo příjemce
+prospěch	přínos pro někoho nebo hodnocení výsledků ve škole
+prostě	jednoduše, bez složitostí
+proti	v opačném směru nebo v nesouhlasu s něčím
+proto	z toho důvodu
+protože	uvádí důvod
+prsten	šperk ve tvaru kroužku, který se nosí na prstu
+prý	podle toho, co někdo říká
+punčochy	dlouhé přiléhavé části oděvu na nohy
+párty	neformální večírek nebo oslava
+péro	hovorově psací nástroj nebo pružina
+přece	zdůrazňuje, že něco platí i přes námitku
+přeci	vyjadřuje námitku nebo zdůraznění, stejně jako přece
+před	na přední straně nebo dříve v čase
+přede	delší podoba předložky před, například přede mnou
+přes	z jedné strany na druhou
+při	předložka vyjadřující blízkost nebo souběh
+přijatý	takový, který někdo schválil nebo vzal k sobě
+přitom	současně s tím nebo navzdory tomu
+přičemž	spojuje hlavní sdělení s další současně platnou okolností
+rovněž	také, stejným způsobem
+rozkaz	pokyn, který se musí splnit
+samý	jen takový a žádný jiný
+sbohem	pozdrav při loučení, obvykle na dlouhou dobu
+sice	připouští skutečnost, po níž často následuje námitka
+skrz	z jedné strany na druhou vnitřkem něčeho
+soudobý	pocházející ze stejné doby nebo ze současnosti
+soudruh	společník nebo člen komunistické strany
+splněný	dokončený podle zadání nebo uskutečněný podle přání
+spojený	daný dohromady nebo propojený
+spousta	velké množství něčeho
+spíše	s větší pravděpodobností nebo přednostně
+sranda	hovorově zábava nebo legrace
+stop	výzva k zastavení
+subjekt	osoba nebo organizace, která jedná vlastním jménem
+super	výborně nebo skvěle
+takhle	tímto způsobem
+taky	také, rovněž
+takže	uvádí výsledek předchozího děje
+tamhle	na místě, na které ukazujeme
+tedy	uvádí důsledek nebo upřesnění
+tenhle	ukazuje na něco blízkého
+termit	společenský hmyz živící se často dřevem
+totiž	uvádí bližší vysvětlení
+trošku	v malém množství, o něco málo
+tušení	pocit, že se něco stane, i když to nevíme jistě
+tvrdě	rázně, přísně nebo s velkým úsilím
+též	také, stejně tak
+ublížit	způsobit bolest nebo škodu
+ujistit	přesvědčit někoho, že se na něco může spolehnout
+určený	vybraný pro určitý účel
+uvedený	zmíněný v řeči nebo v textu
+uvěřit	přijmout něco jako pravdivé
+užívání	pravidelné používání něčeho, třeba léku nebo bytu
+vedle	na sousedním místě
+vně	mimo vnitřní prostor
+volby	hlasování, ve kterém lidé vybírají své zástupce
+vybraný	zvolený z více možností nebo velmi vytříbený
+vzadu	v zadní části něčeho
+vzhůru	směrem nahoru nebo ve stavu bdění
+víc	ve větší míře
+více	ve větším množství
+výchovný	vedoucí k rozvoji chování nebo návyků
+výše	o něco výš nebo velikost částky
+včetně	spolu s uvedenou osobou nebo věcí
+vědní	týkající se oboru, ve kterém se něco zkoumá
+vězení	místo, kde si odsouzení odpykávají trest
+však	vyjadřuje protiklad nebo připomenutí
+vždyť	uvádí připomenutí známé věci
+web	soubor propojených stránek na internetu
+zas	znovu nebo opět
+zač	za co, například ve spojení není zač
+zbytný	takový, bez kterého se lze obejít
+zda	uvádí nepřímou otázku
+zdivo	část stavby z cihel, kamenů nebo tvárnic
+zem	půda pod nohama nebo území
+znamení	viditelný nebo slyšitelný signál
+zničit	zcela poškodit nebo zlikvidovat
+znova	ještě jednou, opět
+zranění	poškození těla při úrazu
+zrovna	právě teď nebo přesně
+zvláště	především nebo obzvlášť
+získaný	nabytý zkušeností, učením nebo vlastním úsilím
+ústavní	týkající se základního zákona státu nebo péče v ústavu
+úžasný	tak dobrý či neobvyklý, že vyvolává obdiv
+čau	neformální pozdrav při setkání i loučení
+čep	krátký výstupek, kolem kterého se něco otáčí
+činitel	to, co ovlivňuje výsledek, nebo číslo při násobení
+řečený	vyslovený nebo už dříve zmíněný
+říci	slovy vyjádřit myšlenku, také říct
+řídící	ten, kdo právě něco řídí
+šance	příležitost nebo naděje na úspěch
+šílený	velmi nerozumný nebo mimořádně silný
+žně	doba sklizně obilí

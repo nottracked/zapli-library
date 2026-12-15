@@ -5,7 +5,7 @@
 //  - drags (forwards and backwards), a drag a little off the line, a miss, and tap-tap selections find words, cross
 //    them off and colour them; messages stay until the next action;
 //  - hints from the toolbar and from the word list; a solved puzzle, its hidden message and the next puzzle;
-//  - themes, Undo, the daily puzzle, Slovak words and texts, a hard puzzle with a hidden list, the dialogs;
+//  - themes, Undo, the daily puzzle, Slovak and Czech words and texts, a hard puzzle with a hidden list, the dialogs;
 //  - Back (the page's history, as the phone sends it) closes the hint bar and every dialog first, and history
 //    entries are added only by taps;
 //  - the word-language picker: the pill opens it, Back, a tap outside or the ticked row close it and change nothing, a
@@ -474,7 +474,7 @@ eq(g.puzzle.size, 7, "the first puzzle is 7 × 7");
 eq($("board").querySelectorAll(".l").length, 49, "49 letters on the board");
 eq(pills().length, g.puzzle.words.length, "a pill for every word");
 ok($("theme-name").textContent.length > 0, "the theme's name shows");
-ok(/^Puzzle 1 · 7 × 7$/.test($("mode-label").textContent), `mode line: ${$("mode-label").textContent}`);
+ok(/^Puzzle 1 · 7\u00a0×\u00a07$/.test($("mode-label").textContent), `mode line: ${$("mode-label").textContent}`);
 eq($("lang-code").textContent, "EN", "the language pill shows the words in play");
 eq($("btn-lang").getAttribute("aria-label"), "Word language: English. Tap to change.", "the pill says what it is");
 eq($("btn-lang").getAttribute("aria-haspopup"), "dialog", "the pill says it opens a choice");
@@ -626,12 +626,12 @@ eq(globalThis.window.history.index, 1, "the picker has a history entry, added by
 eq($("lang-title").textContent, "Word language", "the picker's title");
 eq(
   rows().map((r) => r.textContent.trim()),
-  ["Slovenčina", "English"],
+  ["Slovenčina", "English", "Čeština"],
   "a row for each language, in its own name",
 );
 eq(
   rows().map((r) => r.querySelector("span").lang),
-  ["sk", "en"],
+  ["sk", "en", "cs"],
   "each name is marked with its language",
 );
 eq(
@@ -639,6 +639,7 @@ eq(
   [
     [false, null],
     [true, "true"],
+    [false, null],
   ],
   "the language in play is ticked and current",
 );
@@ -674,9 +675,15 @@ eq($("btn-lang").getAttribute("aria-label"), "Word language: Slovak. Tap to chan
 $("btn-lang").click();
 eq(
   rows().map((r) => r.classList.contains("on")),
-  [true, false],
+  [true, false, false],
   "the picker ticks Slovak now",
 );
+row("cs").click();
+await tick(5);
+const csSeed = current(storage, "cs").puzzle.seed;
+eq($("lang-code").textContent, "CS", "the Czech row starts a Czech grid");
+eq($("btn-lang").getAttribute("aria-label"), "Word language: Czech. Tap to change.", "and its label names Czech");
+$("btn-lang").click();
 row("en").click();
 await tick(5);
 eq(current(storage, "en").puzzle.seed, enSeed, "English brings back the puzzle it had on screen");
@@ -710,7 +717,7 @@ eq(
 );
 eq(
   rows().map((r) => r.textContent.trim()),
-  ["Slovenčina", "English"],
+  ["Slovenčina", "English", "Čeština"],
   "the languages' names stay as they are",
 );
 eq($("btn-lang").getAttribute("aria-label"), "Jazyk slov: slovenčina. Klepnutím ho zmeníte.", "the pill in Slovak");
@@ -775,6 +782,51 @@ const seed = current(storage, "sk").puzzle.seed;
 await boot(storage);
 eq(current(storage, "sk").puzzle.seed, seed, "a reload opens the same puzzle");
 eq($("lang-code").textContent, "SK", "and the same language");
+
+// Separate choices for UI and words, and a Czech host locale with no user preferences.
+function choose(name, value) {
+  const target = $("dlg-settings").querySelector(`input[name="${name}"][value="${value}"]`);
+  target.checked = true;
+  $("dlg-settings").dispatchEvent({ type: "change", target });
+}
+choose("ui", "cs");
+eq(doc.documentElement.lang, "cs", "Czech interface");
+eq($("lang-code").textContent, "SK", "changing the interface leaves a Slovak puzzle in place");
+choose("words", "cs");
+eq(current(storage, "cs").puzzle.seed, csSeed, "settings restore the Czech puzzle");
+await boot(storage);
+eq(doc.documentElement.lang, "cs", "saved Czech interface");
+eq($("lang-code").textContent, "CS", "saved Czech words");
+eq($("btn-hint").querySelector("span").textContent, "Nápověda", "Czech hint button");
+eq(current(storage, "cs").puzzle.seed, csSeed, "a reload restores Czech progress");
+g = current(storage, "cs");
+for (const word of g.puzzle.words) drag(...ends(g.puzzle, word), g.puzzle.size);
+eq($("solved-title").textContent, "Vyluštěno!", "a Czech puzzle is solved");
+$("btn-stats").click();
+eq(
+  $("stats-body")
+    .querySelector("tr")
+    .querySelectorAll("td")
+    .map((el) => el.textContent),
+  ["0", "1", "1"],
+  "statistics by language",
+);
+$("stats-done").click();
+await tick(5);
+zapli.app = { locale: () => "cs-CZ" };
+const fresh = new Map();
+await boot(fresh);
+eq(doc.documentElement.lang, "cs", "Czech phone locale");
+eq(current(fresh, "cs").puzzle.lang, "cs", "default words match the phone");
+eq($("theme-name").lang, "cs", "a Czech theme");
+
+// Older Slovak entries count towards the corrected words on the next save.
+zapli.app = { locale: () => "sk-SK" };
+const old = new Map([["word-search/collection-sk", JSON.stringify({ themes: { river: { w: ["jez", "kapor"] } } })]]);
+await boot(old);
+g = current(old, "sk");
+drag(...ends(g.puzzle, g.puzzle.words[0]), g.puzzle.size);
+eq(saved(old, "collection-sk").themes.river.w.slice(0, 2), ["hať", "kapor"], "credit for corrected Slovak entries");
 
 if (problems.length) {
   for (const x of problems) console.error(`  ${x}`);

@@ -1,15 +1,16 @@
 // Builds the word lists the game ships (package/data/words-<lang>.txt) from their sources. Nothing here is shipped.
 //
 //   node dev/build-lists.mjs sk
-//       Slovak, from the hand-written CC0 sources of the library's Word Wheel (../word-wheel/dev/sk/), read as they
-//       are and never changed: answers-*.txt give the hidden words, accepted-*.txt further words a guess may be.
+//   node dev/build-lists.mjs cs
+//       Slovak and Czech, from Word Wheel's CC0 sources (../word-wheel/dev/sk/ and ../word-wheel/dev/cs/).
+//       answers-*.txt give the hidden words, accepted-*.txt further words a guess may be.
 //   node dev/build-lists.mjs en --enable <enable1.txt> --esl <3esl.txt> --core <2of5core.txt>
 //       English, from the public-domain ENABLE list and the 12dicts 3esl and 2of5core lists (dev/README.md says where
 //       to get them; their SHA-256 must match the ones recorded below). Hidden words are the common words: in
 //       2of5core and 3esl. Every ENABLE word of a playable length is a valid guess.
 //   --check   build in memory and compare with the shipped file instead of writing it
 //
-// Words keep 4 to 7 letters, counted as the game counts them (js/core/letters.mjs: Slovak CH is one letter). Every
+// Words keep 4 to 7 letters, counted as the game counts them (js/core/letters.mjs: CH is one Czech or Slovak tile). Every
 // word is normalised (Unicode NFC, lower case), must consist of the language's letters only and is kept once; a
 // hidden word is not repeated among the further words.
 
@@ -42,7 +43,7 @@ function args(argv) {
     else if (a === "--core") out.core = argv[++i];
     else throw new Error(`unknown option ${a}`);
   }
-  if (out.lang !== "sk" && out.lang !== "en") throw new Error("say which list to build: sk or en");
+  if (!["sk", "cs", "en"].includes(out.lang)) throw new Error("say which list to build: sk, cs or en");
   return out;
 }
 
@@ -56,7 +57,7 @@ function finish(lang, answersIn, acceptedIn, check, header, anyLength) {
   };
   const answers = Array.from(new Set(answersIn.filter(fits))).sort(byCodePoint);
   const inAnswers = new Set(answers);
-  // Slovak keeps base forms of every length among the further words: the game never takes them as guesses of the
+  // Slovak and Czech keep base forms of every length among the further words: the game never takes them as guesses of the
   // wrong length, but it can name them when a player types another form of such a word (stoly: STÔL).
   const keep = (w) => (anyLength ? Boolean(tiles(w, lang)) : fits(w));
   const accepted = Array.from(new Set(acceptedIn.filter((w) => keep(w) && !inAnswers.has(w)))).sort(byCodePoint);
@@ -99,8 +100,8 @@ function sourceWords(path) {
     .filter(Boolean);
 }
 
-function buildSlovak(check) {
-  const dir = join(wheelDev, "sk");
+function buildBaseForms(lang, check) {
+  const dir = join(wheelDev, lang);
   const files = readdirSync(dir)
     .filter((f) => f.endsWith(".txt"))
     .sort();
@@ -111,22 +112,22 @@ function buildSlovak(check) {
     if (!tier) continue;
     for (const raw of sourceWords(join(dir, f))) {
       const word = normalise(raw);
-      // Capitals (names) and characters outside the Slovak alphabet are never words of the list.
-      if (raw.normalize("NFC") !== word || !tiles(word, "sk")) {
+      // Capitals (names) and characters outside the chosen alphabet are never words of the list.
+      if (raw.normalize("NFC") !== word || !tiles(word, lang)) {
         refused++;
         continue;
       }
       tiers[tier].push(word);
     }
   }
-  if (refused) console.log(`sk: ${refused} source entries left out (capitals or other characters)`);
+  if (refused) console.log(`${lang}: ${refused} source entries left out (capitals or other characters)`);
   finish(
-    "sk",
+    lang,
     tiers.answers,
     tiers.accepted.concat(tiers.answers),
     check,
     [
-      "Hidden Word word list: Slovak. Dedicated to the public domain under CC0 1.0 (dev/README.md).",
+      `Hidden Word word list: ${lang === "cs" ? "Czech" : "Slovak"}. Dedicated to the public domain under CC0 1.0 (dev/README.md).`,
       "Built by dev/build-lists.mjs from the hand-written CC0 sources of the library's Word Wheel; do not edit by hand.",
       "Base forms only: nouns in the nominative singular (or plural for plural-only nouns), verbs in the infinitive,",
       "adjectives, pronouns and numerals in the masculine nominative, and uninflected words.",
@@ -167,17 +168,21 @@ function buildEnglish(opt) {
       .map((w) => w.trim());
   const ok = (w) => /^[a-z]+$/.test(w) && !blocked.has(sha256(w));
   const enable = lines(enableBytes).filter(ok);
+  const supplement = readFileSync(join(wheelDev, "en", "supplement.txt"), "utf8")
+    .split(/\r?\n/)
+    .filter((line) => line && !line.startsWith("#"));
+  if (supplement.some((w) => !ok(w))) throw new Error("invalid or blocked word in the English supplement");
   const inEnable = new Set(enable);
   const core = new Set(lines(coreBytes).filter(ok));
   const answers = lines(eslBytes).filter((w) => ok(w) && core.has(w) && inEnable.has(w) && !notAnswers.has(sha256(w)));
-  finish("en", answers, enable, opt.check, [
+  finish("en", answers, enable.concat(supplement), opt.check, [
     "Hidden Word word list: English, from public-domain sources (dev/README.md).",
     "[answers], the hidden words: words of both the 3esl and the 2of5core lists of 12dicts by Alan Beale",
-    "(public domain) that the ENABLE list has. [accepted], further valid guesses: the ENABLE word list (public",
-    "domain). Some offensive words are left out. Built by dev/build-lists.mjs; do not edit by hand.",
+    "(public domain) that the ENABLE list has. [accepted], further valid guesses: ENABLE (public",
+    "domain) and the library’s CC0 supplement. Some offensive words are left out. Built by dev/build-lists.mjs; do not edit by hand.",
   ]);
 }
 
 const opt = args(process.argv.slice(2));
-if (opt.lang === "sk") buildSlovak(opt.check);
-else buildEnglish(opt);
+if (opt.lang === "en") buildEnglish(opt);
+else buildBaseForms(opt.lang, opt.check);

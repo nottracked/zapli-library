@@ -162,6 +162,10 @@
                         <span lang="sk">Slovenčina</span>
                         <svg class="ico tick" aria-hidden="true"><use href="#i-enter" /></svg>
                     </button>
+                    <button type="button" class="lang-row" data-lang="cs">
+                        <span lang="cs">Čeština</span>
+                        <svg class="ico tick" aria-hidden="true"><use href="#i-enter" /></svg>
+                    </button>
                     <button type="button" class="lang-row" data-lang="en">
                         <span lang="en">English</span>
                         <svg class="ico tick" aria-hidden="true"><use href="#i-enter" /></svg>
@@ -244,14 +248,15 @@
         </dialog>
 
         <dialog id="dlg-stats" aria-labelledby="stats-title">
-            <div class="dlg-head"><h2 id="stats-title" data-t="statistics">Statistics</h2></div>
+            <div class="dlg-head"><h2 id="stats-title" tabindex="-1" autofocus data-t="statistics">Statistics</h2></div>
             <div class="dlg-body">
                 <table class="stats">
                     <thead>
                         <tr>
                             <td></td>
-                            <th scope="col" data-t="colSk">Slovak</th>
-                            <th scope="col" data-t="colEn">English</th>
+                            <th scope="col" data-t-label="colSk">SK</th>
+                            <th scope="col" data-t-label="colEn">EN</th>
+                            <th scope="col" data-t-label="colCs">CS</th>
                         </tr>
                     </thead>
                     <tbody id="stats-body"></tbody>
@@ -264,7 +269,7 @@
         </dialog>
 
         <dialog id="dlg-help" aria-labelledby="help-title">
-            <div class="dlg-head"><h2 id="help-title" data-t="howToPlay">How to play</h2></div>
+            <div class="dlg-head"><h2 id="help-title" tabindex="-1" autofocus data-t="howToPlay">How to play</h2></div>
             <div class="dlg-body">
                 <section class="tldr" aria-labelledby="tldr-title">
                     <h3 id="tldr-title" data-t="tldrTitle">In short</h3>
@@ -292,6 +297,8 @@
                 <p data-t="helpDaily1"></p>
                 <h3 data-t="helpWordsSk"></h3>
                 <p data-t="helpWordsSk1"></p>
+                <h3 data-t="helpWordsCs"></h3>
+                <p data-t="helpWordsCs1"></p>
                 <h3 data-t="helpWordsEn"></h3>
                 <p data-t="helpWordsEn1"></p>
                 <p data-t="helpWordsEn2"></p>
@@ -312,8 +319,9 @@
             <div class="sheet-body">
                 <fieldset>
                     <legend data-t="wordsLang">Language of the words</legend>
-                    <div class="seg">
+                    <div class="seg stack">
                         <label><input type="radio" name="words" value="sk" /><span>Slovenčina</span></label>
+                        <label><input type="radio" name="words" value="cs" /><span lang="cs">Čeština</span></label>
                         <label><input type="radio" name="words" value="en" /><span>English</span></label>
                     </div>
                 </fieldset>
@@ -400,13 +408,14 @@
                 </fieldset>
                 <fieldset>
                     <legend data-t="language">Language of the game</legend>
-                    <div class="seg">
+                    <div class="seg stack">
                         <label
                             ><input type="radio" name="ui" value="auto" /><span data-t="langAuto"
                                 >Automatic</span
                             ></label
                         >
                         <label><input type="radio" name="ui" value="sk" /><span>Slovenčina</span></label>
+                        <label><input type="radio" name="ui" value="cs" /><span lang="cs">Čeština</span></label>
                         <label><input type="radio" name="ui" value="en" /><span>English</span></label>
                     </div>
                 </fieldset>

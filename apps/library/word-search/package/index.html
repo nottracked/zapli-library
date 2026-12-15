@@ -198,6 +198,10 @@
                         <span lang="en">English</span>
                         <svg class="ico tick" aria-hidden="true"><use href="#i-check" /></svg>
                     </button>
+                    <button type="button" class="lang-row" data-lang="cs">
+                        <span lang="cs">Čeština</span>
+                        <svg class="ico tick" aria-hidden="true"><use href="#i-check" /></svg>
+                    </button>
                 </div>
                 <p class="pop-note" data-t="langKept">Your puzzle in each language is kept.</p>
             </div>
@@ -247,8 +251,9 @@
                     <thead>
                         <tr>
                             <td></td>
-                            <th scope="col" data-t="colSk">Slovak</th>
-                            <th scope="col" data-t="colEn">English</th>
+                            <th scope="col" data-t-label="colSk">SK</th>
+                            <th scope="col" data-t-label="colEn">EN</th>
+                            <th scope="col" data-t-label="colCs">CS</th>
                         </tr>
                     </thead>
                     <tbody id="stats-body"></tbody>
@@ -289,8 +294,8 @@
                 <p data-t="helpDaily1"></p>
                 <h3 data-t="helpThemes"></h3>
                 <p data-t="helpThemes1"></p>
-                <h3 data-t="helpSk"></h3>
-                <p data-t="helpSk1"></p>
+                <h3 data-t="helpLetters"></h3>
+                <p data-t="helpLetters1"></p>
                 <h3 data-t="helpKeys"></h3>
                 <p data-t="helpKeys1"></p>
                 <p class="muted" data-t="storageNote"></p>
@@ -309,8 +314,9 @@
                 <fieldset>
                     <legend data-t="wordsLang">Language of the words</legend>
                     <div class="seg">
-                        <label><input type="radio" name="words" value="sk" /><span>Slovenčina</span></label>
-                        <label><input type="radio" name="words" value="en" /><span>English</span></label>
+                        <label><input type="radio" name="words" value="sk" /><span lang="sk">Slovenčina</span></label>
+                        <label><input type="radio" name="words" value="en" /><span lang="en">English</span></label>
+                        <label><input type="radio" name="words" value="cs" /><span lang="cs">Čeština</span></label>
                     </div>
                 </fieldset>
                 <fieldset>
@@ -408,14 +414,15 @@
                 </fieldset>
                 <fieldset>
                     <legend data-t="language">Language of the game</legend>
-                    <div class="seg">
+                    <div class="seg two-rows">
                         <label
                             ><input type="radio" name="ui" value="auto" /><span data-t="langAuto"
                                 >Automatic</span
                             ></label
                         >
-                        <label><input type="radio" name="ui" value="sk" /><span>Slovenčina</span></label>
-                        <label><input type="radio" name="ui" value="en" /><span>English</span></label>
+                        <label><input type="radio" name="ui" value="sk" /><span lang="sk">Slovenčina</span></label>
+                        <label><input type="radio" name="ui" value="en" /><span lang="en">English</span></label>
+                        <label><input type="radio" name="ui" value="cs" /><span lang="cs">Čeština</span></label>
                     </div>
                 </fieldset>
                 <p class="muted" data-t="storageNote"></p>

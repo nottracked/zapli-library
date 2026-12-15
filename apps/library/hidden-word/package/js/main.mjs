@@ -9,7 +9,7 @@
 import { createStore } from "./core/store.mjs";
 import { createI18n, pickLang } from "./core/i18n.mjs";
 import { isoDay, isDay, FIRST_DAY, daysBetween, streaks } from "./core/dates.mjs";
-import { tiles as tilesOf } from "./core/letters.mjs";
+import { LANGS, tiles as tilesOf } from "./core/letters.mjs";
 import { STRINGS } from "./game/strings.mjs";
 import {
   LENGTHS,
@@ -31,15 +31,27 @@ import { createCalendar } from "./ui/calendar-view.mjs";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
-const LANGS = ["sk", "en"];
+const LANGUAGE_KEYS = {
+  sk: { pill: "langPillSk", switched: "switchedSk" },
+  cs: { pill: "langPillCs", switched: "switchedCs" },
+  en: { pill: "langPillEn", switched: "switchedEn" },
+};
 const DAILY_KEPT = 60;
-// A Slovak example of a base form for the message about other forms, one the player's guess does not contain.
-const BASE_EXAMPLES = [
-  ["stôl", "stoly"],
-  ["kniha", "knihy"],
-  ["robiť", "robím"],
-  ["pekný", "pekná"],
-];
+// Examples follow the language of the words, even when the menus are in another language.
+const BASE_EXAMPLES = {
+  sk: [
+    ["stôl", "stoly"],
+    ["kniha", "knihy"],
+    ["robiť", "robím"],
+    ["pekný", "pekná"],
+  ],
+  cs: [
+    ["stůl", "stoly"],
+    ["kniha", "knihy"],
+    ["dělat", "dělám"],
+    ["pěkný", "pěkná"],
+  ],
+};
 
 const i18n = createI18n(STRINGS);
 const t = (key, args) => i18n.t(key, args);
@@ -73,7 +85,7 @@ const today = () => {
 function normSettings(raw) {
   const s = raw || {};
   return {
-    ui: ["auto", "sk", "en"].includes(s.ui) ? s.ui : "auto",
+    ui: LANGS.includes(s.ui) ? s.ui : "auto",
     words: LANGS.includes(s.words) ? s.words : null,
     length: LENGTHS.includes(s.length) ? s.length : DEFAULT_LENGTH,
     guesses: GUESS_SETTINGS.includes(s.guesses) ? s.guesses : "standard",
@@ -280,6 +292,7 @@ const clearNotice = () => notice("");
 function listFile(code) {
   // Each list is named in full, so the code shows exactly which of the app's own files it reads.
   if (code === "sk") return fetch("data/words-sk.txt");
+  if (code === "cs") return fetch("data/words-cs.txt");
   return fetch("data/words-en.txt");
 }
 
@@ -457,7 +470,7 @@ function render() {
   const toToday = game.kind === "practice" || game.day !== today();
   $("btn-switch").textContent = toToday ? t("toToday") : t("toPractice");
   $("lang-code").textContent = lang.toUpperCase();
-  $("btn-lang").setAttribute("aria-label", t(lang === "sk" ? "langPillSk" : "langPillEn"));
+  $("btn-lang").setAttribute("aria-label", t(LANGUAGE_KEYS[lang].pill));
   $("btn-lang").title = $("btn-lang").getAttribute("aria-label");
   // the log's empty state, with the first-start line until the player has played or read the help
   const empty = game.guesses.length === 0 && !game.done;
@@ -494,18 +507,18 @@ function render() {
   else window.clearInterval(countdownTimer);
 }
 
-// The accents of the letter just typed, offered above the keyboard (Slovak); before the first accent, a quiet line
+// The accents of the letter just typed, offered above the keyboard (Slovak and Czech); before the first accent, a quiet line
 // says that keys hold them.
 function renderAccents() {
   const box = $("accents");
   box.textContent = "";
-  if (lang !== "sk" || game.done) return;
+  if (lang === "en" || game.done) return;
   const at = draft.last;
   const tile = at >= 0 ? draft.places[at] : null;
   if (tile) {
-    const key = baseKey("sk", tile);
-    const group = [key, ...(VARIANTS.sk[key] || [])].filter((x) => x !== tile);
-    if (group.length && VARIANTS.sk[key]) {
+    const key = baseKey(lang, tile);
+    const group = [key, ...(VARIANTS[lang][key] || [])].filter((x) => x !== tile);
+    if (group.length && VARIANTS[lang][key]) {
       for (const other of group) {
         const b = document.createElement("button");
         b.type = "button";
@@ -584,12 +597,11 @@ function updateMeta(isToday) {
   $("r-meta").hidden = parts.length === 0;
 }
 
-// Slovak says "z" or "zo" before a number by how the number is said: zo 4, z 5, zo 6, zo 7, z 8.
+// The possible limits are 4 through 10. The preposition follows the spoken number in Slovak and Czech.
 function ofWord(n) {
-  if (i18n.lang !== "sk") return "of";
-  const s = String(n);
-  const zo = /^(4|6|7|1[467]|[467]\d|1\d\d)$/.test(s);
-  return zo ? "zo" : "z";
+  if (i18n.lang === "cs") return [4, 6, 7].includes(n) ? "ze" : "z";
+  if (i18n.lang === "sk") return [4, 6, 7].includes(n) ? "zo" : "z";
+  return "of";
 }
 
 // The guesses it took for this length, as a row of small columns, this word's column lit.
@@ -703,10 +715,16 @@ function submit() {
   const words = loaded[lang];
   if (!words) return;
   const shown = word.toUpperCase();
-  if (!words.isValid(word)) {
-    if (lang === "sk") {
-      refuse(t("notWordSk", { word: shown }));
-      offerBaseForms(words, word, guess);
+  // Editing individual slots can leave C and H separate, even when the word would fit a shorter game.
+  if (tilesOf(word, lang)?.length !== game.len) {
+    refuse(t("oneCh"), "soft");
+    return;
+  }
+  // An answer already in progress stays solvable if a later edition drops it from the list.
+  if (word !== game.answer && !words.isValid(word)) {
+    if (BASE_EXAMPLES[lang]) {
+      refuse(t("notBase", { word: shown }));
+      offerForms(words, word, guess);
     } else refuse(t("notWord", { word: shown }));
     return;
   }
@@ -750,12 +768,14 @@ function submit() {
   }
   saveGame(true);
   if (won || lost) store.flush();
+  const submitted = game;
   // The marks land first; then the keyboard and the lock catch up, and a found word opens the lock. A guess that ends
   // the word is felt when the lock opens or closes, so its two buzzes never run into each other.
   const hits = marks.filter((m) => m === "hit").length;
   if (!won && !lost) buzz(hits ? "success" : "medium");
   window.setTimeout(
     () => {
+      if (game !== submitted) return; // the player switched languages or moved to another word during the animation
       render();
       if (won) {
         board.finish("won", ans, still());
@@ -772,13 +792,14 @@ function submit() {
   board.setDraft(draft.places, -1, [], -1, -1, false);
 }
 
-// Slovak: when the list has the base form of the word typed, say it, and offer it as the guess when it fits.
-function offerBaseForms(words, word, guess) {
-  const forms = baseForms(words, word).slice(0, 2);
+// Offer spellings with missing accents or likely dictionary forms. Only playable words become buttons.
+function offerForms(words, word, guess) {
+  const forms = [...new Set([...words.withAccents(word), ...baseForms(words, word)])].slice(0, 2);
   const box = $("suggest");
   box.textContent = "";
   if (!forms.length) {
-    const pair = BASE_EXAMPLES.find(([b, f]) => !word.includes(b.slice(0, 3)) && f !== word) || BASE_EXAMPLES[0];
+    const examples = BASE_EXAMPLES[lang];
+    const pair = examples.find(([b, f]) => !word.includes(b.slice(0, 3)) && f !== word) || examples[0];
     $("notice").textContent += ` ${t("baseExample", { base: pair[0].toUpperCase(), form: pair[1].toUpperCase() })}`;
     return;
   }
@@ -787,8 +808,8 @@ function offerBaseForms(words, word, guess) {
   label.textContent = t("baseFound");
   box.appendChild(label);
   for (const form of forms) {
-    const formTiles = tilesOf(form, "sk") || [];
-    if (formTiles.length === guess.length) {
+    const formTiles = tilesOf(form, lang) || [];
+    if (formTiles.length === guess.length && (!game.hint || formTiles[game.hint.pos] === game.hint.tile)) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "btn small suggest-btn";
@@ -877,7 +898,7 @@ async function switchLang(code) {
   saveSettings();
   await openActive(code);
   // The word list and the keyboard both changed: say so, until the next action.
-  if (game && lang === code) notice(t(code === "sk" ? "switchedSk" : "switchedEn"), "good");
+  if (game && lang === code) notice(t(LANGUAGE_KEYS[code].switched), "good");
 }
 
 async function switchLength(n) {
@@ -1232,9 +1253,13 @@ function onSetting(e) {
     if (game && !game.done && game.guesses.length === 0) game.max = maxGuesses(game.len, settings.guesses);
   } else if (input.name === "theme") settings.theme = input.value;
   else if (input.name === "ui") {
+    // A menu language change keeps the current word language, including after a restart.
+    settings.words ||= lang;
     settings.ui = input.value;
     i18n.setLang(uiLang());
     translatePage();
+    clearNotice();
+    if (game) board.setGuesses(game.guesses.map((x) => ({ tiles: x, marks: score(x, answerTiles(game)) })));
     syncSettingsForm();
   } else if (input.name === "words") {
     switchLang(input.value);
@@ -1246,6 +1271,7 @@ function onSetting(e) {
   saveSettings();
   applyLook();
   render();
+  if (game?.done) board.finish(game.won ? "won" : "lost", answerTiles(game), true);
   saveGame();
 }
 
@@ -1315,7 +1341,7 @@ on("btn-next", nextWord);
 on("btn-share", shareResult);
 on("btn-retry", () => {
   setLoading(false);
-  openActive(lang);
+  openActive(wordsLang());
 });
 on("cal-prev", () => moveMonth(-1));
 on("cal-next", () => moveMonth(1));
@@ -1447,7 +1473,6 @@ async function start() {
   const code = wordsLang();
   lang = code;
   await openActive(code);
-  loadWords(code === "sk" ? "en" : "sk").catch(() => null);
 }
 
 start();

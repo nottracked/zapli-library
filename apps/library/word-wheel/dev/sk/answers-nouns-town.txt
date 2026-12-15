@@ -15,7 +15,7 @@ centrum okres kraj
 auto autíčko autobus trolejbus električka vlak vagón lokomotíva metro taxík taxi
 motorka skúter traktor kamión dodávka loď loďka čln plachetnica jachta parník trajekt
 ponorka lietadlo vrtuľník helikoptéra balón koleso kolo volant brzda motor pneumatika
-sedadlo kapota lístok jazda výlet zájazd let plavba koľaj peron kormidlo veslo stožiar
+sedadlo kapota lístok jazda výlet zájazd let plavba koľaj kormidlo veslo stožiar
 paluba kajuta sedačka lanovka cesta cestička smer mapa kompas turista nosič batožina
 cestovanie dopravník doprava premávka zápcha nehoda
 

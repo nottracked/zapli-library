@@ -13,15 +13,15 @@ zhniť vylákať nalákať zlákať ulapiť skvasiť podojiť vydojiť spásť v
 prepásť umučiť vylúčiť zlúčiť odlúčiť skopnúť zoťať odťať sťať vyťať preťať zaťať naťať
 zajať odňať vyňať sňať zaujať pojať najať ujať dojať počať zohnúť prehnúť vyhnúť uhnúť
 zahnúť odhnúť nahnúť zatknúť posadiť vysadiť zasadiť nasadiť odsadiť usadiť zameniť
-obmeniť vynosiť donosiť unosiť vyvoziť dovoziť odvoziť zvoziť navoziť uhodiť uchytiť
-šepnúť kývnuť zakývať mávnuť zamávať štipnúť hryznúť olízať vylízať zlízať zafúkať
+obmeniť vynosiť donosiť unosiť vyvoziť dovoziť odvoziť zvoziť navoziť uchytiť
+šepnúť kývnuť zakývať mávnuť zamávať štipnúť olízať vylízať zlízať zafúkať
 sfúknuť vziať vyzuť zlepšiť zdržať zlyhať
 
 # without prefixes
 cicať civieť cvakať čarovať činiť čmárať čudovať čumieť dlabať dláviť dlhovať dopĺňať
 dráždiť drať drobiť dupotať fičať frčať hlásiť hlodať hmatať hnisať hodovať hostiť hovieť
 hrdúsiť hrkotať hroziť hútať hýriť chrčať kajať kaliť kapať kliať konať kotviť kovať krčiť
-krstiť kúsať lebediť leštiť mačkať márniť mastiť metať mieriť modliť moriť mrhať nechať
+krstiť kúsať lebediť leštiť márniť mastiť metať mieriť modliť moriť mrhať nechať
 núkať obávať planúť plašiť plátať plodiť plynúť počúvať pražiť revať rvať rýpať slabnúť
-slepnúť soliť sporiť stierať studiť svrbieť škúliť špiniť tasiť tiahnuť tvrdiť unášať
+slepnúť soliť sporiť stierať svrbieť škúliť špiniť tasiť tiahnuť tvrdiť unášať
 valiť vítať vládnuť vznikať zdieľať

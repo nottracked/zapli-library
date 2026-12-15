@@ -1,6 +1,6 @@
 // The rules of Hidden Word, with no DOM and no state, so the page and the checks in dev/ share them.
 //
-// A word is a list of tiles (js/core/letters.mjs): Slovak CH is one tile, and letters with accents are letters of
+// A word is a list of tiles (js/core/letters.mjs): Czech or Slovak CH is one tile, and letters with accents are letters of
 // their own. Each letter of a guess gets one of three marks:
 //   "hit"   the letter is in the word, in this place (drawn as a filled dot)
 //   "near"  the letter is in the word, in another place (a ring)

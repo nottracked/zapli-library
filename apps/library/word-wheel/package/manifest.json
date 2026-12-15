@@ -4,7 +4,7 @@
     "id": "library/word-wheel",
     "kind": "web",
     "name": "Word Wheel",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "icon": "menu_book",
     "category": "game_word",
     "ageRating": "everyone",
@@ -23,35 +23,43 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "1fb3011e419e4405aee858449a079e1915cbce25273264480d4dbcfe3f0a02fb", "size": 37941 },
+      "css/app.css": { "sha256": "6859dbcfbf3e25a406433dbcea400701666ba916f5c673b2c9b723220720a75c", "size": 38132 },
+      "data/meanings-cs.txt": {
+        "sha256": "374a605ffa5f202309c8631c0c196c82ad68beac818cfdc0704860bfef55e6b7",
+        "size": 175762
+      },
       "data/meanings-en.txt": {
-        "sha256": "ba5f33d186cad591ddac456aa586b55c5af302054184307c36f701d4feb6796d",
-        "size": 552134
+        "sha256": "2b6fb5e3ee8f2ba345c8b7b9a6288231fe31cae4cbb525fa0e1b31eeff0ef098",
+        "size": 555097
       },
       "data/meanings-sk.txt": {
-        "sha256": "dbd150996f578d58e8319016770ca5d99bf42df5014ed704fa46f0aa334431be",
-        "size": 217280
+        "sha256": "53987872cbe9fed8f6fd0eb0446b2b8f46f83ca9d356f5e2e5bc9dfd2b91c767",
+        "size": 238810
+      },
+      "data/words-cs.txt": {
+        "sha256": "4a18a863bcba5e98b16828d045f882e5bc02fd12822787db2752dd3a9e9e2516",
+        "size": 27190
       },
       "data/words-en.txt": {
-        "sha256": "4730eb36247a1e2d87a08cede2ab115eae7e483b0962b6dfc4e1632c83e306d2",
-        "size": 385501
+        "sha256": "f8a7ba068122d11a34b906117bc0abf2d85fb881fe7b43baa6057024ec55885c",
+        "size": 385587
       },
       "data/words-sk.txt": {
-        "sha256": "9a097554e3e4f1e65a125d125ec4a3b185823b9208f8f52e01c0e20f2d08dae1",
-        "size": 43201
+        "sha256": "1beb79e36c52fbb9058e6d68f5e241470f198e1189136ace48640de41e97ebe4",
+        "size": 46451
       },
-      "index.html": { "sha256": "83949d1241144b0a74ca2eb378e34d16dcbe482df75de00ce6694a6d9965c08d", "size": 22040 },
+      "index.html": { "sha256": "0b0c4e093c7a7eef8f4f1ab507e9d11b968419283a23e890a9cba7a820e63345", "size": 22759 },
       "js/core/dates.mjs": {
         "sha256": "738fac189c229c43f61b84e331d289bdc3eb0bcce43ed34b16edeb7454061358",
         "size": 2516
       },
       "js/core/i18n.mjs": {
-        "sha256": "74062520d866aedd1e51353007644da5c27e890cb444a84ed6e5dd21acc5ce3d",
-        "size": 2401
+        "sha256": "390e4eb85ab9bf4c1f56037a68cc48a8db36428236c9c11e8d8a3fc0e15a603f",
+        "size": 2505
       },
       "js/core/letters.mjs": {
-        "sha256": "2b0486a91aea4372e4ae32a4c243e47838ff33d7ccc7f41a02f3f35f27f55849",
-        "size": 2867
+        "sha256": "39a5698ae0ca7f395024de16a24f65c335ba5bb584afee829bf8a58dd9190fb0",
+        "size": 2926
       },
       "js/core/meanings.mjs": {
         "sha256": "44e98df21c2ec1b6e7db3faea3dfbd3784b24c133ea6355e17d3582e0d1464db",
@@ -66,7 +74,7 @@
         "sha256": "f221e9f90ffdd35172306acdbc6fdcf0a1026aa622f3abb711fab488da0c0892",
         "size": 1673
       },
-      "js/main.mjs": { "sha256": "6650ccc10f053e227de4d63122c6af8626238d5f4d0d01ed8cd833fcbfca43fe", "size": 50410 },
+      "js/main.mjs": { "sha256": "22bc48bc373821052ea7678e326662c477521f9c8803be40ed9a197481590254", "size": 50810 },
       "js/ui/calendar-view.mjs": {
         "sha256": "bacdc7ebc30f1e8574bb26aa47e873f26fe638e969ce8c115b2dd37589bc73d3",
         "size": 2535
@@ -93,20 +101,20 @@
         "size": 5462
       },
       "js/wheel/source.mjs": {
-        "sha256": "eb0f63430da2b75ed911f4deb7e67ab0c931d5f366c96bf192ba29dd1f755886",
-        "size": 3080
+        "sha256": "958b55ac773bd50d1c7c9e45c03c13f56f3275a902bc6c2b34e22b219dc8f943",
+        "size": 3196
       },
       "js/wheel/strings.mjs": {
-        "sha256": "6c664f6df468fce0e3c5d9f21f8f13e4a3a7860cdf80c5288a10afa7e1902306",
-        "size": 19119
+        "sha256": "41950c4331dd5289d239d86c847cfaa871ce6c255e9a47810ab20451db48beb5",
+        "size": 29826
       },
       "js/wheel/taps.mjs": {
         "sha256": "af205e6221ffc2345bc28f8a8263ccb65d4c22090249bdcbc26ba7ee18fe79d5",
         "size": 4156
       },
       "workers/puzzles.mjs": {
-        "sha256": "2cbd24f37f4309c1cbe1d061a70ab8c9f40bdc9ff873e0e2b8c23b6987aad787",
-        "size": 1767
+        "sha256": "01045218e107edc136a22b8c276986944d6ae59e51ee882a303c1b41f178f03f",
+        "size": 1885
       }
     }
   }
