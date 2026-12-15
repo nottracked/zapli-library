@@ -4,7 +4,7 @@
     "id": "library/spider",
     "kind": "web",
     "name": "Spider",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "icon": "sports_esports",
     "category": "game_card",
     "ageRating": "everyone",
@@ -16,16 +16,16 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/styles.css": { "sha256": "18b25ee3f0523fdf8e8f2d8a8d50643f9c5671d59cc413cf6e0963078d92a113", "size": 44630 },
-      "index.html": { "sha256": "676ca890d305928308b1f65199b7479b149b6a552747167b61507b7251fc5f26", "size": 32769 },
+      "css/styles.css": { "sha256": "7680485680ca04c2e21addb4ae684b48de738112a495988e8dda89be8994fd33", "size": 44748 },
+      "index.html": { "sha256": "fd8b64038dc055d169d9c42c3daba81b06cfb86a38ef78b25c2331394435e91c", "size": 33358 },
       "js/cards.js": { "sha256": "16edc853589d8b567ed7d4f4c3d2ab0df55c210de1d41764199002d8f3311ded", "size": 20131 },
       "js/deals.js": { "sha256": "1587b93c395aec43c7cf00d15a5b39edb17ef4d87e8abcfcd8b78e64c8283638", "size": 5983 },
       "js/dialogs.js": { "sha256": "a02c7945ac1ef635608560ac2ca890d661659c67f0ddea300178fee6635d3221", "size": 7768 },
-      "js/i18n.js": { "sha256": "570fe57f10d3682f05f51e4259312db9628a329c5856eb5114df215e85801c81", "size": 25576 },
+      "js/i18n.js": { "sha256": "27778c66fe603acacc247b7070b2b11145e3e8d0ed1fc6d4de682e2f7909b123", "size": 25625 },
       "js/rules.js": { "sha256": "3d1ebc46d4ec37d9de60b262aa87c6012b01a1a288d9f0d7a19a3232afc67256", "size": 9232 },
       "js/solver.js": { "sha256": "077995c9a1cabb417946c43e60cc6474d68a8f390dd50302d2adce053206640f", "size": 12876 },
       "js/store.js": { "sha256": "86d55055a6f4860327863a67e1bf861b5144078dba415c5e16b061fb77dc77fa", "size": 4175 },
-      "js/ui.js": { "sha256": "aeb33f596535dfc4eb84d22bb2a45f6cacc0bac0027eb3aca109bcd79747643e", "size": 66370 },
+      "js/ui.js": { "sha256": "c3b247572d4c5f9bf96f9eacefc029ca870e87da90781410637201a7ebe25b64", "size": 67009 },
       "js/worker.js": { "sha256": "a76cfdc35f20bf9476a956bf452e6e7b6268618a8b4e114a7110fe35a692bfc4", "size": 1992 }
     }
   }
