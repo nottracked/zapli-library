@@ -22,7 +22,7 @@ import { createWheelScreen } from "./screens/wheel.mjs";
 import { createDiceScreen, createCoinScreen, createNumberScreen } from "./screens/tools.mjs";
 import { createNamesScreen } from "./screens/names.mjs";
 
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -650,6 +650,24 @@ window.addEventListener("resize", () => {
 if (typeof ResizeObserver === "function") new ResizeObserver(() => screens.wheel.layout()).observe($("wheel-stage"));
 if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", applyLook);
 
+// Keep the tool available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled) return;
+      button.disabled = true;
+      try {
+        onBackground();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      }
+    });
+  }
+}
+
 async function hostReady() {
   if (!host) return false;
   try {
@@ -672,6 +690,7 @@ async function start() {
   loadValues();
   if (host && (await store.loadKv(host))) loadValues();
   if (await hostReady()) {
+    offerExit();
     try {
       const sup = (m) => typeof host.supports === "function" && host.supports(m);
       canBuzz = Boolean(host.haptics && sup("haptics.impact"));

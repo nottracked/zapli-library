@@ -33,6 +33,7 @@ import { spawnSync } from "node:child_process";
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = join(here, "..", "package");
 const scenario = process.argv[2];
+const manifest = JSON.parse(readFileSync(join(pkg, "manifest.json"), "utf8"));
 const SCENARIOS = [
   "first",
   "flick",
@@ -76,7 +77,6 @@ if (!scenario) {
   for (const s of ["wheel", "dice", "coin", "number", "names", "history"]) built.push(`screen-${s}`);
   for (const s of ["wheel", "dice", "coin", "number", "names"]) built.push(`tab-${s}`);
   for (const id of built) if (!ids.has(id)) problems.push(`the code builds "#${id}", which index.html does not have`);
-  const manifest = JSON.parse(readFileSync(join(pkg, "manifest.json"), "utf8"));
   const main = readFileSync(join(pkg, "js", "main.mjs"), "utf8");
   const version = /const VERSION = "([^"]+)"/.exec(main);
   if (!version || version[1] !== manifest.app.version) problems.push("the version line differs from the manifest's");
@@ -622,7 +622,7 @@ if (scenario === "settings") {
   input("ed-options", "Yes\nNo\nMaybe");
   $("btn-editor-close").click();
   doc.querySelectorAll(".js-settings")[0].click();
-  check($("dlg-settings").open && text("version") === "Decide 1.0.1", `the version line is "${text("version")}"`);
+  check($("dlg-settings").open && text("version") === "Decide " + manifest.app.version, `the version line is "${text("version")}"`);
   check($("opt-shake").hidden, "the shake switch shows where the page gets no motion");
   const radio = (name, value) => doc.querySelectorAll(`input[name="${name}"]`).find((r) => r.value === value);
   check(
@@ -644,7 +644,7 @@ if (scenario === "settings") {
       .list.map((w) => w.name)
       .join(" | ");
   radio("ui", "sk").click();
-  check(text("spin-label") === "Točiť" && text("version") === "Decide 1.0.1", "Slovak is not applied at once");
+  check(text("spin-label") === "Točiť" && text("version") === "Decide " + manifest.app.version, "Slovak is not applied at once");
   check(
     radio("motion", "device").getAttribute("aria-label") === "Podľa telefónu" &&
       radio("motion", "full").getAttribute("aria-label") === "Naplno",
