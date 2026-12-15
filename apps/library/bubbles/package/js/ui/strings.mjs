@@ -5,14 +5,14 @@
 export const STRINGS = {
   en: {
     appName: "Bubbles",
-    tagline: "Aim, bank off the walls, pop three of a colour.",
+    tagline: "Match three bubbles of one colour to pop them.",
+    continueLevel: "Continue",
     // home
     play: "Play",
     resume: "Resume",
     replayLevels: "Pick a level",
     levelLine: "Level {id} · {name}",
     allCleared: "Every level cleared",
-    firstLine: "New here? How to play takes 15 seconds",
     daily: "Daily level",
     dailyNew: "Not played yet",
     dailyCleared: "Cleared · best {score}",
@@ -234,13 +234,13 @@ export const STRINGS = {
   },
   sk: {
     appName: "Bubbles",
-    tagline: "Mier, odraz od steny a trafíš tri rovnakej farby.",
+    tagline: "Spoj tri bubliny rovnakej farby a prasknú.",
+    continueLevel: "Pokračovať",
     play: "Hrať",
     resume: "Pokračovať",
     replayLevels: "Vyber si úroveň",
     levelLine: "Úroveň {id} · {name}",
     allCleared: "Všetky úrovne zvládnuté",
-    firstLine: "Si tu nový? Ako hrať prečítaš za 15 sekúnd",
     daily: "Úroveň dňa",
     dailyNew: "Ešte nehraná",
     dailyCleared: "Zvládnutá · najlepšie {score}",

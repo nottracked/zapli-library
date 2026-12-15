@@ -4,7 +4,7 @@
     "id": "library/block-fit",
     "kind": "web",
     "name": "Block Fit",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "icon": "dashboard",
     "category": "game_puzzle",
     "ageRating": "everyone",
@@ -34,8 +34,8 @@
       "relaxed": "#/play/relaxed"
     },
     "files": {
-      "css/app.css": { "sha256": "a896b469d8784e9b9fd4af6134bfa94ff3652906706929b20288623a6a5405d4", "size": 41913 },
-      "index.html": { "sha256": "d568e7c64f1b562e96bc6b2a4196ea03b73b0091845ad3896019fa36e75c5357", "size": 22446 },
+      "css/app.css": { "sha256": "cb58afd7af4fdeecccfa279341ab9996391a9b6043b9e65f4c2f3fccbbf18b22", "size": 42145 },
+      "index.html": { "sha256": "568c2cb84a7f738465a6d6f4f41d2d357a16bd189417862a8088a1d06d312096", "size": 22463 },
       "js/audio/sound.mjs": {
         "sha256": "f7205da19c5d02d7c81ee360699abce3d2ae4133ba624ea8f9eff11dc00248a6",
         "size": 8147
@@ -77,10 +77,10 @@
         "sha256": "825bea87af7045e0973fc28b7ce0ad4156884fd8426e3dd62eab02cc5d652770",
         "size": 3448
       },
-      "js/main.mjs": { "sha256": "e6a4ee9454c7e7600a17e7d2ff3dbe97ca4e687d57acbb358d14d3893124a94c", "size": 57938 },
+      "js/main.mjs": { "sha256": "53da97c81c579779f9a1b214827257e1a5baf4cb95a964496aeee60903950800", "size": 57974 },
       "js/render/hero.mjs": {
-        "sha256": "136e9a2065615cea5cf6b9a0af2a4d066aeebc797b9a87b009c80f91e6541902",
-        "size": 13075
+        "sha256": "6a0aff83cb1701a35af99a3bed6dec44271296888adbbf695c57ab2b9f72c278",
+        "size": 12467
       },
       "js/render/motion.mjs": {
         "sha256": "c1eec8cdfb64485b6d336cba0785d1d423d745f46ef690a983c41a795c77ed0b",
@@ -108,8 +108,8 @@
         "size": 3544
       },
       "js/ui/strings.mjs": {
-        "sha256": "5d9f51b35ee7482c12be738b411e9a8cba299fdc63e28f6937feb5f922d38b6e",
-        "size": 22683
+        "sha256": "02b703286f7521c376b7a3892beece7081361ffeaa9c144306718ea9812aed32",
+        "size": 22623
       }
     }
   }

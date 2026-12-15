@@ -41,7 +41,7 @@ import { AMBIENT_MS, ambientRate, STAR_AT, COUNT_FROM, countAt } from "./ui/moti
 import { createSteady } from "./ui/steady.mjs";
 
 /** The app's version, as in manifest.json (dev/check-page.mjs holds them together). */
-export const VERSION = "1.0.1";
+export const VERSION = "1.1.0";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -52,7 +52,7 @@ const t = (key, args) => i18n.t(key, args);
 const tn = (key, n, args) => i18n.tn(key, n, args);
 const sound = createSound();
 const renderer = createRenderer($("field"));
-const hero = createHero($("hero"), document.querySelector(".hero-text"));
+const hero = createHero($("hero"));
 const worldArt = createWindow($("world-art"));
 const calArt = createWindow($("cal-art"), { bubbles: false });
 const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -434,7 +434,7 @@ function renderHome() {
   const level = saved.level && levelById(saved.level.id);
   const next = P.nextToPlay(progress, settings.openAll);
   if (level) {
-    $("play-title").textContent = t("resume");
+    $("play-title").textContent = t("continueLevel");
     $("play-sub").textContent = t("levelLine", { id: level.id, name: level.name[i18n.lang] });
   } else if (next) {
     $("play-title").textContent = t("play");
@@ -504,7 +504,6 @@ function renderHome() {
     bar.appendChild(fill);
     bars.appendChild(bar);
   });
-  $("first-line").hidden = settings.seenHelp || done > 0 || Object.keys(daily.days).length > 0;
   const world = WORLDS[next ? next.world : level ? level.world : WORLDS.length - 1].key;
   showWorld(world);
   hero.setScene(world);
@@ -526,7 +525,6 @@ $("btn-levels").addEventListener("click", () => {
   pickedWorld = next ? next.world : pickedWorld;
   navigate(`#/levels/${pickedWorld + 1}`);
 });
-$("btn-first").addEventListener("click", openHelp);
 $("btn-help").addEventListener("click", openHelp);
 $("btn-stats").addEventListener("click", openStats);
 $("btn-settings").addEventListener("click", openSettings);
@@ -1986,11 +1984,6 @@ function rerender() {
 // ---- how to play
 
 function openHelp() {
-  if (!settings.seenHelp) {
-    settings.seenHelp = true;
-    saveSettings();
-    $("first-line").hidden = true;
-  }
   openDialog($("dlg-help"));
 }
 $("help-done").addEventListener("click", () => closeDialog($("dlg-help")));

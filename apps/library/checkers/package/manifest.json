@@ -4,7 +4,7 @@
     "id": "library/checkers",
     "kind": "web",
     "name": "Checkers",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "icon": "grid_view",
     "category": "game_board",
     "ageRating": "everyone",
@@ -37,8 +37,8 @@
       "practice": "#/practice"
     },
     "files": {
-      "css/app.css": { "sha256": "e44f8e33df40bb5390ade13f7a8b76c8ea910de5cb8f0bafb7a6569a568e1ee0", "size": 37065 },
-      "index.html": { "sha256": "ecbead87625595ba1426d9b5ccd8ceb7f423d0673303c819f51f0ba588e87c99", "size": 42027 },
+      "css/app.css": { "sha256": "5c53f4213aecad558538a28f8708acfb8c1394fb372a6ed52f3348e2af80084d", "size": 38020 },
+      "index.html": { "sha256": "77e41299131a5538c4f9aac4b39c972c1c9e61726c035a10817c239c997a3e33", "size": 42015 },
       "js/core/i18n.mjs": {
         "sha256": "74062520d866aedd1e51353007644da5c27e890cb444a84ed6e5dd21acc5ce3d",
         "size": 2401
@@ -64,7 +64,7 @@
         "sha256": "381dc99fc82b20ad31c1a295cbb83cc2f212e2b2f2bd318ae1a3567e19651745",
         "size": 16622
       },
-      "js/main.mjs": { "sha256": "ece821be7f00e075f8487a82e1c370e62a954ab1f6c41c03e9b0d96a364fbf99", "size": 58895 },
+      "js/main.mjs": { "sha256": "60f432a4e51048c53b3791e173e9dbf8b22e72b19eec54947abf35e0cb3dcb47", "size": 58832 },
       "js/ui/board.mjs": {
         "sha256": "9883ba0695b0d0d45d7150d14bfcad02e6a9889068c356923a359905d89646ac",
         "size": 16178
@@ -85,8 +85,8 @@
       },
       "js/ui/sound.mjs": { "sha256": "2e0445dd29c3f3da28a277a0d3a6b13da4a2570f460449189f8459d0b970f058", "size": 4159 },
       "js/ui/strings.mjs": {
-        "sha256": "0676def8e51d13dd118a63c96ab76b1a2a014a7d5085f3510862590860956836",
-        "size": 25522
+        "sha256": "b0ceb28eef359f9dba0bbc5c245ab183e778f8abb37515a2c601100fda442a6b",
+        "size": 25314
       }
     }
   }

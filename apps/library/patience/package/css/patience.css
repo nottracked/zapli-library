@@ -434,3 +434,21 @@
 #dlg-win .dlg-sub {
     text-align: center;
 }
+
+/* Each table is still one tap target. Keep the daily deal separate. */
+.tile-text > .tile-state {
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 7px 12px;
+    border-radius: 12px;
+    background: var(--paper-raised);
+    color: var(--paper-ink);
+}
+.tile-open.has-save .tile-state {
+    background: var(--primary-bg);
+    color: var(--primary-ink);
+}
+.tile-open.has-save .light {
+    box-shadow: 0 0 0 2px var(--paper);
+    margin-inline-end: 6px;
+}

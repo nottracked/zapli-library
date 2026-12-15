@@ -1157,8 +1157,14 @@ let pendingNew = {};
 function askNewGame(opts) {
   if (busy) return;
   pendingNew = opts || {};
-  if (game.started && !game.won && game.history.length > 0) openDialog($("dlg-new"));
-  else newGame(pendingNew);
+  if (game.started && !game.won && game.history.length > 0) {
+    const next = pendingNew.deal;
+    $("new-progress").textContent = `${t("suitsMode")[game.deal.suits]} · ${tn("nMoves", game.history.length)}`;
+    $("new-deal").textContent = next?.kind === "daily"
+      ? t("dailyOf", { date: formatDay(next.day) })
+      : `${t("newDeal")} · ${t("suitsMode")[settings.suits]}`;
+    openDialog($("dlg-new"));
+  } else newGame(pendingNew);
 }
 
 // ---- the daily deal

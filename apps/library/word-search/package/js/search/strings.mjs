@@ -23,7 +23,7 @@ export const STRINGS = {
     // the play area
     endlessLabel: "Puzzle {n} · {size}",
     dailyLabel: "Daily · {date} · {size}",
-    sizeLabel: "{n} × {n}",
+    sizeLabel: "{n}\u00a0×\u00a0{n}",
     toToday: "Today's puzzle",
     toEndless: "Endless play",
     progressAria: "{found} of {total} words found",
@@ -37,7 +37,7 @@ export const STRINGS = {
     hintFirstBtn: "First letter",
     hintWhereBtn: "Show where",
     cancel: "Cancel",
-    firstHelp: "New here? How to play in 15 seconds",
+    firstHelp: "Tap the first and last letters · Help",
     messageLine: {
       one: "Hidden message: # letter, shown when every word is found.",
       other: "Hidden message: # letters, shown when every word is found.",
@@ -203,7 +203,7 @@ export const STRINGS = {
     langNowEn: "Teraz anglické slová. Slovenský postup zostáva.",
     endlessLabel: "Osemsmerovka {n} · {size}",
     dailyLabel: "Osemsmerovka dňa · {date} · {size}",
-    sizeLabel: "{n} × {n}",
+    sizeLabel: "{n}\u00a0×\u00a0{n}",
     toToday: "Dnešná osemsmerovka",
     toEndless: "Voľná hra",
     progressAria: "Nájdené {found} z {total} slov",
@@ -217,7 +217,7 @@ export const STRINGS = {
     hintFirstBtn: "Prvé písmeno",
     hintWhereBtn: "Ukázať kde",
     cancel: "Zrušiť",
-    firstHelp: "Prvýkrát tu? Ako hrať za 15 sekúnd",
+    firstHelp: "Klepnite na prvé a posledné písmeno · Pomoc",
     messageLine: {
       one: "Tajnička: # písmeno, ukáže sa po nájdení všetkých slov.",
       few: "Tajnička: # písmená, ukáže sa po nájdení všetkých slov.",

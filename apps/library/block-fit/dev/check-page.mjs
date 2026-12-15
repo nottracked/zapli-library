@@ -51,6 +51,7 @@ for (const [path, src] of code) {
     ["tray", ["0", "1", "2"]],
     ["size", ["10", "8"]],
     ["size-radio", ["10", "8"]],
+    ["note", ["10", "8"]],
   ]) {
     if (src.includes(`$(\`${prefix}-\${`))
       for (const s of names) check(idSet.has(`${prefix}-${s}`), `no id "${prefix}-${s}"`);
@@ -104,7 +105,7 @@ check(lookups > 80, `only ${lookups} lookups found: the pattern no longer matche
   }
   check(inputs >= 15, `only ${inputs} inputs found: the pattern no longer matches the page`);
   check(
-    /\$\(`size-radio-\$\{n\}`\)\.setAttribute\("aria-label"/.test(readFileSync(join(pkg, "js", "main.mjs"), "utf8")),
+    /\$\(`size-radio-\$\{size\}`\)\.setAttribute\("aria-label"/.test(readFileSync(join(pkg, "js", "main.mjs"), "utf8")),
     "the board size radios get their names",
   );
 }

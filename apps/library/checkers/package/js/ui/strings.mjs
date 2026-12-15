@@ -4,9 +4,7 @@
 export const STRINGS = {
   en: {
     appName: "Checkers",
-    tagline: "Jump, capture and crown: three classic rule sets on one lit board.",
-    firstLine: "New to the game?",
-    firstHelp: "How to play",
+    tagline: "Jump over a piece to capture it.",
     continueTitle: "Continue your game",
     continueSub: "{rules} · {who} · move {n}",
     playComputer: "Play the computer",
@@ -241,9 +239,7 @@ export const STRINGS = {
   },
   sk: {
     appName: "Checkers",
-    tagline: "Skáč, ber a premeň kameň na dámu: tri pravidlá hry na jednej osvetlenej doske.",
-    firstLine: "Hráte prvýkrát?",
-    firstHelp: "Ako hrať",
+    tagline: "Preskočte súperov kameň a vezmite ho.",
     continueTitle: "Pokračovať v hre",
     continueSub: "{rules} · {who} · ťah {n}",
     playComputer: "Hrať proti počítaču",

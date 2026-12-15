@@ -4,7 +4,7 @@
     "id": "library/word-search",
     "kind": "web",
     "name": "Word Search",
-    "version": "1.0.3",
+    "version": "1.1.0",
     "icon": "search",
     "category": "game_word",
     "ageRating": "everyone",
@@ -23,8 +23,8 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "e2cf03d31ff35dc4df639607cafe478444f535fec3a08e34623f2d996847b0c2", "size": 37851 },
-      "index.html": { "sha256": "e41031dd4e1efdcc778acd6a675b9e88dc88f475a627af2eea9baaf2f28f3c9d", "size": 21940 },
+      "css/app.css": { "sha256": "d830fd53b72a8fc84d251420718f83da0973e82700bcaa712c8a282309425f63", "size": 37908 },
+      "index.html": { "sha256": "9230f6f08d71aec08e890b92327b0cbf94971c4c7158ae5f7ced37dc70ca0983", "size": 21943 },
       "js/core/dates.mjs": {
         "sha256": "738fac189c229c43f61b84e331d289bdc3eb0bcce43ed34b16edeb7454061358",
         "size": 2516
@@ -68,8 +68,8 @@
         "size": 4571
       },
       "js/search/strings.mjs": {
-        "sha256": "febf6d1e96eb780abdc3e132e33d40afac837401feb832da7e52ccabb5be0c6f",
-        "size": 20057
+        "sha256": "1ceee8712be0b14b8fa7cc5b59a030cef98a23b35e2bb63c3f26b9cab8c355c0",
+        "size": 20089
       },
       "js/search/themes.mjs": {
         "sha256": "f22dfe27ab2171be094bafc685ed69ea02a452eba4b345618031d694dfb35086",

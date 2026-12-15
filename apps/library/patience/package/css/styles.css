@@ -1756,3 +1756,31 @@ table.stats {
         transition: none !important;
     }
 }
+
+/* Keep the warning and every choice reachable even with large type on a short screen. */
+#dlg-new[open] {
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+#dlg-new .dlg-body {
+    overflow: visible;
+    padding-bottom: 0.5rem;
+}
+#new-progress {
+    padding: 0.65rem 0.85rem;
+    background: var(--paper-raised);
+    border-radius: 12px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+#dlg-new .dlg-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+#dlg-new .btn {
+    min-height: 48px;
+    white-space: normal;
+    text-wrap: balance;
+}

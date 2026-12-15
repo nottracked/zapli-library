@@ -28,7 +28,7 @@ import * as M from "./game/match.mjs";
 import { answer, solveFours } from "./game/ai.mjs";
 import { PUZZLES, PUZZLE_SIZE } from "./game/puzzles.mjs";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -97,7 +97,6 @@ function normSettings(raw) {
     forbidden: bool(r.forbidden, true),
     sound: bool(r.sound, true),
     vibration: bool(r.vibration, true),
-    seen: bool(r.seen, false),
     zoomTold: bool(r.zoomTold, false),
     nextBlack: bool(r.nextBlack, true),
     setup: {
@@ -555,9 +554,10 @@ function dailyIndex(day) {
 const solvedCount = () => Object.keys(progress.solved).length;
 
 function renderHome() {
-  $("first-line").hidden = settings.seen;
   const g = game && !game.result ? game : null;
   $("btn-continue").hidden = !g;
+  $("btn-play").hidden = Boolean(g);
+  $("btn-options").textContent = t(g ? "newGame" : "gameOptions");
   if (g) {
     const move = g.moves.length + 1;
     $("continue-sub").textContent =
@@ -901,10 +901,6 @@ function placeStone(g, i, cells) {
   preview = -1;
   hint = -1;
   message = null;
-  if (!settings.seen) {
-    settings.seen = true;
-    saveSettings();
-  }
   moved(i, r.color);
   if (g.mode === "puzzle") {
     if (g.result) {
@@ -1251,7 +1247,6 @@ async function startGame(mode) {
     human,
     started: Date.now(),
   });
-  settings.seen = true;
   saveSettings();
   saveGame();
   if (route.name === "play") {
@@ -1577,7 +1572,6 @@ function rerender() {
 // ---- buttons
 
 $("btn-help").addEventListener("click", () => openDialog($("dlg-help")));
-$("btn-first-help").addEventListener("click", () => openDialog($("dlg-help")));
 $("btn-stats").addEventListener("click", openStats);
 $("btn-settings").addEventListener("click", openSettings);
 $("btn-continue").addEventListener("click", () => {

@@ -30,6 +30,7 @@ import { spawnSync } from "node:child_process";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = join(here, "..", "package");
+const versionText = "Five in a Row " + JSON.parse(readFileSync(join(pkg, "manifest.json"), "utf8")).app.version;
 const scenario = process.argv[2];
 
 if (!scenario) {
@@ -380,8 +381,8 @@ const movesOf = (slot = "game") => (saved(slot) && saved(slot).g ? saved(slot).g
 
 if (scenario === "browser") {
   check(shown("home") && !shown("play"), "the start screen is not the one shown at start");
-  check(!$("first-line").hidden, "the first-start line is hidden on a first start");
-  check($("play-sub").textContent === "Medium · 15 × 15 · Freestyle", `Play's line: "${$("play-sub").textContent}"`);
+  check(!$("btn-play").hidden, "Play is available on a first start");
+  check($("play-sub").textContent === "Medium · 15 × 15 · Freestyle", `Play's line: "${$("play-sub").textContent}"`);
   check($("btn-continue").hidden, "a game to continue on a first start");
   $("btn-settings").click();
   check(!$("set-onetap").checked, "one tap to place is on for a new player");
@@ -441,7 +442,7 @@ if (scenario === "browser") {
   await advance(100);
   check(shown("home") && hash() === "#/", `Back from play: ${hash()}`);
   check(!$("btn-continue").hidden && /move 3$/.test($("continue-sub").textContent), "no game to continue");
-  check($("first-line").hidden, "the first-start line stays after a game");
+  check($("btn-play").hidden && $("btn-options").textContent === "New game", "Continue leads after a move");
   $("btn-continue").click();
   await advance(100);
   check(shown("play") && movesOf().length === 2, "Continue");
@@ -530,7 +531,7 @@ if (scenario === "win") {
 
 if (scenario === "zapli") {
   check(env.doc.documentElement.lang === "sk", "a Slovak phone does not get Slovak");
-  check($("play-sub").textContent === "Stredný · 15 × 15 · Voľné pravidlá", `"${$("play-sub").textContent}"`);
+  check($("play-sub").textContent === "Stredný · 15 × 15 · Voľné pravidlá", `"${$("play-sub").textContent}"`);
   $("btn-duo").click();
   await advance(100);
   check(status() === "Na ťahu: Čierne", `Slovak status: "${status()}"`);
@@ -564,7 +565,7 @@ if (scenario === "zapli") {
 if (scenario === "settings") {
   check(env.doc.documentElement.classList.contains("big-text"), "large text not noticed");
   $("btn-settings").click();
-  check($("dlg-settings").open && $("version").textContent === "Five in a Row 1.0.0", "the version line");
+  check($("dlg-settings").open && $("version").textContent === versionText, "the version line");
   check($("set-coords").checked && $("set-vibration").checked && $("set-sound").checked, "the switches' defaults");
   check($("set-onetap").checked, "a saved one-tap value is not honoured");
   $("set-onetap").click();
@@ -578,7 +579,7 @@ if (scenario === "settings") {
   check(env.doc.documentElement.dataset.theme === "dark", "the dark look");
   check(env.doc.documentElement.classList.contains("paper"), "crosses and circles");
   check($("settings-title").textContent === "Nastavenia", "the language switch");
-  check($("version").textContent === "Five in a Row 1.0.0", "the version line translates the name");
+  check($("version").textContent === versionText, "the version line translates the name");
   $("btn-settings-close").click();
   $("btn-play").click();
   await advance(100);

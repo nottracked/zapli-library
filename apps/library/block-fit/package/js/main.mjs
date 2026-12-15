@@ -38,7 +38,7 @@ import { countUp, countTime } from "./render/motion.mjs";
 import { createSound } from "./audio/sound.mjs";
 
 /** The app's version, as in manifest.json (dev/check-page.mjs holds them together). */
-export const VERSION = "1.0.1";
+export const VERSION = "1.1.0";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -145,7 +145,6 @@ function translatePage() {
   });
   for (const n of SIZES) {
     $(`size-${n}`).textContent = sizeText(n);
-    $(`size-radio-${n}`).setAttribute("aria-label", `${sizeText(n)}, ${t(n === 10 ? "size10Note" : "size8Note")}`);
   }
   $("version-line").textContent = t("version", { version: VERSION });
   $("help-points").textContent = t("helpPoints1", {
@@ -380,7 +379,7 @@ function savedEntry(mode, n) {
 
 function drawHomeHero() {
   try {
-    hero.draw({ dark, patterns: settings.patterns, calm }, document.querySelector(".hero-text"));
+    hero.draw({ dark, patterns: settings.patterns, calm });
   } catch (e) {
     // a picture that cannot be drawn is left out
   }
@@ -391,6 +390,13 @@ function renderHome() {
   const n = settings.size;
   for (const el of document.querySelectorAll('input[name="size"]')) el.checked = Number(el.value) === n;
   const going = savedEntry("classic", n);
+  // Reveal the other board's save without making the player switch sizes to find it.
+  for (const size of SIZES) {
+    const hasSave = size === n ? going : savedEntry("classic", size);
+    const note = t(hasSave ? "savedBoard" : size === 10 ? "size10Note" : "size8Note");
+    $(`note-${size}`).textContent = note;
+    $(`size-radio-${size}`).setAttribute("aria-label", `${sizeText(size)}, ${note}`);
+  }
   const b = best[P.bestKey(n, settings.turning)];
   $("play-title").textContent = going ? t("continue") : t("play");
   $("play-sub").textContent = going
@@ -398,7 +404,6 @@ function renderHome() {
     : b
       ? t("playSubBest", { size: sizeText(n), score: num(b) })
       : t("playSubNew", { size: sizeText(n) });
-  $("first-line").hidden = settings.seenHelp;
 
   // Daily challenge: today's state, the week's dots and the streak.
   const now = today();
@@ -460,7 +465,6 @@ $("btn-calendar").addEventListener("click", openCalendar);
 $("btn-stats").addEventListener("click", openStats);
 $("btn-settings").addEventListener("click", openSettings);
 $("btn-help").addEventListener("click", openHelp);
-$("btn-first").addEventListener("click", openHelp);
 for (const el of document.querySelectorAll('input[name="size"]')) {
   el.addEventListener("change", () => {
     if (!el.checked) return;
@@ -1633,11 +1637,6 @@ function rerender() {
 // ---- how to play
 
 function openHelp() {
-  if (!settings.seenHelp) {
-    settings.seenHelp = true;
-    saveSettings();
-    $("first-line").hidden = true;
-  }
   openDialog($("dlg-help"));
 }
 $("help-done").addEventListener("click", () => closeDialog($("dlg-help")));

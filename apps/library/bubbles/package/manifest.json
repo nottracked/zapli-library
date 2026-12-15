@@ -4,7 +4,7 @@
     "id": "library/bubbles",
     "kind": "web",
     "name": "Bubbles",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "icon": "sports_esports",
     "category": "game_arcade",
     "ageRating": "everyone",
@@ -34,8 +34,8 @@
       "endless": "#/play/endless"
     },
     "files": {
-      "css/app.css": { "sha256": "baa58941b3aea5508b17e25367bb95317be9156868a89403783d69121ac4e243", "size": 47265 },
-      "index.html": { "sha256": "1faba3266143602617117e88bfd70f6ed7db6fbaf6dcc52199fccb69d9912781", "size": 25579 },
+      "css/app.css": { "sha256": "72cc09a664fd60e883fd8364638b22beda62a2d0d311bdce709d1e7200fa9ce1", "size": 47143 },
+      "index.html": { "sha256": "ff48bee8f7bacb360fd0a3ff7b4a695a516ea0bb7b33736b815822e63347d3b2", "size": 25571 },
       "js/audio/sound.mjs": {
         "sha256": "229d534346467fb599de3c4140d30873c8d36f0eed0b75539a0b5c20659e9f4e",
         "size": 9694
@@ -70,14 +70,14 @@
         "sha256": "b4f852f274a241c4a0a675543ff2de350f8e8d29ef8c6d5f4b0436c07bd562f5",
         "size": 6816
       },
-      "js/main.mjs": { "sha256": "afdd82f3ee59c59a5ec9ab8dd2936671f68ce982999fde6ed576552ca904e20d", "size": 72445 },
+      "js/main.mjs": { "sha256": "91b346bcd248d90938449f7d3a067989f08d174ccfacfb0199549b5e69765a01", "size": 72149 },
       "js/render/backdrop.mjs": {
         "sha256": "496b2476d28975f0805954b596f2eabc79dfcbbcbd75cbba87837fbab955d08e",
         "size": 23740
       },
       "js/render/hero.mjs": {
-        "sha256": "dccefebc9df8c67caa9986b0382df35ffa71f5c200a0bc4d6681678ea2fa9ac5",
-        "size": 14433
+        "sha256": "dfe3a29f2464abbcac55d1a6e00040434b91be39e63fb4f104fe242ed2a6dfc1",
+        "size": 13880
       },
       "js/render/renderer.mjs": {
         "sha256": "e215c0ebe3d3e4c0a277ee84eaaeece47dca37d9339b2b01b097035cda04abb9",
@@ -100,8 +100,8 @@
         "size": 2451
       },
       "js/ui/strings.mjs": {
-        "sha256": "f465a6c2a32354299dbb465780b1388a6e200cad443783f89c9b4c3a43036b09",
-        "size": 22012
+        "sha256": "4d38a6b7847ce5d0dbad724faf4052f32fea89473270695588532af5b0f39ecd",
+        "size": 21945
       }
     }
   }

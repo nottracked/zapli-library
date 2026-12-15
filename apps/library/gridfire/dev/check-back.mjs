@@ -174,9 +174,18 @@ const seed = {
   progress: { unlocked: 8, seenHint: true },
 };
 
+// Play now goes straight into a run. Back still pauses it.
+const direct = await openPage("#/", seed);
+await direct.click("#btn-play");
+await sleep(600);
+check("Play starts a run in one tap", running(await direct.state()));
+await direct.back();
+check("Back pauses the direct run", pausedOnPlay(await direct.state()));
+await direct.close();
+
 // A run from the sectors list: Back pauses, Back plays on, and the run keeps time only while it runs.
 const p = await openPage("#/", seed);
-await p.click("#btn-play");
+await p.click("#btn-sectors");
 await p.click("#sector-list button.sector");
 await sleep(600);
 let s = await p.state();
@@ -225,7 +234,7 @@ check("Back on the start screen has nowhere to go in the page", how === "leave",
 const len1 = (await p.history()).entries.length;
 
 // Save and exit keeps the run; Continue brings it back paused, and Back still pauses it.
-await p.click("#btn-play");
+await p.click("#btn-sectors");
 await p.click("#sector-list button.sector");
 await sleep(300);
 await p.back();
@@ -280,7 +289,7 @@ check("and Back goes to the start screen", s.screen === "home", s);
 // Many runs, each paused and resumed several times and ended in a different way: the history does not grow.
 const lengths = [];
 for (let i = 0; i < 12; i++) {
-  await p.click("#btn-play");
+  await p.click("#btn-sectors");
   await p.click("#sector-list button.sector");
   await sleep(150);
   for (let k = 0; k < 3; k++) {
@@ -317,7 +326,7 @@ check(
   { oneRun: len0, afterFirst: len1, perRun: lengths },
 );
 // A run left saved for the next page.
-await p.click("#btn-play");
+await p.click("#btn-sectors");
 await p.click("#sector-list button.sector");
 await sleep(300);
 await p.click("#btn-pause");
@@ -344,11 +353,14 @@ check("Back there has nowhere to go in the page", how === "leave" && s.screen ==
 await q.close();
 
 check("no page errors", errors.length === 0, errors);
+const exited = new Promise((resolve) => proc.once("exit", resolve));
+await Promise.race([send("Browser.close"), exited]);
 ws.close();
-proc.kill();
-await sleep(200);
-rmSync(dir, { recursive: true, force: true });
-rmSync(profile, { recursive: true, force: true });
+await exited;
+// On Windows the browser's helpers can briefly hold files after the main process exits.
+const cleanup = { recursive: true, force: true, maxRetries: 8, retryDelay: 200 };
+rmSync(dir, cleanup);
+rmSync(profile, cleanup);
 
 let failed = 0;
 for (const r of results) {

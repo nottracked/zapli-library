@@ -274,7 +274,7 @@ if (scenario === "browser") {
   check(shown("home") && !shown("play") && !shown("levels"), "the start screen is not the one shown at start");
   check($("play-title").textContent === "Play", `Play button reads "${$("play-title").textContent}"`);
   check($("play-sub").textContent === "Level 1-1 · First light", `Play button's line: "${$("play-sub").textContent}"`);
-  check(!$("first-line").hidden, "the first-start line is hidden on a first start");
+  check(!$("btn-help").hidden, "help is available on a first start");
   check($("daily-week").children.length === 7, "the daily card does not show the seven days of the week");
 
   $("btn-levels").click();
@@ -333,7 +333,7 @@ if (scenario === "browser") {
   await advance(200);
   check(shown("home"), "Back from the level picker did not return to the start screen");
   check(
-    $("play-title").textContent === "Resume",
+    $("play-title").textContent === "Continue",
     `after leaving, the Play button reads "${$("play-title").textContent}"`,
   );
   const saved = JSON.parse(env.storage.get("bricks/saved") || "{}");
@@ -528,7 +528,7 @@ if (scenario === "modes") {
     $("legend-bricks").children.length === 7 && $("legend-powers").children.length === 8,
     "the legends are incomplete",
   );
-  check($("first-line").hidden, "the first-start line stays after How to play was opened");
+  check(!$("btn-help").hidden, "help remains available on later visits");
 }
 
 if (scenario === "settings") {

@@ -76,8 +76,9 @@ function play(m) {
 }
 
 async function settle(ms = 6000) {
-  for (let w = 0; w < ms / 50 && $("light").dataset.v === "checking"; w++) await env.advance(50);
+  // The page waits 400 ms before displaying the checking state.
   await env.advance(600);
+  for (let w = 0; w < ms / 50 && $("light").dataset.v === "checking"; w++) await env.advance(50);
 }
 
 // ---- 1. a first start deals a winnable one-suit game, and the light says so
@@ -100,6 +101,13 @@ for (const m of path) {
   await env.advance(5);
   n += 1;
   if (n === 1) check($("first-help").hidden, "the first move puts the line for new players away");
+  if (n === 2) {
+    const moves = $("moves").textContent;
+    $("btn-new").click();
+    check($("dlg-new").open && $("new-progress").textContent.includes("2 moves"), "the warning names the moves at risk");
+    $("new-keep").click();
+    check(!$("dlg-new").open && $("moves").textContent === moves, "keeping the deal preserves progress");
+  }
   if (n === 3) {
     check(!$("turn-tip").hidden, "three moves in, upright, the sideways tip shows");
     $("turn-tip").click();
@@ -339,7 +347,8 @@ $("btn-help").click();
 check($("dlg-help").querySelector(".dlg-body").scrollTop === 0, "? opens How to play at its short start");
 $("help-done").click();
 {
-  const p4 = solve(shown(), 30000, { maxNodes: 200000 }).path.filter((m) => !m.deal);
+  // Dealing a row changes the cards that later moves refer to.
+  const p4 = solve(shown(), 30000, { maxNodes: 200000 }).path;
   for (const m of p4.slice(0, 3)) {
     play(m);
     await env.advance(5);

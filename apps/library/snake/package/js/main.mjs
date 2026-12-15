@@ -29,7 +29,7 @@ import { AMBIENT_MS, RESULT_WAIT_MS, HIT_STOP_MS, STAR_AT, COUNT_FROM, countAt, 
 import { createBackstack, isPlay } from "./ui/backstack.mjs";
 import { createSwipe } from "./ui/swipe.mjs";
 
-export const VERSION = "1.0.1";
+export const VERSION = "1.1.0";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -290,6 +290,10 @@ function renderHome() {
   const plan = M.dailyPlan(day);
   const run = latestRun();
   $("btn-continue").hidden = !run;
+  $("quick-classic").hidden = Boolean(run);
+  const classic = M.normClassic(settings.classic);
+  $("quick-sub").textContent = [t(`speed_${classic.speed}`), t(`edges_${classic.edges}`), t(`size_${classic.size}`)].join(" · ");
+  $("other-names").textContent = ["arena", "puzzle", "rush"].map(modeName).join(", ");
   if (run) {
     const r = parseRoute(run.run.hash);
     $("continue-sub").textContent = t("continueSub", {
@@ -573,9 +577,16 @@ $("opt-extras").addEventListener("change", () => {
   store.set("settings", settings);
   renderMode("classic");
 });
-$("btn-classic-play").addEventListener("click", () =>
-  go(playHash("classic", M.classicKey(M.normClassic(settings.classic)))),
-);
+function confirmClassic() {
+  return confirmBox(t("replaceClassic"), t("replaceNote"), t("play"));
+}
+for (const id of ["quick-classic", "btn-classic-play"]) {
+  $(id).addEventListener("click", async () => {
+    const hash = playHash("classic", M.classicKey(M.normClassic(settings.classic)));
+    if (saved.classic?.hash && saved.classic.hash !== hash && !(await confirmClassic())) return;
+    go(hash);
+  });
+}
 $("btn-arena-play").addEventListener("click", () => go(playHash("arena", "run")));
 $("btn-rush-play").addEventListener("click", () => go(playHash("rush", "run")));
 $("btn-mode-back").addEventListener("click", () => {

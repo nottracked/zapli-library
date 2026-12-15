@@ -305,35 +305,6 @@ button:disabled {
     cursor: pointer;
 }
 
-/* The name and the line under it, at the lower left; the picture (js/render/renderer.mjs, drawHero) sits beside them,
-   or above them when the text is large. */
-.hero-text {
-    position: relative;
-    padding: 24px 18px 18px;
-    pointer-events: none;
-    max-width: 58%;
-}
-
-:root.big-text .hero-text {
-    max-width: 100%;
-    padding-top: 160px;
-}
-
-.hero h1 {
-    margin: 0;
-    font-size: calc(2.1rem * min(1, 1.5 / var(--tz)));
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-}
-
-.tagline {
-    margin: 4px 0 0;
-    color: var(--ink-2);
-    font-weight: 600;
-    font-size: 0.95rem;
-}
-
 .cta {
     position: relative;
     display: flex;
@@ -432,7 +403,7 @@ button:disabled {
     border: 0;
 }
 
-:root.huge-text .size-pick {
+:root.big-text .size-pick {
     grid-template-columns: 1fr;
 }
 
@@ -498,23 +469,6 @@ button:disabled {
 .size-pick input:focus-visible + .size-opt {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
-}
-
-.first-line {
-    margin: -6px 0 0;
-    text-align: center;
-}
-
-.link {
-    border: 0;
-    background: none;
-    padding: 10px 8px;
-    min-height: 48px;
-    color: var(--accent-ink);
-    font-weight: 650;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1.5px;
 }
 
 .modes {
@@ -1976,4 +1930,68 @@ dialog[open] .chart .bar {
 :root.calm *::after {
     animation: none !important;
     transition: none !important;
+}
+
+/* Keep the game and help visible while the menu scrolls. */
+#screen-home > .bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-inline: max(16px, var(--safe-l)) max(16px, var(--safe-r));
+}
+
+#home-title {
+    margin: 0;
+    font-size: calc(1.4rem * min(1, 1.5 / var(--tz, 1)));
+    font-weight: 850;
+    line-height: 1.15;
+    white-space: normal;
+    overflow: visible;
+}
+
+.menu-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.menu-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 12px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.menu-tools .menu-label {
+    flex: 1 1 auto;
+}
+
+.menu-label:active {
+    background: var(--line);
+}
+
+#screen-home .tagline {
+    margin: 0;
+    color: var(--ink);
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.35;
+    font-weight: 600;
+}
+
+#screen-home .cta {
+    border-radius: 20px;
+}
+
+#screen-home .cta-title {
+    font-size: 1.2rem;
+    font-weight: 800;
 }

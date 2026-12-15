@@ -74,34 +74,24 @@
         <!-- Start screen -->
         <section class="screen home" id="screen-home" aria-labelledby="home-title" hidden>
             <header class="bar">
+                <h1 id="home-title" data-t="appName">Bubbles</h1>
                 <span class="bar-fill"></span>
-                <button type="button" class="icon-btn" id="btn-stats" data-t-label="statistics">
-                    <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
-                </button>
-                <button type="button" class="icon-btn" id="btn-settings" data-t-label="settings">
-                    <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
-                </button>
-                <button type="button" class="icon-btn" id="btn-help" data-t-label="howToPlay">
+                <button type="button" class="menu-label" id="btn-help" data-t-label="howToPlay">
                     <svg class="ico" aria-hidden="true"><use href="#i-help" /></svg>
+                    <span data-t="howToPlay"></span>
                 </button>
             </header>
             <div class="home-scroll">
                 <div class="hero">
                     <canvas id="hero" aria-hidden="true"></canvas>
-                    <div class="hero-text">
-                        <h1 id="home-title" data-t="appName">Bubbles</h1>
-                        <p class="tagline" data-t="tagline"></p>
-                    </div>
                 </div>
+                <p class="tagline" data-t="tagline"></p>
                 <button type="button" class="cta" id="btn-play">
                     <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>
                     <span class="cta-text"
                         ><span class="cta-title" id="play-title">Play</span><span class="cta-sub" id="play-sub"></span
                     ></span>
                 </button>
-                <p class="first-line" id="first-line" hidden>
-                    <button type="button" class="link" id="btn-first" data-t="firstLine"></button>
-                </p>
                 <div class="modes">
                     <button type="button" class="mode daily" id="btn-daily">
                         <span class="mode-ico" aria-hidden="true"
@@ -143,6 +133,16 @@
                     <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
                 </button>
                 <p class="notice" id="home-notice" role="status" aria-live="polite"></p>
+                <div class="menu-tools">
+                    <button type="button" class="menu-label" id="btn-stats" data-t-label="statistics">
+                        <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
+                        <span data-t="statistics"></span>
+                    </button>
+                    <button type="button" class="menu-label" id="btn-settings" data-t-label="settings">
+                        <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
+                        <span data-t="settings"></span>
+                    </button>
+                </div>
             </div>
         </section>
 

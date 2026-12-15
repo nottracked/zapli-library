@@ -57,265 +57,290 @@
         <!-- Start screen: who plays, the match, the table, and Play -->
         <section class="screen home" id="screen-home" aria-labelledby="home-title" hidden>
             <header class="bar">
+                <h1 id="home-title" data-t="appName">Air Hockey</h1>
                 <span class="bar-fill"></span>
-                <button type="button" class="icon-btn" id="btn-stats" data-t-label="statistics">
-                    <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
-                </button>
-                <button type="button" class="icon-btn" id="btn-settings" data-t-label="settings">
-                    <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
-                </button>
-                <button type="button" class="icon-btn" id="btn-help" data-t-label="howToPlay">
+                <button type="button" class="menu-label" id="btn-help" data-t-label="howToPlay">
                     <svg class="ico" aria-hidden="true"><use href="#i-help" /></svg>
+                    <span data-t="howToPlay"></span>
                 </button>
             </header>
             <div class="home-scroll" id="home-scroll">
                 <div class="hero">
                     <canvas id="hero" aria-hidden="true"></canvas>
-                    <div class="hero-text">
-                        <h1 id="home-title" data-t="appName">Air Hockey</h1>
-                        <p class="tagline" data-t="tagline"></p>
-                    </div>
                 </div>
-                <button type="button" class="resume" id="btn-resume" hidden>
+                <p class="tagline" data-t="tagline"></p>
+                <button type="button" class="cta" id="btn-resume" hidden>
                     <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>
-                    <span class="resume-text"
-                        ><span class="resume-title" data-t="resumeTitle">Resume match</span
-                        ><span class="resume-sub" id="resume-sub"></span
+                    <span class="cta-text"
+                        ><span class="cta-title" data-t="resumeTitle">Resume match</span
+                        ><span class="cta-sub" id="resume-sub"></span
                     ></span>
                 </button>
 
-                <fieldset class="block">
-                    <legend data-t="whoPlays">Who plays</legend>
-                    <div class="who">
-                        <label class="who-tile">
-                            <input
-                                type="radio"
-                                name="opponent"
-                                value="computer"
-                                data-t-aria="oppComputer"
-                                aria-label="Against the computer"
-                                aria-describedby="d-opp-computer"
-                            />
-                            <span class="who-ico" aria-hidden="true"
-                                ><svg class="ico"><use href="#i-cpu" /></svg
-                            ></span>
-                            <span class="who-text" aria-hidden="true">
-                                <span class="who-title" data-t="oppComputer">Against the computer</span>
-                                <span class="who-sub" id="d-opp-computer" data-t="oppComputerSub">Four strengths</span>
-                            </span>
-                        </label>
-                        <label class="who-tile">
-                            <input
-                                type="radio"
-                                name="opponent"
-                                value="human"
-                                data-t-aria="oppHuman"
-                                aria-label="Two players"
-                                aria-describedby="d-opp-human"
-                            />
-                            <span class="who-ico" aria-hidden="true"
-                                ><svg class="ico"><use href="#i-two" /></svg
-                            ></span>
-                            <span class="who-text" aria-hidden="true">
-                                <span class="who-title" data-t="oppHuman">Two players</span>
-                                <span class="who-sub" id="d-opp-human" data-t="oppHumanSub"
-                                    >One phone, one half each</span
-                                >
-                            </span>
-                        </label>
-                    </div>
-                </fieldset>
-
-                <fieldset class="block" id="strength-block">
-                    <legend data-t="strength">Strength</legend>
-                    <div class="seg">
-                        <label
-                            ><input
-                                type="radio"
-                                name="level"
-                                value="0"
-                                data-t-aria="level_easy"
-                                aria-label="Easy"
-                            /><span data-t="level_easy" aria-hidden="true">Easy</span></label
-                        >
-                        <label
-                            ><input
-                                type="radio"
-                                name="level"
-                                value="1"
-                                data-t-aria="level_medium"
-                                aria-label="Medium"
-                            /><span data-t="level_medium" aria-hidden="true">Medium</span></label
-                        >
-                        <label
-                            ><input
-                                type="radio"
-                                name="level"
-                                value="2"
-                                data-t-aria="level_hard"
-                                aria-label="Hard"
-                            /><span data-t="level_hard" aria-hidden="true">Hard</span></label
-                        >
-                        <label
-                            ><input
-                                type="radio"
-                                name="level"
-                                value="3"
-                                data-t-aria="level_expert"
-                                aria-label="Expert"
-                            /><span data-t="level_expert" aria-hidden="true">Expert</span></label
-                        >
-                    </div>
-                    <p class="note" id="level-about"></p>
-                </fieldset>
-
-                <fieldset class="block">
-                    <legend data-t="matchKind">Match</legend>
-                    <div class="seg">
-                        <label
-                            ><input
-                                type="radio"
-                                name="mode"
-                                value="target"
-                                data-t-aria="mode_target"
-                                aria-label="Goals"
-                            /><span data-t="mode_target" aria-hidden="true">Goals</span></label
-                        >
-                        <label
-                            ><input
-                                type="radio"
-                                name="mode"
-                                value="timed"
-                                data-t-aria="mode_timed"
-                                aria-label="Timed"
-                            /><span data-t="mode_timed" aria-hidden="true">Timed</span></label
-                        >
-                        <label
-                            ><input
-                                type="radio"
-                                name="mode"
-                                value="practice"
-                                data-t-aria="mode_practice"
-                                aria-label="Practice"
-                            /><span data-t="mode_practice" aria-hidden="true">Practice</span></label
-                        >
-                    </div>
-                    <div class="detail stepper" id="detail-target">
-                        <button type="button" class="icon-btn round" id="btn-fewer" data-t-label="fewer">
-                            <svg class="ico" aria-hidden="true"><use href="#i-minus" /></svg>
-                        </button>
-                        <span class="target-text" id="target-text" aria-live="polite"></span>
-                        <button type="button" class="icon-btn round" id="btn-more" data-t-label="more">
-                            <svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg>
-                        </button>
-                    </div>
-                    <div class="detail" id="detail-timed" hidden>
-                        <div class="seg" id="minutes"></div>
-                        <label class="opt">
-                            <input
-                                type="checkbox"
-                                class="switch"
-                                role="switch"
-                                id="opt-sudden"
-                                data-t-aria="suddenDeath"
-                                aria-label="Sudden death on a draw"
-                                aria-describedby="d-sudden"
-                            />
-                            <span class="opt-text" aria-hidden="true">
-                                <span class="opt-title" data-t="suddenDeath">Sudden death on a draw</span>
-                                <span class="note" id="d-sudden" data-t="suddenDeathNote"></span>
-                            </span>
-                        </label>
-                    </div>
-                    <p class="note detail" id="detail-practice" data-t="practiceNote" hidden></p>
-                </fieldset>
-
-                <fieldset class="block">
-                    <legend data-t="tableLegend">Table</legend>
-                    <div class="tables">
-                        <label class="table-card">
-                            <input
-                                type="radio"
-                                name="table"
-                                value="classic"
-                                data-t-aria="table_classic"
-                                aria-label="Frost"
-                                aria-describedby="d-table-classic"
-                            />
-                            <canvas class="table-pic" id="pic-classic" aria-hidden="true"></canvas>
-                            <span class="table-name" data-t="table_classic" aria-hidden="true">Frost</span>
-                            <span
-                                class="table-about"
-                                id="d-table-classic"
-                                data-t="tableAbout_classic"
-                                aria-hidden="true"
-                            ></span>
-                        </label>
-                        <label class="table-card">
-                            <input
-                                type="radio"
-                                name="table"
-                                value="bumpers"
-                                data-t-aria="table_bumpers"
-                                aria-label="Brass posts"
-                                aria-describedby="d-table-bumpers"
-                            />
-                            <canvas class="table-pic" id="pic-bumpers" aria-hidden="true"></canvas>
-                            <span class="table-name" data-t="table_bumpers" aria-hidden="true">Brass posts</span>
-                            <span
-                                class="table-about"
-                                id="d-table-bumpers"
-                                data-t="tableAbout_bumpers"
-                                aria-hidden="true"
-                            ></span>
-                        </label>
-                        <label class="table-card">
-                            <input
-                                type="radio"
-                                name="table"
-                                value="comeback"
-                                data-t-aria="table_comeback"
-                                aria-label="Comeback"
-                                aria-describedby="d-table-comeback"
-                            />
-                            <canvas class="table-pic" id="pic-comeback" aria-hidden="true"></canvas>
-                            <span class="table-name" data-t="table_comeback" aria-hidden="true">Comeback</span>
-                            <span
-                                class="table-about"
-                                id="d-table-comeback"
-                                data-t="tableAbout_comeback"
-                                aria-hidden="true"
-                            ></span>
-                        </label>
-                        <label class="table-card">
-                            <input
-                                type="radio"
-                                name="table"
-                                value="twin"
-                                data-t-aria="table_twin"
-                                aria-label="Two pucks"
-                                aria-describedby="d-table-twin"
-                            />
-                            <canvas class="table-pic" id="pic-twin" aria-hidden="true"></canvas>
-                            <span class="table-name" data-t="table_twin" aria-hidden="true">Two pucks</span>
-                            <span
-                                class="table-about"
-                                id="d-table-twin"
-                                data-t="tableAbout_twin"
-                                aria-hidden="true"
-                            ></span>
-                        </label>
-                    </div>
-                </fieldset>
-                <p class="notice" id="home-notice" role="status" aria-live="polite"></p>
-            </div>
-            <div class="dock">
                 <button type="button" class="cta" id="btn-play">
                     <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>
                     <span class="cta-text"
-                        ><span class="cta-title" data-t="play">Play</span><span class="cta-sub" id="play-sub"></span
+                        ><span class="cta-title" id="play-title">Play</span><span class="cta-sub" id="play-sub"></span
                     ></span>
                 </button>
+                <details id="match-options">
+                    <summary id="match-toggle"><span id="option-label"></span></summary>
+                    <fieldset class="block">
+                        <legend data-t="whoPlays">Who plays</legend>
+                        <div class="who">
+                            <label class="who-tile">
+                                <input
+                                    type="radio"
+                                    name="opponent"
+                                    value="computer"
+                                    data-t-aria="oppComputer"
+                                    aria-label="Against the computer"
+                                    aria-describedby="d-opp-computer"
+                                />
+                                <span class="who-ico" aria-hidden="true"
+                                    ><svg class="ico"><use href="#i-cpu" /></svg
+                                ></span>
+                                <span class="who-text" aria-hidden="true">
+                                    <span class="who-title" data-t="oppComputer">Against the computer</span>
+                                    <span class="who-sub" id="d-opp-computer" data-t="oppComputerSub">Four strengths</span>
+                                </span>
+                            </label>
+                            <label class="who-tile">
+                                <input
+                                    type="radio"
+                                    name="opponent"
+                                    value="human"
+                                    data-t-aria="oppHuman"
+                                    aria-label="Two players"
+                                    aria-describedby="d-opp-human"
+                                />
+                                <span class="who-ico" aria-hidden="true"
+                                    ><svg class="ico"><use href="#i-two" /></svg
+                                ></span>
+                                <span class="who-text" aria-hidden="true">
+                                    <span class="who-title" data-t="oppHuman">Two players</span>
+                                    <span class="who-sub" id="d-opp-human" data-t="oppHumanSub"
+                                        >One phone, one half each</span
+                                    >
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="block" id="strength-block">
+                        <legend data-t="strength">Strength</legend>
+                        <div class="seg">
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="level"
+                                    value="0"
+                                    data-t-aria="level_easy"
+                                    aria-label="Easy"
+                                /><span data-t="level_easy" aria-hidden="true">Easy</span></label
+                            >
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="level"
+                                    value="1"
+                                    data-t-aria="level_medium"
+                                    aria-label="Medium"
+                                /><span data-t="level_medium" aria-hidden="true">Medium</span></label
+                            >
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="level"
+                                    value="2"
+                                    data-t-aria="level_hard"
+                                    aria-label="Hard"
+                                /><span data-t="level_hard" aria-hidden="true">Hard</span></label
+                            >
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="level"
+                                    value="3"
+                                    data-t-aria="level_expert"
+                                    aria-label="Expert"
+                                /><span data-t="level_expert" aria-hidden="true">Expert</span></label
+                            >
+                        </div>
+                        <p class="note" id="level-about"></p>
+                    </fieldset>
+
+                    <fieldset class="block">
+                        <legend data-t="matchKind">Match</legend>
+                        <div class="seg">
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="mode"
+                                    value="target"
+                                    data-t-aria="mode_target"
+                                    aria-label="Goals"
+                                /><span data-t="mode_target" aria-hidden="true">Goals</span></label
+                            >
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="mode"
+                                    value="timed"
+                                    data-t-aria="mode_timed"
+                                    aria-label="Timed"
+                                /><span data-t="mode_timed" aria-hidden="true">Timed</span></label
+                            >
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="mode"
+                                    value="practice"
+                                    data-t-aria="mode_practice"
+                                    aria-label="Practice"
+                                /><span data-t="mode_practice" aria-hidden="true">Practice</span></label
+                            >
+                        </div>
+                        <div class="detail stepper" id="detail-target">
+                            <button type="button" class="icon-btn round" id="btn-fewer" data-t-label="fewer">
+                                <svg class="ico" aria-hidden="true"><use href="#i-minus" /></svg>
+                            </button>
+                            <span class="target-text" id="target-text" aria-live="polite"></span>
+                            <button type="button" class="icon-btn round" id="btn-more" data-t-label="more">
+                                <svg class="ico" aria-hidden="true"><use href="#i-plus" /></svg>
+                            </button>
+                        </div>
+                        <div class="detail" id="detail-timed" hidden>
+                            <div class="seg" id="minutes"></div>
+                            <label class="opt">
+                                <input
+                                    type="checkbox"
+                                    class="switch"
+                                    role="switch"
+                                    id="opt-sudden"
+                                    data-t-aria="suddenDeath"
+                                    aria-label="Sudden death on a draw"
+                                    aria-describedby="d-sudden"
+                                />
+                                <span class="opt-text" aria-hidden="true">
+                                    <span class="opt-title" data-t="suddenDeath">Sudden death on a draw</span>
+                                    <span class="note" id="d-sudden" data-t="suddenDeathNote"></span>
+                                </span>
+                            </label>
+                        </div>
+                        <p class="note detail" id="detail-practice" data-t="practiceNote" hidden></p>
+                    </fieldset>
+
+                    <fieldset class="block">
+                        <legend data-t="tableLegend">Table</legend>
+                        <div class="tables">
+                            <label class="table-card">
+                                <input
+                                    type="radio"
+                                    name="table"
+                                    value="classic"
+                                    data-t-aria="table_classic"
+                                    aria-label="Frost"
+                                    aria-describedby="d-table-classic"
+                                />
+                                <canvas class="table-pic" id="pic-classic" aria-hidden="true"></canvas>
+                                <span class="table-name" data-t="table_classic" aria-hidden="true">Frost</span>
+                                <span
+                                    class="table-about"
+                                    id="d-table-classic"
+                                    data-t="tableAbout_classic"
+                                    aria-hidden="true"
+                                ></span>
+                            </label>
+                            <label class="table-card">
+                                <input
+                                    type="radio"
+                                    name="table"
+                                    value="bumpers"
+                                    data-t-aria="table_bumpers"
+                                    aria-label="Brass posts"
+                                    aria-describedby="d-table-bumpers"
+                                />
+                                <canvas class="table-pic" id="pic-bumpers" aria-hidden="true"></canvas>
+                                <span class="table-name" data-t="table_bumpers" aria-hidden="true">Brass posts</span>
+                                <span
+                                    class="table-about"
+                                    id="d-table-bumpers"
+                                    data-t="tableAbout_bumpers"
+                                    aria-hidden="true"
+                                ></span>
+                            </label>
+                            <label class="table-card">
+                                <input
+                                    type="radio"
+                                    name="table"
+                                    value="comeback"
+                                    data-t-aria="table_comeback"
+                                    aria-label="Comeback"
+                                    aria-describedby="d-table-comeback"
+                                />
+                                <canvas class="table-pic" id="pic-comeback" aria-hidden="true"></canvas>
+                                <span class="table-name" data-t="table_comeback" aria-hidden="true">Comeback</span>
+                                <span
+                                    class="table-about"
+                                    id="d-table-comeback"
+                                    data-t="tableAbout_comeback"
+                                    aria-hidden="true"
+                                ></span>
+                            </label>
+                            <label class="table-card">
+                                <input
+                                    type="radio"
+                                    name="table"
+                                    value="twin"
+                                    data-t-aria="table_twin"
+                                    aria-label="Two pucks"
+                                    aria-describedby="d-table-twin"
+                                />
+                                <canvas class="table-pic" id="pic-twin" aria-hidden="true"></canvas>
+                                <span class="table-name" data-t="table_twin" aria-hidden="true">Two pucks</span>
+                                <span
+                                    class="table-about"
+                                    id="d-table-twin"
+                                    data-t="tableAbout_twin"
+                                    aria-hidden="true"
+                                ></span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <button type="button" class="cta" id="play-custom">
+                        <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>
+                        <span class="cta-text"
+                            ><span class="cta-title" data-t="play">Play</span><span class="cta-sub" id="custom-sub"></span
+                        ></span>
+                    </button>
+                </details>
+                <button type="button" class="resume" id="quick-duo">
+                    <svg class="ico" aria-hidden="true"><use href="#i-two" /></svg>
+                    <span class="resume-text"><span class="resume-title" data-t="oppHuman"></span>
+                    <span class="resume-sub" data-t="oppHumanSub"></span></span>
+                </button>
+                <button type="button" class="resume" id="quick-practice">
+                    <svg class="ico" aria-hidden="true"><use href="#i-bolt" /></svg>
+                    <span class="resume-text"><span class="resume-title" data-t="mode_practice"></span>
+                    <span class="resume-sub" data-t="soloHint"></span></span>
+                </button>
+                <button type="button" class="resume" id="quick-timed">
+                    <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
+                    <span class="resume-text"><span class="resume-title" data-t="timedMatch"></span>
+                    <span class="resume-sub" data-t="timedHint"></span></span>
+                </button>
+                <p class="notice" id="home-notice" role="status" aria-live="polite"></p>
+                <div class="menu-tools">
+                    <button type="button" class="menu-label" id="btn-stats" data-t-label="statistics">
+                        <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
+                        <span data-t="statistics"></span>
+                    </button>
+                    <button type="button" class="menu-label" id="btn-settings" data-t-label="settings">
+                        <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
+                        <span data-t="settings"></span>
+                    </button>
+                </div>
             </div>
         </section>
 

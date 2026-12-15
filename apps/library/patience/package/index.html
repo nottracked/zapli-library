@@ -313,15 +313,16 @@
             <div id="sr" class="sr-only" aria-live="polite"></div>
         </div>
 
-        <dialog id="dlg-new" aria-labelledby="new-title">
+        <dialog id="dlg-new" aria-labelledby="new-title" aria-describedby="new-progress new-warning">
             <div class="dlg-head"><h2 id="new-title" data-t="newTitle">New game?</h2></div>
             <div class="dlg-body">
-                <p data-t="newBody"></p>
+                <p id="new-progress"></p>
+                <p id="new-warning" data-t="newBody"></p>
             </div>
             <div class="dlg-foot stack">
-                <button type="button" class="btn" id="new-keep" data-t="keepPlaying">Keep playing</button>
+                <button type="button" class="btn primary" id="new-keep" data-t="keepPlaying">Keep playing</button>
                 <button type="button" class="btn" id="new-replay" data-t="replayDeal">Replay this deal</button>
-                <button type="button" class="btn primary" id="new-deal" data-t="newDeal">New deal</button>
+                <button type="button" class="btn" id="new-deal">New deal</button>
             </div>
         </dialog>
 

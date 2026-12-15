@@ -4,7 +4,7 @@
     "id": "library/snake",
     "kind": "web",
     "name": "Snake",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "icon": "sports_esports",
     "category": "game_arcade",
     "ageRating": "everyone",
@@ -36,8 +36,8 @@
       "rush": "#/mode/rush"
     },
     "files": {
-      "css/app.css": { "sha256": "6004b114473c74929b2ad313e368579e8a3cc9d2f4d80e5a35307104f7b20382", "size": 21301 },
-      "index.html": { "sha256": "07a2f78df920d806e404222db50f81ae6cbb29dede705408437f17eaabb67c41", "size": 40455 },
+      "css/app.css": { "sha256": "bb34562566e7e8774a229836a479a12dff7a60d891b3bbfd529f9a94aefa254c", "size": 22714 },
+      "index.html": { "sha256": "9dce33c073e1501915caa12dabbdccce793fda5989bb63810563d4ec52cd6dfe", "size": 40738 },
       "js/audio/sound.mjs": {
         "sha256": "57153e76576a1feda60d0becfe291c207a107a05659b0e187f722f6557d7a10e",
         "size": 5957
@@ -87,7 +87,7 @@
         "sha256": "46e99a3d1c7286dea0ded243c8a98ee5781f22d668508e535da11032c4ed6c75",
         "size": 14131
       },
-      "js/main.mjs": { "sha256": "a3dad8067cceff0d2e304ba736ff10e478e443bd812a90aeef6d6eeeead61c28", "size": 63494 },
+      "js/main.mjs": { "sha256": "ee1cdf564c5a0050bdbad0b83dceba1d8cb852b813700b9032f9900197b7b4b0", "size": 64087 },
       "js/render/palette.mjs": {
         "sha256": "3f4f961123ba11119bf7a3b07ced05747d90bc776605b2c2742a47c686e1c827",
         "size": 6078
@@ -105,8 +105,8 @@
         "size": 1465
       },
       "js/ui/strings.mjs": {
-        "sha256": "ceee395dd0d99059f77bd3557b6b336012c0f5b0add21566b63622bf373f41da",
-        "size": 35591
+        "sha256": "5d0c8a9ad352a1676d57d135e6bc92c4e5508067d97f20bd885641646fe7b1b7",
+        "size": 35861
       },
       "js/ui/swipe.mjs": { "sha256": "2a6a01a6cda57cb90cc6520c669c46e21bba08f4f99a81d0f640fa2b82f8b053", "size": 2825 }
     }

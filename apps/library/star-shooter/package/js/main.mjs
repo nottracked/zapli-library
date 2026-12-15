@@ -28,7 +28,7 @@ import { createRenderer } from "./render/renderer.mjs";
 import { createHero, drawHangar, drawSector, drawPortrait, SCENES } from "./render/hero.mjs";
 import { createSound } from "./audio/sound.mjs";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -322,6 +322,7 @@ function savedCampaign() {
 
 function renderHome() {
   const sc = savedCampaign();
+  $("diff-label").textContent = t(sc || saved.endless ? "newDifficulty" : "difficulty");
   const furthest = progress.reached;
   showSea(SECTOR_KEYS[sc ? sc.snap.sector : furthest]);
   if (sc) {

@@ -361,7 +361,7 @@ function renderHome() {
   const level = saved.level && levelById(saved.level.id);
   const next = P.nextToPlay(progress, settings.openAll);
   if (level) {
-    $("play-title").textContent = t("resume");
+    $("play-title").textContent = t("continueLevel");
     $("play-sub").textContent = t("levelLine", { id: level.id, name: level.name[i18n.lang] });
   } else if (next) {
     $("play-title").textContent = t("play");
@@ -428,7 +428,6 @@ function renderHome() {
     bar.appendChild(fill);
     bars.appendChild(bar);
   });
-  $("first-line").hidden = settings.seenHelp || done > 0 || Object.keys(daily.days).length > 0;
   logo.layout();
   logo.draw(0, true);
 }
@@ -446,7 +445,6 @@ $("btn-levels").addEventListener("click", () => {
   pickedWorld = next ? Number(next.id.split("-")[0]) - 1 : pickedWorld;
   navigate(`#/levels/${pickedWorld + 1}`);
 });
-$("btn-first").addEventListener("click", openHelp);
 $("btn-help").addEventListener("click", openHelp);
 $("btn-stats").addEventListener("click", openStats);
 $("btn-settings").addEventListener("click", openSettings);
@@ -1620,11 +1618,6 @@ function rerender() {
 // ---- how to play
 
 function openHelp() {
-  if (!settings.seenHelp) {
-    settings.seenHelp = true;
-    saveSettings();
-    $("first-line").hidden = true;
-  }
   openDialog($("dlg-help"));
 }
 $("help-done").addEventListener("click", () => closeDialog($("dlg-help")));
