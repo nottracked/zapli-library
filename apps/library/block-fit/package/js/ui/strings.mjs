@@ -8,6 +8,7 @@ export const STRINGS = {
     tagline: "Drag pieces onto the grid. A full row or column clears.",
     statistics: "Statistics",
     settings: "Settings",
+    exitTool: "Exit",
     howToPlay: "How to play",
     // start screen
     boardSize: "Board size",
@@ -237,6 +238,7 @@ export const STRINGS = {
     tagline: "Ťahaj dieliky na mriežku. Plný riadok či stĺpec zmizne.",
     statistics: "Štatistiky",
     settings: "Nastavenia",
+    exitTool: "Ukončiť",
     howToPlay: "Ako hrať",
     boardSize: "Veľkosť plochy",
     sizeLabel: "{n} × {n}",
