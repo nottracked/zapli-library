@@ -29,7 +29,7 @@ import { AMBIENT_MS, RESULT_WAIT_MS, HIT_STOP_MS, STAR_AT, COUNT_FROM, countAt, 
 import { createBackstack, isPlay } from "./ui/backstack.mjs";
 import { createSwipe } from "./ui/swipe.mjs";
 
-export const VERSION = "1.1.0";
+export const VERSION = "1.1.1";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -1876,6 +1876,24 @@ const onLookChange = () => applyLook();
 if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", onLookChange);
 if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener("change", onLookChange);
 
+// Keep the game available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled) return;
+      button.disabled = true;
+      try {
+        onBackground();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      }
+    });
+  }
+}
+
 async function hostReady() {
   if (!host) return false;
   try {
@@ -1899,6 +1917,7 @@ async function start() {
   loadValues();
   if (host && (await store.loadKv(host))) loadValues();
   if (await hostReady()) {
+    offerExit();
     try {
       canBuzz = Boolean(host.haptics && typeof host.supports === "function" && host.supports("haptics.impact"));
     } catch (e) {
