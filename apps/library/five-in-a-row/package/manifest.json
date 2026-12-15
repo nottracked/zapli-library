@@ -4,7 +4,7 @@
     "id": "library/five-in-a-row",
     "kind": "web",
     "name": "Five in a Row",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "icon": "apps",
     "category": "game_board",
     "ageRating": "everyone",
@@ -35,7 +35,7 @@
     },
     "files": {
       "css/app.css": { "sha256": "a81302af5d2f4912cf9fc218e1721cc315713b16cca5ad21d56a537a27ce5771", "size": 43935 },
-      "index.html": { "sha256": "6aab639a8e09a718b5059c11c5d480605ac94c22b1465a9646604af5fb0c7caf", "size": 38354 },
+      "index.html": { "sha256": "82d4ed8006694380c983cb3187979f536b005a68f0bb39d279f7a0794682b730", "size": 38470 },
       "js/core/dates.mjs": {
         "sha256": "425d6d1ea1d9ad6bf0a34056997afe695130b73318cf935bae6fe07c39848319",
         "size": 2142
@@ -66,7 +66,7 @@
         "sha256": "997b4b497b3c8184df63c0e87e0eced81107626218566abddd68a19ff5458d53",
         "size": 8065
       },
-      "js/main.mjs": { "sha256": "d4ac3aab041223dda9c97eb45a2543ce9d29ce2495ece518963554b5670c6ecb", "size": 56644 },
+      "js/main.mjs": { "sha256": "565aa808edd307c7aaf1552750a436b04a8f5be9569b16b84dda65b7c88dfb2a", "size": 57217 },
       "js/ui/art.mjs": { "sha256": "ec836fbe13ca7785220a8c86a18cea66ec4be49b996b94b282c7a1419d85f7bc", "size": 26637 },
       "js/ui/board.mjs": {
         "sha256": "ec20ba48a1cc799f664c98600ff8a3b971efb38028bbdca89cf2d2ff7facce5d",
@@ -75,8 +75,8 @@
       "js/ui/hero.mjs": { "sha256": "fec674a7eb8a1bdfaedaad54e8a2a0b4a0041ca8205f8faf63e6c43c9b84e188", "size": 6666 },
       "js/ui/sound.mjs": { "sha256": "053660421de0ad82af840f3ec984286e0b90cefdec0d2f324f04f44019abf915", "size": 4375 },
       "js/ui/strings.mjs": {
-        "sha256": "a325cd7e96f92eeaff687e119c3bb22bd6d0827f8d91ae44fb0f1f1a1aae812d",
-        "size": 20661
+        "sha256": "eaee10ea9c975fc30992bacbfb371f2c7c615a19ef51d472244c419ce066cacb",
+        "size": 20710
       }
     }
   }
