@@ -12,7 +12,7 @@
                     "id": "library/solitaire",
                     "kind": "web",
                     "name": "Solitaire",
-                    "version": "1.2.0",
+                    "version": "1.2.1",
                     "icon": "sports_esports",
                     "category": "game_card",
                     "ageRating": "everyone",
@@ -253,6 +253,8 @@
                 padding-right: max(12px, env(safe-area-inset-right, 0px));
             }
             .top {
+                flex-wrap: wrap;
+                justify-content: center;
                 display: flex;
                 align-items: center;
                 gap: 0.25rem 0.75rem;
@@ -1792,6 +1794,12 @@
                     <button type="button" class="icon-btn" id="btn-settings" data-t-label="settings">
                         <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
                     </button>
+                    <button type="button" class="icon-btn" data-zapli-exit data-t-label="exitTool" hidden>
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M10 12h10m-4-4 4 4-4 4" />
+                        </svg>
+                    </button>
                 </div>
             </header>
 
@@ -1876,6 +1884,7 @@
                 </button>
             </div>
             <div class="sheet-body">
+                <button type="button" class="btn" data-zapli-exit data-t="exitTool" hidden>Exit</button>
                 <section role="tabpanel" id="panel-look" aria-labelledby="tab-look">
                     <fieldset>
                         <legend data-t="cardSize">Card size</legend>
@@ -2718,6 +2727,7 @@
                         statistics: "Statistics",
                         howToPlay: "How to play",
                         settings: "Settings",
+                        exitTool: "Exit",
                         cardTable: "Card table",
                         gameBar: "Game",
                         newGame: "New game",
@@ -2962,6 +2972,7 @@
                         statistics: "Štatistiky",
                         howToPlay: "Ako hrať",
                         settings: "Nastavenia",
+                        exitTool: "Ukončiť",
                         cardTable: "Herný stôl",
                         gameBar: "Hra",
                         newGame: "Nová hra",
@@ -6114,6 +6125,26 @@
                     } catch (e) {
                         // An older host without these events: the page events above still save.
                     }
+                }
+
+                if (host?.ready) {
+                    host.ready.then(() => {
+                        if (!host.supports?.("app.close") || typeof host.app?.close !== "function") return;
+                        for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+                            button.hidden = false;
+                            button.addEventListener("click", async () => {
+                                if (button.disabled) return;
+                                button.disabled = true;
+                                try {
+                                    persist(true);
+                                    Store.flush();
+                                    await host.app.close();
+                                } catch {
+                                    button.disabled = false;
+                                }
+                            });
+                        }
+                    }).catch(() => {});
                 }
 
                 function boot() {
