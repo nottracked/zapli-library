@@ -82,6 +82,13 @@ for (const m of path) {
   await env.advance(10);
   i += 1;
   if (i === 1) check($("first-help").hidden, "the first move puts the line for new players away");
+  if (i === 2) {
+    const moves = $("moves").textContent;
+    $("btn-new").click();
+    check($("dlg-new").open && $("new-progress").textContent.includes("2 moves"), "the warning names the moves at risk");
+    $("new-keep").click();
+    check(!$("dlg-new").open && $("moves").textContent === moves, "keeping the deal preserves progress");
+  }
   if (i === 3) {
     check(!$("turn-tip").hidden, "three moves in, upright, the sideways tip shows");
     $("turn-tip").click();

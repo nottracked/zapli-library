@@ -4,7 +4,7 @@
     "id": "library/hidden-word",
     "kind": "web",
     "name": "Hidden Word",
-    "version": "1.0.4",
+    "version": "1.1.0",
     "icon": "lock",
     "category": "game_word",
     "ageRating": "everyone",
@@ -78,8 +78,8 @@
         "size": 4302
       },
       "js/game/strings.mjs": {
-        "sha256": "46a0289b53c049c5a2f074fa2692b22540df5861e7c23972415d6f16a4f1d5c9",
-        "size": 22781
+        "sha256": "a523374ad24a2f0f388b2e8a790c5c046b98370232e6d8eef0f5fb31bbddd148",
+        "size": 22769
       },
       "js/game/words.mjs": {
         "sha256": "8384bdb494e3ab2f17360286ca126211f2106ab6a2e077c32eb00ca8139c82a7",

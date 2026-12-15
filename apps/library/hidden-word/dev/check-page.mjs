@@ -139,7 +139,7 @@ eq(
   "English third row",
 );
 check(!$("btn-first").hidden, "the first-start line shows before the first guess");
-eq($("empty-text").textContent, "The hidden word has 5 letters. You have 6 guesses.", "the empty log");
+eq($("empty-text").textContent, "Type a word with 5 letters and tap Try. You have 6 guesses.", "the empty log");
 eq($("left").textContent, "6 guesses left", "the lock's count");
 check(!$("opt-vibration-row").hidden, "the vibration switch shows where the phone can vibrate");
 
@@ -265,7 +265,7 @@ check($("dlg-length").open, "the length dialog opens");
 doc.querySelector('#length-options .len[data-n="7"]').click();
 await until(() => $("btn-length").textContent === "7 letters", "seven letters");
 eq(doc.querySelectorAll(".slot").length, 7, "the lock has 7 places");
-eq($("empty-text").textContent, "The hidden word has 7 letters. You have 8 guesses.", "the empty log at 7");
+eq($("empty-text").textContent, "Type a word with 7 letters and tap Try. You have 8 guesses.", "the empty log at 7");
 
 // a word not found: 4 letters, as few guesses as letters
 $("btn-settings").click();

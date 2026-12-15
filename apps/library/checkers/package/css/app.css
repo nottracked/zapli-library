@@ -492,17 +492,6 @@ button:disabled {
     font-weight: 650;
 }
 
-.first-line {
-    margin-bottom: 14px;
-    padding: 12px 16px;
-    border-radius: var(--r-m);
-    background: var(--accent-soft);
-}
-
-.first-line p {
-    margin: 0 0 4px;
-}
-
 .link {
     display: inline-flex;
     align-items: center;
@@ -1802,4 +1791,60 @@ dialog.sheet[open] {
     .h-taken {
         opacity: 0.18;
     }
+}
+
+/* Start screen controls can wrap as the phone's text grows. */
+#screen-home > .bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-inline: 16px;
+}
+#home-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 850;
+    line-height: 1.15;
+}
+.menu-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 14px;
+}
+.menu-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    min-height: 48px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+}
+.menu-tools .menu-label {
+    flex: 1 1 auto;
+}
+.menu-label:active {
+    background: var(--line);
+}
+#screen-home .tagline {
+    position: static;
+    color: var(--ink);
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.35;
+    font-weight: 600;
+    margin-block: 12px;
+}
+#screen-home .cta {
+    border-radius: 20px;
+}
+#screen-home .cta-title {
+    font-size: 1.2rem;
+    font-weight: 800;
 }

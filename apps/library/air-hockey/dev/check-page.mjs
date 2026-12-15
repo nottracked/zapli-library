@@ -675,6 +675,30 @@ check(
 runFrames(60 * 10);
 check(pending.size === 0, "the start screen holds still in the end");
 
+// Use a shortcut, leave a real match, then decline to replace it with practice.
+check($p("btn-resume").hidden && !$p("btn-play").hidden, "practice leaves no saved match");
+$p("quick-duo").click();
+await settle();
+runFrames(120);
+$p("btn-pause").click();
+await settle();
+$p("pause-leave").click();
+loc.hash = "#/";
+winFire("popstate");
+await settle();
+check(!$p("btn-resume").hidden && $p("btn-play").hidden, "Continue replaces Play");
+check($p("resume-sub").textContent.includes("Two players"), "Continue describes the saved match");
+check($p("play-sub").textContent.includes("Practice"), "the shortcut kept the player's preferred setup");
+$p("quick-practice").click();
+await settle();
+check($p("dlg-confirm").open, "starting practice would replace the match");
+$p("confirm-no").click();
+await settle();
+check(!$p("screen-home").hidden && !$p("btn-resume").hidden, "cancelling keeps Continue available");
+$p("btn-resume").click();
+await settle();
+check(!$p("screen-play").hidden && $p("dlg-pause").open, "the match resumes paused");
+
 if (problems.length) {
   console.error(problems.join("\n"));
   console.error(`page: ${problems.length} problems in ${checks} checks`);

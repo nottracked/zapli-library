@@ -164,6 +164,13 @@ let pyrMoves = 0;
 await playToWin("pyramid", async (n) => {
   pyrMoves = n;
   if (n === 1) check($("first-help").hidden, "the first move puts the line away");
+  if (n === 2) {
+    const moves = $("moves").textContent;
+    $("btn-new").click();
+    check($("dlg-new").open && $("new-progress").textContent.includes("2 moves"), "the warning names the moves at risk");
+    $("new-keep").click();
+    check(!$("dlg-new").open && $("moves").textContent === moves, "keeping the deal preserves progress");
+  }
   if (n === 3) {
     const before = $("moves").textContent;
     $("btn-undo").click();
@@ -183,7 +190,7 @@ await env.advance(10);
 check($("app").dataset.view === "picker" && location.hash === "#/", "All games goes back to the picker");
 check(/Won 1 of 1/.test($("wins-pyramid").textContent), `the tile counts the win (${$("wins-pyramid").textContent})`);
 check(
-  saved("pyramid").steps === "" && /fresh deal/.test($("state-pyramid").textContent),
+  saved("pyramid").steps === "" && $("state-pyramid").textContent === "Play",
   "after a win the tile shows the next deal",
 );
 

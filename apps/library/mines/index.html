@@ -11,7 +11,7 @@
                     "id": "library/mines",
                     "kind": "web",
                     "name": "Mines",
-                    "version": "1.0.3",
+                    "version": "1.1.0",
                     "icon": "flag",
                     "category": "game_puzzle",
                     "ageRating": "everyone",
@@ -365,10 +365,14 @@
                 width: 1.25rem;
                 height: 1.25rem;
             }
-            .new-btn.is-armed {
-                background: var(--alarm);
-                border-color: var(--alarm);
-                color: var(--on-alarm);
+            #newForm .actions {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+            }
+            #leaveNote {
+                background: var(--paper);
+                padding: 0.75rem;
+                border-radius: var(--r-m);
             }
 
             /* The field */
@@ -1327,12 +1331,13 @@
                             >Every field can be cleared by reasoning alone. You never have to guess.</span
                         >
                     </label>
-                    <p class="note" id="leaveNote" data-t="leaveNote" hidden>
-                        Starting a new field leaves this one unfinished. It counts as played.
-                    </p>
+                    <div class="note" id="leaveNote" hidden>
+                        <strong id="fieldProgress"></strong>
+                        <p data-t="leaveNote">Starting a new field counts this one as played.</p>
+                    </div>
                     <div class="actions">
-                        <button class="btn primary" type="submit" data-t="start">Start</button>
-                        <button class="btn" type="button" data-close data-t="cancel">Cancel</button>
+                        <button class="btn" type="button" id="cancelField" data-close>Cancel</button>
+                        <button class="btn primary" type="submit" id="startField" data-t="start">Start</button>
                     </div>
                 </div>
             </form>
@@ -1966,7 +1971,10 @@
                         sideRange: "Rows and columns from 5 to 50.",
                         logicOnly: "Logic-only field",
                         logicOnlySub: "Every field can be cleared by reasoning alone. You never have to guess.",
-                        leaveNote: "Starting a new field leaves this one unfinished. It counts as played.",
+                        leaveNote: "Starting a new field counts this one as played.",
+                        keepPlaying: "Keep playing",
+                        openedLabel: "Opened",
+                        replaceField: "Start new field",
                         start: "Start",
                         cancel: "Cancel",
                         statsNote:
@@ -2053,9 +2061,6 @@
                         replayNote:
                             "The same field again, opened at the same first square. The clock starts with your next move.",
                         sampleNote: "Sample field. Tap New field to play your own.",
-                        tapAgain: "Tap again",
-                        leaveConfirm:
-                            "This field isn't finished. Tap again within a few seconds to leave it; it counts as played.",
                         flagModeSay: "Flag mode. A tap places a flag.",
                         revealModeSay: "Reveal mode. A tap opens a square.",
                         rowsError: "Rows must be a whole number from 5 to 50.",
@@ -2119,7 +2124,10 @@
                         sideRange: "Riadky a stĺpce od 5 do 50.",
                         logicOnly: "Pole bez hádania",
                         logicOnlySub: "Každé pole sa dá vyčistiť len úvahou. Nikdy nemusíte hádať.",
-                        leaveNote: "Nové pole nechá toto nedohrané. Započíta sa ako odohrané.",
+                        leaveNote: "Ak začnete nové pole, toto sa započíta ako odohrané.",
+                        keepPlaying: "Hrať ďalej",
+                        openedLabel: "Odkryté",
+                        replaceField: "Začať nové pole",
                         start: "Začať",
                         cancel: "Zrušiť",
                         statsNote:
@@ -2221,9 +2229,6 @@
                         replayNote:
                             "To isté pole znova, odkryté na tom istom prvom políčku. Čas sa spustí vaším ďalším ťahom.",
                         sampleNote: "Ukážkové pole. Klepnite na Nové pole a hrajte vlastné.",
-                        tapAgain: "Klepnite znova",
-                        leaveConfirm:
-                            "Toto pole nie je dohrané. Ak ho chcete opustiť, do pár sekúnd klepnite znova; započíta sa ako odohrané.",
                         flagModeSay: "Režim vlajok. Klepnutie položí vlajku.",
                         revealModeSay: "Režim odkrývania. Klepnutie odkryje políčko.",
                         rowsError: "Počet riadkov musí byť celé číslo od 5 do 50.",
@@ -2310,7 +2315,6 @@
                     minesLeft: $("minesLeft"),
                     clock: $("clock"),
                     newBtn: $("newBtn"),
-                    newLabel: $("newLabel"),
                     levelBtn: $("levelBtn"),
                     levelName: $("levelName"),
                     levelMeta: $("levelMeta"),
@@ -2446,7 +2450,6 @@
                     wasRunning: false,
                     gen: 0,
                     generating: false,
-                    armed: 0,
                     press: null,
                     suppress: -1,
                     suppressAt: 0,
@@ -2955,7 +2958,6 @@
 
                 function finish(won) {
                     const g = S.game;
-                    disarmNew();
                     pauseClock();
                     g.elapsed = Math.round(S.base);
                     const counted = !g.replay && !g.sample;
@@ -3009,7 +3011,6 @@
                     S.gen++;
                     S.generating = false;
                     els.board.removeAttribute("aria-busy");
-                    disarmNew();
                     S.running = false;
                     S.base = 0;
                     let rows;
@@ -3091,22 +3092,10 @@
                     note(t("sampleNote"));
                 }
 
-                // ---- New field button: a second tap confirms leaving a field in progress ----
-                function disarmNew() {
-                    if (S.armed) clearTimeout(S.armed);
-                    S.armed = 0;
-                    els.newBtn.classList.remove("is-armed");
-                    els.newLabel.textContent = t("newField");
-                }
+                // Use the level sheet to confirm replacing an unfinished field.
                 els.newBtn.addEventListener("click", () => {
-                    if (leaving() && S.game.opened > 0 && !S.armed) {
-                        S.armed = setTimeout(disarmNew, 4000);
-                        els.newBtn.classList.add("is-armed");
-                        els.newLabel.textContent = t("tapAgain");
-                        note(t("leaveConfirm"));
-                        return;
-                    }
-                    newGame(S.level);
+                    if (leaving()) openPanel("new", true);
+                    else newGame(S.level);
                 });
 
                 // ---- Pointer and keyboard on the field ----
@@ -3385,7 +3374,16 @@
                             mines: minesWord(S.custom.mines),
                         });
                         els.logicOnly.checked = S.settings.logic;
-                        els.leaveNote.hidden = !(leaving() && S.game.opened > 0);
+                        const active = leaving();
+                        els.leaveNote.hidden = !active;
+                        if (active) {
+                            const g = S.game;
+                            $("fieldProgress").textContent = `${levelName(g)} · ${t("openedLabel")} ${g.opened} / ${g.rows * g.cols - g.mines}`;
+                        }
+                        $("cancelField").textContent = t(active ? "keepPlaying" : "cancel");
+                        $("cancelField").classList.toggle("primary", active);
+                        $("startField").textContent = t(active ? "replaceField" : "start");
+                        $("startField").classList.toggle("primary", !active);
                         checkCustom(false);
                         showCustom();
                     },

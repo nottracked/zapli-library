@@ -95,14 +95,9 @@
             <header class="bar">
                 <h1 id="home-title" class="bar-title" data-t="appName">Checkers</h1>
                 <span class="bar-fill"></span>
-                <button id="btn-help" class="icon-btn" type="button" data-t-label="helpTitle">
+                <button id="btn-help" class="menu-label" type="button" data-t-label="helpTitle">
                     <svg class="ico"><use href="#i-help" /></svg>
-                </button>
-                <button id="btn-stats" class="icon-btn" type="button" data-t-label="statsTitle">
-                    <svg class="ico"><use href="#i-stats" /></svg>
-                </button>
-                <button id="btn-settings" class="icon-btn" type="button" data-t-label="settingsTitle">
-                    <svg class="ico"><use href="#i-settings" /></svg>
+                    <span data-t="helpTitle"></span>
                 </button>
             </header>
             <div class="home-scroll">
@@ -192,16 +187,11 @@
                     </svg>
                 </div>
                 <p class="tagline" data-t="tagline">Jump, capture and crown.</p>
-                <div id="first-line" class="first-line" hidden>
-                    <p data-t="firstLine">New to the game?</p>
-                    <button id="btn-first-help" class="link" type="button" data-t="firstHelp">How to play</button>
-                </div>
-
-                <button id="btn-continue" class="resume" type="button" hidden>
+                <button id="btn-continue" class="cta" type="button" hidden>
                     <svg class="ico"><use href="#i-play" /></svg>
-                    <span class="resume-text">
-                        <span class="resume-title" data-t="continueTitle">Continue your game</span>
-                        <span id="continue-sub" class="resume-sub"></span>
+                    <span class="cta-text">
+                        <span class="cta-title" data-t="continueTitle">Continue your game</span>
+                        <span id="continue-sub" class="cta-sub"></span>
                     </span>
                     <svg class="ico chev"><use href="#i-chev" /></svg>
                 </button>
@@ -229,6 +219,16 @@
                             <span class="mode-title" data-t="practice">Practice</span>
                             <span id="practice-sub" class="mode-sub"></span>
                         </span>
+                    </button>
+                </div>
+                <div class="menu-tools">
+                    <button id="btn-stats" class="menu-label" type="button" data-t-label="statsTitle">
+                        <svg class="ico"><use href="#i-stats" /></svg>
+                        <span data-t="statsTitle"></span>
+                    </button>
+                    <button id="btn-settings" class="menu-label" type="button" data-t-label="settingsTitle">
+                        <svg class="ico"><use href="#i-settings" /></svg>
+                        <span data-t="settingsTitle"></span>
                     </button>
                 </div>
             </div>

@@ -96,25 +96,18 @@
                 <button type="button" class="icon-btn" id="btn-collection" data-t-label="collection">
                     <svg class="ico" aria-hidden="true"><use href="#i-palette" /></svg>
                 </button>
+                <h1 id="home-title" data-t="appName">Snake</h1>
                 <span class="bar-fill"></span>
-                <button type="button" class="icon-btn" id="btn-stats" data-t-label="statistics">
-                    <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
-                </button>
-                <button type="button" class="icon-btn" id="btn-settings" data-t-label="settings">
-                    <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
-                </button>
-                <button type="button" class="icon-btn" id="btn-help" data-t-label="howToPlay">
+                <button type="button" class="menu-label" id="btn-help" data-t-label="howToPlay">
                     <svg class="ico" aria-hidden="true"><use href="#i-help" /></svg>
+                    <span data-t="howToPlay"></span>
                 </button>
             </header>
             <div class="home-scroll">
                 <div class="hero">
                     <canvas id="hero" aria-hidden="true"></canvas>
-                    <div class="hero-text">
-                        <h1 id="home-title" data-t="appName">Snake</h1>
-                        <p class="tagline" data-t="tagline"></p>
-                    </div>
                 </div>
+                <p class="tagline" data-t="tagline"></p>
                 <button type="button" class="cta" id="btn-continue" hidden>
                     <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>
                     <span class="cta-text"
@@ -122,30 +115,13 @@
                         ><span class="cta-sub" id="continue-sub"></span
                     ></span>
                 </button>
-                <button type="button" class="daily-card" id="btn-daily">
-                    <span class="mode-ico" aria-hidden="true"><svg class="ico"><use href="#i-sun" /></svg></span>
-                    <span class="mode-text">
-                        <span class="mode-title" data-t="daily">Daily challenge</span>
-                        <span class="mode-sub" id="daily-sub"></span>
-                        <span class="mode-sub strong" id="daily-state"></span>
-                        <span class="chip streak" id="daily-streak" hidden></span>
-                    </span>
+                <button type="button" class="cta" id="quick-classic">
+                    <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>
+                    <span class="cta-text"><span class="cta-title" data-t="quickClassic"></span>
+                    <span class="cta-sub" id="quick-sub"></span></span>
                 </button>
-                <p class="first-line" id="first-line" data-t="firstRun" hidden></p>
+                <button type="button" class="classic-link" id="mode-classic" data-t="classicOptions"></button>
                 <ul class="modes" id="modes">
-                    <li>
-                        <button type="button" class="mode-card m-classic" id="mode-classic">
-                            <span class="mode-ico" aria-hidden="true"
-                                ><svg class="ico"><use href="#i-classic" /></svg
-                            ></span>
-                            <span class="mode-text">
-                                <span class="mode-title" data-t="mode_classic">Classic</span>
-                                <span class="mode-about" data-t="about_classic"></span>
-                                <span class="mode-sub strong" id="sub-classic"></span>
-                            </span>
-                            <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
-                        </button>
-                    </li>
                     <li>
                         <button type="button" class="mode-card m-journey" id="mode-journey">
                             <span class="mode-ico" aria-hidden="true"
@@ -159,51 +135,75 @@
                             <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
                         </button>
                     </li>
-                    <li>
-                        <button type="button" class="mode-card m-arena" id="mode-arena">
-                            <span class="mode-ico" aria-hidden="true"
-                                ><svg class="ico"><use href="#i-arena" /></svg
-                            ></span>
-                            <span class="mode-text">
-                                <span class="mode-title" data-t="mode_arena">Arena</span>
-                                <span class="mode-about" data-t="about_arena"></span>
-                                <span class="mode-sub strong" id="sub-arena"></span>
-                            </span>
-                            <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
-                        </button>
-                    </li>
-                    <li>
-                        <button type="button" class="mode-card m-puzzle" id="mode-puzzle">
-                            <span class="mode-ico" aria-hidden="true"
-                                ><svg class="ico"><use href="#i-puzzle" /></svg
-                            ></span>
-                            <span class="mode-text">
-                                <span class="mode-title" data-t="mode_puzzle">Puzzle</span>
-                                <span class="mode-about" data-t="about_puzzle"></span>
-                                <span class="mode-sub strong" id="sub-puzzle"></span>
-                            </span>
-                            <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
-                        </button>
-                    </li>
-                    <li>
-                        <button type="button" class="mode-card m-rush" id="mode-rush">
-                            <span class="mode-ico" aria-hidden="true"
-                                ><svg class="ico"><use href="#i-rush" /></svg
-                            ></span>
-                            <span class="mode-text">
-                                <span class="mode-title" data-t="mode_rush">Rush</span>
-                                <span class="mode-about" data-t="about_rush"></span>
-                                <span class="mode-sub strong" id="sub-rush"></span>
-                            </span>
-                            <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
-                        </button>
-                    </li>
                 </ul>
+                <button type="button" class="daily-card" id="btn-daily">
+                    <span class="mode-ico" aria-hidden="true"><svg class="ico"><use href="#i-sun" /></svg></span>
+                    <span class="mode-text">
+                        <span class="mode-title" data-t="daily">Daily challenge</span>
+                        <span class="mode-sub" id="daily-sub"></span>
+                        <span class="mode-sub strong" id="daily-state"></span>
+                        <span class="chip streak" id="daily-streak" hidden></span>
+                    </span>
+                </button>
+                <details class="other-modes">
+                    <summary id="modes-toggle"><span data-t="moreModes"></span><span id="other-names"></span></summary>
+                    <ul class="modes">
+                        <li>
+                            <button type="button" class="mode-card m-arena" id="mode-arena">
+                                <span class="mode-ico" aria-hidden="true"
+                                    ><svg class="ico"><use href="#i-arena" /></svg
+                                ></span>
+                                <span class="mode-text">
+                                    <span class="mode-title" data-t="mode_arena">Arena</span>
+                                    <span class="mode-about" data-t="about_arena"></span>
+                                    <span class="mode-sub strong" id="sub-arena"></span>
+                                </span>
+                                <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="mode-card m-puzzle" id="mode-puzzle">
+                                <span class="mode-ico" aria-hidden="true"
+                                    ><svg class="ico"><use href="#i-puzzle" /></svg
+                                ></span>
+                                <span class="mode-text">
+                                    <span class="mode-title" data-t="mode_puzzle">Puzzle</span>
+                                    <span class="mode-about" data-t="about_puzzle"></span>
+                                    <span class="mode-sub strong" id="sub-puzzle"></span>
+                                </span>
+                                <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="mode-card m-rush" id="mode-rush">
+                                <span class="mode-ico" aria-hidden="true"
+                                    ><svg class="ico"><use href="#i-rush" /></svg
+                                ></span>
+                                <span class="mode-text">
+                                    <span class="mode-title" data-t="mode_rush">Rush</span>
+                                    <span class="mode-about" data-t="about_rush"></span>
+                                    <span class="mode-sub strong" id="sub-rush"></span>
+                                </span>
+                                <svg class="ico chev" aria-hidden="true"><use href="#i-next" /></svg>
+                            </button>
+                        </li>
+                    </ul>
+                </details>
+                <div class="menu-tools">
+                    <button type="button" class="menu-label" id="btn-stats" data-t-label="statistics">
+                        <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
+                        <span data-t="statistics"></span>
+                    </button>
+                    <button type="button" class="menu-label" id="btn-settings" data-t-label="settings">
+                        <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
+                        <span data-t="settings"></span>
+                    </button>
+                </div>
                 <section class="missions" aria-labelledby="missions-title">
                     <div class="missions-head">
                         <h2 id="missions-title" data-t="missions">Missions</h2>
                         <span class="chip rank" id="rank-chip"></span>
-                    </div>
+            </div>
                     <ul class="mission-list" id="mission-list"></ul>
                     <p class="muted small" id="rank-line"></p>
                 </section>
@@ -225,6 +225,8 @@
             </header>
             <div class="mode-scroll" id="mode-scroll">
                 <div class="panel" id="panel-classic" hidden>
+                    <p class="first-line" id="first-line" data-t="firstRun" hidden></p>
+                    <p class="strong" id="sub-classic"></p>
                     <p class="muted" data-t="about_classic"></p>
                     <fieldset>
                         <legend data-t="boardSize">Board size</legend>

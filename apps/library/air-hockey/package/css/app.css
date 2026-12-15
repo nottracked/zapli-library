@@ -283,35 +283,10 @@ input {
     height: 100%;
 }
 
-.hero-text {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 28px 18px 12px;
-    color: #ffffff;
-    background: linear-gradient(180deg, transparent, rgba(6, 12, 18, 0.72));
-    pointer-events: none;
-}
-
-.hero-text h1 {
-    margin: 0;
-    font-size: 2rem;
-    font-weight: 900;
-    letter-spacing: -0.01em;
-    line-height: 1.05;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-}
-
 .tagline {
     margin: 4px 0 0;
     font-size: 0.95rem;
     opacity: 0.92;
-}
-
-/* At large text the title alone fills the picture; the tagline would hide the table. */
-.big-text .tagline {
-    display: none;
 }
 
 .resume {
@@ -598,12 +573,6 @@ legend + * {
     color: var(--accent-ink);
     font-weight: 650;
     text-align: center;
-}
-
-.dock {
-    flex: none;
-    padding: 10px max(16px, var(--safe-r)) calc(var(--safe-b) + 12px) max(16px, var(--safe-l));
-    background: linear-gradient(180deg, transparent, var(--bg-b) 45%);
 }
 
 .cta {
@@ -1555,3 +1524,71 @@ dialog.result.win .dlg-head h2 {
     animation: none !important;
     transition: none !important;
 }
+
+/* Start screen controls can wrap as the phone's text grows. */
+#screen-home > .bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-inline: 16px;
+}
+#home-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 850;
+    line-height: 1.15;
+}
+.menu-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 14px;
+}
+.menu-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    min-height: 48px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+}
+.menu-tools .menu-label {
+    flex: 1 1 auto;
+}
+.menu-label:active {
+    background: var(--line);
+}
+#screen-home .tagline {
+    position: static;
+    color: var(--ink);
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.35;
+    font-weight: 600;
+    margin-block: 12px;
+}
+#screen-home .cta {
+    border-radius: 20px;
+}
+#screen-home .cta-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+#match-options summary {
+    cursor: pointer;
+    padding: 14px 0;
+    min-height: 48px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+#play-custom { margin-top: 16px; }

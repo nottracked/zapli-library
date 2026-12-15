@@ -177,8 +177,8 @@ await dom.advance(500);
 
 if (scenario === "en") {
   check(
-    !$("screen-home").hidden && !$("first-line").hidden,
-    "a first start shows the start screen with its first line",
+    !$("screen-home").hidden && !$("btn-play").hidden && $("btn-continue").hidden,
+    "a first start offers Play without a Continue button",
   );
   check($("play-sub").textContent.includes("English checkers"), "the main button names the rules and strength");
   check($("practice-sub").textContent === "0 of 18 solved", `the practice line (${$("practice-sub").textContent})`);
@@ -239,14 +239,15 @@ if (scenario === "en") {
   $("btn-play-back").click();
   await dom.advance(300);
   check(
-    !$("btn-continue").hidden && /English · Strong|English · Casual/.test($("continue-sub").textContent),
+    $("btn-play").hidden && $("btn-options").textContent === "New game" && !$("btn-continue").hidden && /English · Strong|English · Casual/.test($("continue-sub").textContent),
     `Continue names the game (${$("continue-sub").textContent})`,
   );
   $("btn-stats").click();
   check($("dlg-stats").open && $("stats-sets").children.length > 0, "statistics open");
   $("btn-stats-close").click();
   $("btn-settings").click();
-  check($("version").textContent === "Checkers 1.0.0", `the version line (${$("version").textContent})`);
+  const version = JSON.parse(readFileSync(join(pkg, "manifest.json"), "utf8")).app.version;
+  check($("version").textContent === `Checkers ${version}`, `the version line (${$("version").textContent})`);
   $("btn-settings-close").click();
   $("btn-options").click();
   check(

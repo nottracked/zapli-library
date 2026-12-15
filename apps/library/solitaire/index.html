@@ -12,7 +12,7 @@
                     "id": "library/solitaire",
                     "kind": "web",
                     "name": "Solitaire",
-                    "version": "1.1.7",
+                    "version": "1.2.0",
                     "icon": "sports_esports",
                     "category": "game_card",
                     "ageRating": "everyone",
@@ -1608,6 +1608,34 @@
                     transition: none !important;
                 }
             }
+
+            /* Keep the warning and every choice reachable even with large type on a short screen. */
+            #dlg-new[open] {
+                display: block;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+            #dlg-new .dlg-body {
+                overflow: visible;
+                padding-bottom: 0.5rem;
+            }
+            #new-progress {
+                padding: 0.65rem 0.85rem;
+                background: var(--paper-raised);
+                border-radius: 12px;
+                font-weight: 750;
+                font-variant-numeric: tabular-nums;
+            }
+            #dlg-new .dlg-foot {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+            }
+            #dlg-new .btn {
+                min-height: 48px;
+                white-space: normal;
+                text-wrap: balance;
+            }
         </style>
     </head>
     <body>
@@ -1793,17 +1821,18 @@
             <div id="sr" class="sr-only" aria-live="polite"></div>
         </div>
 
-        <dialog id="dlg-new" aria-labelledby="new-title">
+        <dialog id="dlg-new" aria-labelledby="new-title" aria-describedby="new-progress new-warning">
             <div class="dlg-head"><h2 id="new-title" data-t="newTitle">New game?</h2></div>
             <div class="dlg-body">
-                <p data-t="newBody">
-                    This game is not finished yet. If you leave it now, it counts as a loss in your statistics.
+                <p id="new-progress"></p>
+                <p id="new-warning" data-t="newBody">
+                    Restarting or dealing again counts as a loss.
                 </p>
             </div>
             <div class="dlg-foot stack">
-                <button type="button" class="btn" id="new-keep" data-t="keepPlaying">Keep playing</button>
+                <button type="button" class="btn primary" id="new-keep" data-t="keepPlaying">Keep playing</button>
                 <button type="button" class="btn" id="new-replay" data-t="replayDeal">Replay this deal</button>
-                <button type="button" class="btn primary" id="new-deal" data-t="newDeal">New deal</button>
+                <button type="button" class="btn" id="new-deal">New deal</button>
             </div>
         </dialog>
 
@@ -2695,11 +2724,11 @@
                         undo: "Undo",
                         hint: "Hint",
                         finish: "Finish",
-                        newTitle: "New game?",
+                        newTitle: "Leave this deal?",
                         newBody:
-                            "This game is not finished yet. If you leave it now, it counts as a loss in your statistics.",
+                            "Restarting or dealing again counts as a loss.",
                         keepPlaying: "Keep playing",
-                        replayDeal: "Replay this deal",
+                        replayDeal: "Restart this deal",
                         newDeal: "New deal",
                         done: "Done",
                         close: "Close",
@@ -2939,11 +2968,11 @@
                         undo: "Späť",
                         hint: "Nápoveda",
                         finish: "Dokončiť",
-                        newTitle: "Nová hra?",
+                        newTitle: "Opustiť rozdanie?",
                         newBody:
-                            "Táto hra ešte nie je dohraná. Ak ju teraz opustíte, v štatistikách sa započíta ako prehra.",
+                            "Ak začnete odznova alebo rozdáte nové karty, táto hra sa započíta ako prehra.",
                         keepPlaying: "Hrať ďalej",
-                        replayDeal: "Hrať toto rozdanie znova",
+                        replayDeal: "Začať odznova",
                         newDeal: "Nové rozdanie",
                         done: "Hotovo",
                         close: "Zavrieť",
@@ -4754,8 +4783,14 @@
                 function askNewGame(opts) {
                     if (busy) return;
                     pendingNew = opts && opts.seed !== undefined ? opts : {};
-                    if (game.started && !game.won && game.state.moves > 0) openDialog($("dlg-new"));
-                    else newGame(pendingNew);
+                    if (game.started && !game.won) {
+                        const label = game.deal && dealText(game.deal);
+                        $("new-progress").textContent = [label, tn("nMoves", game.state.moves)]
+                            .filter(Boolean)
+                            .join(" · ");
+                        $("new-deal").textContent = pendingNew.deal ? dealText(pendingNew.deal) : t("newDeal");
+                        openDialog($("dlg-new"));
+                    } else newGame(pendingNew);
                 }
 
                 // ---- deals: the winnable lists and the daily deal

@@ -67,25 +67,18 @@
         <!-- Start screen -->
         <section class="screen home" id="screen-home" aria-labelledby="home-title" hidden>
             <header class="bar">
+                <h1 id="home-title" data-t="appName">Star Shooter</h1>
                 <span class="bar-fill"></span>
-                <button type="button" class="icon-btn" id="btn-stats" data-t-label="statistics">
-                    <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
-                </button>
-                <button type="button" class="icon-btn" id="btn-settings" data-t-label="settings">
-                    <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
-                </button>
-                <button type="button" class="icon-btn" id="btn-help" data-t-label="howToPlay">
+                <button type="button" class="menu-label" id="btn-help" data-t-label="howToPlay">
                     <svg class="ico" aria-hidden="true"><use href="#i-help" /></svg>
+                    <span data-t="howToPlay"></span>
                 </button>
             </header>
             <div class="scroll home-scroll">
                 <div class="hero">
                     <canvas id="hero" aria-hidden="true"></canvas>
-                    <div class="hero-text">
-                        <h1 id="home-title" data-t="appName">Star Shooter</h1>
-                        <p class="tagline" data-t="tagline"></p>
-                    </div>
                 </div>
+                <p class="tagline" data-t="tagline"></p>
                 <button type="button" class="cta" id="btn-play">
                     <svg class="ico" aria-hidden="true"><use href="#i-play" /></svg>
                     <span class="cta-text"
@@ -94,7 +87,7 @@
                     ></span>
                 </button>
                 <fieldset class="diff">
-                    <legend data-t="difficulty">Difficulty</legend>
+                    <legend id="diff-label" data-t="difficulty">Difficulty</legend>
                     <div class="seg">
                         <label
                             ><input type="radio" name="diff" value="easy" data-t-aria="diff_easy" aria-label="Easy" /><span
@@ -170,6 +163,16 @@
                     </button>
                 </div>
                 <p class="notice" id="home-notice" role="status" aria-live="polite"></p>
+                <div class="menu-tools">
+                    <button type="button" class="menu-label" id="btn-stats" data-t-label="statistics">
+                        <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
+                        <span data-t="statistics"></span>
+                    </button>
+                    <button type="button" class="menu-label" id="btn-settings" data-t-label="settings">
+                        <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
+                        <span data-t="settings"></span>
+                    </button>
+                </div>
             </div>
         </section>
 

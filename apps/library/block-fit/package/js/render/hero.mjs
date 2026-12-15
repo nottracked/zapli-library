@@ -59,32 +59,22 @@ export function createHero(canvas) {
   const parts = createParticles();
   const rnd = makeJitter(7);
   let look = { dark: false, patterns: false, calm: false };
-  let textEl = null;
   let t0 = -1;
   let frame = 0;
   let broke = new Set();
 
-  function place(W, H, rect) {
-    const lines = textEl ? Array.from(textEl.children).map((el) => el.getBoundingClientRect()) : [];
-    const textRight = lines.length ? Math.max(...lines.map((r) => r.right)) - rect.left : W * 0.55;
-    const textTop = lines.length ? Math.min(...lines.map((r) => r.top)) - rect.top : H * 0.5;
-    let region = { x: textRight + 4, y: 14, w: W - textRight - 18, h: H - 28 };
-    if (region.w < 140) region = { x: 14, y: 14, w: W - 28, h: Math.max(60, textTop - 18) };
+  function place(W, H) {
     const N = 5;
-    const cell = Math.min(region.w / (N + 0.4), region.h / (N + 0.6), 40);
-    return {
-      cell,
-      x0: region.x + region.w - N * cell - cell * 0.2,
-      y0: region.y + (region.h - N * cell) / 2 + cell * 0.2,
-    };
+    const cell = Math.min((W - 28) / (N + 0.4), (H - 28) / (N + 0.6), 40);
+    return { cell, x0: (W - N * cell) / 2, y0: (H - N * cell) / 2 + cell * 0.2 };
   }
 
   function paint(now) {
-    const { dpr, W, H, rect } = fit(canvas);
+    const { dpr, W, H } = fit(canvas);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     const th = look.dark ? SURFACES.dark : SURFACES.light;
-    const { cell, x0, y0 } = place(W, H, rect);
+    const { cell, x0, y0 } = place(W, H);
     parts.setFloor(H - 4);
     const N = 5;
     const bs = cell * FILL;
@@ -270,9 +260,8 @@ export function createHero(canvas) {
   }
 
   /** The still picture (also the first and last frame of the scene). */
-  function draw(opts, text) {
+  function draw(opts) {
     look = Object.assign(look, opts);
-    textEl = text || textEl;
     if (t0 < 0) paint(performance.now());
   }
 

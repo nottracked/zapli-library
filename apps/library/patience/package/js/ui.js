@@ -1354,8 +1354,14 @@ function askNewGame(opts) {
   pendingNew = opts || {};
   // A game with no move left is over: a new deal needs no question.
   const over = !Rules.anyMove(state());
-  if (game.started && !game.won && game.moves.length > 0 && !over) openDialog($("dlg-new"));
-  else newGame(pendingNew);
+  if (game.started && !game.won && game.moves.length > 0 && !over) {
+    const next = pendingNew.deal;
+    $("new-progress").textContent = `${gameName(gid)} · ${tn("nMoves", game.moves.length)}`;
+    $("new-deal").textContent = next?.kind === "daily"
+      ? t("dailyOf", { date: formatDay(next.day) })
+      : t("newDeal");
+    openDialog($("dlg-new"));
+  } else newGame(pendingNew);
 }
 
 function restartDeal() {
@@ -1950,12 +1956,15 @@ function renderPicker() {
     $(`tag-${g}`).textContent = t("gameTag")[g];
     const inPlay = gm.started && !gm.won && gm.moves.length > 0;
     $(`state-${g}`).textContent = inPlay ? t("inPlay", { moves: tn("nMoves", gm.moves.length) }) : t("fresh");
+    $(`open-${g}`).classList.toggle("has-save", inPlay);
     const lightEl = $(`light-${g}`);
     lightEl.dataset.v = inPlay && settings.light && gm.verdict ? gm.verdict : "off";
     lightEl.hidden = lightEl.dataset.v === "off";
     $(`open-${g}`).setAttribute(
       "aria-label",
-      `${t("openGame", { game: gameName(g) })}. ${t("gameTag")[g]}. ${$(`state-${g}`).textContent}.`,
+      inPlay
+        ? `${$(`state-${g}`).textContent}. ${gameName(g)}. ${t("gameTag")[g]}.`
+        : `${t("openGame", { game: gameName(g) })}. ${t("gameTag")[g]}.`,
     );
     $(`wins-${g}`).textContent = st.played
       ? t("winsLine", { won: formatNumber(st.won), played: formatNumber(st.played) })

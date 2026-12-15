@@ -47,7 +47,7 @@ import {
 } from "./ui/motion.mjs";
 
 /** The app's version, as in manifest.json (dev/check-page.mjs holds them together). */
-export const VERSION = "1.0.1";
+export const VERSION = "1.1.0";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -75,6 +75,7 @@ let calm = false;
 let dark = false;
 let route = "";
 let session = null;
+let quickOptions = null;
 let wantFresh = false; // the next match screen starts a new match rather than resuming the saved one
 let pauseAction = null;
 let resultAction = null;
@@ -316,7 +317,9 @@ function showPlay() {
     const snap = !wantFresh && saved;
     const m = snap ? M.restoreMatch(snap) : null;
     wantFresh = false;
-    openSession(m || M.createMatch(R.matchOptions(settings, newSeed())), Boolean(m));
+    const options = quickOptions || settings;
+    quickOptions = null;
+    openSession(m || M.createMatch(R.matchOptions(options, newSeed())), Boolean(m));
   }
   fitStage();
 }
@@ -395,7 +398,13 @@ function renderHome() {
       what: matchLine(resumable.opts),
     });
   }
-  $("play-sub").textContent = matchLine(R.matchOptions(settings, 1));
+  $("btn-play").hidden = Boolean(resumable);
+  $("option-label").textContent = t(resumable ? "newMatch" : "options");
+  $("play-title").textContent = t(settings.mode === "practice" ? "mode_practice" :
+    settings.opponent === "human" ? "oppHuman" : "playCpu");
+  const description = matchLine(R.matchOptions(settings, 1));
+  $("play-sub").textContent = description;
+  $("custom-sub").textContent = description;
   hero.setLook({ table: settings.table });
   if (!demo || demo.opts.table !== settings.table) newDemo();
   layoutHero();
@@ -425,16 +434,27 @@ function stepTarget(by) {
 $("btn-fewer").addEventListener("click", () => stepTarget(-1));
 $("btn-more").addEventListener("click", () => stepTarget(1));
 
-$("btn-play").addEventListener("click", async () => {
+async function startMatch(preset) {
   sound.unlock();
   if (saved) {
     const ok = await confirmBox(t("newMatchTitle"), t("newMatchBody"), t("start"));
     if (!ok) return;
   }
+  // A shortcut starts one match without changing the saved setup.
+  quickOptions = preset ? { ...settings, ...preset } : null;
+  $("match-options").open = false;
   saved = null;
   store.set("saved", { match: null }, true);
   wantFresh = true;
   nav.open("#/play");
+}
+$("btn-play").addEventListener("click", () => startMatch());
+$("play-custom").addEventListener("click", () => startMatch());
+$("quick-duo").addEventListener("click", () => startMatch({ opponent: "human", mode: "target" }));
+$("quick-practice").addEventListener("click", () => startMatch({ mode: "practice" }));
+$("quick-timed").addEventListener("click", () => startMatch({ opponent: "computer", mode: "timed" }));
+$("match-options").addEventListener("toggle", () => {
+  if ($("match-options").open) drawPics();
 });
 $("btn-resume").addEventListener("click", () => {
   sound.unlock();

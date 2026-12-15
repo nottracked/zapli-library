@@ -499,6 +499,9 @@ check(
   `the version line says "${$p("version-line").textContent}"`,
 );
 check(!$p("screen-home").hidden, "the start screen shows first");
+check(!$p("quick-classic").hidden && $p("btn-continue").hidden, "Classic leads on a first visit");
+check($p("quick-sub").textContent.includes("Walls"), "the quick start names the edge rule");
+check($p("other-names").textContent.includes("Arena"), "the collapsed list advertises Arena");
 const { AMBIENT_MS } = await import("../package/js/ui/motion.mjs");
 const windowFrames = (AMBIENT_MS / 1000) * 60;
 let n = runFrames(3000);

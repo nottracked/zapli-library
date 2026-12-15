@@ -4,8 +4,8 @@
 // breathing, and a launcher in the lower right plays by itself. Its dotted aim line swings to a bubble at the field's
 // edge (straight, or off the right wall), the shot flies along it, the group of that colour bursts into droplets and
 // the bubbles around it wobble; then the group grows back and the launcher loads the next colour. The bubbles are
-// sized to fit above the game's name (`text`, the element over the picture) and the launcher shows only where the
-// name leaves room for it. The level picker's window shows the chosen world with a few glass bubbles drifting in it.
+// sized to leave the lower third free for the launcher.
+// The level picker's window shows the chosen world with a few glass bubbles drifting in it.
 // With calm effects both are drawn once and hold still.
 
 import { createSprites, tone } from "./sprites.mjs";
@@ -68,7 +68,7 @@ export const TARGETS = [
   [3, 5, true],
 ];
 
-export function createHero(canvas, text) {
+export function createHero(canvas) {
   const ctx = canvas.getContext("2d");
   const sprites = createSprites();
   const backdrop = createBackdrop();
@@ -78,8 +78,7 @@ export function createHero(canvas, text) {
   let dark = false;
   let calm = false;
   let scene = "dawn";
-  let room = 0; // the height above the name
-  let textRight = 0; // where the name's block ends on the right
+  let room = 0; // the height available for the bubbles
 
   function layout() {
     const rect = canvas.getBoundingClientRect();
@@ -94,13 +93,7 @@ export function createHero(canvas, text) {
     }
     w = rect.width;
     h = rect.height;
-    const title = text && text.querySelector("h1");
-    room = title ? title.getBoundingClientRect().top - rect.top - 6 : h * 0.55;
-    let right = 0;
-    if (text) {
-      for (const el of text.children) right = Math.max(right, el.getBoundingClientRect().right - rect.left);
-    }
-    textRight = right;
+    room = h * 0.63;
   }
 
   function setDark(v) {
@@ -145,19 +138,18 @@ export function createHero(canvas, text) {
     const d = r * 2;
     const rowH = r * Math.sqrt(3);
     const left = w / 2 - (CLUSTER[0].length * d) / 2 + r;
-    const top = r * 0.95;
+    const top = r * 1.22;
     const cellX = (ri, ci) => left + ci * d + (ri % 2 ? r : 0);
     const cellY = (ri) => top + ri * rowH;
 
-    // The lower right, where the launcher stands when the name leaves room for it.
+    // The lower right, where the launcher stands.
     const lr = Math.max(9, Math.min(18, r * 1.05));
     const lx = w - lr * 2.6;
     const ly = h - lr * 2.2;
-    const launcher = lx - lr * 1.8 >= textRight + 6;
 
     // This play of the attract shot.
     const n = Math.floor(t / CYCLE);
-    const p = calm || !launcher ? CYCLE : t % CYCLE;
+    const p = calm ? CYCLE : t % CYCLE;
     const [tr, tc, bank] = TARGETS[n % TARGETS.length];
     const kind = at(tr, tc);
     const group = groupOf(tr, tc);
@@ -206,7 +198,6 @@ export function createHero(canvas, text) {
       });
     });
 
-    if (!launcher) return;
     // The aim line: a sweep that settles on the target, dots marching along it.
     const aimK = Math.min(1, p / AIM);
     const ease = 1 - (1 - aimK) ** 3;

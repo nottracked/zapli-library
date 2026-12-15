@@ -10,7 +10,7 @@
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -53,7 +53,7 @@ const quiet = { sfx: false, music: false };
     settings: { ...quiet, autoAim: false },
     progress: { unlocked: 8, seenHint: true },
   });
-  await p.goto("file://" + file + "#/");
+  await p.goto(pathToFileURL(file).href + "#/");
   await p.waitForTimeout(500);
   const r = await p.evaluate(() => {
     const g = window.__gf,
@@ -185,7 +185,7 @@ const quiet = { sfx: false, music: false };
     snapshot: { si: 2, wave: 3, score: 23450, mult: 7, prog: 4, lives: 2, bombs: 3, kills: 120, maxMult: 9, time: 210 },
   };
   const { ctx, p } = await page(old);
-  await p.goto("file://" + file + "#/");
+  await p.goto(pathToFileURL(file).href + "#/");
   await p.waitForTimeout(700);
   await p.locator("#btn-continue").click();
   await p.waitForTimeout(500);
@@ -222,7 +222,7 @@ const quiet = { sfx: false, music: false };
 {
   const fresh = { v: 1, settings: { ...quiet, autoAim: false }, progress: { unlocked: 8, seenHint: true } };
   const { ctx, p } = await page(fresh);
-  await p.goto("file://" + file + "#/");
+  await p.goto(pathToFileURL(file).href + "#/");
   await p.waitForTimeout(500);
   const r = await p.evaluate(() => {
     const g = window.__gf,
@@ -438,7 +438,7 @@ const quiet = { sfx: false, music: false };
     progress: { unlocked: 5, cleared: [0, 1, 2, 3], best: { 3: 60000 }, kills: 1500, games: 14, seenHint: true },
   };
   const { ctx, p } = await page(before);
-  await p.goto("file://" + file + "#/");
+  await p.goto(pathToFileURL(file).href + "#/");
   await p.waitForTimeout(600);
   const r = await p.evaluate(() => {
     const g = window.__gf,
@@ -460,7 +460,7 @@ const quiet = { sfx: false, music: false };
     settings: { ...quiet, autoAim: true },
     progress: { unlocked: 8, seenHint: true },
   });
-  await p.goto("file://" + file + "#/");
+  await p.goto(pathToFileURL(file).href + "#/");
   await p.waitForTimeout(500);
   for (let si = 0; si <= 8; si++) {
     const r = await p.evaluate((si) => {

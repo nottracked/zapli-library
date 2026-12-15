@@ -18,7 +18,7 @@
                     "id": "library/gridfire",
                     "kind": "web",
                     "name": "Litadlo",
-                    "version": "2.0.2",
+                    "version": "2.1.0",
                     "icon": "my_location",
                     "category": "game_arcade",
                     "ageRating": "everyone",
@@ -358,9 +358,30 @@
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
-                gap: 1.25rem;
+                gap: 1rem;
                 padding: 1rem 0;
                 max-width: 26rem;
+            }
+            .home-head {
+                display: flex;
+                justify-content: flex-end;
+            }
+            .home-head .btn {
+                width: auto;
+                min-height: 48px;
+                font-size: 0.95rem;
+            }
+            .home-wrap .primary {
+                min-height: 76px;
+                font-size: 1.25rem;
+            }
+            .home-wrap .primary small {
+                font-size: 0.95rem;
+            }
+            .home-wrap .tag {
+                max-width: none;
+                text-align: center;
+                font-weight: 600;
             }
             .logo-h {
                 margin: 0;
@@ -415,9 +436,14 @@
                 gap: 0.75rem;
             }
             .pair {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+                display: flex;
+                flex-wrap: wrap;
                 gap: 0.75rem;
+            }
+            .pair .btn {
+                width: auto;
+                flex: 1 1 auto;
+                min-width: auto;
             }
             .stats {
                 display: flex;
@@ -1768,6 +1794,10 @@
             <!-- ============ HOME ============ -->
             <section id="screen-home" class="screen home" data-route="" aria-labelledby="home-h" hidden>
                 <div class="wrap home-wrap stagger">
+                    <div class="home-head">
+                        <a class="btn" href="#/help"><svg class="ico"><use href="#i-help" /></svg>
+                            <span data-t="howToPlay">How to play</span></a>
+                    </div>
                     <h1 id="home-h" class="logo-h" tabindex="-1">
                         <svg
                             class="logo"
@@ -1801,17 +1831,18 @@
                             <circle class="lw-dot" cx="31.6" cy="3" r="0.75" />
                         </svg>
                     </h1>
-                    <p class="tag" data-t="tagline">
-                        Steer with one thumb, shoot with the other, and comb a pool of light reeds while everything
-                        moves to the beat.
-                    </p>
+                    <p class="tag" data-t="tagline">Drag on the left to move. Drag on the right to aim and fire.</p>
                     <div class="stack">
                         <a class="btn primary" id="btn-continue" href="#/play" hidden
                             ><svg class="ico"><use href="#i-play" /></svg
                             ><span class="lbl"
                                 ><span data-t="continue">Continue</span><small id="continue-sub"></small></span
                         ></a>
-                        <a class="btn primary" id="btn-play" href="#/levels" data-t="play">Play</a>
+                        <a class="btn primary" id="btn-play" href="#/play"
+                            ><svg class="ico"><use href="#i-play" /></svg>
+                            <span class="lbl"><span data-t="play">Play</span><small id="play-sub"></small></span>
+                        </a>
+                        <a class="btn" id="btn-sectors" href="#/levels" data-t="chooseSector">Choose a sector</a>
                         <div class="pair">
                             <a class="btn" href="#/hangar"
                                 ><svg class="ico"><use href="#i-hangar" /></svg><span data-t="hangar">Hangar</span></a
@@ -1821,15 +1852,9 @@
                                 ><span class="badge-n" id="talent-n" aria-hidden="true" hidden></span
                             ></a>
                         </div>
-                        <div class="pair">
-                            <a class="btn" href="#/help"
-                                ><svg class="ico"><use href="#i-help" /></svg
-                                ><span data-t="howToPlay">How to play</span></a
-                            >
-                            <a class="btn" href="#/settings"
-                                ><svg class="ico"><use href="#i-tune" /></svg><span data-t="settings">Settings</span></a
-                            >
-                        </div>
+                        <a class="btn" href="#/settings"
+                            ><svg class="ico"><use href="#i-tune" /></svg><span data-t="settings">Settings</span></a
+                        >
                     </div>
                     <div class="pilot" id="home-pilot">
                         <div class="pilot-head"><b id="pilot-l"></b><span id="pilot-n"></span></div>
@@ -2370,7 +2395,7 @@
                     en: {
                         appName: "Litadlo",
                         tagline:
-                            "Steer with one thumb, shoot with the other, and comb a pool of light reeds while everything moves to the beat.",
+                            "Drag on the left to move. Drag on the right to aim and fire.",
                         continue: "Continue",
                         play: "Play",
                         howToPlay: "How to play",
@@ -2414,7 +2439,7 @@
                         oneThumbSub: "Your ship aims and fires at the nearest enemy by itself.",
                         progress: "Progress",
                         erase: "Erase progress…",
-                        about: (a) => `Litadlo ${a.version || "2.0.1"}, one HTML file that runs entirely offline.`,
+                        about: (a) => `Litadlo ${a.version || "2.1.0"}, one HTML file that runs entirely offline.`,
                         twoThumbs: "Two thumbs",
                         help1: "Put a thumb down anywhere on the **left half** and drag to fly.",
                         help2: "Drag on the **right half** to aim. Your ship fires for as long as that thumb is down.",
@@ -2585,7 +2610,7 @@
                     sk: {
                         appName: "Litadlo",
                         tagline:
-                            "Jedným palcom riaďte, druhým strieľajte a rozvlňte jazierko svetelných stebiel, kde sa všetko hýbe do rytmu.",
+                            "Vľavo ťahaním ovládate pohyb. Vpravo mierite a strieľate.",
                         continue: "Pokračovať",
                         play: "Hrať",
                         howToPlay: "Ako hrať",
@@ -2630,7 +2655,7 @@
                         progress: "Postup",
                         erase: "Vymazať postup…",
                         about: (a) =>
-                            `Litadlo ${a.version || "2.0.1"}, jeden súbor HTML, ktorý funguje úplne bez internetu.`,
+                            `Litadlo ${a.version || "2.1.0"}, jeden súbor HTML, ktorý funguje úplne bez internetu.`,
                         twoThumbs: "Dva palce",
                         help1: "Položte palec kdekoľvek na **ľavú polovicu** a ťahaním leťte.",
                         help2: "Ťahaním na **pravej polovici** mierite. Loď strieľa, kým tento palec držíte na obrazovke.",
@@ -9289,8 +9314,9 @@ void main(){
                     const c = $("#btn-continue"),
                         playBtn = $("#btn-play");
                     const src = live || (snap && typeof snap.si === "number" ? snap : null);
+                    playBtn.hidden = Boolean(src);
+                    c.hidden = !src;
                     if (src) {
-                        c.hidden = false;
                         $("#continue-sub").textContent =
                             src.si === ENDLESS
                                 ? t("hudEndless", { n: src.wave + 1 })
@@ -9299,12 +9325,10 @@ void main(){
                                       n: src.wave + 1,
                                       points: tn("nPoints", Math.round(src.score), fmt(src.score)),
                                   });
-                        playBtn.classList.remove("primary");
-                        playBtn.textContent = t("chooseSector");
                     } else {
-                        c.hidden = true;
-                        playBtn.classList.add("primary");
-                        playBtn.textContent = t("play");
+                        const si = maxPlayable(P.last);
+                        $("#play-sub").textContent =
+                            si === ENDLESS ? t("endlessMode") : t("sectorName", { n: si + 1, name: SECTORS[si].name });
                     }
                     const best = Object.values(P.best).reduce((a, b) => Math.max(a, b), 0);
                     const st = $("#home-stats");

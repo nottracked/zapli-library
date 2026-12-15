@@ -13,7 +13,7 @@ import { createSound } from "./ui/sound.mjs";
 import { createBoard, whenThree, canDraw3d } from "./ui/board.mjs";
 import { BOARD_IDS, PIECE_IDS } from "./ui/looks.mjs";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -79,7 +79,6 @@ function normSettings(raw) {
     side: pick(s.side, ["dark", "light", "alternate"], "alternate"),
     lastHuman: s.lastHuman === R.DARK ? R.DARK : R.LIGHT,
     opp: pick(s.opp, ["ai", "duo"], "ai"),
-    seen: Boolean(s.seen),
   };
 }
 
@@ -516,9 +515,10 @@ function opponentName(g) {
 }
 
 function renderHome() {
-  $("first-line").hidden = settings.seen;
   const live = game && !game.result;
   $("btn-continue").hidden = !live;
+  $("btn-play").hidden = Boolean(live);
+  $("btn-options").textContent = t(live ? "newGame" : "gameOptions");
   if (live) {
     $("continue-sub").textContent = t("continueSub", {
       rules: t(`ruleShort_${game.rules}`),
@@ -1300,7 +1300,6 @@ async function startGame(mode, fromSheet) {
   let human = settings.side === "dark" ? R.DARK : settings.side === "light" ? R.LIGHT : -settings.lastHuman;
   if (settings.side === "alternate") settings.lastHuman = human;
   if (mode === "duo") human = R.LIGHT;
-  settings.seen = true;
   saveSettings();
   closeDialog($("dlg-new"));
   game = M.createGame({ rules: settings.rules, mode, level: settings.level, human });
@@ -1574,7 +1573,6 @@ function rerender() {
 // ---- buttons
 
 $("btn-help").addEventListener("click", () => openDialog($("dlg-help")));
-$("btn-first-help").addEventListener("click", () => openDialog($("dlg-help")));
 $("btn-stats").addEventListener("click", openStats);
 $("btn-settings").addEventListener("click", openSettings);
 $("btn-continue").addEventListener("click", () => {
