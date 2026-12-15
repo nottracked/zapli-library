@@ -6,7 +6,7 @@ import { fold } from "../brands.mjs";
 import { cardFace, fitNames } from "../faces.mjs";
 import { icon } from "../icons.mjs";
 import { ORDERS, moved, orderedCards } from "../order.mjs";
-import { button, buzz, ctx, dialog, h, snack, t, topBar } from "../ui.mjs";
+import { button, buzz, ctx, dialog, exitButton, h, snack, t, topBar } from "../ui.mjs";
 import { backupCards, importCardFile, importFromPictures } from "./transfer.mjs";
 
 /** How long a finger rests on a card before it lifts: the phone's own long press, so a tap or a scroll never lifts one. */
@@ -359,7 +359,11 @@ export function render() {
   const cards = orderedCards(store.cards, store.ui.order, store.ui.manual);
   const screen = h("div", { class: "screen wallet" });
   screen.appendChild(
-    topBar({ title: t("appName"), large: true, actions: [button(t("menu"), openMenu, "icon", { iconName: "more" })] }),
+    topBar({
+      title: t("appName"),
+      large: true,
+      actions: [button(t("menu"), openMenu, "icon", { iconName: "more" }), exitButton()],
+    }),
   );
   if (!cards.length) {
     screen.appendChild(empty());

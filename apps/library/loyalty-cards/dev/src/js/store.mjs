@@ -36,6 +36,10 @@ export function writable(values, { keepEmpty = false } = {}) {
 class Store {
   constructor() {
     this.live = false;
+    this.canExit = false;
+    this.closing = false;
+    this.pendingWrites = 0;
+    this.unsaved = false;
     this.zapli = null;
     this.cards = [];
     this.importLog = null;
@@ -71,11 +75,21 @@ class Store {
   /** Starts the store: inside Zapli on the app's records, else on example cards in this browser. */
   async open() {
     const zapli = typeof window !== "undefined" ? window.zapli : undefined;
-    if (zapli && zapli.data) {
+    if (zapli) {
       this.zapli = zapli;
       try {
         await zapli.ready;
-        this.live = zapli.supports("data.entities");
+      } catch {
+        return this.openPreview();
+      }
+      // A host can provide Exit even when cards still live in local storage.
+      try {
+        this.canExit = Boolean(typeof zapli.app?.close === "function" && zapli.supports("app.close"));
+      } catch {
+        this.canExit = false;
+      }
+      try {
+        this.live = Boolean(zapli.data && zapli.supports("data.entities"));
       } catch {
         this.live = false;
       }
@@ -104,7 +118,7 @@ class Store {
   async keepReminderChoice() {
     if (!this.cards.some((c) => c.remind === undefined || c.remind === null)) return;
     try {
-      await this.zapli.data.runAction("keepReminderChoice", {});
+      await this.writing(this.zapli.data.runAction("keepReminderChoice", {}));
     } catch {
       // The reminders follow the setting meanwhile; the switches catch up at the next start.
     }
@@ -140,23 +154,33 @@ class Store {
 
   // ---------------------------------------------------------------- writes
 
+  /** Count writes without delaying a call that needs the current tap. */
+  async writing(operation) {
+    this.pendingWrites++;
+    try {
+      return await operation;
+    } finally {
+      this.pendingWrites--;
+    }
+  }
+
   async add(values) {
     if (!this.live) return this.previewAdd(values);
-    const record = await this.zapli.data.add("card", writable(values));
+    const record = await this.writing(this.zapli.data.add("card", writable(values)));
     this.applyLocal(record);
     return record;
   }
 
   async update(id, patch) {
     if (!this.live) return this.previewUpdate(id, patch);
-    const record = await this.zapli.data.update("card", id, patch);
+    const record = await this.writing(this.zapli.data.update("card", id, patch));
     this.applyLocal(record);
     return record;
   }
 
   async remove(id) {
     if (!this.live) return this.previewRemove(id);
-    await this.zapli.data.remove("card", id);
+    await this.writing(this.zapli.data.remove("card", id));
     this.cards = this.cards.filter((c) => c.id !== id);
     for (const side of ["face", "back"]) if (this.photos[side].has(id)) await this.deletePhoto(side, id);
     this.changed();
@@ -172,7 +196,7 @@ class Store {
   /** Runs one of the app's declared actions (import, export, the code's brightness). Call it straight from a tap. */
   async run(action, args = {}) {
     if (!this.live) return this.previewAction(action, args);
-    return this.zapli.data.runAction(action, args);
+    return this.writing(this.zapli.data.runAction(action, args));
   }
 
   /** Counts a card as shown: how often and when, for the order of the wallet and the widget. */
@@ -183,7 +207,7 @@ class Store {
       return;
     }
     try {
-      await this.zapli.data.runAction("markUsed", { card: id });
+      await this.writing(this.zapli.data.runAction("markUsed", { card: id }));
     } catch {
       // Counting is a nicety; the card was shown anyway.
     }
@@ -193,7 +217,7 @@ class Store {
     this.ui = { ...this.ui, ...patch };
     if (this.live) {
       try {
-        await this.zapli.data.kv.set("ui", this.ui);
+        await this.writing(this.zapli.data.kv.set("ui", this.ui));
       } catch {
         // Kept for this session.
       }
@@ -225,7 +249,7 @@ class Store {
 
   async setPhoto(side, id, picture) {
     const key = `photo:${side}:${id}`;
-    if (this.live) await this.zapli.data.kv.set(key, picture);
+    if (this.live) await this.writing(this.zapli.data.kv.set(key, picture));
     else {
       this.preview.photos = { ...(this.preview.photos || {}), [key]: picture };
       this.persistPreview();
@@ -239,7 +263,7 @@ class Store {
     const key = `photo:${side}:${id}`;
     if (this.live) {
       try {
-        await this.zapli.data.kv.delete(key);
+        await this.writing(this.zapli.data.kv.delete(key));
       } catch {
         // Already gone.
       }
@@ -253,6 +277,34 @@ class Store {
   }
 
   // ---------------------------------------------------------------- the browser preview
+
+  /** Read an earlier wallet separately. The same id can refer to a different card in the current wallet. */
+  earlierCards() {
+    if (!this.live) return [];
+    let copy;
+    try {
+      copy = JSON.parse(localStorage.getItem(PREVIEW_KEY));
+    } catch {
+      return [];
+    }
+    if (!Array.isArray(copy?.cards)) return [];
+    const originals = new Map(sampleCards().map((card) => [card.id, card]));
+    const photo = (side, id) => {
+      const item = copy.photos?.[`photo:${side}:${id}`];
+      if (item?.type !== "image/jpeg" || typeof item.b64 !== "string" || item.b64.length >= 600000) return null;
+      return /^[A-Za-z0-9+/]+={0,2}$/.test(item.b64) ? item : null;
+    };
+    const entries = [];
+    for (const card of copy.cards) {
+      if (typeof card?.id !== "string" || typeof card.store !== "string" || typeof card.number !== "string") continue;
+      const face = photo("face", card.id);
+      const back = photo("back", card.id);
+      const original = originals.get(card.id);
+      if (original && !face && !back && FIELDS.every((field) => card[field] === original[field])) continue;
+      entries.push({ card, face, back });
+    }
+    return entries;
+  }
 
   openPreview() {
     let saved = null;
@@ -276,8 +328,9 @@ class Store {
     this.preview.ui = this.ui;
     try {
       localStorage.setItem(PREVIEW_KEY, JSON.stringify(this.preview));
+      this.unsaved = false;
     } catch {
-      // A preview without storage forgets its changes on reload.
+      this.unsaved = true;
     }
   }
 

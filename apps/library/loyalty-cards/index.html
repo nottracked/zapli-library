@@ -12,7 +12,7 @@
     "id": "library/loyalty-cards",
     "kind": "web",
     "name": "Loyalty cards",
-    "version": "3.2.1",
+    "version": "3.3.0",
     "icon": "wallet",
     "category": "shopping",
     "ageRating": "everyone",
@@ -1468,6 +1468,11 @@ textarea {
     color: var(--text);
 }
 
+.btn.icon[data-zapli-exit] {
+    min-width: 48px;
+    min-height: 48px;
+}
+
 .btn.icon:active,
 .btn.text:active {
     background: var(--surface-2);
@@ -2087,6 +2092,45 @@ textarea {
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 0.75rem;
+}
+
+/* A card and its photos only appear after the owner expands its row. */
+.earlier-wallet .dialog-body {
+    overflow-wrap: anywhere;
+}
+
+.earlier-wallet summary {
+    cursor: pointer;
+    min-height: 48px;
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--line);
+    font-weight: 700;
+}
+
+.earlier-card {
+    -webkit-user-select: text;
+    user-select: text;
+    white-space: pre-wrap;
+}
+
+.earlier-number {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.earlier-code svg,
+.earlier-card img {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.earlier-code svg {
+    background: white;
+    padding: 0.5rem;
+    max-height: 22rem;
 }
 
 .sheet-face {
@@ -3481,6 +3525,15 @@ const EN = {
   tryAgain: "Try again",
   back: "Back",
   close: "Close",
+  exit: "Exit",
+  exitAnyway: "Exit without saving",
+  tapAgain: "Loyalty cards is still open. Tap Exit to try again.",
+  stillSaving: "Saving your changes. Tap Exit again in a moment.",
+  unsaved: "Your changes couldn’t be saved. Free some space and save again before leaving.",
+  earlierCards: "Earlier local copy",
+  earlierHint: "View cards you added or changed on this phone. They stay separate from your wallet and its backups.",
+  earlierArchived: "Archived",
+  earlierCode: "This barcode can’t be drawn. Show the number instead.",
   cancel: "Cancel",
   save: "Save",
   done: "Done",
@@ -3726,6 +3779,16 @@ const SK = {
   tryAgain: "Skúsiť znova",
   back: "Späť",
   close: "Zavrieť",
+  exit: "Ukončiť",
+  exitAnyway: "Ukončiť bez uloženia",
+  tapAgain: "Aplikácia je stále otvorená. Znova klepnite na Ukončiť.",
+  stillSaving: "Ukladajú sa zmeny. O chvíľu znova klepnite na Ukončiť.",
+  unsaved: "Zmeny sa nepodarilo uložiť. Uvoľnite miesto a pred odchodom ich znova uložte.",
+  earlierCards: "Staršia miestna kópia",
+  earlierHint:
+    "Tu si môžete prezrieť karty, ktoré ste pridali alebo upravili v tomto telefóne. Sú oddelené od peňaženky aj jej záloh.",
+  earlierArchived: "V archíve",
+  earlierCode: "Tento čiarový kód sa nedá zobraziť. Ukážte číslo karty.",
   cancel: "Zrušiť",
   save: "Uložiť",
   done: "Hotovo",
@@ -4160,6 +4223,10 @@ function writable(values, { keepEmpty = false } = {}) {
 class Store {
   constructor() {
     this.live = false;
+    this.canExit = false;
+    this.closing = false;
+    this.pendingWrites = 0;
+    this.unsaved = false;
     this.zapli = null;
     this.cards = [];
     this.importLog = null;
@@ -4195,11 +4262,21 @@ class Store {
   /** Starts the store: inside Zapli on the app's records, else on example cards in this browser. */
   async open() {
     const zapli = typeof window !== "undefined" ? window.zapli : undefined;
-    if (zapli && zapli.data) {
+    if (zapli) {
       this.zapli = zapli;
       try {
         await zapli.ready;
-        this.live = zapli.supports("data.entities");
+      } catch {
+        return this.openPreview();
+      }
+      // A host can provide Exit even when cards still live in local storage.
+      try {
+        this.canExit = Boolean(typeof zapli.app?.close === "function" && zapli.supports("app.close"));
+      } catch {
+        this.canExit = false;
+      }
+      try {
+        this.live = Boolean(zapli.data && zapli.supports("data.entities"));
       } catch {
         this.live = false;
       }
@@ -4228,7 +4305,7 @@ class Store {
   async keepReminderChoice() {
     if (!this.cards.some((c) => c.remind === undefined || c.remind === null)) return;
     try {
-      await this.zapli.data.runAction("keepReminderChoice", {});
+      await this.writing(this.zapli.data.runAction("keepReminderChoice", {}));
     } catch {
       // The reminders follow the setting meanwhile; the switches catch up at the next start.
     }
@@ -4264,23 +4341,33 @@ class Store {
 
   // ---------------------------------------------------------------- writes
 
+  /** Count writes without delaying a call that needs the current tap. */
+  async writing(operation) {
+    this.pendingWrites++;
+    try {
+      return await operation;
+    } finally {
+      this.pendingWrites--;
+    }
+  }
+
   async add(values) {
     if (!this.live) return this.previewAdd(values);
-    const record = await this.zapli.data.add("card", writable(values));
+    const record = await this.writing(this.zapli.data.add("card", writable(values)));
     this.applyLocal(record);
     return record;
   }
 
   async update(id, patch) {
     if (!this.live) return this.previewUpdate(id, patch);
-    const record = await this.zapli.data.update("card", id, patch);
+    const record = await this.writing(this.zapli.data.update("card", id, patch));
     this.applyLocal(record);
     return record;
   }
 
   async remove(id) {
     if (!this.live) return this.previewRemove(id);
-    await this.zapli.data.remove("card", id);
+    await this.writing(this.zapli.data.remove("card", id));
     this.cards = this.cards.filter((c) => c.id !== id);
     for (const side of ["face", "back"]) if (this.photos[side].has(id)) await this.deletePhoto(side, id);
     this.changed();
@@ -4296,7 +4383,7 @@ class Store {
   /** Runs one of the app's declared actions (import, export, the code's brightness). Call it straight from a tap. */
   async run(action, args = {}) {
     if (!this.live) return this.previewAction(action, args);
-    return this.zapli.data.runAction(action, args);
+    return this.writing(this.zapli.data.runAction(action, args));
   }
 
   /** Counts a card as shown: how often and when, for the order of the wallet and the widget. */
@@ -4307,7 +4394,7 @@ class Store {
       return;
     }
     try {
-      await this.zapli.data.runAction("markUsed", { card: id });
+      await this.writing(this.zapli.data.runAction("markUsed", { card: id }));
     } catch {
       // Counting is a nicety; the card was shown anyway.
     }
@@ -4317,7 +4404,7 @@ class Store {
     this.ui = { ...this.ui, ...patch };
     if (this.live) {
       try {
-        await this.zapli.data.kv.set("ui", this.ui);
+        await this.writing(this.zapli.data.kv.set("ui", this.ui));
       } catch {
         // Kept for this session.
       }
@@ -4349,7 +4436,7 @@ class Store {
 
   async setPhoto(side, id, picture) {
     const key = `photo:${side}:${id}`;
-    if (this.live) await this.zapli.data.kv.set(key, picture);
+    if (this.live) await this.writing(this.zapli.data.kv.set(key, picture));
     else {
       this.preview.photos = { ...(this.preview.photos || {}), [key]: picture };
       this.persistPreview();
@@ -4363,7 +4450,7 @@ class Store {
     const key = `photo:${side}:${id}`;
     if (this.live) {
       try {
-        await this.zapli.data.kv.delete(key);
+        await this.writing(this.zapli.data.kv.delete(key));
       } catch {
         // Already gone.
       }
@@ -4377,6 +4464,34 @@ class Store {
   }
 
   // ---------------------------------------------------------------- the browser preview
+
+  /** Read an earlier wallet separately. The same id can refer to a different card in the current wallet. */
+  earlierCards() {
+    if (!this.live) return [];
+    let copy;
+    try {
+      copy = JSON.parse(localStorage.getItem(PREVIEW_KEY));
+    } catch {
+      return [];
+    }
+    if (!Array.isArray(copy?.cards)) return [];
+    const originals = new Map(sampleCards().map((card) => [card.id, card]));
+    const photo = (side, id) => {
+      const item = copy.photos?.[`photo:${side}:${id}`];
+      if (item?.type !== "image/jpeg" || typeof item.b64 !== "string" || item.b64.length >= 600000) return null;
+      return /^[A-Za-z0-9+/]+={0,2}$/.test(item.b64) ? item : null;
+    };
+    const entries = [];
+    for (const card of copy.cards) {
+      if (typeof card?.id !== "string" || typeof card.store !== "string" || typeof card.number !== "string") continue;
+      const face = photo("face", card.id);
+      const back = photo("back", card.id);
+      const original = originals.get(card.id);
+      if (original && !face && !back && FIELDS.every((field) => card[field] === original[field])) continue;
+      entries.push({ card, face, back });
+    }
+    return entries;
+  }
 
   openPreview() {
     let saved = null;
@@ -4400,8 +4515,9 @@ class Store {
     this.preview.ui = this.ui;
     try {
       localStorage.setItem(PREVIEW_KEY, JSON.stringify(this.preview));
+      this.unsaved = false;
     } catch {
-      // A preview without storage forgets its changes on reload.
+      this.unsaved = true;
     }
   }
 
@@ -4459,6 +4575,7 @@ modules["js/icons.mjs"] = (() => {
 const PATHS = {
   plus: ["M12 5v14", "M5 12h14"],
   search: ["M10.5 4a6.5 6.5 0 1 1 0 13a6.5 6.5 0 0 1 0-13z", "M15.4 15.4L20 20"],
+  exit: ["M10 4H4v16h6", "M10 12h10", "M16 8l4 4-4 4"],
   close: ["M6 6l12 12", "M18 6L6 18"],
   back: ["M19 12H5", "M11 6l-6 6l6 6"],
   more: ["M12 5.5v.01", "M12 12v.01", "M12 18.5v.01"],
@@ -4682,6 +4799,36 @@ function button(label, onClick, kind = "filled", { iconName, id, disabled, extra
   );
 }
 
+/** Exit uses the current tap only. Finishing a save must never dismiss the wallet by itself. */
+function exitButton() {
+  const { store, zapli } = ctx;
+  if (!store.canExit) return null;
+  const leave = async (discard) => {
+    if (store.closing) return;
+    if (store.pendingWrites) return snack(t("stillSaving"));
+    if (store.unsaved && !discard) return snack(t("unsaved"), { label: t("exitAnyway"), run: () => leave(true) });
+    store.closing = true;
+    try {
+      await zapli.app.close();
+    } catch {
+      store.closing = false;
+      snack(t("tapAgain"));
+    }
+  };
+  return h(
+    "button",
+    {
+      type: "button",
+      class: "btn icon",
+      "aria-label": t("exit"),
+      title: t("exit"),
+      "data-zapli-exit": true,
+      onClick: () => leave(false),
+    },
+    icon("exit"),
+  );
+}
+
 // ---------------------------------------------------------------- snackbar
 
 let snackTimer = 0;
@@ -4895,7 +5042,7 @@ function formatNumber(n) {
     return String(n);
   }
 }
-  return { ctx, t, h, button, snack, hideSnack, dialog, closeDialogs, followKeyboard, dock, enterMovesOn, confirmDialog, topBar, buzz, formatDate, formatNumber };
+  return { ctx, t, h, button, exitButton, snack, hideSnack, dialog, closeDialogs, followKeyboard, dock, enterMovesOn, confirmDialog, topBar, buzz, formatDate, formatNumber };
 })();
 
 // ---------------------------------------------------------------- js/barcode/reedsolomon.mjs
@@ -8268,7 +8415,7 @@ const { fold } = modules["js/brands.mjs"];
 const { cardFace, fitNames } = modules["js/faces.mjs"];
 const { icon } = modules["js/icons.mjs"];
 const { ORDERS, moved, orderedCards } = modules["js/order.mjs"];
-const { button, buzz, ctx, dialog, h, snack, t, topBar } = modules["js/ui.mjs"];
+const { button, buzz, ctx, dialog, exitButton, h, snack, t, topBar } = modules["js/ui.mjs"];
 const { backupCards, importCardFile, importFromPictures } = modules["js/screens/transfer.mjs"];
 
 /** How long a finger rests on a card before it lifts: the phone's own long press, so a tap or a scroll never lifts one. */
@@ -8621,7 +8768,11 @@ function render() {
   const cards = orderedCards(store.cards, store.ui.order, store.ui.manual);
   const screen = h("div", { class: "screen wallet" });
   screen.appendChild(
-    topBar({ title: t("appName"), large: true, actions: [button(t("menu"), openMenu, "icon", { iconName: "more" })] }),
+    topBar({
+      title: t("appName"),
+      large: true,
+      actions: [button(t("menu"), openMenu, "icon", { iconName: "more" }), exitButton()],
+    }),
   );
   if (!cards.length) {
     screen.appendChild(empty());
@@ -9935,7 +10086,9 @@ modules["js/screens/settings.mjs"] = (() => {
 
 const { COUNTRIES } = modules["js/brands.mjs"];
 const { cardFace, fitNames } = modules["js/faces.mjs"];
-const { button, ctx, h, t, topBar } = modules["js/ui.mjs"];
+const { drawnFormat, FORMAT_NAMES } = modules["js/formats.mjs"];
+const { button, ctx, dialog, formatDate, h, t, topBar } = modules["js/ui.mjs"];
+const { codeMarkup } = modules["js/screens/card.mjs"];
 const { backupCards, importCardFile } = modules["js/screens/transfer.mjs"];
 
 function choice(id, label, options, value, onChange) {
@@ -9951,12 +10104,68 @@ function choice(id, label, options, value, onChange) {
   );
 }
 
+/** Read-only. Never look up an old id in the current wallet or count a view as a use. */
+function earlierCard({ card, face, back }) {
+  const title = card.archived ? `${card.store} · ${t("earlierArchived")}` : card.store;
+  const details = h("details", {}, h("summary", { text: title }));
+  details.addEventListener("toggle", () => {
+    if (!details.open) {
+      details.querySelector(".earlier-card")?.remove();
+      return;
+    }
+    const format = drawnFormat(card);
+    const code = h("div", { class: "earlier-code" });
+    const markup =
+      card.number.length <= 300 && codeMarkup(card, t("codeLabel", { store: card.store, number: card.number }));
+    if (markup) code.innerHTML = markup;
+    else code.textContent = t("earlierCode");
+    const field = (label, value) =>
+      typeof value === "number" || (typeof value === "string" && value)
+        ? h("p", {}, h("strong", { text: t(label) }), h("br"), String(value))
+        : null;
+    const picture = (label, item) =>
+      item ? h("img", { alt: t(label), src: `data:image/jpeg;base64,${item.b64}` }) : null;
+    details.appendChild(
+      h(
+        "div",
+        { class: "earlier-card" },
+        code,
+        h("p", { class: "earlier-number", text: card.number }),
+        field("barcodeType", FORMAT_NAMES[format] || format),
+        field("nameCard", card.holder),
+        field("pointsBalance", card.points),
+        field("validUntil", formatDate(card.expires)),
+        field("note", card.note),
+        picture("front", face),
+        picture("backSide", back),
+      ),
+    );
+  });
+  return details;
+}
+
+function earlierWallet(entries) {
+  return dialog(
+    (close) => [
+      h(
+        "div",
+        { class: "sheet-head" },
+        h("h2", { class: "sheet-title", text: t("earlierCards") }),
+        button(t("close"), () => close(), "icon", { iconName: "close" }),
+      ),
+      h("p", { class: "field-hint", text: t("earlierHint") }),
+      entries.map(earlierCard),
+    ],
+    { sheet: true, label: t("earlierCards"), extraClass: "earlier-wallet" },
+  );
+}
+
 function settingsScreen() {
   const store = ctx.store;
   const ui = store.ui;
-  const version = ctx.zapli && ctx.zapli.app ? null : "3.0.0";
-  const about = h("p", { class: "field-hint", text: t("aboutBody", { v: version || "3" }) });
-  if (ctx.zapli && ctx.zapli.app && ctx.zapli.app.info) {
+  const previous = store.earlierCards();
+  const about = h("p", { class: "field-hint", text: t("aboutBody", { v: "3.3.0" }) });
+  if (store.live && typeof ctx.zapli.app?.info === "function") {
     ctx.zapli.app
       .info()
       .then((info) => (about.textContent = t("aboutBody", { v: info.version })))
@@ -10026,6 +10235,9 @@ function settingsScreen() {
         "tonal",
         { iconName: "archive" },
       ),
+      previous.length
+        ? button(t("earlierCards"), () => earlierWallet(previous), "tonal", { iconName: "archive" })
+        : null,
       h("h2", { class: "section-title", text: t("about") }),
       about,
     ),
@@ -10084,7 +10296,7 @@ modules["js/app.mjs"] = (() => {
 const { countryFor } = modules["js/brands.mjs"];
 const { pickLanguage, translator } = modules["js/i18n.mjs"];
 const { store } = modules["js/store.mjs"];
-const { ctx, followKeyboard, h, hideSnack, t } = modules["js/ui.mjs"];
+const { ctx, exitButton, followKeyboard, h, hideSnack, t } = modules["js/ui.mjs"];
 const wallet = modules["js/screens/wallet.mjs"];
 const add = modules["js/screens/add.mjs"];
 const card = modules["js/screens/card.mjs"];
@@ -10238,6 +10450,7 @@ function render(again = false) {
       { class: "empty" },
       h("h2", { text: t("somethingWrong") }),
       h("p", { text: String(error && error.message) }),
+      exitButton(),
     );
   }
   main.textContent = "";
@@ -10295,6 +10508,7 @@ async function start() {
         h("h2", { text: t("couldNotLoad") }),
         h("p", { text: t("couldNotLoadHelp") }),
         h("button", { class: "btn filled", type: "button", text: t("tryAgain"), onClick: () => location.reload() }),
+        exitButton(),
       ),
     );
     return;
@@ -10317,7 +10531,7 @@ async function start() {
     const stack = currentStack();
     if (location.hash !== stack[stack.length - 1]) replace(location.hash || "#/");
   });
-  if (ctx.zapli && ctx.zapli.app) {
+  if (typeof ctx.zapli?.app?.on === "function") {
     ctx.zapli.app.on("pause", () => current && current.screen.paused && current.screen.paused());
     ctx.zapli.app.on("resume", () => current && current.screen.resumed && current.screen.resumed());
   }

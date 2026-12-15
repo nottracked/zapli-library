@@ -206,6 +206,11 @@ textarea {
     color: var(--text);
 }
 
+.btn.icon[data-zapli-exit] {
+    min-width: 48px;
+    min-height: 48px;
+}
+
 .btn.icon:active,
 .btn.text:active {
     background: var(--surface-2);
@@ -825,6 +830,45 @@ textarea {
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 0.75rem;
+}
+
+/* A card and its photos only appear after the owner expands its row. */
+.earlier-wallet .dialog-body {
+    overflow-wrap: anywhere;
+}
+
+.earlier-wallet summary {
+    cursor: pointer;
+    min-height: 48px;
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--line);
+    font-weight: 700;
+}
+
+.earlier-card {
+    -webkit-user-select: text;
+    user-select: text;
+    white-space: pre-wrap;
+}
+
+.earlier-number {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.earlier-code svg,
+.earlier-card img {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.earlier-code svg {
+    background: white;
+    padding: 0.5rem;
+    max-height: 22rem;
 }
 
 .sheet-face {

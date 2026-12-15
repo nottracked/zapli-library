@@ -4,7 +4,7 @@
 import { countryFor } from "./brands.mjs";
 import { pickLanguage, translator } from "./i18n.mjs";
 import { store } from "./store.mjs";
-import { ctx, followKeyboard, h, hideSnack, t } from "./ui.mjs";
+import { ctx, exitButton, followKeyboard, h, hideSnack, t } from "./ui.mjs";
 import * as wallet from "./screens/wallet.mjs";
 import * as add from "./screens/add.mjs";
 import * as card from "./screens/card.mjs";
@@ -158,6 +158,7 @@ function render(again = false) {
       { class: "empty" },
       h("h2", { text: t("somethingWrong") }),
       h("p", { text: String(error && error.message) }),
+      exitButton(),
     );
   }
   main.textContent = "";
@@ -215,6 +216,7 @@ async function start() {
         h("h2", { text: t("couldNotLoad") }),
         h("p", { text: t("couldNotLoadHelp") }),
         h("button", { class: "btn filled", type: "button", text: t("tryAgain"), onClick: () => location.reload() }),
+        exitButton(),
       ),
     );
     return;
@@ -237,7 +239,7 @@ async function start() {
     const stack = currentStack();
     if (location.hash !== stack[stack.length - 1]) replace(location.hash || "#/");
   });
-  if (ctx.zapli && ctx.zapli.app) {
+  if (typeof ctx.zapli?.app?.on === "function") {
     ctx.zapli.app.on("pause", () => current && current.screen.paused && current.screen.paused());
     ctx.zapli.app.on("resume", () => current && current.screen.resumed && current.screen.resumed());
   }
