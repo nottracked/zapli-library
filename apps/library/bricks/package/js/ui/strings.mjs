@@ -214,7 +214,7 @@ export const STRINGS = {
   sk: {
     appName: "Bricks",
     play: "Hrať",
-    tagline: "Posúvaj pálku prstom. Keď ho zdvihneš, loptička vyletí.",
+    tagline: "Posúvaj pálku prstom. Keď prst zdvihneš, loptička vyletí.",
     continueLevel: "Pokračovať",
     resume: "Pokračovať",
     replayLevels: "Vybrať úroveň",

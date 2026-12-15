@@ -161,7 +161,7 @@ const COMMON = {
     hint: "Nápoveda",
     finish: "Dokončiť",
     newTitle: "Opustiť rozdanie?",
-    newBody: "Ak začnete odznova alebo rozdáte nové karty, prehráte túto hru.",
+    newBody: "Ak začnete odznova alebo rozdáte nové karty, táto hra sa započíta ako prehra.",
     keepPlaying: "Hrať ďalej",
     replayDeal: "Začať odznova",
     newDeal: "Nové rozdanie",

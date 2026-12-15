@@ -291,7 +291,7 @@ export const STRINGS = {
   },
   sk: {
     appName: "Star Shooter",
-    tagline: "Ťahaním ovládaš loď. Strieľa sama.",
+    tagline: "Ťahaním ovládate loď. Strieľa sama.",
     statistics: "Štatistiky",
     settings: "Nastavenia",
     howToPlay: "Ako hrať",

@@ -55,7 +55,7 @@ export const STRINGS = {
     hint: "Hint",
     hintLabel: "Hint: show one letter of the word. One hint for each word.",
     hintUsedLabel: "Hint used for this word",
-    accentsHint: "Hold for á, č…",
+    accentsHint: "Hold a key for á, č…",
     swapTo: "Change {from} to {to}",
     // messages
     notEnough: { one: "Fill in # more letter first.", other: "Fill in # more letters first." },
@@ -260,7 +260,7 @@ export const STRINGS = {
     hint: "Nápoveda",
     hintLabel: "Nápoveda: ukáže jedno písmeno slova. Na každé slovo jedna.",
     hintUsedLabel: "Nápovedu k tomuto slovu ste už použili",
-    accentsHint: "Podržte pre á, č…",
+    accentsHint: "Podržte kláves pre á, č…",
     swapTo: "Zmeniť {from} na {to}",
     notEnough: {
       one: "Doplňte ešte # písmeno.",

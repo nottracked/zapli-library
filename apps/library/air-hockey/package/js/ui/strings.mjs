@@ -183,7 +183,7 @@ export const STRINGS = {
   sk: {
     appName: "Air Hockey",
     tagline: "Potiahnutím pálky odrazte puk.",
-    options: "Upraviť zápas",
+    options: "Zmeniť nastavenia zápasu",
     newMatch: "Nový zápas",
     timedMatch: "Hra na čas",
     timedHint: "Porazte počítač v časovom limite",

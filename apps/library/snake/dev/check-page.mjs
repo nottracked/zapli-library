@@ -500,8 +500,10 @@ check(
 );
 check(!$p("screen-home").hidden, "the start screen shows first");
 check(!$p("quick-classic").hidden && $p("btn-continue").hidden, "Classic leads on a first visit");
-check($p("quick-sub").textContent.includes("Walls"), "the quick start names the edge rule");
-check($p("other-names").textContent.includes("Arena"), "the collapsed list advertises Arena");
+// The store above left Slovak as the saved language, so either language's words pass.
+const inEither = (id, key) => [STRINGS.en[key], STRINGS.sk[key]].some((s) => $p(id).textContent.includes(s));
+check(inEither("quick-sub", "edges_walls"), "the quick start names the edge rule");
+check(inEither("other-names", "mode_arena"), "the collapsed list advertises Arena");
 const { AMBIENT_MS } = await import("../package/js/ui/motion.mjs");
 const windowFrames = (AMBIENT_MS / 1000) * 60;
 let n = runFrames(3000);

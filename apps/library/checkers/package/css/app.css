@@ -1797,7 +1797,7 @@ dialog.sheet[open] {
 #screen-home > .bar {
     flex-wrap: wrap;
     height: auto;
-    padding-inline: 16px;
+    padding-inline: max(16px, var(--safe-l)) max(16px, var(--safe-r));
 }
 #home-title {
     margin: 0;

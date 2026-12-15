@@ -37,7 +37,7 @@
       "practice": "#/practice"
     },
     "files": {
-      "css/app.css": { "sha256": "06959705c9598b9cf6e991b41038178cae6623ba880b7426d7428ad8e68379a5", "size": 37975 },
+      "css/app.css": { "sha256": "5c53f4213aecad558538a28f8708acfb8c1394fb372a6ed52f3348e2af80084d", "size": 38020 },
       "index.html": { "sha256": "77e41299131a5538c4f9aac4b39c972c1c9e61726c035a10817c239c997a3e33", "size": 42015 },
       "js/core/i18n.mjs": {
         "sha256": "74062520d866aedd1e51353007644da5c27e890cb444a84ed6e5dd21acc5ce3d",

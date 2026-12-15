@@ -31,7 +31,7 @@
       "js/cards.js": { "sha256": "16edc853589d8b567ed7d4f4c3d2ab0df55c210de1d41764199002d8f3311ded", "size": 20131 },
       "js/deals.js": { "sha256": "900a369aebcb71e385ce1df7ee8b8f346119a2b6b9d46184c0bd4f0a9da1862b", "size": 33659 },
       "js/dialogs.js": { "sha256": "a02c7945ac1ef635608560ac2ca890d661659c67f0ddea300178fee6635d3221", "size": 7768 },
-      "js/i18n.js": { "sha256": "83a4132a2e06a56e40ebd49fc8746bbe5f891ee281e27147138df3d51d245271", "size": 37661 },
+      "js/i18n.js": { "sha256": "499bb4da7d8c9e5ff4d2c17a83ae8a53a0827ff3cd9f6a3de47f4873f289c86b", "size": 37676 },
       "js/rules.js": { "sha256": "41bc1c5f7c5a441dbb6ce40c16c861b3a93abd2dc19e333fad7f8bb527726b6d", "size": 13436 },
       "js/solver.js": { "sha256": "3df6d2aee8d159c3e53dede58f6e0964e054200e7182ef0d1fc32cc5ac294498", "size": 14424 },
       "js/store.js": { "sha256": "86d55055a6f4860327863a67e1bf861b5144078dba415c5e16b061fb77dc77fa", "size": 4175 },
