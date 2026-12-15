@@ -3,11 +3,11 @@
   "app": {
     "id": "library/water",
     "name": "Water",
-    "version": "2.4.4",
+    "version": "2.5.0",
     "icon": "local_drink",
     "category": "health_and_fitness",
     "ageRating": "everyone",
-    "license": "MIT",
+    "license": "GPL-3.0-or-later",
     "iconData": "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"
   },
   "theme": {
@@ -19,519 +19,648 @@
     "strings": {
       "drinksToday": {
         "en": "{n, plural, one {# drink today} other {# drinks today}}",
-        "sk": "{n, plural, one {Dnes # nápoj} few {Dnes # nápoje} many {Dnes # nápoja} other {Dnes # nápojov}}"
+        "sk": "{n, plural, one {Dnes # nápoj} few {Dnes # nápoje} many {Dnes # nápoja} other {Dnes # nápojov}}",
+        "cs": "{n, plural, one {Dnes # nápoj} few {Dnes # nápoje} many {Dnes # nápoje} other {Dnes # nápojů}}"
       },
       "days": {
         "en": "{n, plural, one {# day} other {# days}}",
-        "sk": "{n, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}"
+        "sk": "{n, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}",
+        "cs": "{n, plural, one {# den} few {# dny} many {# dne} other {# dní}}"
       },
       "exported": {
         "en": "{n, plural, =0 {Saved an empty file.} one {Saved # drink.} other {Saved # drinks.}}",
-        "sk": "{n, plural, =0 {Uložil sa prázdny súbor.} one {Uložený # nápoj.} few {Uložené # nápoje.} many {Uložené # nápoja.} other {Uložených # nápojov.}}"
+        "sk": "{n, plural, =0 {Uložil sa prázdny súbor.} one {Uložený # nápoj.} few {Uložené # nápoje.} many {Uložené # nápoja.} other {Uložených # nápojov.}}",
+        "cs": "{n, plural, =0 {Uložen prázdný soubor.} one {Uložen # nápoj.} few {Uloženy # nápoje.} many {Uloženo # nápoje.} other {Uloženo # nápojů.}}"
       },
       "goalDays": {
         "en": "{n, plural, one {# of {d} days} other {# of {d} days}}",
-        "sk": "{n, plural, one {# z {d} dní} few {# z {d} dní} many {# z {d} dní} other {# z {d} dní}}"
+        "sk": "{n, plural, one {# z {d} dní} few {# z {d} dní} many {# z {d} dní} other {# z {d} dní}}",
+        "cs": "{n, plural, one {# z {d} dní} few {# z {d} dní} many {# z {d} dní} other {# z {d} dní}}"
       },
       "remindBody": {
         "en": "{left} to go today. A drink now keeps you on track.",
-        "sk": "Do cieľa dnes chýba {left}. Napite sa teraz a udržíte si tempo."
+        "sk": "Do cieľa dnes chýba {left}. Napite sa teraz a udržíte si tempo.",
+        "cs": "Do dnešního cíle zbývá {left}. Co se teď napít?"
       },
       "remindLine": {
         "en": "{every, plural, one {Every hour} other {Every # hours}} from {from} to {until}, until you reach your goal.",
-        "sk": "{every, plural, one {Každú hodinu} few {Každé # hodiny} many {Každé # hodiny} other {Každých # hodín}} od {from} do {until}, kým nesplníte cieľ."
+        "sk": "{every, plural, one {Každú hodinu} few {Každé # hodiny} many {Každé # hodiny} other {Každých # hodín}} od {from} do {until}, kým nesplníte cieľ.",
+        "cs": "{every, plural, one {Každou hodinu} few {Každé # hodiny} many {Každých # hodiny} other {Každých # hodin}} od {from} do {until}, dokud nesplníte cíl."
       },
       "testBody": {
         "en": "Reminders will come {every, plural, one {every hour} other {every # hours}} from {from} to {until}, and stop once you reach your goal.",
-        "sk": "Pripomienky budú chodiť {every, plural, one {každú hodinu} few {každé # hodiny} many {každé # hodiny} other {každých # hodín}} od {from} do {until} a prestanú, keď splníte cieľ."
+        "sk": "Pripomienky budú chodiť {every, plural, one {každú hodinu} few {každé # hodiny} many {každé # hodiny} other {každých # hodín}} od {from} do {until} a prestanú, keď splníte cieľ.",
+        "cs": "Připomínky budou chodit {every, plural, one {každou hodinu} few {každé # hodiny} many {každých # hodiny} other {každých # hodin}} od {from} do {until}. Jakmile splníte cíl, přestanou."
       },
       "imported": {
         "en": "{added, plural, =0 {No drinks added} one {Added # drink} other {Added # drinks}}{skipped, plural, =0 {.} one {; # row skipped.} other {; # rows skipped.}}",
-        "sk": "{added, plural, =0 {Nepridal sa žiadny nápoj} one {Pridaný # nápoj} few {Pridané # nápoje} many {Pridané # nápoja} other {Pridaných # nápojov}}{skipped, plural, =0 {.} one {; # riadok sa vynechal.} few {; # riadky sa vynechali.} many {; # riadka sa vynechalo.} other {; # riadkov sa vynechalo.}}"
+        "sk": "{added, plural, =0 {Nepridal sa žiadny nápoj} one {Pridaný # nápoj} few {Pridané # nápoje} many {Pridané # nápoja} other {Pridaných # nápojov}}{skipped, plural, =0 {.} one {; # riadok sa vynechal.} few {; # riadky sa vynechali.} many {; # riadka sa vynechalo.} other {; # riadkov sa vynechalo.}}",
+        "cs": "{added, plural, =0 {Nebyl přidán žádný nápoj.} one {Přidán # nápoj.} few {Přidány # nápoje.} many {Přidáno # nápoje.} other {Přidáno # nápojů.}}{skipped, plural, =0 {} one { Přeskočen # řádek.} few { Přeskočeny # řádky.} many { Přeskočeno # řádku.} other { Přeskočeno # řádků.}}"
       },
       "problemLine": {
         "en": "Line {row}: {reason}",
-        "sk": "Riadok {row}: {reason}"
+        "sk": "Riadok {row}: {reason}",
+        "cs": "Řádek {row} – {reason}"
       },
       "moreCups": {
         "en": "{n, plural, one {# more quick add is in Edit quick adds. Today shows the first six.} other {# more quick adds are in Edit quick adds. Today shows the first six.}}",
-        "sk": "{n, plural, one {Ďalšia # rýchla voľba je v časti Upraviť rýchle voľby. Tu je prvých šesť.} few {Ďalšie # rýchle voľby sú v časti Upraviť rýchle voľby. Tu je prvých šesť.} many {Ďalšie # rýchlej voľby sú v časti Upraviť rýchle voľby. Tu je prvých šesť.} other {Ďalších # rýchlych volieb je v časti Upraviť rýchle voľby. Tu je prvých šesť.}}"
+        "sk": "{n, plural, one {Ďalšia # rýchla voľba je v časti Upraviť rýchle voľby. Tu je prvých šesť.} few {Ďalšie # rýchle voľby sú v časti Upraviť rýchle voľby. Tu je prvých šesť.} many {Ďalšie # rýchlej voľby sú v časti Upraviť rýchle voľby. Tu je prvých šesť.} other {Ďalších # rýchlych volieb je v časti Upraviť rýchle voľby. Tu je prvých šesť.}}",
+        "cs": "{n, plural, one {Další # rychlou volbu najdete v části Upravit rychlé volby.} few {Další # rychlé volby najdete v části Upravit rychlé volby.} many {Dalších # rychlé volby najdete v části Upravit rychlé volby.} other {Dalších # rychlých voleb najdete v části Upravit rychlé volby.}} Na obrazovce Dnes je prvních šest."
       },
       "moreProblems": {
         "en": "{n, plural, one {…and # more row} other {…and # more rows}}",
-        "sk": "{n, plural, one {…a ešte # riadok} few {…a ešte # riadky} many {…a ešte # riadka} other {…a ešte # riadkov}}"
+        "sk": "{n, plural, one {…a ešte # riadok} few {…a ešte # riadky} many {…a ešte # riadka} other {…a ešte # riadkov}}",
+        "cs": "{n, plural, one {…a ještě # řádek} few {…a ještě # řádky} many {…a ještě # řádku} other {…a ještě # řádků}}"
       },
       "toGo": {
         "en": "{left} {unit} to go",
-        "sk": "Zostáva {left} {unit}"
+        "sk": "Zostáva {left} {unit}",
+        "cs": "Zbývá {left} {unit}"
       },
       "metPct": {
         "en": "{pct}% of your daily goal",
-        "sk": "{pct} % denného cieľa"
+        "sk": "{pct} % denného cieľa",
+        "cs": "{pct} % denního cíle"
       },
       "ofGoalUnit": {
         "en": "of {goal} {unit}",
-        "sk": "z {goal} {unit}"
+        "sk": "z {goal} {unit}",
+        "cs": "z {goal} {unit}"
       },
       "remindDrinkDuringHours": {
         "en": "Remind you to drink during the hours you choose, until you reach your daily goal",
-        "sk": "Pripomínať vám pitie v hodinách, ktoré si zvolíte, kým nesplníte denný cieľ"
+        "sk": "Pripomínať vám pitie v hodinách, ktoré si zvolíte, kým nesplníte denný cieľ",
+        "cs": "Připomínat vám ve zvolenou dobu, že se máte napít, dokud nesplníte denní cíl"
       },
       "showTodayProgressOne": {
         "en": "Show today’s progress and a one-tap add button on your home screen",
-        "sk": "Zobraziť na ploche dnešný postup a tlačidlo na pridanie jedným klepnutím"
+        "sk": "Zobraziť na ploche dnešný postup a tlačidlo na pridanie jedným klepnutím",
+        "cs": "Zobrazit na ploše dnešní pokrok a tlačítko pro přidání nápoje jedním klepnutím"
       },
       "saveDrinkLogAs": {
         "en": "Save your drink log as a CSV file, and bring a saved log back in",
-        "sk": "Uložiť záznam pitia ako súbor CSV a načítať uložený záznam späť"
+        "sk": "Uložiť záznam pitia ako súbor CSV a načítať uložený záznam späť",
+        "cs": "Uložit přehled nápojů jako soubor CSV a načíst ho zpět"
       },
       "drinkLogIsSaved": {
         "en": "Your drink log is saved as a CSV file in the place you pick",
-        "sk": "Záznam pitia sa uloží ako súbor CSV na miesto, ktoré vyberiete"
+        "sk": "Záznam pitia sa uloží ako súbor CSV na miesto, ktoré vyberiete",
+        "cs": "Přehled nápojů se uloží jako soubor CSV na místo, které vyberete"
       },
       "units": {
         "en": "Units",
-        "sk": "Jednotky"
+        "sk": "Jednotky",
+        "cs": "Jednotky"
       },
       "millilitresMl": {
         "en": "Millilitres (ml)",
-        "sk": "Mililitre (ml)"
+        "sk": "Mililitre (ml)",
+        "cs": "Mililitry (ml)"
       },
       "usFluidOuncesOz": {
         "en": "US fluid ounces (oz)",
-        "sk": "Americké tekuté unce (oz)"
+        "sk": "Americké tekuté unce (oz)",
+        "cs": "Americké tekuté unce (oz)"
       },
       "dailyGoal": {
         "en": "Daily goal",
-        "sk": "Denný cieľ"
+        "sk": "Denný cieľ",
+        "cs": "Denní cíl"
       },
       "iSetItMyself": {
         "en": "I set it myself",
-        "sk": "Zadám ho ručne"
+        "sk": "Zadám ho ručne",
+        "cs": "Nastavím si ho ručně"
       },
       "suggestItFromMy": {
         "en": "Suggest it from my body weight",
-        "sk": "Navrhnúť podľa telesnej hmotnosti"
+        "sk": "Navrhnúť podľa telesnej hmotnosti",
+        "cs": "Navrhnout podle tělesné hmotnosti"
       },
       "goalPerDay": {
         "en": "Goal per day",
-        "sk": "Cieľ na deň"
+        "sk": "Cieľ na deň",
+        "cs": "Cíl na den"
       },
       "bodyWeight": {
         "en": "Body weight",
-        "sk": "Telesná hmotnosť"
+        "sk": "Telesná hmotnosť",
+        "cs": "Tělesná hmotnost"
       },
       "suggestedGoalAbout33": {
         "en": "Suggested goal: about 33 ml per kg, rounded to 50 ml. A rule of thumb, not medical advice.",
-        "sk": "Navrhovaný cieľ: asi 33 ml na kilogram, zaokrúhlené na 50 ml. Je to orientačné pravidlo, nie lekárska rada."
+        "sk": "Navrhovaný cieľ: asi 33 ml na kilogram, zaokrúhlené na 50 ml. Je to orientačné pravidlo, nie lekárska rada.",
+        "cs": "Aplikace navrhne asi 33 ml na kilogram a výsledek zaokrouhlí na 50 ml. Jde o orientační odhad, který nenahrazuje radu lékaře."
       },
       "suggestedGoalHalfOunce": {
         "en": "Suggested goal: half an ounce per pound, rounded to a whole ounce. A rule of thumb, not medical advice.",
-        "sk": "Navrhovaný cieľ: pol unce na libru, zaokrúhlené na celé unce. Je to orientačné pravidlo, nie lekárska rada."
+        "sk": "Navrhovaný cieľ: pol unce na libru, zaokrúhlené na celé unce. Je to orientačné pravidlo, nie lekárska rada.",
+        "cs": "Aplikace navrhne půl unce na libru a výsledek zaokrouhlí na celé unce. Jde o orientační odhad, který nenahrazuje radu lékaře."
       },
       "remindMeDrink": {
         "en": "Remind me to drink",
-        "sk": "Pripomínať pitie"
+        "sk": "Pripomínať pitie",
+        "cs": "Připomínat pití"
       },
       "remindersFrom": {
         "en": "Reminders from",
-        "sk": "Pripomienky od"
+        "sk": "Pripomienky od",
+        "cs": "Připomínky od"
       },
       "firstReminderDayComes": {
         "en": "The first reminder of the day comes at this time.",
-        "sk": "V tomto čase príde prvá pripomienka dňa."
+        "sk": "V tomto čase príde prvá pripomienka dňa.",
+        "cs": "V tuto dobu přijde první připomínka dne."
       },
       "remindersUntil": {
         "en": "Reminders until",
-        "sk": "Pripomienky do"
+        "sk": "Pripomienky do",
+        "cs": "Připomínky do"
       },
       "endRemindersAfterThey": {
         "en": "End reminders after they start.",
-        "sk": "Pripomienky musia skončiť neskôr, ako začnú."
+        "sk": "Pripomienky musia skončiť neskôr, ako začnú.",
+        "cs": "Připomínky musí končit později, než začínají."
       },
       "lastReminderComesAt": {
         "en": "The last reminder comes at this time or a little before it.",
-        "sk": "Posledná pripomienka príde v tomto čase alebo o niečo skôr."
+        "sk": "Posledná pripomienka príde v tomto čase alebo o niečo skôr.",
+        "cs": "Poslední připomínka přijde v tuto dobu nebo o něco dříve."
       },
       "remindMe": {
         "en": "Remind me",
-        "sk": "Pripomínať"
+        "sk": "Pripomínať",
+        "cs": "Připomínat"
       },
       "everyHour": {
         "en": "Every hour",
-        "sk": "Každú hodinu"
+        "sk": "Každú hodinu",
+        "cs": "Každou hodinu"
       },
       "every2Hours": {
         "en": "Every 2 hours",
-        "sk": "Každé 2 hodiny"
+        "sk": "Každé 2 hodiny",
+        "cs": "Každé 2 hodiny"
       },
       "every3Hours": {
         "en": "Every 3 hours",
-        "sk": "Každé 3 hodiny"
+        "sk": "Každé 3 hodiny",
+        "cs": "Každé 3 hodiny"
       },
       "every4Hours": {
         "en": "Every 4 hours",
-        "sk": "Každé 4 hodiny"
+        "sk": "Každé 4 hodiny",
+        "cs": "Každé 4 hodiny"
       },
       "theseDays": {
         "en": "On these days",
-        "sk": "V tieto dni"
+        "sk": "V tieto dni",
+        "cs": "V tyto dny"
       },
       "monday": {
         "en": "Monday",
-        "sk": "Pondelok"
+        "sk": "Pondelok",
+        "cs": "Pondělí"
       },
       "tuesday": {
         "en": "Tuesday",
-        "sk": "Utorok"
+        "sk": "Utorok",
+        "cs": "Úterý"
       },
       "wednesday": {
         "en": "Wednesday",
-        "sk": "Streda"
+        "sk": "Streda",
+        "cs": "Středa"
       },
       "thursday": {
         "en": "Thursday",
-        "sk": "Štvrtok"
+        "sk": "Štvrtok",
+        "cs": "Čtvrtek"
       },
       "friday": {
         "en": "Friday",
-        "sk": "Piatok"
+        "sk": "Piatok",
+        "cs": "Pátek"
       },
       "saturday": {
         "en": "Saturday",
-        "sk": "Sobota"
+        "sk": "Sobota",
+        "cs": "Sobota"
       },
       "sunday": {
         "en": "Sunday",
-        "sk": "Nedeľa"
+        "sk": "Nedeľa",
+        "cs": "Neděle"
       },
       "datesImportedFiles": {
         "en": "Dates in imported files",
-        "sk": "Dátumy v importovaných súboroch"
+        "sk": "Dátumy v importovaných súboroch",
+        "cs": "Data v importovaných souborech"
       },
       "monthFirst1015": {
         "en": "Month first (10/15/2026)",
-        "sk": "Najprv mesiac (10/15/2026)"
+        "sk": "Najprv mesiac (10/15/2026)",
+        "cs": "Nejdřív měsíc (10/15/2026)"
       },
       "dayFirst1510": {
         "en": "Day first (15/10/2026)",
-        "sk": "Najprv deň (15/10/2026)"
+        "sk": "Najprv deň (15/10/2026)",
+        "cs": "Nejdřív den (15/10/2026)"
       },
       "datesSuchAs03": {
         "en": "For dates such as 03/04/2026 when no date in the file shows the order. Dates with dots are always read day first.",
-        "sk": "Pre dátumy ako 03/04/2026, keď zo žiadneho dátumu v súbore nie je jasné poradie. Dátumy s bodkami sa vždy čítajú ako deň, mesiac, rok."
+        "sk": "Pre dátumy ako 03/04/2026, keď zo žiadneho dátumu v súbore nie je jasné poradie. Dátumy s bodkami sa vždy čítajú ako deň, mesiac, rok.",
+        "cs": "Pro data jako 03/04/2026, pokud z žádného data v souboru nelze určit pořadí. U dat s tečkami se vždy čte nejdřív den, pak měsíc a rok."
       },
       "drink": {
         "en": "Drink",
-        "sk": "Nápoj"
+        "sk": "Nápoj",
+        "cs": "Nápoj"
       },
       "drinks": {
         "en": "Drinks",
-        "sk": "Nápoje"
+        "sk": "Nápoje",
+        "cs": "Nápoje"
       },
       "amount": {
         "en": "Amount",
-        "sk": "Množstvo"
+        "sk": "Množstvo",
+        "cs": "Množství"
       },
       "unit": {
         "en": "Unit",
-        "sk": "Jednotka"
+        "sk": "Jednotka",
+        "cs": "Jednotka"
       },
       "water": {
         "en": "Water",
-        "sk": "Voda"
+        "sk": "Voda",
+        "cs": "Voda"
       },
       "sparklingWater": {
         "en": "Sparkling water",
-        "sk": "Perlivá voda"
+        "sk": "Perlivá voda",
+        "cs": "Perlivá voda"
       },
       "tea": {
         "en": "Tea",
-        "sk": "Čaj"
+        "sk": "Čaj",
+        "cs": "Čaj"
       },
       "coffee": {
         "en": "Coffee",
-        "sk": "Káva"
+        "sk": "Káva",
+        "cs": "Káva"
       },
       "juice": {
         "en": "Juice",
-        "sk": "Džús"
+        "sk": "Džús",
+        "cs": "Džus"
       },
       "milk": {
         "en": "Milk",
-        "sk": "Mlieko"
+        "sk": "Mlieko",
+        "cs": "Mléko"
       },
       "otherDrink": {
         "en": "Other drink",
-        "sk": "Iný nápoj"
+        "sk": "Iný nápoj",
+        "cs": "Jiný nápoj"
       },
       "dateTime": {
         "en": "Date and time",
-        "sk": "Dátum a čas"
+        "sk": "Dátum a čas",
+        "cs": "Datum a čas"
       },
       "millilitres": {
         "en": "Millilitres",
-        "sk": "Mililitre"
+        "sk": "Mililitre",
+        "cs": "Mililitry"
       },
       "ounces": {
         "en": "Ounces",
-        "sk": "Unce"
+        "sk": "Unce",
+        "cs": "Unce"
       },
       "day": {
         "en": "Day",
-        "sk": "Deň"
+        "sk": "Deň",
+        "cs": "Den"
       },
       "quickAdd": {
         "en": "Quick add",
-        "sk": "Rýchla voľba"
+        "sk": "Rýchla voľba",
+        "cs": "Rychlá volba"
       },
       "quickAdds": {
         "en": "Quick adds",
-        "sk": "Rýchle voľby"
+        "sk": "Rýchle voľby",
+        "cs": "Rychlé volby"
       },
       "name": {
         "en": "Name",
-        "sk": "Názov"
+        "sk": "Názov",
+        "cs": "Název"
       },
       "glass": {
         "en": "Glass",
-        "sk": "Pohár"
+        "sk": "Pohár",
+        "cs": "Sklenice"
       },
       "order": {
         "en": "Order",
-        "sk": "Poradie"
+        "sk": "Poradie",
+        "cs": "Pořadí"
       },
       "lowerNumbersComeFirst": {
         "en": "Lower numbers come first. Today shows the first six; the first one is also on the widget and in reminders.",
-        "sk": "Nižšie čísla sú na začiatku. Obrazovka Dnes ukazuje prvých šesť; prvá je aj v miniaplikácii a v pripomienkach."
+        "sk": "Nižšie čísla sú na začiatku. Obrazovka Dnes ukazuje prvých šesť; prvá je aj v miniaplikácii a v pripomienkach.",
+        "cs": "Nižší čísla jsou na začátku. Na obrazovce Dnes uvidíte prvních šest voleb. První najdete také ve widgetu a v připomínkách."
       },
       "today": {
         "en": "Today",
-        "sk": "Dnes"
+        "sk": "Dnes",
+        "cs": "Dnes"
       },
       "history": {
         "en": "History",
-        "sk": "História"
+        "sk": "História",
+        "cs": "Historie"
       },
       "log": {
         "en": "Log",
-        "sk": "Záznam"
+        "sk": "Záznam",
+        "cs": "Záznamy"
       },
       "settings": {
         "en": "Settings",
-        "sk": "Nastavenia"
+        "sk": "Nastavenia",
+        "cs": "Nastavení"
       },
       "drinkLog": {
         "en": "Drink log",
-        "sk": "Záznam pitia"
+        "sk": "Záznam pitia",
+        "cs": "Přehled nápojů"
       },
       "noDrinksLoggedYet": {
         "en": "No drinks logged yet",
-        "sk": "Zatiaľ žiadne nápoje"
+        "sk": "Zatiaľ žiadne nápoje",
+        "cs": "Zatím žádné nápoje"
       },
       "tapQuickAddToday": {
         "en": "Tap a quick add on Today, or add any amount here.",
-        "sk": "Klepnite na rýchlu voľbu na obrazovke Dnes alebo tu pridajte ľubovoľné množstvo."
+        "sk": "Klepnite na rýchlu voľbu na obrazovke Dnes alebo tu pridajte ľubovoľné množstvo.",
+        "cs": "Klepněte na rychlou volbu na obrazovce Dnes nebo zde přidejte libovolné množství."
       },
       "noQuickAddsYet": {
         "en": "No quick adds yet",
-        "sk": "Zatiaľ žiadne rýchle voľby"
+        "sk": "Zatiaľ žiadne rýchle voľby",
+        "cs": "Zatím žádné rychlé volby"
       },
       "addGlassesBottlesMugs": {
         "en": "Add the glasses, bottles and mugs you use, for one-tap logging.",
-        "sk": "Pridajte poháre, fľaše a hrnčeky, ktoré používate, a nápoj zapíšete jedným klepnutím."
+        "sk": "Pridajte poháre, fľaše a hrnčeky, ktoré používate, a nápoj zapíšete jedným klepnutím.",
+        "cs": "Přidejte sklenice, lahve a hrnky, které používáte. Pak nápoj zapíšete jedním klepnutím."
       },
       "importFinished": {
         "en": "Import finished",
-        "sk": "Import je dokončený"
+        "sk": "Import je dokončený",
+        "cs": "Import dokončen"
       },
       "waterToday": {
         "en": "Water today",
-        "sk": "Dnes vypité"
+        "sk": "Dnes vypité",
+        "cs": "Dnes vypito"
       },
       "dailyGoalReachedWell": {
         "en": "Daily goal reached. Well done!",
-        "sk": "Denný cieľ je splnený. Výborne!"
+        "sk": "Denný cieľ je splnený. Výborne!",
+        "cs": "Denní cíl splněn. Výborně!"
       },
       "addGlassesBottlesUse": {
         "en": "Add the glasses and bottles you use, then log a drink with one tap.",
-        "sk": "Pridajte poháre a fľaše, ktoré používate, a potom nápoj zapíšete jedným klepnutím."
+        "sk": "Pridajte poháre a fľaše, ktoré používate, a potom nápoj zapíšete jedným klepnutím.",
+        "cs": "Přidejte sklenice a lahve, které používáte. Pak nápoj zapíšete jedním klepnutím."
       },
       "addQuickAdd": {
         "en": "Add a quick add",
-        "sk": "Pridať rýchlu voľbu"
+        "sk": "Pridať rýchlu voľbu",
+        "cs": "Přidat rychlou volbu"
       },
       "otherAmount": {
         "en": "Other amount",
-        "sk": "Iné množstvo"
+        "sk": "Iné množstvo",
+        "cs": "Jiné množství"
       },
       "editQuickAdds": {
         "en": "Edit quick adds",
-        "sk": "Upraviť rýchle voľby"
+        "sk": "Upraviť rýchle voľby",
+        "cs": "Upravit rychlé volby"
       },
       "removeThisDrink": {
         "en": "Remove this drink",
-        "sk": "Odstrániť tento nápoj"
+        "sk": "Odstrániť tento nápoj",
+        "cs": "Odebrat tento nápoj"
       },
       "appName": {
         "en": "Water",
-        "sk": "Water"
+        "sk": "Water",
+        "cs": "Water"
       },
       "welcomeWater": {
         "en": "Welcome to Water",
-        "sk": "Vitajte v aplikácii Water"
+        "sk": "Vitajte v aplikácii Water",
+        "cs": "Vítejte v aplikaci Water"
       },
       "tapGlassAboveEach": {
         "en": "Tap a glass above each time you drink. Your goal, units and reminder hours are in Settings.",
-        "sk": "Vždy, keď sa napijete, klepnite hore na pohár. Cieľ, jednotky a čas pripomienok nájdete v Nastaveniach."
+        "sk": "Vždy, keď sa napijete, klepnite hore na pohár. Cieľ, jednotky a čas pripomienok nájdete v Nastaveniach.",
+        "cs": "Kdykoli se napijete, klepněte nahoře na sklenici. Cíl, jednotky a dobu připomínek najdete v Nastavení."
       },
       "nothingLoggedYetToday": {
         "en": "Nothing logged yet today",
-        "sk": "Dnes zatiaľ nič"
+        "sk": "Dnes zatiaľ nič",
+        "cs": "Dnes zatím žádný záznam"
       },
       "tapGlassAboveEach2": {
         "en": "Tap a glass above each time you drink.",
-        "sk": "Vždy, keď sa napijete, klepnite hore na pohár."
+        "sk": "Vždy, keď sa napijete, klepnite hore na pohár.",
+        "cs": "Kdykoli se napijete, klepněte nahoře na sklenici."
       },
       "reminders": {
         "en": "Reminders",
-        "sk": "Pripomienky"
+        "sk": "Pripomienky",
+        "cs": "Připomínky"
       },
       "sendTestReminder": {
         "en": "Send a test reminder",
-        "sk": "Poslať skúšobnú pripomienku"
+        "sk": "Poslať skúšobnú pripomienku",
+        "cs": "Odeslat zkušební připomínku"
       },
       "goalStreak": {
         "en": "Goal streak",
-        "sk": "Séria splneného cieľa"
+        "sk": "Séria splneného cieľa",
+        "cs": "Série splněných cílů"
       },
       "daysRowAtGoal": {
         "en": "Days in a row at your goal",
-        "sk": "Dni po sebe so splneným cieľom"
+        "sk": "Dni po sebe so splneným cieľom",
+        "cs": "Dny v řadě se splněným cílem"
       },
       "goalReached": {
         "en": "Goal reached",
-        "sk": "Cieľ splnený"
+        "sk": "Cieľ splnený",
+        "cs": "Cíl splněn"
       },
       "last30Days": {
         "en": "In the last 30 days",
-        "sk": "Za posledných 30 dní"
+        "sk": "Za posledných 30 dní",
+        "cs": "Za posledních 30 dní"
       },
       "averageLast7Days": {
         "en": "Average, last 7 days",
-        "sk": "Priemer za posledných 7 dní"
+        "sk": "Priemer za posledných 7 dní",
+        "cs": "Průměr za posledních 7 dní"
       },
       "daysLoggedDrink": {
         "en": "On days you logged a drink",
-        "sk": "V dňoch so zapísaným nápojom"
+        "sk": "V dňoch so zapísaným nápojom",
+        "cs": "Ve dnech, kdy jste si zapsali nápoj"
       },
       "last7DaysMl": {
         "en": "Last 7 days (ml)",
-        "sk": "Posledných 7 dní (ml)"
+        "sk": "Posledných 7 dní (ml)",
+        "cs": "Posledních 7 dní (ml)"
       },
       "goal": {
         "en": "Goal",
-        "sk": "Cieľ"
+        "sk": "Cieľ",
+        "cs": "Cíl"
       },
       "last7DaysOz": {
         "en": "Last 7 days (oz)",
-        "sk": "Posledných 7 dní (oz)"
+        "sk": "Posledných 7 dní (oz)",
+        "cs": "Posledních 7 dní (oz)"
       },
       "whatDrankLast30": {
         "en": "What you drank, last 30 days (ml)",
-        "sk": "Čo ste pili za 30 dní (ml)"
+        "sk": "Čo ste pili za 30 dní (ml)",
+        "cs": "Co jste pili za posledních 30 dní (ml)"
       },
       "whatDrankLast302": {
         "en": "What you drank, last 30 days (oz)",
-        "sk": "Čo ste pili za 30 dní (oz)"
+        "sk": "Čo ste pili za 30 dní (oz)",
+        "cs": "Co jste pili za posledních 30 dní (oz)"
       },
       "howMuchNeedDepends": {
         "en": "How much you need depends on your body, the weather and how active you are. Food gives some of your water too. The goal here is a rule of thumb, not medical advice: if you have heart or kidney problems, or your doctor limits fluids, follow their advice.",
-        "sk": "Koľko tekutín potrebujete, závisí od vášho tela, počasia a pohybu. Časť vody získate aj z jedla. Tento cieľ je len orientačný, nie lekárska rada: ak máte problémy so srdcom alebo obličkami alebo vám lekár obmedzil tekutiny, riaďte sa jeho radou."
+        "sk": "Koľko tekutín potrebujete, závisí od vášho tela, počasia a pohybu. Časť vody získate aj z jedla. Tento cieľ je len orientačný, nie lekárska rada: ak máte problémy so srdcom alebo obličkami alebo vám lekár obmedzil tekutiny, riaďte sa jeho radou.",
+        "cs": "Potřeba tekutin záleží na vašem těle, počasí a pohybu. Část vody získáte i z jídla. Cíl je pouze orientační a nenahrazuje radu lékaře. Pokud máte potíže se srdcem nebo ledvinami nebo vám lékař omezil příjem tekutin, řiďte se jeho doporučením."
       },
       "saveLogAsCsv": {
         "en": "Save the log as a CSV file",
-        "sk": "Uložiť záznam ako súbor CSV"
+        "sk": "Uložiť záznam ako súbor CSV",
+        "cs": "Uložit záznamy jako soubor CSV"
       },
       "bringSavedCsvLog": {
         "en": "Bring in a saved CSV log",
-        "sk": "Načítať uložený záznam CSV"
+        "sk": "Načítať uložený záznam CSV",
+        "cs": "Načíst uložené záznamy ze souboru CSV"
       },
       "theseRowsWereLeft": {
         "en": "These rows were left out, with the reason for each:",
-        "sk": "Tieto riadky sa vynechali, pri každom je dôvod:"
+        "sk": "Tieto riadky sa vynechali, pri každom je dôvod:",
+        "cs": "U těchto vynechaných řádků najdete důvod"
       },
       "removeThisDrinkFrom": {
         "en": "Remove this drink from today?",
-        "sk": "Odstrániť tento nápoj z dnešného dňa?"
+        "sk": "Odstrániť tento nápoj z dnešného dňa?",
+        "cs": "Odebrat tento nápoj z dnešních záznamů?"
       },
       "remove": {
         "en": "Remove",
-        "sk": "Odstrániť"
+        "sk": "Odstrániť",
+        "cs": "Odebrat"
       },
       "drinkRemoved": {
         "en": "Drink removed.",
-        "sk": "Nápoj je odstránený."
+        "sk": "Nápoj je odstránený.",
+        "cs": "Nápoj odebrán."
       },
       "timeDrink": {
         "en": "Time for a drink",
-        "sk": "Čas sa napiť"
+        "sk": "Čas sa napiť",
+        "cs": "Je čas se napít"
       },
       "iDrankSome": {
         "en": "I drank some",
-        "sk": "Vypité"
+        "sk": "Vypité",
+        "cs": "Vypito"
       },
       "remindersAre": {
         "en": "Reminders are on",
-        "sk": "Pripomienky sú zapnuté"
+        "sk": "Pripomienky sú zapnuté",
+        "cs": "Připomínky jsou zapnuté"
       },
       "testReminderSent": {
         "en": "Test reminder sent.",
-        "sk": "Skúšobná pripomienka je odoslaná."
+        "sk": "Skúšobná pripomienka je odoslaná.",
+        "cs": "Zkušební připomínka odeslána."
       },
       "importDrinksFromFile": {
         "en": "Import drinks from a file?",
-        "sk": "Importovať nápoje zo súboru?"
+        "sk": "Importovať nápoje zo súboru?",
+        "cs": "Importovat nápoje ze souboru?"
       },
       "pickCsvFileSaved": {
         "en": "Pick a CSV file saved by this app or by another water-tracking app. Date, time, amount, unit and drink columns are read, in ml, oz, litres or cups. Drinks you already have are not replaced, so import each file only once. Check the date order in Settings first.",
-        "sk": "Vyberte súbor CSV uložený touto aplikáciou alebo inou aplikáciou na pitný režim. Načítajú sa stĺpce s dátumom, časom, množstvom, jednotkou a nápojom, v ml, oz, litroch alebo šálkach. Nápoje, ktoré už máte, sa nenahradia, preto každý súbor importujte len raz. Najprv si v Nastaveniach overte poradie v dátumoch."
+        "sk": "Vyberte súbor CSV uložený touto aplikáciou alebo inou aplikáciou na pitný režim. Načítajú sa stĺpce s dátumom, časom, množstvom, jednotkou a nápojom, v ml, oz, litroch alebo šálkach. Nápoje, ktoré už máte, sa nenahradia, preto každý súbor importujte len raz. Najprv si v Nastaveniach overte poradie v dátumoch.",
+        "cs": "Vyberte soubor CSV uložený touto nebo jinou aplikací pro sledování pitného režimu. Načtou se sloupce s datem, časem, množstvím, jednotkou a nápojem. Množství může být v ml, oz, litrech nebo šálcích. Stávající záznamy zůstanou zachovány, proto každý soubor importujte jen jednou. Nejdřív v Nastavení zkontrolujte pořadí dne a měsíce."
       },
       "pickFile": {
         "en": "Pick a file",
-        "sk": "Vybrať súbor"
+        "sk": "Vybrať súbor",
+        "cs": "Vybrat soubor"
       },
       "bottle": {
         "en": "Bottle",
-        "sk": "Fľaša"
+        "sk": "Fľaša",
+        "cs": "Lahev"
       },
       "mug": {
         "en": "Mug",
-        "sk": "Hrnček"
+        "sk": "Hrnček",
+        "cs": "Hrnek"
       },
       "remindersOff": {
         "en": "Reminders are off. Turn them on in Settings.",
-        "sk": "Pripomienky sú vypnuté. Zapnete ich v Nastaveniach."
+        "sk": "Pripomienky sú vypnuté. Zapnete ich v Nastaveniach.",
+        "cs": "Připomínky jsou vypnuté. Zapnete je v Nastavení."
       },
       "addedAmount": {
         "en": "Added {amount}.",
-        "sk": "Pridané: {amount}."
+        "sk": "Pridané: {amount}.",
+        "cs": "Přidáno {amount}."
       },
       "drinkAt": {
         "en": "{drink}, {amount} at {time}",
-        "sk": "{drink}, {amount} o {time}"
+        "sk": "{drink}, {amount} o {time}",
+        "cs": "{drink}, {amount} v {time}"
       },
       "amountOfGoal": {
         "en": "{amount} of {goal}",
-        "sk": "{amount} z {goal}"
+        "sk": "{amount} z {goal}",
+        "cs": "{amount} z {goal}"
       },
       "addNamed": {
         "en": "Add {name}",
-        "sk": "Pridať: {name}"
+        "sk": "Pridať: {name}",
+        "cs": "Přidat {name}"
       },
       "addGlass": {
         "en": "Add a glass",
-        "sk": "Pridať pohár"
+        "sk": "Pridať pohár",
+        "cs": "Přidat sklenici"
       }
     }
   },
@@ -1723,12 +1852,13 @@
                   "Datum",
                   "Dátum",
                   "Measurement date",
-                  "Dátum a čas"
+                  "Dátum a čas",
+                  "Datum a čas"
                 ],
                 "timeFrom": ["Time", "Uhrzeit", "Zeit", "Čas", "Measurement time"]
               },
               "amount": {
-                "from": ["Amount", "Volume", "Quantity", "Intake", "Size", "Menge", "Množstvo"],
+                "from": ["Amount", "Volume", "Quantity", "Intake", "Size", "Menge", "Množstvo", "Množství"],
                 "units": {
                   "ml": 1,
                   "millilitres": 1,
@@ -1763,7 +1893,8 @@
                   "Millilitres (ml)": "ml",
                   "Mililitre (ml)": "ml",
                   "US fluid ounces (oz)": "oz",
-                  "Americké tekuté unce (oz)": "oz"
+                  "Americké tekuté unce (oz)": "oz",
+                  "Mililitry (ml)": "ml"
                 }
               },
               "type": {
@@ -1787,7 +1918,10 @@
                   "Džús": "juice",
                   "Mlieko": "milk",
                   "Other drink": "other",
-                  "Iný nápoj": "other"
+                  "Iný nápoj": "other",
+                  "Džus": "juice",
+                  "Mléko": "milk",
+                  "Jiný nápoj": "other"
                 }
               }
             },

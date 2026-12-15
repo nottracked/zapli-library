@@ -340,13 +340,16 @@ details.card > summary {
     flex: 1 1 12rem;
 }
 
+/* Let a longer currency amount push the next total onto a new line at large text sizes. */
 .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(max(7.5rem, 7em), 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
 }
 
 .stat {
+    flex: 1 0 7.5rem;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -365,6 +368,7 @@ details.card > summary {
 }
 
 .stat-value {
+    max-width: 100%;
     font-size: 1.25rem;
     font-weight: 700;
     overflow-wrap: break-word;
@@ -737,7 +741,6 @@ button.row:active {
     white-space: nowrap;
 }
 
-.stat-value,
 .hero-amount,
 .day-total,
 .cal-amount,

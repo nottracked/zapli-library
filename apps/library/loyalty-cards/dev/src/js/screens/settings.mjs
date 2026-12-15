@@ -22,7 +22,7 @@ function choice(id, label, options, value, onChange) {
 function settingsScreen() {
   const store = ctx.store;
   const ui = store.ui;
-  const version = ctx.zapli && ctx.zapli.app ? null : "3.0.0";
+  const version = ctx.zapli && ctx.zapli.app ? null : "3.3.0";
   const about = h("p", { class: "field-hint", text: t("aboutBody", { v: version || "3" }) });
   if (ctx.zapli && ctx.zapli.app && ctx.zapli.app.info) {
     ctx.zapli.app
@@ -64,6 +64,7 @@ function settingsScreen() {
           ["auto", t("languageAuto")],
           ["en", "English"],
           ["sk", "Slovenčina"],
+          ["cs", "Čeština"],
         ],
         ui.lang || "auto",
         (v) => store.saveUi({ lang: v }),

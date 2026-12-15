@@ -103,7 +103,7 @@ function previewBanner() {
     h("button", {
       type: "button",
       class: "btn text",
-      onClick: () => ctx.store.resetPreview(),
+      onClick: () => ctx.store.resetPreview(ctx.lang),
       text: t("previewReset"),
     }),
   );

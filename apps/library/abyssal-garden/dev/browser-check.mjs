@@ -1,7 +1,7 @@
 // Drives the page in a headless Chrome with WebGPU, as a phone in landscape (915 × 412, touch), and checks what a
 // person does: the scene starts, auto-dive glides, the thumb stick takes over and swims, the look area turns the
 // view, a hold button rises, the logbook ticks a place, Back brings the menu, the panels open and close with Back,
-// Slovak from the start and from Settings, and the calm screen where WebGPU or its adapter is missing. It saves a
+// Slovak and Czech from the start and from Settings, and the calm screen where WebGPU or its adapter is missing. It saves a
 // screenshot of each step and two filmstrips into the folder it is given.
 //   node dev/browser-check.mjs <out folder> [--shots]
 // CHROME names the browser (default: Google Chrome's usual place on macOS, or google-chrome / chromium on Linux).
@@ -378,15 +378,19 @@ try {
   check(outSet.length === 0, "text size 2: nothing in Settings is cut at the sides", outSet.join(", "));
   const lostSet = await big.ev(layout);
   check(lostSet.length === 0, "text size 2: everything in Settings can be read", lostSet.join("; "));
+  await big.tap("#ps [data-l=cs]");
+  check((await big.ev(`document.getElementById('bs').textContent`)) === TX.cs.settings, "Settings switches to Czech");
+  check(await big.ev(`JSON.parse(localStorage['abyssal.settings']).lang === 'cs'`), "Czech is kept");
   await big.close();
   const calmBig = await open({
-    lang: "sk",
+    lang: "cs-CZ",
     font: 2,
     inject: `Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined, configurable: true });`,
   });
   await calmBig.waitFor(`${state} === 'f'`, 10000);
   await sleep(600);
-  await calmBig.shot("13-fallback-sk-text2");
+  check((await calmBig.ev(`document.getElementById('fb1').textContent`)) === TX.cs.fbLead, "Czech from the phone");
+  await calmBig.shot("13-fallback-cs-text2");
   const lostCalm = await calmBig.ev(layout);
   check(lostCalm.length === 0, "text size 2: everything on the calm screen can be read", lostCalm.join("; "));
   await calmBig.close();

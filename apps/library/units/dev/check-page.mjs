@@ -2,16 +2,16 @@
 //
 //   node dev/check-page.mjs
 //
-// Every text in English and Slovak (the same keys, the same placeholders, the plural forms each language needs),
-// every text the code asks for exists and none is left unused, every unit and kind named in both languages and every
+// Every text in English, Slovak and Czech (the same keys, the same placeholders, the plural forms each language needs),
+// every text the code asks for exists and none is left unused, every unit and kind named in all languages and every
 // kind with its icon, every id the code looks up or points at exists in the page, index.html is what dev/src builds
 // and carries the same manifest, the manifest's purposes fit, the listing agrees with the app and carries the sample
 // favourites and recent conversions, and the code has no network calls, no code from strings and no HTML from strings.
 //
 // Then the screens themselves, rendered by the app's own code in a stand-in browser (dev/stand-in-dom.mjs) and tapped
 // like a person would: the start screen shows the kinds first, the convert screen has one way to change a unit, the
-// keypad shows the keys each kind needs and no others, every control has a name in English and in Slovak (and no
-// English is left in the Slovak screens), the details sheet says what it should, and five everyday tasks take no
+// keypad shows the keys each kind needs and no others, every control has a name in English, Slovak and Czech (and no
+// English is left on translated screens), the details sheet says what it should, and five everyday tasks take no
 // more taps than they did before the redesign. At large text sizes a unit button stays one row, chips wrap rather
 // than cut their sentence, the picture lies down or shrinks to the room it has, and no animation runs for ever.
 
@@ -75,7 +75,7 @@ const code = sources.map((s) => s.text).join("\n");
 const built = readFileSync(join(APP, "index.html"), "utf8");
 const manifest = JSON.parse(readFileSync(join(SRC, "manifest.json"), "utf8"));
 const listing = JSON.parse(readFileSync(join(APP, "listing.json"), "utf8"));
-const { en, sk } = STRINGS;
+const { en, sk, cs } = STRINGS;
 
 // Texts the code builds from a prefix and a value.
 const dynamic = new Set(Object.keys(PAIRS).map((s) => "system_" + s));
@@ -85,18 +85,9 @@ const placeholders = (message) => {
   return [...new Set([...String(all).matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort();
 };
 
-check("English and Slovak have the same keys, none empty", () => {
-  assert.deepEqual(
-    Object.keys(en).filter((k) => !(k in sk)),
-    [],
-    "missing in Slovak",
-  );
-  assert.deepEqual(
-    Object.keys(sk).filter((k) => !(k in en)),
-    [],
-    "only in Slovak",
-  );
+check("English, Slovak and Czech have the same keys, none empty", () => {
   for (const [lang, table] of Object.entries(STRINGS)) {
+    assert.deepEqual(Object.keys(table).sort(), Object.keys(en).sort(), lang + " keys");
     for (const [key, message] of Object.entries(table)) {
       const texts = typeof message === "object" ? Object.values(message) : [message];
       assert.ok(
@@ -107,23 +98,24 @@ check("English and Slovak have the same keys, none empty", () => {
   }
 });
 
-check("the same placeholders in both languages, and the plural forms each needs", () => {
-  for (const key of Object.keys(en)) {
-    assert.deepEqual(placeholders(sk[key]), placeholders(en[key]), `placeholders of ${key}`);
-    if (typeof en[key] === "object") {
-      assert.ok(en[key].one && en[key].other, `en.${key} needs one and other`);
-      assert.ok(
-        typeof sk[key] === "object" && sk[key].one && sk[key].few && sk[key].other,
-        `sk.${key} needs one, few and other`,
-      );
+check("the same placeholders in all languages, and the plural forms each needs", () => {
+  for (const [lang, table] of Object.entries(STRINGS)) {
+    for (const key of Object.keys(en)) {
+      assert.deepEqual(placeholders(table[key]), placeholders(en[key]), `placeholders of ${lang}.${key}`);
+      if (typeof en[key] === "object") {
+        for (const form of new Intl.PluralRules(lang).resolvedOptions().pluralCategories) {
+          assert.ok(table[key][form], `${lang}.${key} needs ${form}`);
+        }
+      }
     }
   }
 });
 
 check("the app's name is never translated", () => {
-  assert.equal(en.appName, "Units");
-  assert.equal(sk.appName, "Units");
-  assert.ok(sk.versionLine.startsWith("Units"));
+  for (const table of [en, sk, cs]) {
+    assert.equal(table.appName, "Units");
+    assert.ok(table.versionLine.startsWith("Units"));
+  }
   assert.equal(manifest.app.name, "Units");
 });
 
@@ -144,10 +136,10 @@ check("no text is left unused", () => {
   );
 });
 
-check("every unit and kind is named in English and Slovak, and every kind has its icon", () => {
+check("every unit and kind is named in English, Slovak and Czech, and every kind has its icon", () => {
   for (const cat of CATEGORIES) {
     assert.ok(ICON_NAMES.includes(cat.id), `no icon for ${cat.id}`);
-    for (const u of cat.units) assert.ok(u.en.trim() && u.sk.trim(), `${cat.id}/${u.id}`);
+    for (const u of cat.units) assert.ok(u.en.trim() && u.sk.trim() && u.cs.trim(), `${cat.id}/${u.id}`);
   }
 });
 
@@ -180,7 +172,7 @@ check("the page carries the manifest of dev/src", () => {
   assert.equal((built.match(/id="zapli-manifest"/g) || []).length, 1);
 });
 
-check("purposes and flows fit in English and Slovak; copying stays optional", () => {
+check("purposes and flows fit in English, Slovak and Czech; copying stays optional", () => {
   const strings = manifest.i18n.strings;
   const texts = [
     ...Object.values(manifest.permissions).map((p) => p.purpose),
@@ -189,7 +181,7 @@ check("purposes and flows fit in English and Slovak; copying stays optional", ()
   for (const text of texts) {
     assert.ok(text.startsWith("@"), text + " should be a text key");
     const entry = strings[text.slice(1)];
-    for (const lang of ["en", "sk"]) {
+    for (const lang of ["en", "sk", "cs"]) {
       assert.ok(entry && entry[lang], `${text} has no ${lang}`);
       assert.ok(entry[lang].length >= 10 && entry[lang].length <= 140, `${text} (${lang}) is not 10 to 140 characters`);
     }
@@ -256,8 +248,8 @@ async function fresh({ lang = "en", system = "metric", empty = false } = {}) {
   await store.saveSettings({ system });
   ctx.store = store;
   ctx.lang = lang;
-  ctx.phone = lang === "sk" ? "sk-SK" : "en-GB";
-  ctx.numberLocale = lang === "sk" ? "sk-SK" : "en-GB";
+  ctx.phone = { sk: "sk-SK", en: "en-GB", cs: "cs-CZ" }[lang];
+  ctx.numberLocale = ctx.phone;
   ctx.t = translator(lang);
   detect();
   route = "#/";
@@ -308,13 +300,13 @@ async function everySurface(lang) {
   return out;
 }
 
-await checkAsync("every control has a name, in English and in Slovak, and no English is left in Slovak", async () => {
-  const leaks = new Set(
-    Object.keys(en)
-      .filter((k) => typeof en[k] === "string" && en[k] !== sk[k] && !en[k].includes("{"))
-      .map((k) => en[k]),
-  );
-  for (const lang of ["en", "sk"]) {
+await checkAsync("every control has a name, in English, Slovak and Czech, without English fallback", async () => {
+  for (const lang of ["en", "sk", "cs"]) {
+    const leaks = new Set(
+      Object.keys(en)
+        .filter((k) => typeof en[k] === "string" && en[k] !== STRINGS[lang][k] && !en[k].includes("{"))
+        .map((k) => en[k]),
+    );
     for (const { where, root } of await everySurface(lang)) {
       for (const el of controls(root)) {
         const name = nameOf(el);
@@ -322,16 +314,16 @@ await checkAsync("every control has a name, in English and in Slovak, and no Eng
         assert.doesNotMatch(name, /\{\w+\}|^[a-z]+[A-Z]\w*$/, `${lang} ${where}: "${name}" is a text key`);
         if (el.tagName === "INPUT")
           assert.ok(el.getAttribute("aria-label") || labelOf(el), `${lang} ${where}: an input has no label`);
-        if (lang === "sk") assert.ok(!leaks.has(name), `sk ${where}: "${name}" is English`);
+        if (lang !== "en") assert.ok(!leaks.has(name), `${lang} ${where}: "${name}" is English`);
       }
     }
   }
 });
 
 await checkAsync(
-  "the search, the unit filter and the star carry their names on the control in both languages",
+  "the search, the unit filter and the star carry their names on the control in all languages",
   async () => {
-    for (const lang of ["en", "sk"]) {
+    for (const lang of ["en", "sk", "cs"]) {
       await fresh({ lang });
       const t = translator(lang);
       assert.equal(home().querySelector("#search").getAttribute("aria-label"), t("searchUnits"), `${lang} search`);
@@ -349,6 +341,31 @@ await checkAsync(
     }
   },
 );
+
+await checkAsync("Czech is selectable and Czech names work in the unit picker", async () => {
+  const store = await fresh();
+  show(settingsScreen.render())
+    .querySelectorAll(".chip")
+    .find((chip) => chip.textContent === "Čeština")
+    .click();
+  await settle();
+  assert.equal(store.settings.lang, "cs");
+  await fresh({ lang: "cs" });
+  assert.equal(home().querySelector(".kinds-title").textContent, "Co chcete převést?");
+  kind("cooking").querySelector(".side.from .unit-btn").click();
+  const filter = sheet().querySelector(".pick-filter");
+  filter.value = "lzicka";
+  filter.dispatchEvent({ type: "input", target: filter });
+  assert.deepEqual(
+    sheet()
+      .querySelectorAll(".pick-name")
+      .map((el) => el.textContent)
+      .sort(),
+    ["Americká čajová lžička", "Britská čajová lžička", "Metrická čajová lžička"],
+  );
+  sheet().close();
+  await settle();
+});
 
 await checkAsync(
   "the start screen: search, then the kinds; six large with pictures in the region's order",
@@ -509,13 +526,13 @@ check("at large text a unit button stays one row, chips are never cut, and nothi
 await checkAsync(
   "the details sheet: the sentence, the exact value, the fraction, the formula, the sources, Copy",
   async () => {
-    for (const lang of ["en", "sk"]) {
+    for (const lang of ["en", "sk", "cs"]) {
       const store = await fresh({ lang });
       await store.saveState({ pairs: { temperature: ["f", "c"] }, text: { temperature: "70" } });
       kind("temperature").querySelector(".btn.info").click();
       const s = sheet();
       const t = translator(lang);
-      const mark = lang === "sk" ? "," : ".";
+      const mark = lang === "en" ? "." : ",";
       assert.equal(s.querySelector(".exact-big").textContent, `70 °F = 21${mark}1111 °C`);
       assert.deepEqual(
         s.querySelectorAll(".sub-title").map((x) => x.textContent),
@@ -526,7 +543,7 @@ await checkAsync(
       assert.equal(s.querySelector(".exact-fraction").textContent, t("asFraction", { fraction: "190/9" }));
       assert.equal(s.querySelector(".exact-fact").textContent, `°C = (°F − 32) × 5/9`);
       const listed = s.querySelectorAll(".sources li").map((li) => li.textContent);
-      assert.deepEqual(listed, [SOURCES.sp811, SOURCES.si]);
+      assert.deepEqual(listed, [SOURCES.sp811[lang], SOURCES.si[lang]]);
       assert.ok(
         s.querySelectorAll("button").some((b) => nameOf(b) === t("copy")),
         "Copy",
@@ -626,7 +643,7 @@ if (failures.length) {
   console.error(`check-page: ${failures.length} of ${checks + failures.length} checks failed`);
   process.exit(1);
 }
-console.log(`check-page: ${checks} checks passed (${Object.keys(en).length} texts in English and Slovak)`);
+console.log(`check-page: ${checks} checks passed (${Object.keys(en).length} texts in English, Slovak and Czech)`);
 for (const [system, counts] of Object.entries(taskCounts))
   console.log(
     `  taps (${system}): ` +

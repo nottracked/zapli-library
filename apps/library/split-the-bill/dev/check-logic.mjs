@@ -19,7 +19,7 @@ import { sampleBills, sampleDrafts } from "./src/js/sample.mjs";
 import { Store, seed } from "./src/js/store.mjs";
 import { summaryText } from "./src/js/summary.mjs";
 import { parsePresets } from "./src/js/screens/settings.mjs";
-import { translator } from "./src/js/i18n.mjs";
+import { translator, pickLanguage } from "./src/js/i18n.mjs";
 
 let checks = 0;
 const failures = [];
@@ -767,6 +767,23 @@ check("the share text", () => {
     { ...fmt, t: sk, money: (u) => formatMoney(u, "EUR", "sk-SK", 2) },
   );
   assert.match(skText, /Celý účet 96,00\s€ platí Ana\. Treba vrátiť:/);
+});
+
+check("Czech follows the phone or the language choice, with Czech currency and plurals", () => {
+  assert.equal(pickLanguage("auto", "cs-CZ"), "cs");
+  assert.equal(pickLanguage("auto", "CS_cz"), "cs");
+  assert.equal(pickLanguage("cs", "sk-SK"), "cs");
+  assert.equal(pickLanguage("en", "cs-CZ"), "en");
+  assert.equal(seed({}, "cs-CZ").currency, "CZK");
+  const t = translator("cs");
+  assert.deepEqual(
+    [1, 3, 5].map((count) => t("peopleCount", { count })),
+    ["1 osoba", "3 osoby", "5 osob"],
+  );
+  assert.match(
+    t("sharePaid", { amount: formatMoney(12345, "CZK", "cs-CZ", 2), name: "A" }),
+    /Celý účet 123,45\sKč platí A/,
+  );
 });
 
 check("sample bills are what the listing shows", () => {

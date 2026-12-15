@@ -1,5 +1,5 @@
-// Every text of the screens in English and Slovak (the units' own names are in units.mjs). A text with a count is
-// an object of plural forms, picked by the language's own rules ({one, few, many, other} in Slovak). The app's name is
+// Every text of the screens in English, Slovak and Czech (the units' own names are in units.mjs). A text with a count is
+// an object of plural forms, picked by the language's own rules ({one, few, many, other} in Slovak and Czech). The app's name is
 // a name and stays as it is.
 
 const en = {
@@ -19,7 +19,7 @@ const en = {
   searchHint: "ft, stopa, kWh, °F…",
   clearSearch: "Clear the search",
   noResults: "No unit matches “{query}”.",
-  noResultsHelp: "Try a symbol such as ft or kWh, or a name in English or Slovak.",
+  noResultsHelp: "Try a symbol such as ft or kWh, or a name in English, Slovak or Czech.",
   unitCount: { one: "1 unit", other: "{count} units" },
   currencyTitle: "No currencies here",
   currencyNote:
@@ -148,7 +148,7 @@ const sk = {
   searchHint: "stopa, ft, kWh, °F…",
   clearSearch: "Vymazať hľadanie",
   noResults: "Žiadna jednotka nezodpovedá „{query}“.",
-  noResultsHelp: "Skúste značku, napríklad ft alebo kWh, alebo názov po slovensky či po anglicky.",
+  noResultsHelp: "Skúste značku, napríklad ft alebo kWh, alebo názov po slovensky, česky či anglicky.",
   unitCount: { one: "1 jednotka", few: "{count} jednotky", many: "{count} jednotky", other: "{count} jednotiek" },
   currencyTitle: "Meny tu nenájdete",
   currencyNote:
@@ -273,12 +273,155 @@ const sk = {
   versionLine: "Units {version}",
 };
 
-export const STRINGS = { en, sk };
+const cs = {
+  appName: "Units",
+  loading: "Načítání…",
+  somethingWrong: "Na této obrazovce se něco pokazilo.",
+  couldNotLoad: "Oblíbené převody se nepodařilo načíst.",
+  couldNotLoadHelp: "Zavřete aplikaci a znovu ji otevřete. Oblíbené převody máte stále uložené.",
+  tryAgain: "Zkusit znovu",
+  back: "Zpět",
+  cancel: "Zrušit",
+  close: "Zavřít",
+  closeMessage: "Zavřít zprávu",
+  undo: "Vrátit zpět",
+  settings: "Nastavení",
+  searchUnits: "Hledat jednotky",
+  searchHint: "lžíce, ft, kWh, °F…",
+  clearSearch: "Vymazat hledání",
+  noResults: "Pro „{query}“ se nenašla žádná jednotka.",
+  noResultsHelp: "Zkuste značku, třeba ft nebo kWh, nebo název v češtině, slovenštině či angličtině.",
+  unitCount: { one: "1 jednotka", few: "{count} jednotky", many: "{count} jednotky", other: "{count} jednotek" },
+  currencyTitle: "Převody měn tu nenajdete",
+  currencyNote: "Kurzy se během dne mění a jejich aktualizace vyžaduje internet. Units funguje zcela bez připojení.",
+  pickKind: "Co chcete převést?",
+  moreKinds: "Další kategorie",
+  kindLabel: "{kind}, {from} → {to}",
+  favorites: "Oblíbené",
+  recent: "Nedávné",
+  pairTo: "{from} → {to}",
+  recentLabel: "{sentence}, {kind}",
+  system_us: "Americké a metrické jednotky",
+  system_uk: "Britské a metrické jednotky",
+  system_metric: "Metrické a americké jednotky",
+  fromTag: "Z",
+  toTag: "Na",
+  convertFrom: "Původní jednotka",
+  convertTo: "Cílová jednotka",
+  changeFrom: "Výchozí jednotka {unit}. Klepnutím ji změníte.",
+  changeTo: "Cílová jednotka {unit}. Klepnutím ji změníte.",
+  filterUnits: "Najít jednotku",
+  noUnitMatch: "V této kategorii se nenašla žádná odpovídající jednotka.",
+  commonUnits: "Běžné",
+  otherUnits: "Méně běžné",
+  swap: "Prohodit jednotky",
+  copy: "Kopírovat",
+  copyValue: "Kopírovat {value}",
+  copied: "Zkopírováno {value}",
+  copyFailed: "Hodnotu se nepodařilo zkopírovat.",
+  favoriteAdd: "Přidat tuto dvojici do oblíbených",
+  favoriteRemove: "Odebrat tuto dvojici z oblíbených",
+  favoriteAdded: "Přidáno do oblíbených",
+  favoriteRemoved: "Odebráno z oblíbených",
+  favoritesFull: "V oblíbených můžete mít nejvýše 40 dvojic. Nejdřív jednu odeberte.",
+  typeValue: "Zadejte hodnotu. Zatím je tu převod pro 1.",
+  typedValue: "Zadaná hodnota {value} {unit}",
+  resultValue: "Výsledek {value} {unit}",
+  aboutWord: "přibližně",
+  details: "Přesná hodnota, vzorec a zdroje",
+  allUnits: "Všechny jednotky",
+  allUnitsOf: "{value} ve všech jednotkách",
+  rowPick: "{unit}, {value}. Převést na tuto jednotku.",
+  factExact: "1 {from} = přesně {value} {to}",
+  factAbout: "1 {from} ≈ {value} {to}",
+  factInverse: "{to} = {value} ÷ {from}",
+  factInverseAbout: "{to} ≈ {value} ÷ {from}",
+  factOffset: "{to} = {from} × {a} {sign} {b}",
+  factScale: "{to} = {from} × {a}",
+  factShift: "{to} = {from} {sign} {b}",
+  factOffsetFirst: "{to} = ({from} {sign} {b}) × {a}",
+  belowZero: "Teplota nemůže klesnout pod absolutní nulu (−273,15 °C).",
+  endless: "Nula v této jednotce odpovídá nekonečnu v ostatních, proto se zobrazuje ∞.",
+  keypad: "Klávesnice",
+  deleteDigit: "Smazat poslední číslici",
+  clearValue: "Vymazat hodnotu",
+  plusMinus: "Plus nebo mínus",
+  expSign: "Záporné znaménko exponentu",
+  powerOfTen: "Krát deset na",
+  nextPart: "Další část v {sym}",
+  decimalMark: "Desetinný oddělovač",
+  exactValue: "Přesná hodnota",
+  exactSame: "Toto je přesná hodnota.",
+  repeats: "Číslice pod čarou se opakují donekonečna.",
+  noEnd: "Desetinný rozvoj je nekonečný. Zde vidíte prvních 60 desetinných míst.",
+  withPi: "Hodnota obsahuje π, a má tedy nekonečný desetinný rozvoj. Zde vidíte prvních 60 desetinných míst.",
+  asFraction: "Jako zlomek {fraction}",
+  inFirstPart: "V jednotkách {sym}",
+  shownRounded: {
+    one: "Zaokrouhleno na 1 platnou číslici.",
+    few: "Zaokrouhleno na {count} platné číslice.",
+    many: "Zaokrouhleno na {count} platné číslice.",
+    other: "Zaokrouhleno na {count} platných číslic.",
+  },
+  howWorked: "Jak se počítá převod",
+  sourcesTitle: "Zdroje",
+  copyExact: "Kopírovat přesnou hodnotu",
+  results: "Výsledky",
+  sigDigits: "Platné číslice",
+  sigExample: "1 míle = {value} km",
+  fewerDigits: "Méně číslic",
+  moreDigits: "Více číslic",
+  sci: "Mocniny deseti",
+  sciHelp: "Velmi velké i velmi malé hodnoty se zapíšou pomocí mocnin deseti, například 1,5 × 10⁹.",
+  numberStyle: "Zápis čísel",
+  phoneStyle: "Podle telefonu ({example})",
+  pairsFor: "Běžné jednotky",
+  pairsHelp: "Vyberte, které kategorie uvidíte jako první a s jakou dvojicí jednotek se každá otevře.",
+  pairsAuto: "Podle telefonu",
+  language: "Jazyk",
+  phoneLanguage: "Jazyk telefonu",
+  keys: "Klávesy",
+  vibration: "Při stisku klávesy zavibrovat",
+  sound: "Při stisku klávesy přehrát zvuk",
+  yourData: "Vaše data",
+  recentSaved: {
+    one: "Máte uložený 1 nedávný převod.",
+    few: "Máte uložené {count} nedávné převody.",
+    many: "Máte uloženo {count} nedávného převodu.",
+    other: "Máte uloženo {count} nedávných převodů.",
+  },
+  noRecent: "Zatím žádné nedávné převody.",
+  clearRecent: "Vymazat nedávné převody",
+  recentCleared: {
+    one: "Vymazán 1 nedávný převod.",
+    few: "Vymazány {count} nedávné převody.",
+    many: "Vymazáno {count} nedávného převodu.",
+    other: "Vymazáno {count} nedávných převodů.",
+  },
+  howItWorks: "Jak to funguje",
+  how1: "Klepněte na kategorii a zadejte hodnotu na klávesnici aplikace. Výsledek se přepočítává průběžně.",
+  how2: "Klepnutím na název jednotky vyberete jinou. Šipkami mezi jednotkami je prohodíte.",
+  how3: "Tlačítkem Všechny jednotky zobrazíte hodnotu ve všech jednotkách dané kategorie. Klepnutím vyberete cílovou jednotku.",
+  how4: "Tlačítko i u výsledku zobrazí přesnou hodnotu, vzorec a zdroj převodního koeficientu.",
+  how5: "Stopy a palce, libry a unce, stone a libry, hodiny a minuty i běžecké tempo se zadávají po částech. Zadejte první hodnotu, klepněte na klávesu se značkou druhé jednotky a zadejte druhou hodnotu.",
+  how6: "Hvězdičkou si dvojici uložíte na úvodní obrazovku k nedávným převodům.",
+  about: "O aplikaci",
+  aboutText:
+    "Units funguje bez internetu, reklam a účtu. Všechna data zůstanou v telefonu, dokud je sami nezkopírujete.",
+  sourcesText:
+    "Převodní koeficienty pocházejí z publikace NIST Special Publication 811 a z brožury SI. Binární předpony stanovuje norma IEC 80000-13. Zdroje najdete pod tlačítkem i u výsledku. Každý koeficient je uložený jako přesný zlomek, takže se při výpočtu nezaokrouhluje.",
+  versionLine: "Units {version}",
+};
 
-/** The app's language: the user's choice, else Slovak on a Slovak phone, else English. */
+export const STRINGS = { en, sk, cs };
+
+/** A saved choice wins over the language tag supplied by Zapli or the browser. */
 export function pickLanguage(choice, phone) {
-  if (choice === "en" || choice === "sk") return choice;
-  return /^sk\b/i.test(String(phone || "")) ? "sk" : "en";
+  if (Object.hasOwn(STRINGS, choice)) return choice;
+  const code = String(phone || "")
+    .split(/[-_]/, 1)[0]
+    .toLowerCase();
+  return Object.hasOwn(STRINGS, code) ? code : "en";
 }
 
 /** t(key, values) for a language: plural forms by `count`, {name} placeholders filled in. */

@@ -33,7 +33,7 @@ modules in `js/`). Nothing is built or minified; the files are shipped as they a
 | `js/cards.mjs`            | A note as a card, the masonry grid, tap, long press and the sideways swipe          |
 | `js/photos.mjs`           | Taking and picking photos, making them smaller, keeping them                        |
 | `js/ui.mjs`               | Elements, dialogs and sheets that Back closes, menus, the snackbar, dates and times |
-| `js/i18n.mjs`             | Every text in English and Slovak                                                    |
+| `js/i18n.mjs`             | Every text in English, Czech and Slovak                                             |
 | `js/icons.mjs`            | Line icons; `js/illus.mjs`: the pictures of the empty screens                       |
 | `js/drawer.mjs`           | The side menu                                                                       |
 | `js/sample.mjs`           | Made-up notes for the browser preview and the listing                               |
@@ -53,6 +53,7 @@ node apps/library/notes/dev/smoke-render.mjs live                # every screen 
 node apps/library/notes/dev/smoke-render.mjs fresh               # a first start with no notes
 node apps/library/notes/dev/smoke-render.mjs preview             # the browser preview
 SMOKE_LANG=sk-SK node apps/library/notes/dev/smoke-render.mjs live
+SMOKE_LANG=cs-CZ node apps/library/notes/dev/smoke-render.mjs live
 SMOKE_FONT=2 node apps/library/notes/dev/smoke-render.mjs live   # a doubled text size (the dock's words go)
 node apps/library/notes/dev/make-sample-data.mjs                 # prints the listing's sampleData
 node apps/library/notes/dev/check-characters.mjs                # no literal invisible characters in package/ and dev/

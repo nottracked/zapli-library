@@ -1,5 +1,5 @@
-// Every text of the page in English and Slovak. A message with {name} takes values; a plural message is an object
-// of forms (English one/other, Slovak one/few/other) chosen by the number `n`. The app's name is never translated.
+// Every text of the page in English, Czech and Slovak. A message with {name} takes values; a plural message is an object
+// of forms (English one/other, Czech and Slovak one/few/other) chosen by the number `n`. The app's name is never translated.
 
 const EN = {
   appName: "Loyalty cards",
@@ -483,19 +483,257 @@ const SK = {
   itfNeedsEvenNumber: "ITF potrebuje párny počet číslic, aspoň 6.",
 };
 
-export const STRINGS = { en: EN, sk: SK };
-export const LANGUAGES = ["en", "sk"];
+const CS = {
+  appName: "Loyalty cards",
+  loading: "Načítám karty…",
+  couldNotLoad: "Karty se nepodařilo načíst.",
+  couldNotLoadHelp: "Zavřete aplikaci a otevřete ji znovu. Karty zůstávají v bezpečí v tomto telefonu.",
+  tryAgain: "Zkusit znovu",
+  back: "Zpět",
+  close: "Zavřít",
+  cancel: "Zrušit",
+  save: "Uložit",
+  done: "Hotovo",
+  undo: "Vrátit zpět",
+  delete: "Smazat",
+  edit: "Upravit",
+  share: "Sdílet",
+  menu: "Nabídka",
+  somethingWrong: "Něco se nepovedlo.",
+  needsTap: "Klepněte prosím na tlačítko ještě jednou.",
+  onPhoneOnly: "Tato funkce je dostupná v aplikaci v telefonu.",
+
+  searchCards: "Hledat v kartách",
+  clearSearch: "Vymazat hledání",
+  addCard: "Přidat kartu",
+  favourites: "Oblíbené",
+  otherCards: "Další karty",
+  noMatch: "Hledání „{q}“ neodpovídá žádná karta.",
+  emptyTitle: "Vaše karty po ruce u pokladny",
+  emptyBody: "Vyberte obchod a naskenujte čárový kód. Karty zůstanou v tomto telefonu a fungují i bez připojení.",
+  addFirst: "Přidat první kartu",
+  bringOver: "Přenést karty ze snímků obrazovky",
+  importFile: "Importovat soubor s kartami",
+  endsIn: "•••• {digits}",
+  expiredBadge: "Neplatná",
+  points: { one: "{n} bod", few: "{n} body", many: "{n} bodu", other: "{n} bodů" },
+  balance: "Zůstatek {n}",
+  favouriteMark: "Oblíbená",
+  faceLabel: "{store}, číslo karty končí na {digits}",
+  photoOf: "Fotka karty {store}",
+  menuShots: "Přidat ze snímků obrazovky nebo fotek",
+  menuImport: "Importovat soubor s kartami (CSV)",
+  menuBackup: "Zálohovat karty do souboru",
+  menuArchived: "Archivované karty",
+  menuSettings: "Nastavení",
+
+  addTitle: "Přidat kartu",
+  scanCard: "Naskenovat kartu",
+  fromShots: "Ze snímků obrazovky",
+  popular: "Nejoblíbenější obchody",
+  allStores: "Všechny obchody",
+  showAllStores: "Všechny obchody ({n})",
+  elsewhere: "Z jiných zemí",
+  otherCard: "Jiná karta",
+  country_sk: "Slovensko",
+  country_cz: "Česko",
+  country_int: "Mezinárodní",
+  numberLabel: "Číslo pod čárovým kódem",
+  numberHint: "Opište číslo přesně podle karty. Typ čárového kódu se určí automaticky.",
+  typeLetters: "Písmena",
+  typeDigits: "Číslice",
+  scanAgain: "Naskenovat čárový kód",
+  fromPicture: "Ze snímku obrazovky nebo fotky",
+  ownName: "Název obchodu nebo karty",
+  ownNameHint: "např. Městský bazén",
+  nameLater: "Pole můžete nechat prázdné a kartu pojmenovat později.",
+  drawnAs: "Kód se zobrazí jako {format}",
+  digitOk: "{format}, poslední číslice souhlasí",
+  scanUnavailable: "Ke skenování potřebujete fotoaparát telefonu. Zadejte prosím číslo ručně.",
+  cardAdded: "Karta {store} byla přidána.",
+  already: "Kartu {store} už máte v peněžence.",
+  numberMissing: "Zadejte číslo nebo naskenujte kartu.",
+  lastDigitTyped: "Poslední číslice nesouhlasí. Zkontrolujte číslo na kartě.",
+  saveAsTyped: "Uložit číslo tak, jak je zadané",
+  nameMissing: "Zadejte název karty.",
+
+  reading: "Načítám čárové kódy…",
+  noCodeInPicture: "Na obrázku se nenašel čárový kód. Zkuste ostřejší snímek nebo zadejte číslo.",
+  noCodesInPictures: "Na těchto obrázcích se nenašly žádné čárové kódy.",
+  picturesUnavailable: "Výběr obrázků v tomto telefonu zatím nefunguje. Naskenujte kartu nebo zadejte její číslo.",
+  queueTitle: "Karta {i} z {n}",
+  skip: "Přeskočit",
+  queueDone: { one: "Přidána {n} karta.", few: "Přidány {n} karty.", other: "Přidáno {n} karet." },
+  queueNone: "Nepřidala se žádná karta.",
+
+  cardOf: "Karta {i} z {n}",
+  swipeHint: "Přejetím do strany přejdete na další karty",
+  addFavourite: "Přidat k oblíbeným",
+  removeFavourite: "Odebrat z oblíbených",
+  codeLabel: "Čárový kód {store}, číslo {number}",
+  codeFull: "Zobrazit kód přes celou obrazovku",
+  cantDraw: "Číslo neodpovídá typu čárového kódu, takže kód nelze zobrazit. Upravte kartu a zkontrolujte číslo i typ.",
+  brighter: "Zvýšit jas obrazovky",
+  pointsBalance: "Body nebo zůstatek",
+  validUntil: "Platná do",
+  expiredOn: "Platnost skončila {date}",
+  nameCard: "Jméno na kartě",
+  note: "Poznámka",
+  notePlaceholder: "Kdy platí sleva, kde kartu ukázat…",
+  photos: "Fotky karty",
+  front: "Přední strana",
+  backSide: "Zadní strana",
+  takePhoto: "Vyfotit",
+  pickPhoto: "Vybrat obrázek",
+  removePhoto: "Odstranit fotku",
+  addPhoto: "Přidat fotku",
+  addPhotoOf: "Přidat fotku – {side}",
+  frontSide: "přední strana",
+  backSideLower: "zadní strana",
+  shown: { one: "Zobrazena jednou", few: "Zobrazena {n}×", other: "Zobrazena {n}×" },
+  notShownYet: "Zatím nezobrazena",
+  lastShown: "Naposledy {date}",
+  shareCard: "Sdílet kartu",
+  shareText: "Karta {store}: {number}",
+  archive: "Archivovat",
+  unarchive: "Vrátit mezi karty",
+  deleteTitle: "Smazat kartu {store}?",
+  deleteBody: "Smažete i číslo karty, poznámky a fotky. Pokud chcete kartu jen skrýt, archivujte ji.",
+  cardDeleted: "Karta byla smazána.",
+  cardArchived: "Karta je v archivu.",
+  cardRestored: "Karta je zpátky v peněžence.",
+  details: "Podrobnosti",
+  barcodeType: "Typ čárového kódu",
+  automatic: "Automaticky",
+  workedOut: "Podle čísla karty: {format}",
+  qrCode: "QR kód",
+
+  editTitle: "Upravit kartu",
+  store: "Obchod",
+  pickFromList: "Vybrat ze seznamu",
+  formatHelp: "Pokud pokladna kód přečte, ponechte volbu Automaticky.",
+  remind: "Připomenout před koncem platnosti",
+  remindHelp: "Týden předem, ráno.",
+  clearDate: "Vymazat",
+  colour: "Barva",
+  storeColour: "Barva obchodu",
+  kindShop: "Druh obchodu",
+  discardTitle: "Zahodit změny?",
+  discard: "Zahodit",
+  keepEditing: "Pokračovat v úpravách",
+  savedChanges: "Změny jsou uložené.",
+  pointsInvalid: "Body nebo zůstatek zadejte jako číslo.",
+  notSaved: "Kartu se nepodařilo uložit. {reason}",
+
+  newTitle: "Nová karta",
+  scannedMark: "Naskenováno",
+  nameField: "Název obchodu nebo karty",
+  namePlaceholder: "Billa, Bazén…",
+  orPick: "nebo vyberte obchod",
+  tileHint: "Klepnutím na obchod otevřete skener.",
+  storesTitle: "Obchody",
+  notInList: "„{q}“ v seznamu obchodů není.",
+  addNew: "Přidat „{q}“ jako novou kartu",
+  addNewShort: "Přidat „{q}“",
+  addStoreCard: "Přidat kartu {store}",
+  noName: "Uložit bez názvu",
+  defaultName: "Karta {digits}",
+  addedPlain: "Karta byla přidána. Pojmenovat ji můžete kdykoli.",
+  allThere: "Tyto karty už máte v peněžence.",
+
+  orderMine: "Vlastní pořadí",
+  orderNowMine: "Karty jsou teď ve vašem pořadí.",
+  orderHint: "Podržte kartu a přetáhněte ji tam, kde ji chcete mít.",
+  holdHint: "Podržením karty ji můžete označit hvězdičkou nebo přesunout.",
+  moveUp: "Posunout výš",
+  moveDown: "Posunout níž",
+  movedUp: "Karta se posunula výš.",
+  movedDown: "Karta se posunula níž.",
+  alreadyFirst: "Karta už je první.",
+  alreadyLast: "Karta už je poslední.",
+  starred: "Karta {store} je mezi oblíbenými.",
+  unstarred: "Karta {store} už není mezi oblíbenými.",
+  showCode: "Ukázat kód",
+
+  settings: "Nastavení",
+  order: "Pořadí karet",
+  orderUse: "Nejpoužívanější první",
+  orderRecent: "Naposledy použité první",
+  orderName: "Podle abecedy",
+  storeList: "Seznam obchodů",
+  storeListAuto: "Podle jazyka telefonu",
+  language: "Jazyk",
+  languageAuto: "Jazyk telefonu",
+  vibrate: "Zavibrovat po přidání karty",
+  fileTitle: "Karty v souboru",
+  fileBody:
+    "Všechny karty můžete uložit do souboru CSV jako zálohu nebo pro přenos do nového telefonu. Zpět můžete načíst stejný soubor nebo seznam karet ve formátu CSV z většiny aplikací na karty.",
+  backupNow: "Zálohovat do souboru",
+  importNow: "Importovat soubor",
+  archivedCards: "Archivované karty",
+  noArchived: "Žádné archivované karty",
+  noArchivedBody: "Karty, které už nepoužíváte, můžete přesunout do archivu. V peněžence pak nebudou překážet.",
+  about: "O aplikaci",
+  aboutBody: "Karty zůstávají v tomto telefonu. Žádný účet, reklamy ani sledování. Verze {v}.",
+  importFinished: "Import je dokončený",
+  importSummary: "Přidáno: {added}, už uložené karty: {dup}, vynechané řádky: {skipped}.",
+  rowsLeftOut: "Vynechané řádky a důvody vynechání",
+  permissionDenied: "Aplikace k tomu zatím nemá oprávnění. Můžete ho zapnout v oprávněních aplikace.",
+  openPermissions: "Otevřít oprávnění",
+  storageFull: "Úložiště aplikace v tomto telefonu je plné.",
+
+  kind_shopping_cart: "Potraviny",
+  kind_storefront: "Obchod",
+  kind_shopping_bag: "Oblečení a obuv",
+  kind_medication: "Lékárna",
+  kind_spa: "Kosmetika a drogerie",
+  kind_directions_car: "Palivo a auto",
+  kind_handyman: "Domácnost a hobby",
+  kind_keyboard: "Elektronika",
+  kind_menu_book: "Knihy",
+  kind_restaurant: "Jídlo a nápoje",
+  kind_local_cafe: "Káva",
+  kind_flight: "Cestování",
+  kind_fitness_center: "Sport a fitness",
+  kind_pets: "Zvířata",
+  kind_child_care: "Děti",
+  kind_book: "Knihovna",
+  kind_badge: "Členství",
+  kind_sell: "Poukázka nebo dárková karta",
+
+  thatIsTooLong: "Číslo karty je příliš dlouhé.",
+  ean13Needs12: "EAN-13 musí mít 12 nebo 13 číslic.",
+  lastDigitThisEan: "Poslední číslice kódu EAN-13 neodpovídá zbytku čísla. Zkontrolujte číslo.",
+  ean8Needs7: "EAN-8 musí mít 7 nebo 8 číslic.",
+  lastDigitThisEan2: "Poslední číslice kódu EAN-8 neodpovídá zbytku čísla. Zkontrolujte číslo.",
+  upcNeeds1112: "UPC-A musí mít 11 nebo 12 číslic.",
+  lastDigitThisUpc: "Poslední číslice kódu UPC-A neodpovídá zbytku čísla. Zkontrolujte číslo.",
+  upcENeeds6: "UPC-E musí mít 6 číslic nebo 7 či 8 číslic s počáteční 0 nebo 1.",
+  lastDigitThisUpc2: "Poslední číslice kódu UPC-E neodpovídá zbytku čísla. Zkontrolujte číslo.",
+  code39TakesCapital: "Code 39 přijímá velká písmena, číslice, mezery a - . $ / + %.",
+  code128TakesPlain: "Code 128 přijímá písmena bez diakritiky, číslice a symboly.",
+  code93TakesPlain: "Code 93 přijímá písmena bez diakritiky, číslice a symboly.",
+  codabarTakesDigitsWith:
+    "Codabar přijímá číslice a - $ : / . +. Písmeno A, B, C nebo D musí být na obou koncích, nebo na žádném.",
+  itfNeedsEvenNumber: "ITF musí mít sudý počet číslic, alespoň 6.",
+};
+
+export const STRINGS = { en: EN, sk: SK, cs: CS };
+export const LANGUAGES = Object.keys(STRINGS);
 
 /** The language the page speaks: the user's choice, else the phone's when it is Slovak (or Czech), else English. */
 export function pickLanguage(choice, phone) {
-  if (choice === "en" || choice === "sk") return choice;
-  const lang = String(phone || "").toLowerCase();
-  return lang.startsWith("sk") || lang.startsWith("cs") ? "sk" : "en";
+  if (LANGUAGES.includes(choice)) return choice;
+  const lang = String(phone || "")
+    .toLowerCase()
+    .split(/[-_]/, 1)[0];
+  return LANGUAGES.includes(lang) ? lang : "en";
 }
 
 /** Which plural form `n` takes in `lang`. */
 export function pluralForm(lang, n) {
-  if (lang === "sk") {
+  if (lang === "sk" || lang === "cs") {
+    if (lang === "cs" && !Number.isInteger(n)) return "many";
     if (n === 1) return "one";
     if (Number.isInteger(n) && n >= 2 && n <= 4) return "few";
     return "other";
@@ -511,6 +749,7 @@ export function translator(lang) {
     if (typeof message === "object") {
       const form = pluralForm(lang, Number(values.n));
       message = message[form] ?? message.other;
+      if (lang === "cs") values = { ...values, n: Number(values.n).toLocaleString("cs-CZ") };
     }
     return message.replace(/\{(\w+)\}/g, (m, name) => (values[name] === undefined ? m : String(values[name])));
   };

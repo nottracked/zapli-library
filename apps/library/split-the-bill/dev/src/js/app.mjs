@@ -179,21 +179,15 @@ function phoneTag() {
   } catch {
     // The browser's language is good enough.
   }
-  return String(phone);
+  return String(phone).replace(/_/g, "-");
 }
 
 function applyLanguage() {
   const phone = phoneTag();
   ctx.phone = phone;
   ctx.lang = pickLanguage(store.settings.lang, phone);
-  ctx.locale =
-    ctx.lang === "sk"
-      ? phone.toLowerCase().startsWith("sk")
-        ? phone
-        : "sk-SK"
-      : phone.startsWith("en")
-        ? phone
-        : "en-GB";
+  const defaultLocale = { sk: "sk-SK", cs: "cs-CZ", en: "en-GB" };
+  ctx.locale = phone.toLowerCase().split("-")[0] === ctx.lang ? phone : defaultLocale[ctx.lang];
   const style = NUMBER_STYLES[store.settings.numberStyle] || null;
   ctx.numberLocale = style || phone;
   ctx.t = translator(ctx.lang);

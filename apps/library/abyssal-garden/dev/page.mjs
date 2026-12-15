@@ -1,5 +1,5 @@
 // Reads ../index.html once for the checks in this folder: the manifest, the listing, the markup of <body>, the main
-// script without its text table, the style sheet and the text table itself (English and Slovak).
+// script without its text table, the style sheet and the text table itself (English, Slovak and Czech).
 
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

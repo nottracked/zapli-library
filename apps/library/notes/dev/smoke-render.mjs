@@ -7,7 +7,7 @@
 // Run from the repository root: node apps/library/notes/dev/smoke-render.mjs [live|fresh|preview]
 
 import assert from "node:assert/strict";
-import { STRINGS } from "../package/js/i18n.mjs";
+import { STRINGS, translator } from "../package/js/i18n.mjs";
 import { sampleData } from "../package/js/sample.mjs";
 
 const MODE = process.argv[2] || "live";
@@ -507,7 +507,7 @@ function fakeZapli(seed) {
   return zapli;
 }
 
-const lang = LANG.startsWith("sk") ? "sk" : "en";
+const lang = LANG.startsWith("sk") ? "sk" : LANG.startsWith("cs") ? "cs" : "en";
 const seed = MODE === "fresh" ? {} : sampleData(new Date(), lang);
 const zapli = MODE === "preview" ? null : fakeZapli(seed);
 if (zapli) globalThis.zapli = zapli;
@@ -518,11 +518,8 @@ const main = () => document.getElementById("main");
 const all = (sel, root = documentElement) => root.querySelectorAll(sel);
 const text = (node = main()) => node.textContent;
 const T = STRINGS[lang];
-const tx = (key, n) => {
-  const v = T[key];
-  if (typeof v === "string") return v;
-  return (n === 1 ? v.one : v.other).replace("{n}", n);
-};
+const translate = translator(lang);
+const tx = (key, n) => translate(key, { n });
 function button(label, root = documentElement) {
   const found = all("button", root).find(
     (b) =>
@@ -574,7 +571,7 @@ check("start");
 
 if (MODE === "preview") {
   assert.ok(text().includes(T.previewBanner), "the preview says it is one");
-  assert.ok(cardFor(lang === "sk" ? "Nákup" : "Groceries"), "made-up notes show");
+  assert.ok(cardFor(lang === "en" ? "Groceries" : "Nákup"), "made-up notes show");
   await tap(tx("newNote"));
   await sleep(50);
   typeInto(all(".body-input")[0], "A preview note");
@@ -613,7 +610,7 @@ if (MODE === "fresh") {
 }
 
 // live: a phone with the made-up notes
-const groceries = lang === "sk" ? "Nákup" : "Groceries";
+const groceries = lang === "en" ? "Groceries" : "Nákup";
 assert.ok(cardFor(groceries), "notes show");
 assert.ok(text().includes(T.pinnedSection), "pinned notes have their section");
 assert.ok(all(".dock").length === 1, "the dock is there");
@@ -709,14 +706,10 @@ assert.ok(history.state && history.state.select, "the late contextmenu and the l
 assert.equal(all(".card.selected").length, 1, "one note is selected");
 // Another tap a moment later selects a second note, and a second tap takes it out again.
 await sleep(600);
-cardFor(lang === "sk" ? "Palacinky" : "Pancakes")
-  .querySelector(".card-hit")
-  .click();
+cardFor({ cs: "Palačinky", sk: "Palacinky", en: "Pancakes" }[lang]).querySelector(".card-hit").click();
 await sleep(40);
 assert.equal(all(".card.selected").length, 2, "a tap adds a note to the selection");
-cardFor(lang === "sk" ? "Palacinky" : "Pancakes")
-  .querySelector(".card-hit")
-  .click();
+cardFor({ cs: "Palačinky", sk: "Palacinky", en: "Pancakes" }[lang]).querySelector(".card-hit").click();
 await sleep(40);
 assert.equal(all(".card.selected").length, 1, "a second tap takes it out");
 await tap(T.delete);
@@ -747,7 +740,7 @@ assert.equal(location.hash, "#/");
 await tap(T.searchNotes);
 assert.equal(location.hash, "#/search");
 const input = all(".search-input")[0];
-typeInto(input, lang === "sk" ? "ovsene" : "oat");
+typeInto(input, { cs: "ovesne", sk: "ovsene", en: "oat" }[lang]);
 await sleep(200);
 assert.ok(cardFor(groceries), "search finds an item of a checklist");
 assert.ok(all("mark").length >= 1, "the words are marked");

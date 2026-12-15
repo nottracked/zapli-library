@@ -127,6 +127,7 @@ function settings() {
     ["", t("languagePhone")],
     ["en", "English"],
     ["sk", "Slovenčina"],
+    ["cs", "Čeština"],
   ].map(([v, label]) => chip(label, (store.ui.lang || "") === v, () => store.saveUi({ lang: v })));
   const zapli = ctx.zapli;
   const lock = store.live && zapli && zapli.ui && zapli.ui.openSettings;

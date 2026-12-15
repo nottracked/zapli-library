@@ -120,7 +120,7 @@ class Store {
   }
 
   /** Starts the store: inside Zapli on the app's records, else on example data in this browser. */
-  async open() {
+  async open(lang) {
     const zapli = typeof window !== "undefined" ? window.zapli : undefined;
     if (zapli && zapli.data) {
       this.zapli = zapli;
@@ -131,7 +131,7 @@ class Store {
         this.live = false;
       }
     }
-    if (!this.live) return this.openPreview();
+    if (!this.live) return this.openPreview(lang);
     try {
       this.ui = (await this.zapli.data.kv.get("ui")) || {};
     } catch {
@@ -337,14 +337,14 @@ class Store {
 
   // ---------------------------------------------------------------- the browser preview
 
-  openPreview() {
+  openPreview(lang) {
     let saved = null;
     try {
       saved = JSON.parse(localStorage.getItem(PREVIEW_KEY) || "null");
     } catch {
       saved = null;
     }
-    this.preview = saved || { ...sampleData(new Date()), receipts: {} };
+    this.preview = saved || { ...sampleData(new Date(), { lang }), receipts: {} };
     this.ui = this.preview.ui || {};
     this.syncPreview();
     this.loaded = true;
@@ -414,8 +414,8 @@ class Store {
   }
 
   /** Starts the preview again from the example data. */
-  resetPreview() {
-    this.preview = { ...sampleData(new Date()), receipts: {} };
+  resetPreview(lang) {
+    this.preview = { ...sampleData(new Date(), { lang }), receipts: {} };
     this.persistPreview();
     this.syncPreview();
     this.changed();

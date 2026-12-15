@@ -4,7 +4,7 @@
     "id": "library/units",
     "kind": "web",
     "name": "Units",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "icon": "straighten",
     "category": "tools",
     "ageRating": "everyone",
@@ -20,15 +20,18 @@
     "strings": {
       "copyPurpose": {
         "en": "Copy a converted value when you tap Copy, to paste it in another app",
-        "sk": "Skopírovať prevedenú hodnotu, keď ťuknete na Kopírovať, aby ste ju vložili inde"
+        "sk": "Skopírovať prevedenú hodnotu, keď ťuknete na Kopírovať, aby ste ju vložili inde",
+        "cs": "Po klepnutí na Kopírovat zkopíruje převedenou hodnotu pro vložení do jiné aplikace"
       },
       "copyFlow": {
         "en": "The value you chose to copy, as text",
-        "sk": "Hodnota, ktorú ste sa rozhodli skopírovať, ako text"
+        "sk": "Hodnota, ktorú ste sa rozhodli skopírovať, ako text",
+        "cs": "Vybraná hodnota zkopírovaná jako text"
       },
       "vibrationPurpose": {
         "en": "A short vibration when you tap the keys of the keypad",
-        "sk": "Krátke zavibrovanie pri ťuknutí na klávesy klávesnice"
+        "sk": "Krátke zavibrovanie pri ťuknutí na klávesy klávesnice",
+        "cs": "Krátké zavibrování při klepnutí na klávesu"
       }
     }
   },

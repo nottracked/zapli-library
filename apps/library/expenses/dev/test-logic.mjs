@@ -11,7 +11,7 @@ import * as ledger from "../package/js/ledger.mjs";
 import * as subs from "../package/js/subs.mjs";
 import * as csv from "../package/js/csv.mjs";
 import * as cards from "../package/js/homecards.mjs";
-import { STRINGS, translator } from "../package/js/i18n.mjs";
+import { STRINGS, translator, localeFor, pickLanguage } from "../package/js/i18n.mjs";
 import { sampleData } from "../package/js/sample.mjs";
 
 let passed = 0;
@@ -351,6 +351,10 @@ test("the subscription finder", () => {
   assert.equal(found[1].next, "2027-11-19");
   assert.equal(subs.ruleOf(film), "FREQ=MONTHLY;BYMONTHDAY=1");
   assert.equal(subs.keyOf("Cloud storage October"), subs.keyOf("cloud storage - november 2026"));
+  assert.equal(subs.keyOf("Nájem červenec"), subs.keyOf("Nájem 1. září 2026"));
+  assert.equal(subs.keyOf("Nájem 15. října"), "najem");
+  const dismissed = subs.findSubscriptions(list, { today: "2026-11-20", skip: new Set(["film club online rijen"]) });
+  assert.ok(!dismissed.some((item) => item.key === film.key));
   const skipped = subs.findSubscriptions(list, {
     today: "2026-11-20",
     skip: new Set([subs.keyOf("Film Club Online")]),
@@ -430,17 +434,35 @@ test("CSV for spreadsheets", () => {
 // ---------------------------------------------------------------- translations
 test("translations are complete and plurals work", () => {
   const en = Object.keys(STRINGS.en).sort();
-  const sk = Object.keys(STRINGS.sk).sort();
-  assert.deepEqual(
-    sk.filter((k) => !en.includes(k)),
-    [],
-    "keys only in Slovak",
-  );
-  assert.deepEqual(
-    en.filter((k) => !sk.includes(k)),
-    [],
-    "keys only in English",
-  );
+  const args = (v) => [...new Set([...JSON.stringify(v).matchAll(/\{(\w+)(?=, |\})/g)].map((m) => m[1]))].sort();
+  for (const lang of ["cs", "sk"]) {
+    const table = STRINGS[lang];
+    assert.deepEqual(Object.keys(table).sort(), en);
+    for (const key of en) {
+      const expected = STRINGS.en[key];
+      assert.equal(typeof table[key], typeof expected, key);
+      if (typeof expected === "object") {
+        for (const form of ["one", "few", "many", "other"]) assert.ok(table[key][form], key + "." + form);
+        if (expected.zero) assert.ok(table[key].zero, key + ".zero");
+      }
+      assert.deepEqual(args(table[key]), args(expected), key);
+    }
+  }
+  assert.equal(pickLanguage("", "CS_cz"), "cs");
+  assert.equal(pickLanguage("cs", "en-US"), "cs");
+  assert.equal(pickLanguage("sk", "cs-CZ"), "sk");
+  assert.equal(localeFor("cs", "en-US"), "cs-CZ");
+  const cs = translator("cs");
+  assert.equal(cs("nEntries", { n: 0 }), "Žádné záznamy");
+  assert.equal(cs("nEntries", { n: 1 }), "1 záznam");
+  assert.equal(cs("nEntries", { n: 3 }), "3 záznamy");
+  assert.equal(cs("nEntries", { n: 5 }), "5 záznamů");
+  assert.equal(cs("icon_directions_bike"), "Kolo");
+  assert.equal(cs("unconvertedTitle", { n: 2, code: "USD" }), "2 záznamy v USD bez kurzu");
+  assert.equal(rrule.describe("FREQ=WEEKLY;BYDAY=MO", cs, "cs-CZ"), "Každý týden · pondělí");
+  assert.equal(money.currencyOfLocale("cs-CZ"), "CZK");
+  assert.equal(money.decimalMark("cs-CZ"), ",");
+  assert.equal(money.formatMoney(123450, "CZK", "cs-CZ").replace(/\s/g, " "), "1 234,50 Kč");
   const t = translator("sk");
   assert.equal(t("nEntries", { n: 1 }), "1 záznam");
   assert.equal(t("nEntries", { n: 3 }), "3 záznamy");
@@ -453,6 +475,10 @@ test("translations are complete and plurals work", () => {
 
 // ---------------------------------------------------------------- the example data
 test("example data fits the rules", () => {
+  const cs = sampleData("2026-11-03", { lang: "cs" });
+  assert.equal(cs.account[0].name, "Bankovní účet");
+  assert.ok([...cs.account, ...cs.recurring, ...cs.category].every((r) => r.name));
+  assert.ok(cs.expense.every((e) => e.note));
   const data = sampleData("2026-11-03");
   assert.ok(sampleData("2026-11-03", { days: 64, maxEntries: 50 }).expense.length <= 50);
   const ids = new Set(data.category.map((c) => c.id));

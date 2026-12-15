@@ -603,11 +603,11 @@ async function flows(label, store) {
   // Add an expense with the keypad: 12,50 + 3 = 15.50.
   await open("#/add");
   for (const key of ["1", "2"]) tapText(key);
-  tapLabel(store.lang === "sk" ? "Desatinná čiarka" : "Decimal point");
+  tapLabel(ui.t("decimalMark"));
   for (const key of ["5"]) tapText(key);
-  tapLabel(store.lang === "sk" ? "Plus" : "Plus");
+  tapLabel(ui.t("plus"));
   tapText("3");
-  const mark = store.lang === "sk" ? "," : ".";
+  const mark = store.lang === "en" ? "." : ",";
   assert.ok(
     main()
       .querySelector(".save-key")
@@ -626,11 +626,11 @@ async function flows(label, store) {
   // Open it, delete it, and bring it back with Undo.
   await open("#/edit/" + added.id);
   checkScreen(label + " edit");
-  tapText(store.lang === "sk" ? "Odstrániť" : "Delete");
+  tapText(ui.t("delete"));
   await sleep(20);
   assert.ok(!store.entries.has(added.id), label + ": deleted");
   assert.ok(byId("snackbar").classList.contains("show"), label + ": the snackbar offers Undo");
-  tapText(store.lang === "sk" ? "Späť" : "Undo", byId("snackbar"));
+  tapText(ui.t("undo"), byId("snackbar"));
   await sleep(20);
   assert.ok(!byId("snackbar").classList.contains("show"), label + ": the snackbar hides after Undo");
   assert.ok(
@@ -646,7 +646,6 @@ async function flows(label, store) {
   const transfer = [...store.entries.values()].find((e) => e.kind === "transfer" && e.amount === "50.00");
   if (store.accounts.filter((a) => !a.archived).length > 1)
     assert.ok(transfer && transfer.toAccount && transfer.account !== transfer.toAccount, label + ": transfer saved");
-  const sk = store.lang === "sk";
   const type = (input, value) => {
     input.value = value;
     input.dispatch("input");
@@ -656,7 +655,7 @@ async function flows(label, store) {
   // A new category, a new account and a new recurring entry.
   await open("#/category/new");
   type(inputs()[0], "Books and papers");
-  tapText(sk ? "Uložiť" : "Save");
+  tapText(ui.t("save"));
   await sleep(20);
   assert.ok(
     store.categories.some((c) => c.name === "Books and papers"),
@@ -664,7 +663,7 @@ async function flows(label, store) {
   );
   await open("#/account-edit/new");
   type(inputs()[0], "Travel card");
-  tapText(sk ? "Uložiť" : "Save");
+  tapText(ui.t("save"));
   await sleep(20);
   assert.ok(
     store.accounts.some((a) => a.name === "Travel card"),
@@ -673,21 +672,21 @@ async function flows(label, store) {
   await open("#/rule/new");
   type(inputs()[0], "Water bill");
   type(inputs()[1], "18,40");
-  tapText(sk ? "Uložiť" : "Save");
+  tapText(ui.t("save"));
   await sleep(20);
   const rule = store.rules.find((r) => r.name === "Water bill");
   assert.ok(rule && rule.amount === "18.40" && rule.schedule.startsWith("FREQ=MONTHLY"), label + ": rule saved");
   // A payment due with "Ask me first": Skip it from the home screen.
   if (store.rules.some((r) => r.mode === "ask" && r.nextDue <= todayIso())) {
     await open("#/");
-    tapText(sk ? "Vynechať" : "Skip");
+    tapText(ui.t("skip"));
     await sleep(20);
   }
   // The subscription finder: confirm one, dismiss one and undo that.
   await open("#/subscriptions");
   checkScreen(label + " subscriptions");
   const rulesBefore = store.rules.length;
-  const confirmText = sk ? "Je to predplatné" : "It’s a subscription";
+  const confirmText = ui.t("confirmSub");
   const found = [...main().walk()].some((n) => n.tagName === "button" && n.textContent.trim() === confirmText);
   if (label !== "fresh") assert.ok(found, label + ": the finder lists the example subscriptions");
   if (found) {
@@ -699,21 +698,21 @@ async function flows(label, store) {
       label + ": kept as a tracked subscription",
     );
   }
-  const dismissText = sk ? "Nie je" : "Not one";
+  const dismissText = ui.t("dismiss");
   if ([...main().walk()].some((n) => n.tagName === "button" && n.textContent.trim() === dismissText)) {
     tapText(dismissText);
     await sleep(20);
     assert.equal((store.ui.dismissed || []).length, 1, label + ": dismissed");
-    tapText(sk ? "Späť" : "Undo", byId("snackbar"));
+    tapText(ui.t("undo"), byId("snackbar"));
     await sleep(20);
     assert.equal((store.ui.dismissed || []).length, 0, label + ": dismissal undone");
   }
   // The filter sheet opens and applies.
   await open("#/entries");
-  tapLabel(store.lang === "sk" ? "Filtre" : "Filters");
+  tapLabel(ui.t("filters"));
   await sleep();
-  tapText(store.lang === "sk" ? "Tento mesiac" : "This month");
-  tapText(store.lang === "sk" ? "Zobraziť" : "Show");
+  tapText(ui.t("period_month"));
+  tapText(ui.t("showResults"));
   await sleep(20);
   assert.ok(location.hash.includes("period=month"), label + ": the filter is in the address");
   checkScreen(label + " filtered");
@@ -727,17 +726,14 @@ function tapRow(title) {
   b.click();
 }
 
-const sk = (store) => store.lang === "sk";
 const amountShown = () => main().querySelector(".amount-expr").textContent;
 
 /** Back follows the app's depth, a half-typed entry is kept, the snackbar's time and dismissal, the keypad. */
 async function flows2(label, store) {
-  const sk = store.lang === "sk";
-  const T = (en, skText) => (sk ? skText : en);
   // Back: a tab goes Home, Home leaves the app; a detail goes to its list, then Home.
   await open("#/");
   assert.equal(index, 0, label + ": Home holds one history entry");
-  tapText(T("Stats", "Štatistiky"));
+  tapText(ui.t("tabStats"));
   await sleep(20);
   assert.equal(location.hash, "#/stats");
   await systemBack();
@@ -746,7 +742,7 @@ async function flows2(label, store) {
   await systemBack();
   assert.ok(exited, label + ": Back on Home leaves the app");
   exited = false;
-  tapText(T("Accounts", "Účty"));
+  tapText(ui.t("tabAccounts"));
   await sleep(20);
   tapRow(store.accounts[0].name);
   await sleep(20);
@@ -759,9 +755,9 @@ async function flows2(label, store) {
   await systemBack();
   assert.ok(exited, label + ": then out of the app");
   exited = false;
-  tapLabel(T("Settings", "Nastavenia"));
+  tapLabel(ui.t("settings"));
   await sleep(20);
-  tapRow(T("Categories", "Kategórie"));
+  tapRow(ui.t("categories"));
   await sleep(20);
   assert.equal(location.hash, "#/categories");
   tapRow(store.categories.find((c) => !c.parent && c.kind !== "income").name);
@@ -778,7 +774,7 @@ async function flows2(label, store) {
   assert.ok(exited, label + ": and out from Home");
   exited = false;
   // Add from Home, then Back: Home, then out.
-  tapLabel(T("Add an entry", "Pridať záznam"));
+  tapLabel(ui.t("addEntry"));
   await sleep(20);
   assert.equal(location.hash, "#/add");
   await systemBack();
@@ -787,9 +783,9 @@ async function flows2(label, store) {
   assert.ok(exited, label + ": Back on Home leaves");
   exited = false;
   // A sheet closes first: Entries → filters → Back closes the sheet, the next Back goes Home.
-  tapText(T("Entries", "Záznamy"));
+  tapText(ui.t("tabEntries"));
   await sleep(20);
-  tapLabel(T("Filters", "Filtre"));
+  tapLabel(ui.t("filters"));
   await sleep(20);
   await systemBack();
   assert.equal(location.hash, "#/entries", label + ": Back closes the sheet first");
@@ -797,14 +793,14 @@ async function flows2(label, store) {
   assert.equal(location.hash, "#/", label + ": then goes Home");
   assert.ok(!exited);
   // The app's own back arrow takes the same step.
-  tapText(T("Accounts", "Účty"));
+  tapText(ui.t("tabAccounts"));
   await sleep(20);
   tapRow(store.accounts[0].name);
   await sleep(20);
-  tapLabel(T("Back", "Späť"));
+  tapLabel(ui.t("back"));
   await sleep(20);
   assert.equal(location.hash, "#/accounts", label + ": the arrow goes back one screen");
-  tapText(T("Home", "Prehľad"));
+  tapText(ui.t("tabHome"));
   await sleep(20);
   assert.equal(location.hash, "#/", label + ": the Home tab goes Home");
   await systemBack();
@@ -813,9 +809,7 @@ async function flows2(label, store) {
 
   // A half-typed entry survives Back and comes back with a Discard.
   await open("#/add");
-  const earlier = [...main().walk()].find(
-    (n) => n.tagName === "button" && n.textContent.trim() === T("Discard", "Zahodiť"),
-  );
+  const earlier = [...main().walk()].find((n) => n.tagName === "button" && n.textContent.trim() === ui.t("discard"));
   if (earlier) {
     // A draft kept from an earlier step of this test (a transfer that could not be saved) goes first.
     earlier.click();
@@ -825,24 +819,24 @@ async function flows2(label, store) {
   tapText("2");
   await systemBack();
   assert.equal(location.hash, "#/", label + ": Back leaves the form");
-  assert.ok(byId("snackbar").textContent.includes(T("kept", "odložený")), label + ": the draft is said to be kept");
+  assert.ok(byId("snackbar").textContent.includes(ui.t("draftKept")), label + ": the draft is said to be kept");
   await sleep(700);
   assert.equal(store.ui.drafts.new.expr, "42", label + ": the draft is in the app's store (also across a reload)");
   // A reload onto the form (a rotation re-creates the page at its address) carries on without the banner.
   const hasBanner = () =>
-    [...main().walk()].some((n) => n.tagName === "button" && n.textContent.trim() === T("Discard", "Zahodiť"));
+    [...main().walk()].some((n) => n.tagName === "button" && n.textContent.trim() === ui.t("discard"));
   ui.ctx.startHash = "#/add";
   location.hash = "#/add";
   await sleep(20);
   assert.equal(amountShown(), "42", label + ": the draft is back after a reload");
   assert.ok(!hasBanner(), label + ": no banner after a reload");
-  tapLabel(T("Back", "Späť"));
+  tapLabel(ui.t("back"));
   await sleep(20);
   assert.equal(location.hash, "#/", label + ": the arrow leaves a form opened by a reload for its parent");
   await open("#/add");
   assert.equal(amountShown(), "42", label + ": reopening Add brings the draft back");
   assert.ok(hasBanner(), label + ": with the banner when Add is opened again");
-  tapText(T("Discard", "Zahodiť"));
+  tapText(ui.t("discard"));
   await sleep(50);
   assert.equal(amountShown(), "0", label + ": Discard starts again");
   assert.ok(!store.ui.drafts.new, label + ": and forgets the draft");
@@ -871,7 +865,7 @@ async function flows2(label, store) {
   await systemBack();
   await open("#/edit/" + saved.id);
   assert.equal(amountShown(), "21", label + ": unsaved changes to an entry come back too");
-  tapText(T("Discard", "Zahodiť"));
+  tapText(ui.t("discard"));
   await sleep(50);
   assert.equal(amountShown(), "15" + store.mark + "5", label + ": Discard shows the saved amount again");
   await systemBack();
@@ -882,7 +876,7 @@ async function flows2(label, store) {
   assert.ok(!main().querySelector(".keypad"), label + ": a saved entry opens without the keypad");
   assert.ok(main().querySelector(".dock .save-key"), label + ": Save is in the dock without the keypad");
   const noteInput = [...main().walk()].find(
-    (n) => n.tagName === "input" && n.attributes.placeholder === T("What was it for?", "Za čo to bolo?"),
+    (n) => n.tagName === "input" && n.attributes.placeholder === ui.t("notePlaceholder"),
   );
   noteInput.focus();
   noteInput.dispatch("focus");
@@ -900,14 +894,14 @@ async function flows2(label, store) {
   await open("#/add");
   if (hasBanner()) {
     // The draft kept from the keypad checks above goes first.
-    tapText(T("Discard", "Zahodiť"));
+    tapText(ui.t("discard"));
     await sleep(50);
   }
   assert.equal(amountShown(), "0");
   tapSave();
   await sleep(20);
   assert.equal(location.hash, "#/add", label + ": Save without an amount stays on the form");
-  assert.ok(byId("snackbar").textContent.includes(T("above zero", "väčšiu ako nula")), label + ": and asks for one");
+  assert.ok(byId("snackbar").textContent.includes(ui.t("amountNeeded")), label + ": and asks for one");
   await systemBack();
   await sleep(20);
 
@@ -935,7 +929,7 @@ async function flows2(label, store) {
   box.querySelector(".snack-close").click();
   assert.ok(!box.classList.contains("show"), label + ": its close button dismisses it");
   await addOne("5");
-  tapText(T("Stats", "Štatistiky"));
+  tapText(ui.t("tabStats"));
   await sleep(20);
   assert.ok(!box.classList.contains("show"), label + ": a new screen dismisses it");
 }
@@ -949,16 +943,15 @@ function homeTitles() {
 
 /** Edit Home: cards hidden and shown, moved, kept in the app's store, reached from Home and Settings. */
 async function homeCards(label, store, readUi) {
-  const T = (en, skText) => (sk(store) ? skText : en);
   const quiet = label === "fresh";
   await open("#/");
   assert.ok(main().querySelector(".quick-row"), label + ": Home shows Quick add");
   if (quiet) {
     // No budget at all: one quiet row that offers to set one, never the big card.
     assert.ok(!main().querySelector(".hero"), label + ": no big card without a budget");
-    assert.ok(homeTitles().includes(T("Safe to spend today", "Dnes môžete minúť")), label + ": the quiet budget row");
+    assert.ok(homeTitles().includes(ui.t("safeToday")), label + ": the quiet budget row");
   } else assert.ok(main().querySelector(".hero"), label + ": the big card with a budget");
-  tapText(T("Edit Home", "Upraviť prehľad"));
+  tapText(ui.t("editHome"));
   await sleep(20);
   assert.equal(location.hash, "#/home-edit", label + ": Edit Home opens from Home");
   checkScreen(label + " edit home");
@@ -985,12 +978,15 @@ async function homeCards(label, store, readUi) {
   assert.ok(!main().querySelector(".quick-row"), label + ": Home no longer shows Quick add");
   const titles = homeTitles();
   // The Subscriptions card's row is the last of that name (a category of that name may show in Budgets).
-  const subs = titles.lastIndexOf(T("Subscriptions", "Predplatné"));
-  if (subs >= 0) assert.ok(titles.indexOf(T("Recent", "Nedávne")) < subs, label + ": Recent comes first: " + titles);
+  const subs = titles.lastIndexOf(ui.t("subscriptions"));
+  if (subs >= 0) assert.ok(titles.indexOf(ui.t("recent")) < subs, label + ": Recent comes first: " + titles);
   // Settings: the row says how many cards show and opens the same screen; Back returns to Settings.
   await open("#/settings");
-  assert.ok(main().textContent.includes(T("7 of 8 shown", "Zobrazené: 7 z 8")), label + ": Settings counts the cards");
-  tapRow(T("Edit Home", "Upraviť prehľad"));
+  assert.ok(
+    main().textContent.includes(ui.t("homeCardsShown", { n: 7, total: 8 })),
+    label + ": Settings counts the cards",
+  );
+  tapRow(ui.t("editHome"));
   await sleep(20);
   assert.equal(location.hash, "#/home-edit", label + ": Edit Home opens from Settings");
   // Every card off: Home says so and offers the way back.
@@ -1002,11 +998,11 @@ async function homeCards(label, store, readUi) {
   await systemBack();
   assert.equal(location.hash, "#/settings", label + ": Back from Edit Home returns to Settings");
   await open("#/");
-  assert.ok(main().textContent.includes(T("Nothing on Home", "Prehľad je prázdny")), label + ": an empty Home says so");
-  tapText(T("Edit Home", "Upraviť prehľad"));
+  assert.ok(main().textContent.includes(ui.t("homeEmpty")), label + ": an empty Home says so");
+  tapText(ui.t("editHome"));
   await sleep(20);
   // The usual cards again.
-  tapText(T("Show all in the usual order", "Zobraziť všetky v pôvodnom poradí"));
+  tapText(ui.t("homeUsual"));
   await sleep(20);
   assert.equal(store.ui.home, null, label + ": back to the usual cards");
   assert.equal(switchOf("quick").checked, true, label + ": the switches show it");
@@ -1024,11 +1020,12 @@ async function run(label, setup, readUi) {
   await sleep(50);
   const { store } = await import(pathToFileURL(resolve(here, "../package/js/store.mjs")).href);
   store.lang = (process.env.SMOKE_LANG || "en").slice(0, 2);
+  assert.equal(ui.ctx.lang, store.lang, "app language");
   checkScreen(label + " start");
   checkLayout(label);
   await visitAll(label);
   await flows(label, store);
-  store.mark = sk(store) ? "," : ".";
+  store.mark = store.lang === "en" ? "." : ",";
   await flows2(label, store);
   await homeCards(label, store, readUi);
   console.log("ok: " + label + " (" + store.lang + ")");

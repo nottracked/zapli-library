@@ -1,6 +1,6 @@
 // Checks the page's logic in Node 22: checklists as text, labels, words, search with and without accents, sorting,
 // the trash's 30 days, repeat rules, the saved files (JSON and CSV with formula guards), the import mapping against
-// the sample files, and that every text exists in English and Slovak (the page's and the manifest's).
+// the sample files, and that every text exists in English, Slovak and Czech (the page's and the manifest's).
 // Run from the repository root: node apps/library/notes/dev/test-logic.mjs
 
 import assert from "node:assert/strict";
@@ -322,19 +322,22 @@ function sourceFiles(dir) {
   return out;
 }
 
-test("English and Slovak have the same texts, plural forms and values", () => {
-  const { en, sk } = STRINGS;
-  assert.deepEqual(Object.keys(sk).sort(), Object.keys(en).sort());
-  const holes = (s) => [...JSON.stringify(s).matchAll(/\{(\w+)\}/g)].map((x) => x[1]).sort();
-  for (const key of Object.keys(en)) {
-    assert.equal(typeof sk[key], typeof en[key], key);
-    if (typeof en[key] === "object") {
-      for (const form of ["one", "other"]) assert.ok(en[key][form], key + " en." + form);
-      for (const form of ["one", "few", "other"]) assert.ok(sk[key][form], key + " sk." + form);
+test("the translations have matching keys, plural forms and arguments", () => {
+  const { en, sk, cs } = STRINGS;
+  const holes = (s) => [...new Set([...JSON.stringify(s).matchAll(/\{(\w+)\}/g)].map((x) => x[1]))].sort();
+  for (const table of [sk, cs]) {
+    assert.deepEqual(Object.keys(table).sort(), Object.keys(en).sort());
+    for (const key of Object.keys(en)) {
+      assert.equal(typeof table[key], typeof en[key], key);
+      if (typeof en[key] === "object") {
+        for (const form of ["one", "other"]) assert.ok(en[key][form], key + " en." + form);
+        for (const form of ["one", "few", "many", "other"]) assert.ok(table[key][form], key + "." + form);
+        if (en[key].zero) assert.ok(table[key].zero, key + ".zero");
+      }
+      assert.deepEqual(holes(table[key]), holes(en[key]), key);
     }
-    assert.deepEqual([...new Set(holes(sk[key]))], [...new Set(holes(en[key]))], key);
+    assert.equal(table.appName, "Notes");
   }
-  assert.equal(sk.appName, "Notes");
 });
 
 test("every text the code asks for exists", () => {
@@ -382,6 +385,15 @@ test("every text the code asks for exists", () => {
 });
 
 test("plural forms are picked by number", () => {
+  const cs = translator("cs");
+  assert.equal(cs("noteCount", { n: 1 }), "1 poznámka");
+  assert.equal(cs("noteCount", { n: 3 }), "3 poznámky");
+  assert.equal(cs("noteCount", { n: 5 }), "5 poznámek");
+  assert.equal(cs("resultCount", { n: 0 }), "Nic se nenašlo");
+  assert.equal(pickLanguage("", "CS_cz"), "cs");
+  assert.equal(pickLanguage("cs", "en-GB"), "cs");
+  assert.equal(pickLanguage("en", "cs-CZ"), "en");
+  assert.equal(localeFor("cs", "en-GB"), "cs-CZ");
   const sk = translator("sk");
   assert.equal(sk("noteCount", { n: 1 }), "1 poznámka");
   assert.equal(sk("noteCount", { n: 3 }), "3 poznámky");
@@ -401,18 +413,21 @@ test("plural forms are picked by number", () => {
   assert.equal(localeFor("en", "en-US"), "en-US");
 });
 
-test("the manifest's texts exist in both languages and its purposes fit", () => {
+test("the manifest's texts exist in all three languages and its purposes fit", () => {
   const strings = manifest.i18n.strings;
   const text = JSON.stringify(manifest);
   const keys = new Set([...text.matchAll(/"@([A-Za-z0-9_]+)"/g)].map((x) => x[1]));
   for (const match of text.matchAll(/t\('([A-Za-z0-9_]+)'/g)) keys.add(match[1]);
   for (const key of keys) {
     assert.ok(strings[key], "manifest text " + key);
-    assert.ok(strings[key].en && strings[key].sk, "manifest text " + key + " in both languages");
+    assert.ok(
+      strings[key].en && strings[key].sk && strings[key].cs,
+      "manifest text " + key + " in all three languages",
+    );
   }
   for (const [id, entry] of Object.entries(manifest.permissions)) {
     const p = strings[entry.purpose.slice(1)];
-    for (const lang of ["en", "sk"]) {
+    for (const lang of ["en", "sk", "cs"]) {
       assert.ok(p[lang].length >= 10 && p[lang].length <= 140, id + " purpose length (" + lang + ")");
       assert.ok(!/\b(Zapli|Android|Allow)\b/.test(p[lang]), id + " purpose names the host");
     }

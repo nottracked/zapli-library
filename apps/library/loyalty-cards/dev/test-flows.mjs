@@ -740,6 +740,29 @@ await flow(
   { text: 200, lang: "sk-SK" },
 );
 
+await flow(
+  "Czech on a Czech phone, large text and a language switch",
+  async (p) => {
+    await p.open("#/add");
+    check((await p.eval("document.documentElement.lang")) === "cs", "the page starts in Czech");
+    const fits = await p.eval(PLACEHOLDER_FITS);
+    check(fits.need <= fits.room, "the Czech example fits its field: " + JSON.stringify(fits));
+    await p.open("#/settings");
+    check(
+      (await p.eval("document.querySelector('#set-language option[value=cs]').textContent")) === "Čeština",
+      "Czech choice",
+    );
+    for (const lang of ["sk", "cs"]) {
+      await p.eval(
+        `(() => { const s = document.querySelector('#set-language'); s.value = '${lang}'; s.dispatchEvent(new Event('change', {bubbles:true})); })()`,
+      );
+      await sleep(100);
+      check((await p.eval("document.documentElement.lang")) === lang, "switch to " + lang);
+    }
+  },
+  { text: 200, lang: "cs-CZ" },
+);
+
 // 28. The wallet's search field and the card's star have names a screen reader reads; the star says whether it is on.
 await flow(
   "names for screen readers",

@@ -3,13 +3,13 @@
 //   node dev/check-logic.mjs
 //
 // - π to 64 decimals, worked out again with Machin's formula;
-// - every unit's factor: readable, unique ids, both names, a source; every pair of units in every category converts
+// - every unit's factor: readable, unique ids, all names, a source; every pair of units in every category converts
 //   there and back to exactly the value it started from;
 // - every factor NIST SP 811 prints matches it to the printed digits, and exactly where the publication marks it exact;
 // - reference conversions across every category, worked out by hand from the definitions (temperature offsets,
 //   fuel use as an inverse, two-part units, π in angles);
 // - rounding to significant digits at the edges, digit groups and powers of ten;
-// - search by name and symbol in English and Slovak, and the note about currencies;
+// - search by name and symbol in English, Slovak and Czech, and the note about currencies;
 // - the number pad's input rules; the region's everyday pairs;
 // - favourites, recent conversions, settings and the screens' state saved and read back, in a browser's storage and
 //   in a stand-in for Zapli's store.
@@ -24,7 +24,7 @@ import { asksForCurrency, searchCategories, searchUnits } from "./src/js/search.
 import { PAIRS, firstPair, quickPairs, regionOf, systemOf } from "./src/js/regions.mjs";
 import { MAX_RECENTS, Store, systemFor } from "./src/js/store.mjs";
 import { factLine } from "./src/js/facts.mjs";
-import { translator } from "./src/js/i18n.mjs";
+import { translator, pickLanguage } from "./src/js/i18n.mjs";
 import { ctx } from "./src/js/ui.mjs";
 
 let checks = 0;
@@ -60,18 +60,21 @@ await check("π to 64 decimals (Machin's formula)", () => {
 
 // ---------------------------------------------------------------- the table
 
-await check("every unit: unique id, names in English and Slovak, a symbol, a known source", () => {
+await check("every unit: unique id, names in English, Slovak and Czech, a symbol, a known source", () => {
   const catIds = new Set();
   for (const cat of CATEGORIES) {
     assert.ok(!catIds.has(cat.id), "category " + cat.id + " twice");
     catIds.add(cat.id);
-    assert.ok(cat.en && cat.sk, cat.id + " needs both names");
+    assert.ok(cat.en && cat.sk && cat.cs, cat.id + " needs all names");
     const ids = new Set();
     for (const u of cat.units) {
       assert.ok(!ids.has(u.id), `${cat.id}/${u.id} twice`);
       ids.add(u.id);
-      assert.ok(u.en && u.sk && u.sym, `${cat.id}/${u.id} needs names and a symbol`);
-      assert.ok(SOURCES[u.src], `${cat.id}/${u.id} has no known source`);
+      assert.ok(u.en && u.sk && u.cs && u.sym, `${cat.id}/${u.id} needs names and a symbol`);
+      assert.ok(
+        ["en", "sk", "cs"].every((lang) => SOURCES[u.src]?.[lang]?.trim()),
+        `${cat.id}/${u.id} has no known source`,
+      );
       assert.ok(u.F.n !== 0n, `${cat.id}/${u.id} has a zero factor`);
       if (u.parts) assert.equal(u.parts.length, 2, `${cat.id}/${u.id} has two parts`);
     }
@@ -312,6 +315,9 @@ await check("the line under a pair: factors, inverses and temperatures as people
   ctx.t = translator("sk");
   ctx.numberLocale = "sk-SK";
   assert.equal(line("length", "in", "cm"), "1 in = presne 2,54 cm");
+  ctx.t = translator("cs");
+  ctx.numberLocale = "cs-CZ";
+  assert.equal(line("length", "in", "cm"), "1 in = přesně 2,54 cm");
 });
 
 // ---------------------------------------------------------------- rounding and formats
@@ -388,7 +394,7 @@ const first = (query) => {
   return r ? r.cat.id + "/" + r.unit.id : null;
 };
 
-await check("search by symbol and by name in English and Slovak", () => {
+await check("search by symbol and by name in English, Slovak and Czech", () => {
   assert.equal(first("ft"), "length/ft");
   assert.equal(first("stopa"), "length/ft");
   assert.equal(first("Foot"), "length/ft");
@@ -425,8 +431,52 @@ await check("search by symbol and by name in English and Slovak", () => {
   assert.ok(searchCategories("data").length >= 1);
 });
 
+await check("Czech selections, plurals and accented or unaccented searches", () => {
+  for (const tag of ["cs", "cs-CZ", "CS_cz"]) assert.equal(pickLanguage("auto", tag), "cs");
+  assert.equal(pickLanguage("sk", "cs-CZ"), "sk");
+  assert.equal(pickLanguage("cs", "en-US"), "cs");
+  assert.equal(pickLanguage("auto", "de"), "en");
+  assert.equal(systemOf("cs-CZ"), "metric");
+  const t = translator("cs");
+  assert.deepEqual(
+    [1, 3, 5].map((count) => t("unitCount", { count })),
+    ["1 jednotka", "3 jednotky", "5 jednotek"],
+  );
+  assert.equal(first("čajová lžička"), "cooking/tsp");
+  assert.equal(first("polevkova lzice americka"), "cooking/tbspus");
+  assert.equal(first("metr krychlový"), "volume/m3");
+  assert.equal(first("stupňů Celsia"), "temperature/c");
+  assert.equal(first("vteřiny"), "time/s");
+  assert.equal(first("milimetr rtutoveho sloupce"), "pressure/mmhg");
+  assert.equal(first("hrnek"), "cooking/cup");
+  assert.equal(first("námořní míle"), "length/nmi");
+  assert.equal(first("metrů čtverečních"), "area/m2");
+  assert.equal(searchCategories("rychlost přenosu")[0].id, "datarate");
+  for (const cat of CATEGORIES)
+    for (const unit of cat.units) {
+      assert.ok(
+        searchUnits(unit.cs).some((r) => r.unit === unit),
+        `${cat.id}/${unit.id} not found by Czech name`,
+      );
+    }
+});
+
 await check("words about money lead to the note about currencies", () => {
-  for (const q of ["currency", "EUR", "€", "dollar", "mena", "kurz", "doláre", "$ to €"])
+  for (const q of [
+    "currency",
+    "EUR",
+    "€",
+    "dollar",
+    "mena",
+    "kurz",
+    "doláre",
+    "$ to €",
+    "Kč",
+    "česká koruna",
+    "peníze",
+    "dolary",
+    "100 Kč",
+  ])
     assert.ok(asksForCurrency(q), q);
   for (const q of ["pound", "lb", "mile", "kurzor", ""]) assert.ok(!asksForCurrency(q), q);
 });

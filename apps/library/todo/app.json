@@ -3,11 +3,11 @@
   "app": {
     "id": "library/todo",
     "name": "To-do",
-    "version": "3.3.3",
+    "version": "3.4.0",
     "icon": "task_alt",
     "category": "productivity",
     "ageRating": "everyone",
-    "license": "MIT",
+    "license": "GPL-3.0-or-later",
     "iconData": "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"
   },
   "theme": {
@@ -19,639 +19,798 @@
     "strings": {
       "openTasks": {
         "en": "{n, plural, =0 {Nothing open} one {# open task} other {# open tasks}}",
-        "sk": "{n, plural, =0 {Žiadne nesplnené} one {# nesplnená úloha} few {# nesplnené úlohy} many {# nesplnenej úlohy} other {# nesplnených úloh}}"
+        "sk": "{n, plural, =0 {Žiadne nesplnené} one {# nesplnená úloha} few {# nesplnené úlohy} many {# nesplnenej úlohy} other {# nesplnených úloh}}",
+        "cs": "{n, plural, =0 {Nic nezbývá} one {# nesplněný úkol} few {# nesplněné úkoly} many {# nesplněného úkolu} other {# nesplněných úkolů}}"
       },
       "overdueTasks": {
         "en": "{n, plural, one {# overdue} other {# overdue}}",
-        "sk": "{n, plural, one {# po termíne} few {# po termíne} many {# po termíne} other {# po termíne}}"
+        "sk": "{n, plural, one {# po termíne} few {# po termíne} many {# po termíne} other {# po termíne}}",
+        "cs": "{n, plural, one {# po termínu} few {# po termínu} many {# po termínu} other {# po termínu}}"
       },
       "stepsDone": {
         "en": "{done} of {total} steps",
-        "sk": "Kroky: {done} z {total}"
+        "sk": "Kroky: {done} z {total}",
+        "cs": "{done} z {total} kroků"
       },
       "days": {
         "en": "{n, plural, one {# day} other {# days}}",
-        "sk": "{n, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}"
+        "sk": "{n, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}",
+        "cs": "{n, plural, one {# den} few {# dny} many {# dne} other {# dní}}"
       },
       "moveOverdue": {
         "en": "{n, plural, one {Move # overdue task to today?} other {Move # overdue tasks to today?}}",
-        "sk": "{n, plural, one {Presunúť # úlohu po termíne na dnes?} few {Presunúť # úlohy po termíne na dnes?} many {Presunúť # úlohy po termíne na dnes?} other {Presunúť # úloh po termíne na dnes?}}"
+        "sk": "{n, plural, one {Presunúť # úlohu po termíne na dnes?} few {Presunúť # úlohy po termíne na dnes?} many {Presunúť # úlohy po termíne na dnes?} other {Presunúť # úloh po termíne na dnes?}}",
+        "cs": "{n, plural, one {Přesunout # úkol po termínu na dnešek?} few {Přesunout # úkoly po termínu na dnešek?} many {Přesunout # úkolu po termínu na dnešek?} other {Přesunout # úkolů po termínu na dnešek?}}"
       },
       "clearDone": {
         "en": "{n, plural, one {Delete # completed task for good?} other {Delete # completed tasks for good?}}",
-        "sk": "{n, plural, one {Natrvalo odstrániť # splnenú úlohu?} few {Natrvalo odstrániť # splnené úlohy?} many {Natrvalo odstrániť # splnenej úlohy?} other {Natrvalo odstrániť # splnených úloh?}}"
+        "sk": "{n, plural, one {Natrvalo odstrániť # splnenú úlohu?} few {Natrvalo odstrániť # splnené úlohy?} many {Natrvalo odstrániť # splnenej úlohy?} other {Natrvalo odstrániť # splnených úloh?}}",
+        "cs": "{n, plural, one {Trvale smazat # splněný úkol?} few {Trvale smazat # splněné úkoly?} many {Trvale smazat # splněného úkolu?} other {Trvale smazat # splněných úkolů?}}"
       },
       "imported": {
         "en": "{added, plural, =0 {No tasks added} one {# task added} other {# tasks added}}{lists, plural, =0 {} one {, # new list} other {, # new lists}}{skipped, plural, =0 {.} one {, # row skipped.} other {, # rows skipped.}}",
-        "sk": "{added, plural, =0 {Nepridala sa žiadna úloha} one {Pridaná # úloha} few {Pridané # úlohy} many {Pridané # úlohy} other {Pridaných # úloh}}{lists, plural, =0 {} one {, # nový zoznam} few {, # nové zoznamy} many {, # nového zoznamu} other {, # nových zoznamov}}{skipped, plural, =0 {.} one {, # riadok sa vynechal.} few {, # riadky sa vynechali.} many {, # riadka sa vynechalo.} other {, # riadkov sa vynechalo.}}"
+        "sk": "{added, plural, =0 {Nepridala sa žiadna úloha} one {Pridaná # úloha} few {Pridané # úlohy} many {Pridané # úlohy} other {Pridaných # úloh}}{lists, plural, =0 {} one {, # nový zoznam} few {, # nové zoznamy} many {, # nového zoznamu} other {, # nových zoznamov}}{skipped, plural, =0 {.} one {, # riadok sa vynechal.} few {, # riadky sa vynechali.} many {, # riadka sa vynechalo.} other {, # riadkov sa vynechalo.}}",
+        "cs": "{added, plural, =0 {Nebyl přidán žádný úkol.} one {Přidán # úkol.} few {Přidány # úkoly.} many {Přidáno # úkolu.} other {Přidáno # úkolů.}}{lists, plural, =0 {} one { Přibyl # seznam.} few { Přibyly # seznamy.} many { Přibylo # seznamu.} other { Přibylo # seznamů.}}{skipped, plural, =0 {} one { Přeskočen # řádek.} few { Přeskočeny # řádky.} many { Přeskočeno # řádku.} other { Přeskočeno # řádků.}}"
       },
       "exported": {
         "en": "{n, plural, =0 {Saved an empty file.} one {# task exported.} other {# tasks exported.}}",
-        "sk": "{n, plural, =0 {Uložil sa prázdny súbor.} one {Exportovaná # úloha.} few {Exportované # úlohy.} many {Exportované # úlohy.} other {Exportovaných # úloh.}}"
+        "sk": "{n, plural, =0 {Uložil sa prázdny súbor.} one {Exportovaná # úloha.} few {Exportované # úlohy.} many {Exportované # úlohy.} other {Exportovaných # úloh.}}",
+        "cs": "{n, plural, =0 {Uložen prázdný soubor.} one {Exportován # úkol.} few {Exportovány # úkoly.} many {Exportováno # úkolu.} other {Exportováno # úkolů.}}"
       },
       "problemLine": {
         "en": "Line {row}: {reason}",
-        "sk": "Riadok {row}: {reason}"
+        "sk": "Riadok {row}: {reason}",
+        "cs": "Řádek {row} – {reason}"
       },
       "moreProblems": {
         "en": "{n, plural, one {…and # more row} other {…and # more rows}}",
-        "sk": "{n, plural, one {…a ešte # riadok} few {…a ešte # riadky} many {…a ešte # riadka} other {…a ešte # riadkov}}"
+        "sk": "{n, plural, one {…a ešte # riadok} few {…a ešte # riadky} many {…a ešte # riadka} other {…a ešte # riadkov}}",
+        "cs": "{n, plural, one {…a ještě # řádek} few {…a ještě # řádky} many {…a ještě # řádku} other {…a ještě # řádků}}"
       },
       "digestBody": {
         "en": "{due, plural, =0 {Nothing due today} one {# task due today} other {# tasks due today}}{overdue, plural, =0 {} one {, # overdue} other {, # overdue}}",
-        "sk": "{due, plural, =0 {Na dnes nič} one {Na dnes # úloha} few {Na dnes # úlohy} many {Na dnes # úlohy} other {Na dnes # úloh}}{overdue, plural, =0 {} one {, # po termíne} few {, # po termíne} many {, # po termíne} other {, # po termíne}}"
+        "sk": "{due, plural, =0 {Na dnes nič} one {Na dnes # úloha} few {Na dnes # úlohy} many {Na dnes # úlohy} other {Na dnes # úloh}}{overdue, plural, =0 {} one {, # po termíne} few {, # po termíne} many {, # po termíne} other {, # po termíne}}",
+        "cs": "{due, plural, =0 {Na dnešek nic nemáte} one {Dnes máte # úkol} few {Dnes máte # úkoly} many {Dnes máte # úkolu} other {Dnes máte # úkolů}}{overdue, plural, =0 {} one {, # po termínu} few {, # po termínu} many {, # po termínu} other {, # po termínu}}"
       },
       "doneOf": {
         "en": "{done} of {total}",
-        "sk": "{done} z {total}"
+        "sk": "{done} z {total}",
+        "cs": "{done} z {total}"
       },
       "leftToday": {
         "en": "{n, plural, =0 {All done for today} one {# task still to do today} other {# tasks still to do today}}",
-        "sk": "{n, plural, =0 {Na dnes je všetko hotové} one {Na dnes zostáva # úloha} few {Na dnes zostávajú # úlohy} many {Na dnes zostáva # úlohy} other {Na dnes zostáva # úloh}}"
+        "sk": "{n, plural, =0 {Na dnes je všetko hotové} one {Na dnes zostáva # úloha} few {Na dnes zostávajú # úlohy} many {Na dnes zostáva # úlohy} other {Na dnes zostáva # úloh}}",
+        "cs": "{n, plural, =0 {Na dnešek vše hotovo} one {Dnes zbývá # úkol} few {Dnes zbývají # úkoly} many {Dnes zbývá # úkolu} other {Dnes zbývá # úkolů}}"
       },
       "remindWhenTaskIs": {
         "en": "Remind you when a task is due, with Done and Snooze buttons",
-        "sk": "Pripomínať vám úlohy v termíne, s tlačidlami Hotovo a Odložiť"
+        "sk": "Pripomínať vám úlohy v termíne, s tlačidlami Hotovo a Odložiť",
+        "cs": "Připomenout vám úkol v termínu a nabídnout tlačítka Hotovo a Odložit"
       },
       "showTodayTasksHome": {
         "en": "Show today’s tasks on your home screen so you can tick them off there",
-        "sk": "Zobraziť dnešné úlohy na ploche, aby ste ich mohli odškrtnúť priamo tam"
+        "sk": "Zobraziť dnešné úlohy na ploche, aby ste ich mohli odškrtnúť priamo tam",
+        "cs": "Zobrazit dnešní úkoly na ploše, kde je můžete rovnou odškrtnout"
       },
       "importTasksFromCsv": {
         "en": "Import tasks from a CSV file and export your tasks to a file you choose",
-        "sk": "Importovať úlohy zo súboru CSV a exportovať ich do súboru, ktorý vyberiete"
+        "sk": "Importovať úlohy zo súboru CSV a exportovať ich do súboru, ktorý vyberiete",
+        "cs": "Importovat úkoly ze souboru CSV a exportovat je do souboru, který vyberete"
       },
       "tasksListsSavedAs": {
         "en": "Your tasks and lists, saved as a CSV file where you choose, as a backup or to move them",
-        "sk": "Vaše úlohy a zoznamy sa uložia ako súbor CSV tam, kde vyberiete, ako záloha alebo na presun"
+        "sk": "Vaše úlohy a zoznamy sa uložia ako súbor CSV tam, kde vyberiete, ako záloha alebo na presun",
+        "cs": "Uložit úkoly a seznamy do souboru CSV na vybrané místo pro zálohu nebo přenos"
       },
       "remindMeTasksWithout": {
         "en": "Remind me of tasks without a time",
-        "sk": "Pripomínať aj úlohy bez času"
+        "sk": "Pripomínať aj úlohy bez času",
+        "cs": "Připomínat úkoly bez určeného času"
       },
       "timeThoseReminders": {
         "en": "Time for those reminders",
-        "sk": "Čas týchto pripomienok"
+        "sk": "Čas týchto pripomienok",
+        "cs": "Čas těchto připomínek"
       },
       "morningSummaryTodayTasks": {
         "en": "Morning summary of today’s tasks",
-        "sk": "Ranný prehľad dnešných úloh"
+        "sk": "Ranný prehľad dnešných úloh",
+        "cs": "Ranní přehled dnešních úkolů"
       },
       "oneNotificationWithWhat": {
         "en": "One notification with what is due today and what is overdue, sent only when there is something.",
-        "sk": "Jedno upozornenie s úlohami na dnes a úlohami po termíne. Príde, len keď nejaké sú."
+        "sk": "Jedno upozornenie s úlohami na dnes a úlohami po termíne. Príde, len keď nejaké sú.",
+        "cs": "Jedno oznámení s úkoly na dnešek i po termínu. Přijde jen tehdy, když máte nějaký úkol."
       },
       "summaryAt": {
         "en": "Summary at",
-        "sk": "Prehľad o"
+        "sk": "Prehľad o",
+        "cs": "Čas přehledu"
       },
       "snooze": {
         "en": "Snooze for",
-        "sk": "Odložiť o"
+        "sk": "Odložiť o",
+        "cs": "Odložit o"
       },
       "n15Minutes": {
         "en": "15 minutes",
-        "sk": "15 minút"
+        "sk": "15 minút",
+        "cs": "15 minut"
       },
       "n30Minutes": {
         "en": "30 minutes",
-        "sk": "30 minút"
+        "sk": "30 minút",
+        "cs": "30 minut"
       },
       "n1Hour": {
         "en": "1 hour",
-        "sk": "1 hodinu"
+        "sk": "1 hodinu",
+        "cs": "1 hodinu"
       },
       "n3Hours": {
         "en": "3 hours",
-        "sk": "3 hodiny"
+        "sk": "3 hodiny",
+        "cs": "3 hodiny"
       },
       "list": {
         "en": "List",
-        "sk": "Zoznam"
+        "sk": "Zoznam",
+        "cs": "Seznam"
       },
       "lists": {
         "en": "Lists",
-        "sk": "Zoznamy"
+        "sk": "Zoznamy",
+        "cs": "Seznamy"
       },
       "workGroceriesTrip": {
         "en": "Work, Groceries, Trip",
-        "sk": "Práca, Nákup, Výlet"
+        "sk": "Práca, Nákup, Výlet",
+        "cs": "Práce, nákup, výlet"
       },
       "iconColour": {
         "en": "Icon and colour",
-        "sk": "Ikona a farba"
+        "sk": "Ikona a farba",
+        "cs": "Ikona a barva"
       },
       "work": {
         "en": "Work",
-        "sk": "Práca"
+        "sk": "Práca",
+        "cs": "Práce"
       },
       "home": {
         "en": "Home",
-        "sk": "Domov"
+        "sk": "Domov",
+        "cs": "Domov"
       },
       "shopping": {
         "en": "Shopping",
-        "sk": "Nákupy"
+        "sk": "Nákupy",
+        "cs": "Nákupy"
       },
       "school": {
         "en": "School",
-        "sk": "Škola"
+        "sk": "Škola",
+        "cs": "Škola"
       },
       "fitness": {
         "en": "Fitness",
-        "sk": "Šport"
+        "sk": "Šport",
+        "cs": "Cvičení"
       },
       "family": {
         "en": "Family",
-        "sk": "Rodina"
+        "sk": "Rodina",
+        "cs": "Rodina"
       },
       "travel": {
         "en": "Travel",
-        "sk": "Cestovanie"
+        "sk": "Cestovanie",
+        "cs": "Cestování"
       },
       "ideas": {
         "en": "Ideas",
-        "sk": "Nápady"
+        "sk": "Nápady",
+        "cs": "Nápady"
       },
       "important": {
         "en": "Important",
-        "sk": "Dôležité"
+        "sk": "Dôležité",
+        "cs": "Důležité"
       },
       "tasks": {
         "en": "Tasks",
-        "sk": "Úlohy"
+        "sk": "Úlohy",
+        "cs": "Úkoly"
       },
       "openTasks2": {
         "en": "Open tasks",
-        "sk": "Nesplnené úlohy"
+        "sk": "Nesplnené úlohy",
+        "cs": "Nesplněné úkoly"
       },
       "overdue": {
         "en": "Overdue",
-        "sk": "Po termíne"
+        "sk": "Po termíne",
+        "cs": "Po termínu"
       },
       "task": {
         "en": "Task",
-        "sk": "Úloha"
+        "sk": "Úloha",
+        "cs": "Úkol"
       },
       "whatNeedsDoing": {
         "en": "What needs doing?",
-        "sk": "Čo treba urobiť?"
+        "sk": "Čo treba urobiť?",
+        "cs": "Co je potřeba udělat?"
       },
       "leaveItEmptyKeep": {
         "en": "Leave it empty to keep the task in your Inbox",
-        "sk": "Nechajte prázdne a úloha zostane medzi nezaradenými"
+        "sk": "Nechajte prázdne a úloha zostane medzi nezaradenými",
+        "cs": "Když necháte pole prázdné, úkol zůstane ve složce K roztřídění"
       },
       "dueDate": {
         "en": "Due date",
-        "sk": "Termín"
+        "sk": "Termín",
+        "cs": "Termín"
       },
       "time": {
         "en": "Time",
-        "sk": "Čas"
+        "sk": "Čas",
+        "cs": "Čas"
       },
       "withoutTimeTaskIs": {
         "en": "Without a time the task is due any time that day",
-        "sk": "Bez času stačí úlohu splniť kedykoľvek počas dňa"
+        "sk": "Bez času stačí úlohu splniť kedykoľvek počas dňa",
+        "cs": "Bez určeného času můžete úkol splnit kdykoli v daný den"
       },
       "repeat": {
         "en": "Repeat",
-        "sk": "Opakovanie"
+        "sk": "Opakovanie",
+        "cs": "Opakování"
       },
       "pickDueDateRepeating": {
         "en": "Pick a due date for a repeating task.",
-        "sk": "Opakujúca sa úloha potrebuje termín."
+        "sk": "Opakujúca sa úloha potrebuje termín.",
+        "cs": "Vyberte termín opakovaného úkolu."
       },
       "high": {
         "en": "High",
-        "sk": "Vysoká"
+        "sk": "Vysoká",
+        "cs": "Vysoká"
       },
       "medium": {
         "en": "Medium",
-        "sk": "Stredná"
+        "sk": "Stredná",
+        "cs": "Střední"
       },
       "low": {
         "en": "Low",
-        "sk": "Nízka"
+        "sk": "Nízka",
+        "cs": "Nízká"
       },
       "none": {
         "en": "None",
-        "sk": "Žiadna"
+        "sk": "Žiadna",
+        "cs": "Žádná"
       },
       "remindMe": {
         "en": "Remind me",
-        "sk": "Pripomenúť"
+        "sk": "Pripomenúť",
+        "cs": "Připomenout"
       },
       "atDueTimeAt": {
         "en": "At the due time, or at your daily reminder time when the task has no time",
-        "sk": "V čase termínu, a keď úloha nemá čas, v čase denných pripomienok"
+        "sk": "V čase termínu, a keď úloha nemá čas, v čase denných pripomienok",
+        "cs": "V čase úkolu, nebo v nastaveném čase denních připomínek, pokud úkol nemá určený čas"
       },
       "detailsAddressesWhatBring": {
         "en": "Details, addresses, what to bring",
-        "sk": "Podrobnosti, adresy, čo vziať so sebou"
+        "sk": "Podrobnosti, adresy, čo vziať so sebou",
+        "cs": "Podrobnosti, adresy, co vzít s sebou"
       },
       "done": {
         "en": "Done",
-        "sk": "Splnené"
+        "sk": "Splnené",
+        "cs": "Hotovo"
       },
       "completedAt": {
         "en": "Completed",
-        "sk": "Čas splnenia"
+        "sk": "Čas splnenia",
+        "cs": "Splněno"
       },
       "lastCompleted": {
         "en": "Last completed",
-        "sk": "Naposledy splnené"
+        "sk": "Naposledy splnené",
+        "cs": "Naposledy splněno"
       },
       "snoozedUntil": {
         "en": "Snoozed until",
-        "sk": "Odložené do"
+        "sk": "Odložené do",
+        "cs": "Odloženo do"
       },
       "steps": {
         "en": "Steps",
-        "sk": "Kroky"
+        "sk": "Kroky",
+        "cs": "Kroky"
       },
       "stepsDone2": {
         "en": "Steps done",
-        "sk": "Splnené kroky"
+        "sk": "Splnené kroky",
+        "cs": "Hotové kroky"
       },
       "when": {
         "en": "When",
-        "sk": "Kedy"
+        "sk": "Kedy",
+        "cs": "Kdy"
       },
       "today": {
         "en": "Today",
-        "sk": "Dnes"
+        "sk": "Dnes",
+        "cs": "Dnes"
       },
       "later": {
         "en": "Later",
-        "sk": "Neskôr"
+        "sk": "Neskôr",
+        "cs": "Později"
       },
       "noDate": {
         "en": "No date",
-        "sk": "Bez dátumu"
+        "sk": "Bez dátumu",
+        "cs": "Bez data"
       },
       "doneToday": {
         "en": "Done today",
-        "sk": "Dnes splnené"
+        "sk": "Dnes splnené",
+        "cs": "Dnes splněno"
       },
       "due": {
         "en": "Due",
-        "sk": "Termín"
+        "sk": "Termín",
+        "cs": "Termín"
       },
       "summary": {
         "en": "Summary",
-        "sk": "Súhrn"
+        "sk": "Súhrn",
+        "cs": "Přehled"
       },
       "importedAllDayFlag": {
         "en": "Imported all-day flag",
-        "sk": "Importované: celý deň"
+        "sk": "Importované: celý deň",
+        "cs": "Importovaný příznak celodenního úkolu"
       },
       "importedRepeatRule": {
         "en": "Imported repeat rule",
-        "sk": "Importované pravidlo opakovania"
+        "sk": "Importované pravidlo opakovania",
+        "cs": "Importované pravidlo opakování"
       },
       "importedDueDateTime": {
         "en": "Imported due date and time",
-        "sk": "Importovaný termín a čas"
+        "sk": "Importovaný termín a čas",
+        "cs": "Importované datum a čas termínu"
       },
       "importedDueDateLocal": {
         "en": "Imported due date (local)",
-        "sk": "Importovaný termín (miestny)"
+        "sk": "Importovaný termín (miestny)",
+        "cs": "Importované datum termínu (místní)"
       },
       "importedTime": {
         "en": "Imported time",
-        "sk": "Importovaný čas"
+        "sk": "Importovaný čas",
+        "cs": "Importovaný čas"
       },
       "importedRepeatRuleRaw": {
         "en": "Imported repeat rule (raw)",
-        "sk": "Importované pravidlo opakovania (pôvodné)"
+        "sk": "Importované pravidlo opakovania (pôvodné)",
+        "cs": "Importované pravidlo opakování (původní)"
       },
       "importedDueDateFinal": {
         "en": "Imported due date (final)",
-        "sk": "Importovaný termín (výsledný)"
+        "sk": "Importovaný termín (výsledný)",
+        "cs": "Importované datum termínu (výsledné)"
       },
       "importedDateThatCould": {
         "en": "Imported date that could not be read",
-        "sk": "Importovaný dátum, ktorý sa nedal prečítať"
+        "sk": "Importovaný dátum, ktorý sa nedal prečítať",
+        "cs": "Importované datum, které se nepodařilo přečíst"
       },
       "step": {
         "en": "Step",
-        "sk": "Krok"
+        "sk": "Krok",
+        "cs": "Krok"
       },
       "completedTask": {
         "en": "Completed task",
-        "sk": "Splnená úloha"
+        "sk": "Splnená úloha",
+        "cs": "Splněný úkol"
       },
       "completedTasks": {
         "en": "Completed tasks",
-        "sk": "Splnené úlohy"
+        "sk": "Splnené úlohy",
+        "cs": "Splněné úkoly"
       },
       "upcoming": {
         "en": "Upcoming",
-        "sk": "Plánované"
+        "sk": "Plánované",
+        "cs": "Nadcházející"
       },
       "inbox": {
         "en": "Inbox",
-        "sk": "Nezaradené"
+        "sk": "Nezaradené",
+        "cs": "K roztřídění"
       },
       "allDoneToday": {
         "en": "All done for today",
-        "sk": "Na dnes je všetko hotové"
+        "sk": "Na dnes je všetko hotové",
+        "cs": "Na dnešek vše hotovo"
       },
       "nothingIsDueOverdue": {
         "en": "Nothing is due or overdue. Tap + to add a task for today, or plan ahead under Upcoming.",
-        "sk": "Žiadna úloha nemá termín dnes ani nie je po termíne. Klepnutím na + pridáte úlohu na dnes, alebo plánujte dopredu v časti Plánované."
+        "sk": "Žiadna úloha nemá termín dnes ani nie je po termíne. Klepnutím na + pridáte úlohu na dnes, alebo plánujte dopredu v časti Plánované.",
+        "cs": "Nemáte žádné úkoly na dnešek ani po termínu. Klepnutím na + přidáte úkol na dnešek. V části Nadcházející můžete plánovat dopředu."
       },
       "nothingPlanned": {
         "en": "Nothing planned",
-        "sk": "Nič naplánované"
+        "sk": "Nič naplánované",
+        "cs": "Nic není naplánováno"
       },
       "giveTaskDueDate": {
         "en": "Give a task a due date and it shows up here, grouped by day.",
-        "sk": "Keď úlohe zadáte termín, zobrazí sa tu, zoradená podľa dní."
+        "sk": "Keď úlohe zadáte termín, zobrazí sa tu, zoradená podľa dní.",
+        "cs": "Zadejte úkolu termín a uvidíte ho tu mezi úkoly na daný den."
       },
       "inboxIsEmpty": {
         "en": "Inbox is empty",
-        "sk": "Žiadne nezaradené úlohy"
+        "sk": "Žiadne nezaradené úlohy",
+        "cs": "Vše je roztříděno"
       },
       "jotDownAnythingHere": {
         "en": "Jot down anything here, then give it a date or move it to a list.",
-        "sk": "Zapíšte si sem čokoľvek a potom tomu dajte termín alebo to presuňte do zoznamu."
+        "sk": "Zapíšte si sem čokoľvek a potom tomu dajte termín alebo to presuňte do zoznamu.",
+        "cs": "Zapište si sem, co vás napadne. Později úkolu přidejte termín nebo ho přesuňte do seznamu."
       },
       "noListsYet": {
         "en": "No lists yet",
-        "sk": "Zatiaľ žiadne zoznamy"
+        "sk": "Zatiaľ žiadne zoznamy",
+        "cs": "Zatím žádné seznamy"
       },
       "makeListWorkHome": {
         "en": "Make a list for work, home, shopping or a trip.",
-        "sk": "Vytvorte si zoznam na prácu, domácnosť, nákupy alebo výlet."
+        "sk": "Vytvorte si zoznam na prácu, domácnosť, nákupy alebo výlet.",
+        "cs": "Vytvořte si seznam do práce, domů, na nákupy nebo na výlet."
       },
       "nothingOpenThisList": {
         "en": "Nothing open in this list",
-        "sk": "V tomto zozname nie sú nesplnené úlohy"
+        "sk": "V tomto zozname nie sú nesplnené úlohy",
+        "cs": "V tomto seznamu je vše hotovo"
       },
       "addTaskGiveOne": {
         "en": "Add a task, or give one a due date to see it under Today and Upcoming too.",
-        "sk": "Pridajte úlohu alebo jej zadajte termín, aby sa zobrazila aj v častiach Dnes a Plánované."
+        "sk": "Pridajte úlohu alebo jej zadajte termín, aby sa zobrazila aj v častiach Dnes a Plánované.",
+        "cs": "Přidejte úkol. Když mu zadáte termín, uvidíte ho i v části Dnes nebo Nadcházející."
       },
       "newTask": {
         "en": "New task",
-        "sk": "Nová úloha"
+        "sk": "Nová úloha",
+        "cs": "Nový úkol"
       },
       "calendar": {
         "en": "Calendar",
-        "sk": "Kalendár"
+        "sk": "Kalendár",
+        "cs": "Kalendář"
       },
       "allOpenTasks": {
         "en": "All open tasks",
-        "sk": "Všetky nesplnené úlohy"
+        "sk": "Všetky nesplnené úlohy",
+        "cs": "Všechny nesplněné úkoly"
       },
       "nothingOpen": {
         "en": "Nothing open",
-        "sk": "Žiadne nesplnené úlohy"
+        "sk": "Žiadne nesplnené úlohy",
+        "cs": "Vše je hotovo"
       },
       "everyTaskAddAny": {
         "en": "Every task you add, in any list, shows up here until it is done.",
-        "sk": "Každá úloha, ktorú pridáte do akéhokoľvek zoznamu, je tu, kým ju nesplníte."
+        "sk": "Každá úloha, ktorú pridáte do akéhokoľvek zoznamu, je tu, kým ju nesplníte.",
+        "cs": "Každý úkol, který přidáte do kteréhokoli seznamu, tu zůstane až do splnění."
       },
       "completed": {
         "en": "Completed",
-        "sk": "Splnené"
+        "sk": "Splnené",
+        "cs": "Splněné"
       },
       "noCompletedTasks": {
         "en": "No completed tasks",
-        "sk": "Žiadne splnené úlohy"
+        "sk": "Žiadne splnené úlohy",
+        "cs": "Žádné splněné úkoly"
       },
       "tickedOffTasksRest": {
         "en": "Ticked-off tasks rest here, so you can bring one back if you need it.",
-        "sk": "Splnené úlohy zostávajú tu, takže ktorúkoľvek môžete v prípade potreby vrátiť."
+        "sk": "Splnené úlohy zostávajú tu, takže ktorúkoľvek môžete v prípade potreby vrátiť.",
+        "cs": "Najdete tu odškrtnuté úkoly. Kdykoli je můžete obnovit."
       },
       "progress": {
         "en": "Progress",
-        "sk": "Pokrok"
+        "sk": "Pokrok",
+        "cs": "Pokrok"
       },
       "importFinished": {
         "en": "Import finished",
-        "sk": "Import je dokončený"
+        "sk": "Import je dokončený",
+        "cs": "Import dokončen"
       },
       "addTaskToday": {
         "en": "Add a task for today",
-        "sk": "Pridať úlohu na dnes"
+        "sk": "Pridať úlohu na dnes",
+        "cs": "Přidat úkol na dnešek"
       },
       "moveOverdueTasksToday": {
         "en": "Move overdue tasks to today",
-        "sk": "Presunúť úlohy po termíne na dnes"
+        "sk": "Presunúť úlohy po termíne na dnes",
+        "cs": "Přesunout úkoly po termínu na dnešek"
       },
       "importTasksFromCsv2": {
         "en": "Import tasks from CSV",
-        "sk": "Importovať úlohy zo súboru CSV"
+        "sk": "Importovať úlohy zo súboru CSV",
+        "cs": "Importovat úkoly ze souboru CSV"
       },
       "exportTasksAsCsv": {
         "en": "Export tasks as CSV",
-        "sk": "Exportovať úlohy do súboru CSV"
+        "sk": "Exportovať úlohy do súboru CSV",
+        "cs": "Exportovat úkoly do souboru CSV"
       },
       "addTask": {
         "en": "Add task",
-        "sk": "Pridať úlohu"
+        "sk": "Pridať úlohu",
+        "cs": "Přidat úkol"
       },
       "editList": {
         "en": "Edit list",
-        "sk": "Upraviť zoznam"
+        "sk": "Upraviť zoznam",
+        "cs": "Upravit seznam"
       },
       "deleteAllCompletedTasks": {
         "en": "Delete all completed tasks",
-        "sk": "Odstrániť všetky splnené úlohy"
+        "sk": "Odstrániť všetky splnené úlohy",
+        "cs": "Smazat všechny splněné úkoly"
       },
       "removeStep": {
         "en": "Remove step",
-        "sk": "Odstrániť krok"
+        "sk": "Odstrániť krok",
+        "cs": "Odebrat krok"
       },
       "addStep": {
         "en": "Add a step",
-        "sk": "Nový krok"
+        "sk": "Nový krok",
+        "cs": "Přidat krok"
       },
       "addStep2": {
         "en": "Add step",
-        "sk": "Pridať krok"
+        "sk": "Pridať krok",
+        "cs": "Přidat krok"
       },
       "typeStepFirst": {
         "en": "Type the step first.",
-        "sk": "Najprv napíšte krok."
+        "sk": "Najprv napíšte krok.",
+        "cs": "Nejdřív napište krok."
       },
       "restore": {
         "en": "Restore",
-        "sk": "Obnoviť"
+        "sk": "Obnoviť",
+        "cs": "Obnovit"
       },
       "skipThisTime": {
         "en": "Skip this time",
-        "sk": "Tentoraz vynechať"
+        "sk": "Tentoraz vynechať",
+        "cs": "Tentokrát přeskočit"
       },
       "tomorrow": {
         "en": "Tomorrow",
-        "sk": "Zajtra"
+        "sk": "Zajtra",
+        "cs": "Zítra"
       },
       "doneToday2": {
         "en": "done today",
-        "sk": "dnes splnené"
+        "sk": "dnes splnené",
+        "cs": "dnes splněno"
       },
       "todayTasksDone": {
         "en": "Today’s tasks done",
-        "sk": "Splnené dnešné úlohy"
+        "sk": "Splnené dnešné úlohy",
+        "cs": "Splněné úkoly na dnešek"
       },
       "thisWeek": {
         "en": "This week",
-        "sk": "Tento týždeň"
+        "sk": "Tento týždeň",
+        "cs": "Tento týden"
       },
       "tasksDone": {
         "en": "Tasks done",
-        "sk": "Splnené úlohy"
+        "sk": "Splnené úlohy",
+        "cs": "Splněné úkoly"
       },
       "streak": {
         "en": "Streak",
-        "sk": "Séria"
+        "sk": "Séria",
+        "cs": "Série"
       },
       "daysRowWithTask": {
         "en": "Days in a row with a task done",
-        "sk": "Dni po sebe so splnenou úlohou"
+        "sk": "Dni po sebe so splnenou úlohou",
+        "cs": "Dny v řadě se splněným úkolem"
       },
       "planned": {
         "en": "Planned",
-        "sk": "Naplánované"
+        "sk": "Naplánované",
+        "cs": "Naplánováno"
       },
       "tasksDoneLast14": {
         "en": "Tasks done, last 14 days",
-        "sk": "Splnené úlohy za 14 dní"
+        "sk": "Splnené úlohy za 14 dní",
+        "cs": "Splněné úkoly za posledních 14 dní"
       },
       "everyCompletionCountsIncluding": {
         "en": "Every completion counts, including each round of a repeating task. Deleting completed tasks keeps these numbers.",
-        "sk": "Počíta sa každé splnenie, aj každé kolo opakujúcej sa úlohy. Keď splnené úlohy odstránite, tieto čísla zostanú."
+        "sk": "Počíta sa každé splnenie, aj každé kolo opakujúcej sa úlohy. Keď splnené úlohy odstránite, tieto čísla zostanú.",
+        "cs": "Počítá se každé splnění, i u opakovaného úkolu. Smazání splněných úkolů tato čísla nezmění."
       },
       "finishImportingTasks": {
         "en": "Finish importing tasks",
-        "sk": "Dokončiť import úloh"
+        "sk": "Dokončiť import úloh",
+        "cs": "Dokončit import úkolů"
       },
       "theseRowsWereLeft": {
         "en": "These rows were left out, with the reason for each:",
-        "sk": "Tieto riadky sa vynechali, pri každom je dôvod:"
+        "sk": "Tieto riadky sa vynechali, pri každom je dôvod:",
+        "cs": "U těchto vynechaných řádků najdete důvod"
       },
       "skippedSeeNextTime": {
         "en": "Skipped. See you next time.",
-        "sk": "Vynechané. Uvidíme sa nabudúce."
+        "sk": "Vynechané. Uvidíme sa nabudúce.",
+        "cs": "Přeskočeno. Uvidíme se příště."
       },
       "theirTimeDayStays": {
         "en": "Their time of day stays as it is.",
-        "sk": "Čas v rámci dňa zostane rovnaký."
+        "sk": "Čas v rámci dňa zostane rovnaký.",
+        "cs": "Čas úkolů zůstane stejný."
       },
       "moveToday": {
         "en": "Move to today",
-        "sk": "Presunúť na dnes"
+        "sk": "Presunúť na dnes",
+        "cs": "Přesunout na dnešek"
       },
       "movedToday": {
         "en": "Moved to today.",
-        "sk": "Presunuté na dnes."
+        "sk": "Presunuté na dnes.",
+        "cs": "Přesunuto na dnešek."
       },
       "theyCanTBe": {
         "en": "They can’t be restored afterwards. Your progress numbers stay.",
-        "sk": "Potom sa už nedajú obnoviť. Čísla o pokroku zostanú."
+        "sk": "Potom sa už nedajú obnoviť. Čísla o pokroku zostanú.",
+        "cs": "Smazané úkoly nepůjde obnovit. Údaje o pokroku zůstanou zachovány."
       },
       "delete": {
         "en": "Delete",
-        "sk": "Odstrániť"
+        "sk": "Odstrániť",
+        "cs": "Smazat"
       },
       "completedTasksDeleted": {
         "en": "Completed tasks deleted.",
-        "sk": "Splnené úlohy sú odstránené."
+        "sk": "Splnené úlohy sú odstránené.",
+        "cs": "Splněné úkoly smazány."
       },
       "doneButton": {
         "en": "Done",
-        "sk": "Hotovo"
+        "sk": "Hotovo",
+        "cs": "Hotovo"
       },
       "snooze2": {
         "en": "Snooze",
-        "sk": "Odložiť"
+        "sk": "Odložiť",
+        "cs": "Odložit"
       },
       "importedTasksAreReady": {
         "en": "Imported tasks are ready.",
-        "sk": "Importované úlohy sú pripravené."
+        "sk": "Importované úlohy sú pripravené.",
+        "cs": "Importované úkoly jsou připravené."
       },
       "todoWidget": {
         "en": "To-do",
-        "sk": "To-do"
+        "sk": "To-do",
+        "cs": "To-do"
       },
       "addTask2": {
         "en": "Add a task",
-        "sk": "Pridať úlohu"
+        "sk": "Pridať úlohu",
+        "cs": "Přidat úkol"
       },
       "yesterday": {
         "en": "Yesterday",
-        "sk": "Včera"
+        "sk": "Včera",
+        "cs": "Včera"
       },
       "highPriority": {
         "en": "High priority",
-        "sk": "Vysoká priorita"
+        "sk": "Vysoká priorita",
+        "cs": "Vysoká priorita"
       },
       "mediumPriority": {
         "en": "Medium priority",
-        "sk": "Stredná priorita"
+        "sk": "Stredná priorita",
+        "cs": "Střední priorita"
       },
       "lowPriority": {
         "en": "Low priority",
-        "sk": "Nízka priorita"
+        "sk": "Nízka priorita",
+        "cs": "Nízká priorita"
       },
       "doneOn": {
         "en": "Done {date}",
-        "sk": "Splnené {date}"
+        "sk": "Splnené {date}",
+        "cs": "Splněno {date}"
       },
       "doneForNow": {
         "en": "Done for now",
-        "sk": "Tentoraz splnené"
+        "sk": "Tentoraz splnené",
+        "cs": "Prozatím hotovo"
       },
       "markAsDone": {
         "en": "Mark as done",
-        "sk": "Označiť ako splnené"
+        "sk": "Označiť ako splnené",
+        "cs": "Označit jako splněné"
       },
       "nothingDueToday": {
         "en": "Nothing due today",
-        "sk": "Na dnes nič nie je"
+        "sk": "Na dnes nič nie je",
+        "cs": "Na dnešek nic nemáte"
       },
       "dueAt": {
         "en": "Due {time}",
-        "sk": "Termín o {time}"
+        "sk": "Termín o {time}",
+        "cs": "Termín v {time}"
       },
       "dueToday": {
         "en": "Due today",
-        "sk": "Termín dnes"
+        "sk": "Termín dnes",
+        "cs": "Termín dnes"
       },
       "importedLeftover": {
         "en": "Date or repeat from the imported file: {text}",
-        "sk": "Dátum alebo opakovanie z importovaného súboru: {text}"
+        "sk": "Dátum alebo opakovanie z importovaného súboru: {text}",
+        "cs": "Datum nebo opakování z importovaného souboru – {text}"
       },
       "name": {
         "en": "Name",
-        "sk": "Názov"
+        "sk": "Názov",
+        "cs": "Název"
       },
       "title": {
         "en": "Title",
-        "sk": "Názov"
+        "sk": "Názov",
+        "cs": "Název úkolu"
       },
       "priority": {
         "en": "Priority",
-        "sk": "Priorita"
+        "sk": "Priorita",
+        "cs": "Priorita"
       },
       "notes": {
         "en": "Notes",
-        "sk": "Poznámky"
+        "sk": "Poznámky",
+        "cs": "Poznámky"
       },
       "rank": {
         "en": "Rank",
-        "sk": "Poradie"
+        "sk": "Poradie",
+        "cs": "Pořadí"
       },
       "date": {
         "en": "Date",
-        "sk": "Dátum"
+        "sk": "Dátum",
+        "cs": "Datum"
       },
       "at": {
         "en": "At",
-        "sk": "Čas"
+        "sk": "Čas",
+        "cs": "V"
       }
     }
   },
@@ -2533,16 +2692,28 @@
             ],
             "fields": {
               "title": {
-                "from": ["Title", "Task", "Task name", "Name", "Subject", "CONTENT", "Názov"]
+                "from": [
+                  "Title",
+                  "Task",
+                  "Task name",
+                  "Name",
+                  "Subject",
+                  "CONTENT",
+                  "Názov",
+                  "Název úkolu",
+                  "Název",
+                  "Úkol"
+                ]
               },
               "notes": {
                 "from": ["Notes", "Note", "Content", "Description", "Details", "Poznámky"]
               },
               "list": {
-                "from": ["List", "List name", "Project", "Zoznam"],
+                "from": ["List", "List name", "Project", "Zoznam", "Seznam"],
                 "values": {
                   "Inbox": "",
-                  "Nezaradené": ""
+                  "Nezaradené": "",
+                  "K roztřídění": ""
                 }
               },
               "importDueAt": {
@@ -2552,13 +2723,14 @@
                 }
               },
               "importAllDay": {
-                "from": ["Is All Day", "All day"]
+                "from": ["Is All Day", "All day", "Celý den"],
+                "values": { "ano": "true", "ne": "false" }
               },
               "dueTime": {
                 "from": ["Time", "Due time", "Čas"]
               },
               "importRepeat": {
-                "from": ["Repeat", "Recurrence", "RRULE", "Repeats", "DATE", "Opakovanie"],
+                "from": ["Repeat", "Recurrence", "RRULE", "Repeats", "DATE", "Opakovanie", "Opakování"],
                 "values": {
                   "every day": "FREQ=DAILY",
                   "daily": "FREQ=DAILY",
@@ -2576,7 +2748,16 @@
                   "every thursday": "FREQ=WEEKLY;BYDAY=TH",
                   "every friday": "FREQ=WEEKLY;BYDAY=FR",
                   "every saturday": "FREQ=WEEKLY;BYDAY=SA",
-                  "every sunday": "FREQ=WEEKLY;BYDAY=SU"
+                  "every sunday": "FREQ=WEEKLY;BYDAY=SU",
+                  "každý den": "FREQ=DAILY",
+                  "každý pracovní den": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+                  "každý týden": "FREQ=WEEKLY",
+                  "každý měsíc": "FREQ=MONTHLY",
+                  "každý rok": "FREQ=YEARLY",
+                  "denně": "FREQ=DAILY",
+                  "týdně": "FREQ=WEEKLY",
+                  "měsíčně": "FREQ=MONTHLY",
+                  "ročně": "FREQ=YEARLY"
                 }
               },
               "priority": {
@@ -2596,7 +2777,10 @@
                   "Vysoká": "high",
                   "Stredná": "medium",
                   "Nízka": "low",
-                  "Žiadna": "none"
+                  "Žiadna": "none",
+                  "Střední": "medium",
+                  "Nízká": "low",
+                  "Žádná": "none"
                 },
                 "columnValues": {
                   "PRIORITY": {
@@ -2614,7 +2798,7 @@
                 }
               },
               "done": {
-                "from": ["Done", "Status", "Is completed", "Completed?", "Splnené"],
+                "from": ["Done", "Status", "Is completed", "Completed?", "Splnené", "Hotovo", "Splněno"],
                 "values": {
                   "completed": "true",
                   "complete": "true",
@@ -2625,7 +2809,12 @@
                   "in progress": "false",
                   "waiting on someone else": "false",
                   "deferred": "false",
-                  "open": "false"
+                  "open": "false",
+                  "ano": "true",
+                  "ne": "false",
+                  "splněno": "true",
+                  "hotovo": "true",
+                  "nesplněno": "false"
                 },
                 "columnValues": {
                   "Status": {
@@ -2636,7 +2825,15 @@
                 }
               },
               "doneAt": {
-                "from": ["Completed", "Completed time", "Date completed", "Completed at", "Done at", "Čas splnenia"]
+                "from": [
+                  "Completed",
+                  "Completed time",
+                  "Date completed",
+                  "Completed at",
+                  "Done at",
+                  "Čas splnenia",
+                  "Čas splnění"
+                ]
               }
             },
             "createMissing": ["list"],

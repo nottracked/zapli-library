@@ -1,4 +1,4 @@
-// Every text in English and Slovak, none empty, every key the page names exists and every key is used; the app's
+// Every text in English, Slovak and Czech, none empty, every key the page names exists and every key is used; the app's
 // name is never translated; number groups keep no-break spaces.
 //   node dev/check-i18n.mjs
 
@@ -7,11 +7,11 @@ import { page, report } from "./page.mjs";
 const { TX, markup, script } = page();
 const problems = [];
 const langs = Object.keys(TX);
-if (langs.join() !== "en,sk") problems.push(`languages are ${langs.join(", ")}, expected en, sk`);
+if (langs.join() !== "en,sk,cs") problems.push(`languages are ${langs.join(", ")}, expected en, sk, cs`);
 const keys = Object.keys(TX.en);
-for (const k of keys) if (!(k in TX.sk)) problems.push(`"${k}" has no Slovak text`);
-for (const k of Object.keys(TX.sk)) if (!(k in TX.en)) problems.push(`"${k}" has no English text`);
 for (const lang of langs) {
+  for (const k of keys) if (!(k in TX[lang])) problems.push(`"${k}" has no ${lang} text`);
+  for (const k of Object.keys(TX[lang])) if (!(k in TX.en)) problems.push(`"${k}" has no English text`);
   for (const [k, v] of Object.entries(TX[lang])) {
     if (typeof v !== "string" || !v.trim()) problems.push(`${lang} "${k}" is empty`);
     else if (/\d [×x·] ?\d|\d ?[×x·] \d/.test(v)) problems.push(`${lang} "${k}" has a plain space in a number group`);
@@ -41,11 +41,13 @@ for (const lang of langs) {
     }
   }
 }
-// Slovak texts are written for Slovak, not copied: only short shared words may be the same.
+// Translations use the reader's language: only short shared words may be the same.
 const SAME = new Set(["auto", "menu"]);
 for (const k of keys) {
-  if (TX.en[k] === TX.sk[k] && !SAME.has(k) && TX.en[k].length > 4)
-    problems.push(`"${k}" is the same in English and Slovak`);
+  for (const lang of ["sk", "cs"]) {
+    if (TX.en[k] === TX[lang][k] && !SAME.has(k) && TX.en[k].length > 4)
+      problems.push(`"${k}" is the same in English and ${lang}`);
+  }
 }
 
 // keys the page names

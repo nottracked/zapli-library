@@ -11,7 +11,7 @@ node dev/build.mjs --check   # exits 1 when index.html is not what dev/src build
 The build puts `dev/src/manifest.json` (the favourite pairs and recent conversions as the app's records, the optional
 clipboard, the keys' vibration) into the page's manifest element, `dev/src/css/app.css` into a `<style>` element, and
 the modules of `dev/src/js/` into one module script, each module a block of its own in the order they import each
-other. Nothing is minified. One file was chosen over a package: the whole app is about 235 KB of readable code and
+other. Nothing is minified. One file was chosen over a package: the whole app is about 270 KB of readable code and
 data, needs no worker, picture or sound file (its pictures are drawn in code), and a single file can ship built in.
 
 ## The modules (`dev/src/js/`)
@@ -19,16 +19,16 @@ data, needs no worker, picture or sound file (its pictures are drawn in code), a
 | File                   | What it does                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------------ |
 | `exact.mjs`            | Exact numbers: BigInt fractions times a power of π; rounding to significant digits; expansions   |
-| `units.mjs`            | Every kind and unit: symbol, English and Slovak names, search words, exact factor, its source    |
+| `units.mjs`            | Every kind and unit: symbol, English, Slovak and Czech names, search words, exact factor, its source    |
 | `convert.mjs`          | Converting through the base unit (offsets, inverses), two-part values, reading the keypad's text |
 | `format.mjs`           | Numbers as the phone writes them, powers of ten, two-part values, what is being typed            |
 | `facts.mjs`            | The line under a pair: "1 ft = 0.3048 m exactly", "°C = (°F − 32) × 5/9"                         |
 | `pad.mjs`              | The keypad's input rules, and the one extra key a kind gets where it needs one                   |
-| `search.mjs`           | Finding units by name or symbol in both languages; the note about currencies                     |
+| `search.mjs`           | Finding units by name or symbol in all three languages; the note about currencies                     |
 | `regions.mjs`          | The phone's region: the pair each kind opens with, the order of the kinds on the start screen    |
 | `store.mjs`            | Favourites and recent conversions through `zapli.data`, settings and screens in `zapli.data.kv`  |
 | `feedback.mjs`         | The keys' vibration and click, and Copy                                                          |
-| `i18n.mjs`             | Every text of the screens in English and Slovak                                                  |
+| `i18n.mjs`             | Every text of the screens in English, Slovak and Czech                                                  |
 | `ui.mjs`, `icons.mjs`  | Shared pieces: elements, chips, the message bar with Undo, dialogs; line icons and kind pictures |
 | `motion.mjs`           | Digits that roll, the two sides trading places on a swap, small pops; none with reduced motion   |
 | `picture.mjs`          | The live picture of the two amounts: thermometer, jug, dial, protractor or tape, on springs      |
@@ -67,10 +67,10 @@ From the app's folder, with Node.js 22:
 ```sh
 node dev/check-logic.mjs   # π, every factor and its source, 23 424 round trips, every SP 811 value, 124 reference
                            # conversions, rounding at the edges, search, the keypad, the regions, saving and reading back
-node dev/check-page.mjs    # texts in both languages, ids, icons, the build, the manifest and the listing; then the
+node dev/check-page.mjs    # texts in all three languages, ids, icons, the build, the manifest and the listing; then the
                            # screens rendered in a stand-in browser (dev/stand-in-dom.mjs) and tapped: the kinds first,
-                           # one way to change a unit, the keys of each kind, every control named in English and
-                           # Slovak, the details sheet, and five everyday tasks counted in taps
+                           # one way to change a unit, the keys of each kind, every control named in all three
+                           # languages, the details sheet, and five everyday tasks counted in taps
 CHROME=<chromium> node dev/shots.mjs --out <dir> [--only a,b] [--film]
                            # screenshots in light, dark, Slovak, 200 % text and sideways; --film adds frame series of
                            # the picture filling, a swap and a kind opening
@@ -114,8 +114,8 @@ thermochemical one (4.184 kJ), as food labels use, and the International Table c
 ## Provenance
 
 - **The unit table** (`units.mjs`): written for this app. The factors are facts taken from the public sources above;
-  the English and Slovak names and the search words are our own words.
-- **The texts** (`i18n.mjs`): written for this app, in English and Slovak.
+  the English, Slovak and Czech names and the search words are our own words.
+- **The texts** (`i18n.mjs`): written for this app, in English, Slovak and Czech.
 - **The icons** (`icons.mjs`): the category icons, the pictures of the six everyday kinds and the swap, star, copy,
   search, more, list, plus and minus icons were drawn for this app; back, close, check, settings, backspace, the
   chevrons, history, info, keypad and coin come from Split the bill's `icons.mjs` in this library. The app icon
