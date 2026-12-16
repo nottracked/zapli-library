@@ -12,7 +12,7 @@ node dev/check-sim.mjs      # the same seed and inputs give the same run; save a
 node dev/check-bot.mjs      # bots play: the whole campaign and each sector on normal with no unavoidable hit, the
                             # easy campaign with a clumsy bot, 180 s of endless play, the upgrade economy
                             # (--quick: only the main runs; --verbose: times, hits, shards)
-node dev/check-i18n.mjs     # English and Slovak texts complete, alike and all used, no broken number groups
+node dev/check-i18n.mjs     # English, Slovak and Czech texts complete, alike and all used, no broken number groups
 node dev/check-page.mjs     # ids, version, saving to Zapli's store and back, a run's results, every control's name,
                             # and the real page script on a stand-in page: the draw loop starts and stops as it should
 node dev/check-motion.mjs   # every boss's break ends on time in full and calm effects; a tap ends it; particles hold

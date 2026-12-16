@@ -57,6 +57,76 @@ export function t(key, params) {
   return ctx.t(key, params);
 }
 
+let leaving = false;
+
+/** Call the host in the tap itself. A pending save needs another tap once it completes. */
+async function exitNotes() {
+  if (leaving) return;
+  if (ctx.store.pendingWrites) {
+    snack(t("stillSaving"));
+    return;
+  }
+  leaving = true;
+  try {
+    await ctx.zapli.app.close();
+  } catch {
+    leaving = false;
+    snack(t("exitFailed"));
+  }
+}
+
+let asking = false;
+
+async function requestExit() {
+  if (leaving || asking) return;
+  if (ctx.store.pendingWrites) return snack(t("stillSaving"));
+  if (!ctx.store.unsavedLocal) {
+    asking = true;
+    try {
+      if (!(await window.confirmToolExit())) return;
+    } finally {
+      asking = false;
+    }
+    if (!ctx.store.unsavedLocal) return exitNotes();
+  }
+  dialog(
+    (close) => [
+      h("h2", { class: "dialog-title", text: t("exit") }),
+      h("p", { class: "dialog-message", text: t("unsaved") }),
+      h(
+        "div",
+        { class: "dialog-actions" },
+        button(t("cancel"), () => close(), "text"),
+        button(
+          t("exitAnyway"),
+          () => {
+            close();
+            exitNotes();
+          },
+          "danger",
+        ),
+      ),
+    ],
+    { label: t("exit") },
+  );
+}
+
+export function exitButton() {
+  if (!ctx.store.canExit) return null;
+  return h(
+    "button",
+    {
+      type: "button",
+      class: "icon-button",
+      "aria-label": t("exit"),
+      title: t("exit"),
+      "data-zapli-exit": true,
+      onClick: requestExit,
+    },
+    icon("exit"),
+  );
+}
+
 /** A button that shows only an icon, named for screen readers (and as a tooltip). */
 export function iconButton(name, label, onClick, extra = {}) {
   return h(

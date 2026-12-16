@@ -205,6 +205,11 @@ export function leave({ deeper }) {
   state = null;
 }
 
+/** Save immediately if the page goes away during the draft's half-second delay. */
+export function flushDraft() {
+  if (state?.draft.dirty || pending.size) persist(true);
+}
+
 /** Drops the kept draft and starts the form again from the route's values. */
 function discard() {
   const slot = state.slot;

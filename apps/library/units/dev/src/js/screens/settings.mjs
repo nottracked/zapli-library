@@ -6,7 +6,7 @@ import { convert } from "../convert.mjs";
 import { q } from "../exact.mjs";
 import { NUMBER_STYLES, formatValue } from "../format.mjs";
 import { systemOf } from "../regions.mjs";
-import { button, chip, confirmDialog, ctx, h, snack, switchRow, t, topBar } from "../ui.mjs";
+import { button, chip, confirmDialog, ctx, dialog, h, snack, switchRow, t, topBar } from "../ui.mjs";
 import { vibrationAvailable } from "../feedback.mjs";
 
 export const MIN_SIG = 3;
@@ -40,6 +40,7 @@ export function render() {
     ["auto", t("phoneLanguage")],
     ["en", "English"],
     ["sk", "Slovenčina"],
+    ["cs", "Čeština"],
   ];
   const recentCount = store.recents.length;
   return h(
@@ -112,6 +113,7 @@ export function render() {
         ? button(t("clearRecent"), clearRecent, "outlined", { iconName: "history", extraClass: "danger-text" })
         : null,
     ),
+    store.earlier ? button(t("earlierCopy"), () => earlierCopy(store.earlier), "outlined") : null,
     card(
       t("howItWorks"),
       h(
@@ -129,6 +131,30 @@ export function render() {
       h("p", { class: "help", text: t("sourcesText") }),
       h("p", { class: "version", text: t("versionLine", { version: ctx.version }) }),
     ),
+  );
+}
+
+function earlierCopy(copy) {
+  const group = (title, items) => {
+    const lines = items.flatMap((item) => {
+      const from = unitOf(item.category, item.fromUnit);
+      const to = unitOf(item.category, item.toUnit);
+      if (!from || !to) return [];
+      const amount = typeof item.input === "string" ? item.input.slice(0, 100).replace("|", " · ") + " " : "";
+      return [h("li", { text: amount + from.sym + " → " + to.sym })];
+    });
+    return lines.length ? card(title, h("ul", { class: "how" }, lines)) : null;
+  };
+  return dialog(
+    (close) => [
+      h("h2", { text: t("earlierCopy") }),
+      h("p", { class: "help", text: t("earlierHelp") }),
+      group(t("favorites"), copy.favorites),
+      group(t("recent"), copy.recents),
+      group(t("earlierInputs"), copy.inputs),
+      button(t("close"), () => close()),
+    ],
+    { sheet: true, label: t("earlierCopy") },
   );
 }
 

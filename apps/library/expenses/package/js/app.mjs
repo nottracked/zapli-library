@@ -2,7 +2,7 @@
 // Back, a reload after rotation and links from notifications all land where they should.
 
 import { store } from "./store.mjs";
-import { ctx, h, t, hideSnack } from "./ui.mjs";
+import { ctx, h, t, hideSnack, exitButton } from "./ui.mjs";
 import { translator, pickLanguage, localeFor } from "./i18n.mjs";
 import { decimalMark } from "./money.mjs";
 import { today } from "./dates.mjs";
@@ -262,6 +262,12 @@ function fitTabs() {
 /** The Add button's real height, so a snackbar shows above it rather than over it. */
 function measureFab() {
   const fab = main.querySelector(".fab");
+  // At large text sizes, leave the preview controls and the first card reachable beside the Add button.
+  if (fab) {
+    fab.classList.remove("compact");
+    const available = window.innerHeight - (nav.hidden ? 0 : nav.offsetHeight);
+    fab.classList.toggle("compact", fab.offsetWidth > window.innerWidth * 0.4 || fab.offsetHeight * 3 > available);
+  }
   const height = fab && typeof fab.offsetHeight === "number" ? fab.offsetHeight : 0;
   document.documentElement.style.setProperty("--fab-h", height + "px");
 }
@@ -351,7 +357,7 @@ async function start() {
   applyLanguage();
   main.appendChild(h("p", { class: "loading", role: "status", text: t("loading") }));
   try {
-    await store.open();
+    await store.open(ctx.lang);
   } catch (error) {
     applyLanguage();
     main.textContent = "";
@@ -359,6 +365,7 @@ async function start() {
       h(
         "div",
         { class: "empty" },
+        exitButton(),
         h("h2", { text: t("couldNotLoad") }),
         h("p", { text: t("couldNotLoadHelp") }),
         h("button", { class: "btn filled", type: "button", text: t("tryAgain"), onClick: () => location.reload() }),
@@ -368,6 +375,15 @@ async function start() {
   }
   applyLanguage();
   startHistory();
+  try {
+    ctx.zapli?.app?.on?.("pause", editor.flushDraft);
+  } catch {
+    // Older hosts still report page visibility.
+  }
+  window.addEventListener("pagehide", editor.flushDraft);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) editor.flushDraft();
+  });
   store.on(() => {
     applyLanguage();
     render(true);

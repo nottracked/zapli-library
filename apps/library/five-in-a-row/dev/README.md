@@ -7,8 +7,8 @@ on Node 22, from the app's folder (`apps/library/five-in-a-row/`):
 node dev/check-rules.mjs    # five in a row on every size and edge, overlines by the rule, renju's forbidden points, draws, openings
 node dev/check-game.mjs     # who moves, Undo, replay, saving and reading back (also damaged saves), the swap opening, puzzles
 node dev/check-ai.mjs       # the computer: fives, blocks, open threes, wins by fours, legal moves in whole games, its time; every puzzle proved again (--quick: fewer)
-node dev/check-i18n.mjs     # English and Slovak texts complete, alike and all used, the manifest's purposes in both
-node dev/check-page.mjs     # every control named in both languages, 48 px targets and the off switch's contrast in the CSS, then the page itself on a stand-in for the browser (dev/fake-dom.mjs) in eight scenarios
+node dev/check-i18n.mjs     # English, Slovak and Czech texts complete, alike and all used, the manifest's purposes in each language
+node dev/check-page.mjs     # every control named in all languages, 48 px targets and the off switch's contrast in the CSS, then the page itself on a stand-in for the browser (dev/fake-dom.mjs) in eight scenarios
 node dev/check-motion.mjs   # the motion: its curves and timings, the board's surfaces, every effect ending and the drawing stopping, less motion, a touch finishing the ending, and the page's result card and the computer's timing
 ```
 
@@ -36,7 +36,7 @@ After a change to any file of `package/`, run `zapli library inventory apps/libr
   win, gliding zoom and coasting pan) and an invisible grid of buttons for screen readers (`board.mjs`); the
   materials and curves it shares with the start screen's picture (`art.mjs`) and that picture (`hero.mjs`); the
   sounds made with Web Audio (`sound.mjs`) and the texts (`strings.mjs`).
-- `package/js/core/`: shared with other library games: repeatable randomness, dates, texts in two languages and
+- `package/js/core/`: shared with other library games: repeatable randomness, dates, texts in three languages and
   saved values in Zapli's store with a local copy.
 - `package/js/main.mjs`: the page: screens, the game, the computer's turns, puzzles, results, statistics, settings
   and the app's life cycle.

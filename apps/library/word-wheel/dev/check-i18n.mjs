@@ -1,9 +1,11 @@
-// Checks the game's texts (Node 22): English and Slovak have the same keys, the same {placeholders} and the plural
+// Checks the game's texts (Node 22): English, Czech and Slovak have the same keys, the same {placeholders} and the plural
 // forms each language needs, and every text the page names (data-t, data-t-label, t("…") and tn("…") in the code)
 // exists. Run: node dev/check-i18n.mjs
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { LANGS } from "../package/js/core/letters.mjs";
+import { createI18n, pickLang } from "../package/js/core/i18n.mjs";
 import { STRINGS } from "../package/js/wheel/strings.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -13,39 +15,41 @@ const holes = (text) =>
   Array.from(String(text).matchAll(/\{(\w+)\}/g), (m) => m[1])
     .sort()
     .join(",");
-const NEEDS = { en: ["one", "other"], sk: ["one", "few", "other"] };
-
 const html = readFileSync(join(pkg, "index.html"), "utf8");
 const en = STRINGS.en;
-const sk = STRINGS.sk;
-for (const key of new Set([...Object.keys(en), ...Object.keys(sk)])) {
-  if (!(key in en)) problems.push(`"${key}" is only in Slovak`);
-  if (!(key in sk)) problems.push(`"${key}" has no Slovak text`);
-  if (!(key in en) || !(key in sk)) continue;
-  const a = en[key];
-  const b = sk[key];
-  if (typeof a !== typeof b) problems.push(`"${key}" is a ${typeof a} in English and a ${typeof b} in Slovak`);
-  else if (typeof a === "string") {
-    if (holes(a) !== holes(b)) problems.push(`"${key}" has placeholders {${holes(a)}} and {${holes(b)}}`);
-    if (!b.trim()) problems.push(`"${key}" is empty in Slovak`);
-  } else if (key !== "langNames") {
-    for (const [lang, forms] of [
-      ["en", a],
-      ["sk", b],
-    ]) {
-      for (const need of NEEDS[lang]) if (!(need in forms)) problems.push(`"${key}" (${lang}) lacks the ${need} form`);
-      for (const [form, text] of Object.entries(forms)) {
-        if (!text.includes("#")) problems.push(`"${key}" (${lang}, ${form}) does not show the number`);
+const i18n = createI18n(STRINGS);
+for (const lang of LANGS) {
+  const local = STRINGS[lang];
+  if (pickLang("", lang.toUpperCase() + "-CZ") !== lang || pickLang(lang, "sk") !== lang)
+    problems.push(`cannot select ${lang}`);
+  i18n.setLang(lang);
+  if (local.appName !== "Word Wheel") problems.push("the app's name must stay Word Wheel");
+  for (const control of [`data-lang="${lang}"`, `name="words" value="${lang}"`, `name="ui" value="${lang}"`]) {
+    if (!html.includes(control)) problems.push(`missing control ${control}`);
+  }
+  for (const key of new Set([...Object.keys(en), ...Object.keys(local)])) {
+    const a = en[key];
+    const b = local[key];
+    if (typeof a !== typeof b) problems.push(`"${key}" missing or wrong type in ${lang} or English`);
+    else if (typeof a === "string") {
+      if (!b.trim() || holes(a) !== holes(b)) problems.push(`"${key}" (${lang}) empty or placeholders differ`);
+    } else if (key === "langNames") {
+      for (const code of LANGS) if (!b[code]) problems.push(`missing name of ${code} in ${lang}`);
+    } else {
+      for (const need of new Intl.PluralRules(lang).resolvedOptions().pluralCategories) {
+        if (!b[need]?.includes("#") || holes(a.other) !== holes(b[need]))
+          problems.push(`"${key}" (${lang}) missing or invalid ${need} form`);
       }
     }
   }
+  if (lang === "cs" && [1, 2, 5].map((n) => i18n.tn("bookCount", n)).join("/") !== "1 slovo/2 slova/5 slov")
+    problems.push("Czech word counts");
 }
-if (en.appName !== "Word Wheel" || sk.appName !== "Word Wheel") problems.push("the app's name must stay Word Wheel");
 
 // How to play starts with the short version (goal, swipe, crossword, jar, one tip), then the details; the first
 // wheel shows a one-line instruction until the first word.
 const tldr = ["tldrTitle", "tldr1", "tldr2", "tldr3", "tldr4", "tldr5", "helpDetails", "currentEmpty"];
-for (const key of tldr) if (!en[key] || !sk[key]) problems.push(`the short help needs "${key}" in both languages`);
+for (const key of tldr) if (!en[key]) problems.push(`the short help needs "${key}"`);
 const helpOrder = Array.from(html.matchAll(/data-t="(tldr\w*|helpDetails|helpGoal)"/g), (m) => m[1]);
 if (helpOrder.join(" ") !== "tldrTitle tldr1 tldr2 tldr3 tldr4 tldr5 helpDetails helpGoal") {
   problems.push(`How to play must start with the short version, then the details: ${helpOrder.join(" ")}`);
@@ -69,7 +73,7 @@ for (const key of used) if (!(key in en)) problems.push(`the page uses "${key}",
 const unused = Object.keys(en).filter((k) => !used.has(k) && k !== "langNames");
 if (unused.length) console.log(`texts no code names directly (check they are meant): ${unused.join(", ")}`);
 
-console.log(`${Object.keys(en).length} texts in English and Slovak, ${used.size} used by the page`);
+console.log(`${Object.keys(en).length} texts in English, Czech and Slovak, ${used.size} used by the page`);
 if (problems.length) {
   for (const p of problems) console.error(`  ${p}`);
   process.exitCode = 1;

@@ -4,7 +4,7 @@
     "id": "library/block-fit",
     "kind": "web",
     "name": "Block Fit",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "icon": "dashboard",
     "category": "game_puzzle",
     "ageRating": "everyone",
@@ -17,7 +17,8 @@
     "strings": {
       "vibratePurpose": {
         "en": "A short vibration when a piece lands and when lines clear",
-        "sk": "Krátke zavibrovanie, keď dielik dopadne a keď zmiznú plné línie"
+        "sk": "Krátke zavibrovanie, keď dielik dopadne a keď zmiznú plné línie",
+        "cs": "Krátká vibrace po položení dílku a po odstranění řádku nebo sloupce"
       }
     }
   },
@@ -35,7 +36,7 @@
     },
     "files": {
       "css/app.css": { "sha256": "cb58afd7af4fdeecccfa279341ab9996391a9b6043b9e65f4c2f3fccbbf18b22", "size": 42145 },
-      "index.html": { "sha256": "568c2cb84a7f738465a6d6f4f41d2d357a16bd189417862a8088a1d06d312096", "size": 22463 },
+      "index.html": { "sha256": "fe01bdb2073bda1b43798c78abe461dc7e90df5e418abf720ceb30a003813d0e", "size": 26997 },
       "js/audio/sound.mjs": {
         "sha256": "f7205da19c5d02d7c81ee360699abce3d2ae4133ba624ea8f9eff11dc00248a6",
         "size": 8147
@@ -45,8 +46,8 @@
         "size": 2141
       },
       "js/core/i18n.mjs": {
-        "sha256": "74062520d866aedd1e51353007644da5c27e890cb444a84ed6e5dd21acc5ce3d",
-        "size": 2401
+        "sha256": "390e4eb85ab9bf4c1f56037a68cc48a8db36428236c9c11e8d8a3fc0e15a603f",
+        "size": 2505
       },
       "js/core/rng.mjs": { "sha256": "b0f5ddfbc0e213d14c7e0634e197cc5a6964a4a0f1c3ef28cb5de0a136af4200", "size": 1446 },
       "js/core/store.mjs": {
@@ -66,8 +67,8 @@
         "size": 5819
       },
       "js/game/game.mjs": {
-        "sha256": "ae5aa7dc80429960e9250513a3f96cbbb99539628731942c06aa8e037cc14ba2",
-        "size": 10281
+        "sha256": "44b720fd41c0d60b1f0cdc3339e5f05f2f86d8afee37def3029932bf15f2f724",
+        "size": 11217
       },
       "js/game/pieces.mjs": {
         "sha256": "d4308ed6f9fc807767c426e1ffbd57fafeb7484fab1aa42604a5131f1d454f32",
@@ -77,7 +78,7 @@
         "sha256": "825bea87af7045e0973fc28b7ce0ad4156884fd8426e3dd62eab02cc5d652770",
         "size": 3448
       },
-      "js/main.mjs": { "sha256": "53da97c81c579779f9a1b214827257e1a5baf4cb95a964496aeee60903950800", "size": 57974 },
+      "js/main.mjs": { "sha256": "315919d9de9179318223bfa3bc84568fb51a31131e105e15a279d56f12b14da8", "size": 58664 },
       "js/render/hero.mjs": {
         "sha256": "6a0aff83cb1701a35af99a3bed6dec44271296888adbbf695c57ab2b9f72c278",
         "size": 12467
@@ -104,12 +105,12 @@
       },
       "js/ui/press.mjs": { "sha256": "4961ed21c33534710e59bf1f8ed8248485ae8d13f7d142dc34e4c2d9eca5f5ff", "size": 1461 },
       "js/ui/progress.mjs": {
-        "sha256": "20f3d5d33408390c95416932e10ae142a21f1df6e05cb4c5febc8b88e1b6e6ec",
-        "size": 3544
+        "sha256": "90c941b93f37dba8e85369f258d55cdc399e62152d57881c02d85b03bc9ea895",
+        "size": 3554
       },
       "js/ui/strings.mjs": {
-        "sha256": "02b703286f7521c376b7a3892beece7081361ffeaa9c144306718ea9812aed32",
-        "size": 22623
+        "sha256": "0d67279f2ab419bf477ec00b6e4d5144eea9abc1008de81477848211dd8a183f",
+        "size": 35311
       }
     }
   }

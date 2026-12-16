@@ -1,6 +1,7 @@
 // The app's line icons, drawn on a 24 × 24 grid with round ends, in the text colour.
 
 const PATHS = {
+  exit: ["M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5", "M10 12h10m-4-4 4 4-4 4"],
   back: ["M19 12H5", "M11 6l-6 6 6 6"],
   close: ["M6 6l12 12", "M18 6L6 18"],
   check: ["M5 12.5l4.5 4.5L19 7"],

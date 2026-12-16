@@ -1,4 +1,4 @@
-// Made-up notes for the browser preview and the library's screenshots, in English and Slovak. Nobody in them is
+// Made-up notes for the browser preview and the library's screenshots, in English, Slovak and Czech. Nobody in them is
 // real, and the books and films are invented.
 
 import { isoLocal, repeatRule } from "./model.mjs";
@@ -222,6 +222,115 @@ const NOTES = {
       hours: 500,
     },
   ],
+  cs: [
+    {
+      key: "groceries",
+      title: "Nákup",
+      kind: "list",
+      body: "- [ ] Ovesné mléko\n- [ ] Kváskový chléb\n- [ ] Rajčata\n- [ ] Bazalka\n- [ ] Řecký jogurt\n- [x] Zrnková káva\n- [x] Citrony",
+      color: "yellow",
+      pinned: true,
+      labels: "Domácnost",
+      hours: 2,
+    },
+    {
+      key: "pancakes",
+      title: "Palačinky pro šest",
+      body: "250 g hladké mouky\n3 vejce\n500 ml mléka\nŠpetka soli\n\nRozšlehat vejce s mlékem, postupně přimíchat mouku a nechat těsto 20 minut odpočinout. Tenká vrstva, střední plamen, jednou otočit.",
+      color: "orange",
+      pinned: true,
+      labels: "Recepty",
+      hours: 30,
+    },
+    {
+      key: "mountains",
+      title: "Víkend na horách",
+      kind: "list",
+      body: "- [ ] Pohorky\n- [ ] Turistická mapa\n- [ ] Svačina na chatu\n- [ ] Opalovací krém\n- [x] Nepromokavá bunda\n- [x] Powerbanka",
+      color: "blue",
+      labels: "Cestování",
+      hours: 5,
+      remind: { days: 3, hour: 8 },
+    },
+    {
+      key: "vet",
+      title: "Zavolat veterináři",
+      body: "Přeočkování pro Pepře. Zeptat se na nové krmivo.",
+      hours: 9,
+      remind: { days: 1, hour: 9 },
+    },
+    {
+      key: "garden",
+      title: "Nápady na zahradu",
+      body: "Vyvýšený záhon na bylinky u plotu.\nZkusit pnoucí fazole na starém žebříku.\nSehnat semínka rajčat.",
+      color: "green",
+      labels: "Domácnost, Nápady",
+      hours: 50,
+    },
+    {
+      key: "bookclub",
+      title: "Čtenářský klub – listopad",
+      body: "Tichý maják, kapitoly 1 až 9.\n\nProč strážce zůstává? Co se změní po bouři?",
+      color: "purple",
+      labels: "Knihy",
+      hours: 74,
+    },
+    {
+      key: "meeting",
+      title: "Týmová porada",
+      body: "Spuštění se posouvá na 48. týden.\nKontrola návrhu ve čtvrtek.\nPoslat návrh do středy.",
+      labels: "Práce",
+      hours: 26,
+    },
+    {
+      key: "gifts",
+      title: "Tipy na dárky",
+      kind: "list",
+      body: "- [ ] Kurz keramiky pro dva\n- [ ] Obraz hvězdné oblohy\n- [x] Večer se stolními hrami",
+      color: "pink",
+      labels: "Nápady",
+      hours: 120,
+    },
+    {
+      key: "water",
+      title: "",
+      body: "Každou neděli večer zalít květiny.",
+      color: "teal",
+      hours: 140,
+      remind: { days: 0, hour: 19, repeat: "weekly", weekday: 0 },
+    },
+    {
+      key: "films",
+      title: "Na co se podívat",
+      kind: "list",
+      body: "- [ ] Noční zahrada\n- [ ] Papírové lodě\n- [x] Zimní čára",
+      color: "brown",
+      labels: "Nápady",
+      hours: 200,
+    },
+    {
+      key: "words",
+      title: "Co si chci zapamatovat",
+      body: "„Malé kroky každý den.“\n„Zapiš si to a pusť to z hlavy.“",
+      color: "grey",
+      hours: 300,
+    },
+    {
+      key: "bike",
+      title: "Servis kola",
+      body: "Řetěz, brzdy a zadní plášť. V sobotu zavírají v 18:00.",
+      color: "teal",
+      archived: true,
+      hours: 400,
+    },
+    {
+      key: "parking",
+      title: "Staré parkovací místo",
+      body: "2. patro, řada C.",
+      trashedDays: 5,
+      hours: 500,
+    },
+  ],
 };
 
 /** The next day at `hour` that is `weekday` (0 = Sunday), or `days` from today at `hour`. */
@@ -237,7 +346,7 @@ function reminderDate(now, remind) {
 
 /** The made-up notes and labels as the store keeps them, with times counted back from `now`. */
 export function sampleData(now, lang = "en") {
-  const set = NOTES[lang === "sk" ? "sk" : "en"];
+  const set = NOTES[lang] || NOTES.en;
   const labelNames = new Set();
   const note = set.map((n, i) => {
     const edited = new Date(now.getTime() - n.hours * 3600000);

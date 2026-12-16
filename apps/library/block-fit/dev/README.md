@@ -7,7 +7,7 @@ on Node 22, from the app's folder (`apps/library/block-fit/`):
 node dev/check-rules.mjs   # pieces, placing, clearing, points with runs, fit tests against brute force, undo, turning, saving, the end
 node dev/check-dealer.mjs  # every dealt hand can be placed in full (an exhaustive search confirms), on random and played boards
 node dev/check-daily.mjs   # a year of daily challenges from 2026-12-01, each met by its own moves and by a second search
-node dev/check-i18n.mjs    # English and Slovak texts complete, alike and all used, the manifest's purposes in both
+node dev/check-i18n.mjs    # English, Slovak and Czech texts complete, alike and all used, the manifest's purposes in all three languages
 node dev/check-page.mjs    # every id the code looks up is in index.html, the version, saving to Zapli's store and back
 node dev/check-motion.mjs  # every effect ends on the board the game decided, calm and a tap's skip stop them, names
 node dev/check-history.mjs # Back: the start screen is always the first entry, Back in a game opens its menu each time
@@ -18,13 +18,13 @@ node dev/check-press.mjs   # a tap turns a piece where it lies, a move or a rest
 a clean board, a skip, calm effects and the end of a game, the last picture must be exactly the board (each block once,
 its colour, its place) and every effect must have ended, so the draw loop stops. It also checks the timing curves, the
 particles' lives, the start picture's scene, the result's burst, that reduced motion and calm effects turn every CSS
-animation off, and that every control has a name in English and Slovak.
+animation off, and that every control has a name in English, Slovak and Czech.
 
 `check-daily.mjs` takes `--quick` (60 days), `--days <n>` and `--verbose` (one line a day).
 
 One more script needs a Chromium (Playwright's cached headless shell, or any Chrome named in `CHROME`), driven over
 the DevTools protocol with nothing but Node. It is not a check; it takes screenshots of every screen in light and dark,
-at 100 % and 200 % text, upright and sideways, in English and Slovak, reports script errors and anything wider than the
+at 100 % and 200 % text, upright and sideways, in English, Slovak and Czech, reports script errors and anything wider than the
 screen, and always closes the browser:
 
 ```sh
@@ -48,7 +48,11 @@ After a change to any file of `package/`, run `zapli library inventory apps/libr
     keeps failing;
   - `solver.mjs`: a beam search that plays a fixed run of hands, for making daily challenges;
   - `daily.mjs`: the daily challenge of a date, made from the date alone and solvable by construction;
-  - `game.mjs`: one game in play (classic, relaxed or daily), its undo copy, saving and restoring.
+  - `game.mjs` runs Classic, Relaxed and daily games and saves the board and its undo copy. Classic
+    and Relaxed read the current Turn pieces switch on resume. The default is off. A saved hand with
+    no remaining move in its current orientations keeps its pieces, with one facing a playable way.
+    The separate `usedTurning` flag keeps scores in the turning category across switches and undo.
+    For earlier saves, the saved `turning` flag supplies that history. Daily games always disable turning.
 - `package/js/render/`: the pictures, all on a 2D canvas (no WebGL and no library needed):
   - `paint.mjs`: the look: a block (a tinted resin tile lit from the upper left, with a glow within, a rim of light, a
     darker side and the colour's mark pressed in with patterns on), the board's slab and wells for light and dark, and
@@ -106,5 +110,5 @@ independent search in `dev/bot.mjs` that never sees them.
   WebGL and no library from Zapli's shelf.
 - Sounds: synthesised by `js/audio/sound.mjs`; no recordings.
 - The app icon (`icons/svg/block-fit.svg` in the library): drawn for this app.
-- Texts in English and Slovak: written for this app.
+- Texts in English, Slovak and Czech: written for this app.
 - Screenshots: taken in Zapli on an Android emulator from games played there on a fresh install (no personal data).

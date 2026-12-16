@@ -26,9 +26,9 @@ order they import each other. Nothing is minified: names, comments and lines sta
 | `formats.mjs`          | Barcode types: the type of a typed number, the number checks, cleaning and grouping               |
 | `barcode/*.mjs`        | The encoders of all thirteen barcode types and the SVG drawing                                    |
 | `photos.mjs`           | Photos of cards (made small for the store), barcodes read from pictures                           |
-| `i18n.mjs`             | Every text in English and Slovak                                                                  |
+| `i18n.mjs`             | Every text in English, Czech and Slovak                                                           |
 | `ui.mjs`               | Shared pieces: elements, the snackbar with Undo, sheets, the bar above the keyboard, haptics      |
-| `icons.mjs`            | The app's line icons                                                                              |
+| `icons.mjs`            | The app's own line icons, including the door and Exit arrow                                       |
 | `sample.mjs`           | Made-up cards for the browser preview and the listing                                             |
 | `screens/wallet.mjs`   | The wallet: faces, favourites, search; holding a card for its menu, dragging it to reorder        |
 | `screens/add.mjs`      | Adding a card, before and after a scan                                                            |
@@ -47,6 +47,8 @@ From the app's folder, with Node.js 22 (the browser checks also need a Chromium:
 headless shell, or Google Chrome; they refuse to run on an `index.html` that is not what `dev/src` builds):
 
 ```sh
+node --test dev/check-access.mjs              # Exit, pending writes, local cards and photos
+node dev/test-access-browser.mjs              # Exit taps, a refused close and opening cards from a separate local copy
 node dev/test-logic.mjs                       # store list, barcode types, the wallet's orders, manifest, update from 2.5.3, texts
 node dev/test-barcodes.mjs                    # check digits, refusals, sizes
 ZXING_JAR=<zxing core 3.5.x jar> node dev/test-barcodes.mjs   # and every code read back by ZXing (Java 17)
@@ -70,3 +72,9 @@ runs the declared action `keepReminderChoice` once to write it into each card th
 
 After changing a screenshot, write its hash into the listing with `zapli library inventory apps/library/loyalty-cards
 --write`.
+
+## Provenance
+
+The store names in `src/js/brands.mjs` identify cards people may already carry. Search also finds common
+spellings and abbreviations. The tiles use text and colours from the wallet's palette. They contain no store
+logos or store artwork. The names belong to their respective owners and do not imply an endorsement.

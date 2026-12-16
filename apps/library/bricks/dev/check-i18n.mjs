@@ -1,16 +1,18 @@
-// Checks the English and Slovak texts without a browser (Node 22):
-//  - both languages have exactly the same keys, none empty;
-//  - plurals have the forms each language needs (English one and other; Slovak one, few, many and other), each with
+// Checks the English, Slovak and Czech texts without a browser (Node 22):
+//  - all three languages have exactly the same keys, none empty;
+//  - plurals have the forms each language needs (English one and other; Slovak and Czech one, few, many and other), each with
 //    its "#";
-//  - every {placeholder} of an English text is in the Slovak one, and the other way round;
+//  - every {placeholder} of an English text is in each translation, and the other way round;
 //  - every key the page and the code use exists: data-t and data-t-label in index.html, t("…") and tn("…") in the
 //    modules, and the keys made from names (power_…, powerAbout_…, world_…, worldAbout_…, brick_…);
-//  - every level has a name in both languages;
+//  - every level has a name in all three languages;
 //  - the game's name is never translated.
 // Run: node dev/check-i18n.mjs
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { pickLang, createI18n, SUPPORTED } from "../package/js/core/i18n.mjs";
+import { normSettings } from "../package/js/ui/progress.mjs";
 import { STRINGS } from "../package/js/ui/strings.mjs";
 import { POWERS } from "../package/js/game/game.mjs";
 import { WORLDS, LEVELS } from "../package/js/game/levels.mjs";
@@ -18,18 +20,25 @@ import { WORLDS, LEVELS } from "../package/js/game/levels.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = join(here, "..", "package");
 const problems = [];
-const { en, sk } = STRINGS;
+const { en } = STRINGS;
 
-const FORMS = { en: ["one", "other"], sk: ["one", "few", "many", "other"] };
+const FORMS = { en: ["one", "other"], sk: ["one", "few", "many", "other"], cs: ["one", "few", "many", "other"] };
 const holes = (text) =>
   Array.from(String(text).matchAll(/\{(\w+)\}/g), (m) => m[1])
     .sort()
     .join(",");
 
-for (const [lang, table] of Object.entries({ en, sk })) {
-  const other = lang === "en" ? sk : en;
+for (const [lang, table] of Object.entries(STRINGS)) {
+  for (const key of Object.keys(en)) if (!(key in table)) problems.push(`Missing ${lang}.${key}`);
   for (const [key, value] of Object.entries(table)) {
-    if (!(key in other)) problems.push(`${lang} has "${key}", the other language does not`);
+    if (!(key in en)) problems.push(`Unknown key ${lang}.${key}`);
+    const original = en[key];
+    if (typeof value !== typeof original) problems.push(`${lang}.${key}: plural mismatch`);
+    const expected = holes(typeof original === "object" ? original.other : original);
+    for (const text of typeof value === "object" ? Object.values(value) : [value]) {
+      if (holes(text) !== expected)
+        problems.push(`${lang}.${key}: expected placeholders ${expected}, got ${holes(text)}`);
+    }
     if (typeof value === "object") {
       const forms = Object.keys(value).sort().join(",");
       if (forms !== FORMS[lang].slice().sort().join(",")) problems.push(`${lang}.${key}: plural forms ${forms}`);
@@ -39,17 +48,35 @@ for (const [lang, table] of Object.entries({ en, sk })) {
     } else if (!String(value).trim()) problems.push(`${lang}.${key} is empty`);
   }
 }
-for (const key of Object.keys(en)) {
-  if (!(key in sk)) continue;
-  const a = typeof en[key] === "object" ? en[key].other : en[key];
-  const b = typeof sk[key] === "object" ? sk[key].other : sk[key];
-  if (holes(a) !== holes(b)) problems.push(`"${key}": placeholders {${holes(a)}} in English, {${holes(b)}} in Slovak`);
+for (const table of Object.values(STRINGS)) {
+  if (table.appName !== "Bricks") problems.push("the game's name is translated");
 }
-if (en.appName !== "Bricks" || sk.appName !== "Bricks") problems.push("the game's name is translated");
 
 // Keys the page and the code use.
 const used = new Set();
 const html = readFileSync(join(pkg, "index.html"), "utf8");
+for (const lang of Object.keys(FORMS)) {
+  if (!SUPPORTED.includes(lang) || !STRINGS[lang] || !html.includes(`name="ui" value="${lang}"`))
+    problems.push(`missing language choice: ${lang}`);
+  if (normSettings({ ui: lang }).ui !== lang) problems.push(`cannot save language: ${lang}`);
+}
+for (const locale of ["cs", "cs-CZ", "CS_cz"]) {
+  if (pickLang(null, locale) !== "cs" || pickLang("sk", locale) !== "sk")
+    problems.push(`incorrect language choice for ${locale}`);
+}
+const i18n = createI18n(STRINGS);
+i18n.setLang(pickLang("cs", "sk-SK"));
+if (i18n.t("settings") !== "Nastavení") problems.push("Czech settings are missing");
+for (const [key, value] of Object.entries(STRINGS.cs)) {
+  if (typeof value !== "object") continue;
+  for (const [n, form] of [
+    [1, "one"],
+    [3, "few"],
+    [5, "other"],
+  ]) {
+    if (i18n.tn(key, n) !== value[form]?.replace("#", String(n))) problems.push(`wrong Czech plural for ${n} (${key})`);
+  }
+}
 for (const m of html.matchAll(/data-t(?:-label)?="([^"]+)"/g)) used.add(m[1]);
 const walk = (dir) => {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -72,10 +99,26 @@ for (const k of used) if (!(k in en)) problems.push(`the code uses "${k}", which
 for (const k of Object.keys(en)) if (!used.has(k)) problems.push(`"${k}" is in the texts, but nothing uses it`);
 
 for (const l of LEVELS) {
-  if (!l.name || !String(l.name.en || "").trim() || !String(l.name.sk || "").trim())
+  if (!l.name || !String(l.name.en || "").trim() || !String(l.name.sk || "").trim() || !String(l.name.cs || "").trim())
     problems.push(`level ${l.id}: a name is missing`);
 }
 
+const manifest = JSON.parse(readFileSync(join(pkg, "manifest.json"), "utf8"));
+const manifestStrings = (manifest.i18n && manifest.i18n.strings) || {};
+for (const [id, perm] of Object.entries(manifest.permissions || {})) {
+  const key = (/^@(\w+)$/.exec(String(perm.purpose)) || [])[1];
+  const entry = key && manifestStrings[key];
+  if (!entry) {
+    problems.push(`the purpose of ${id} is not a key of the manifest's strings`);
+    continue;
+  }
+  for (const lang of SUPPORTED) {
+    const text = String(entry[lang] || "").trim();
+    if (text.length < 10 || text.length > 140)
+      problems.push(`the ${lang} purpose of ${id} is ${text.length} characters long`);
+  }
+  if (entry.en === entry.sk || entry.en === entry.cs) problems.push(`the purpose of ${id} is not translated`);
+}
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);

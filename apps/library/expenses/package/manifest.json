@@ -4,7 +4,7 @@
     "id": "library/expenses",
     "kind": "web",
     "name": "Expenses",
-    "version": "4.2.1",
+    "version": "4.3.0",
     "icon": "receipt_long",
     "category": "finance",
     "ageRating": "everyone",
@@ -20,687 +20,858 @@
     "strings": {
       "lockPurpose": {
         "en": "Keep your money records behind your fingerprint, face or screen lock if you turn the lock on",
-        "sk": "Chrániť vaše záznamy o peniazoch odtlačkom prsta, tvárou alebo zámkou obrazovky, ak zámku zapnete"
+        "sk": "Chrániť vaše záznamy o peniazoch odtlačkom prsta, tvárou alebo zámkou obrazovky, ak zámku zapnete",
+        "cs": "Po zapnutí zámku chránit finanční záznamy otiskem prstu, rozpoznáním obličeje nebo zámkem obrazovky"
       },
       "notifyPurpose": {
         "en": "Warn you when a budget is nearly used up and remind you about recurring payments",
-        "sk": "Upozorniť vás, keď je rozpočet takmer vyčerpaný, a pripomínať pravidelné platby"
+        "sk": "Upozorniť vás, keď je rozpočet takmer vyčerpaný, a pripomínať pravidelné platby",
+        "cs": "Upozornit vás na blížící se vyčerpání rozpočtu a připomenout vám pravidelné platby"
       },
       "filesPurpose": {
         "en": "Save your entries as a CSV file, or add entries from one",
-        "sk": "Uložiť záznamy ako súbor CSV alebo z neho záznamy pridať"
+        "sk": "Uložiť záznamy ako súbor CSV alebo z neho záznamy pridať",
+        "cs": "Uložit záznamy do souboru CSV nebo je z něj načíst"
       },
       "widgetPurpose": {
         "en": "Show what is safe to spend today and this month’s spending on your home screen",
-        "sk": "Zobraziť na ploche, koľko môžete dnes minúť, a tohtomesačné výdavky"
+        "sk": "Zobraziť na ploche, koľko môžete dnes minúť, a tohtomesačné výdavky",
+        "cs": "Zobrazit na ploše, kolik můžete dnes utratit a kolik jste tento měsíc utratili"
       },
       "cameraPurpose": {
         "en": "Take a photo of a receipt to keep with the entry",
-        "sk": "Odfotiť bloček a uložiť ho k záznamu"
+        "sk": "Odfotiť bloček a uložiť ho k záznamu",
+        "cs": "Vyfotit účtenku a uložit ji k záznamu"
       },
       "pickPurpose": {
         "en": "Pick a picture of a receipt from your photos to keep with the entry",
-        "sk": "Vybrať obrázok bločku z vašich fotiek a uložiť ho k záznamu"
+        "sk": "Vybrať obrázok bločku z vašich fotiek a uložiť ho k záznamu",
+        "cs": "Vybrat snímek účtenky z fotek a uložit ho k záznamu"
       },
       "filesFlow": {
         "en": "Your entries, saved as a CSV file in a place you choose",
-        "sk": "Vaše záznamy sa uložia ako súbor CSV na miesto, ktoré vyberiete"
+        "sk": "Vaše záznamy sa uložia ako súbor CSV na miesto, ktoré vyberiete",
+        "cs": "Záznamy se uloží do souboru CSV na místo, které vyberete"
       },
       "monthlyBudget": {
         "en": "Monthly budget",
-        "sk": "Mesačný rozpočet"
+        "sk": "Mesačný rozpočet",
+        "cs": "Měsíční rozpočet"
       },
       "warnMeAt": {
         "en": "Warn me at",
-        "sk": "Upozorniť pri"
+        "sk": "Upozorniť pri",
+        "cs": "Upozornit při dosažení"
       },
       "tellMeWhenRecurring": {
         "en": "Tell me when a recurring expense is added",
-        "sk": "Oznámiť, keď sa pridá pravidelný výdavok"
+        "sk": "Oznámiť, keď sa pridá pravidelný výdavok",
+        "cs": "Upozornit na přidání pravidelného výdaje"
       },
       "dailyReminderLogSpending": {
         "en": "Daily reminder to log spending",
-        "sk": "Denná pripomienka na zápis výdavkov"
+        "sk": "Denná pripomienka na zápis výdavkov",
+        "cs": "Denně připomenout zapsání výdajů"
       },
       "groceries": {
         "en": "Groceries",
-        "sk": "Potraviny"
+        "sk": "Potraviny",
+        "cs": "Potraviny"
       },
       "eatingOut": {
         "en": "Eating out",
-        "sk": "Jedlo vonku"
+        "sk": "Jedlo vonku",
+        "cs": "Jídlo venku"
       },
       "coffee": {
         "en": "Coffee",
-        "sk": "Káva"
+        "sk": "Káva",
+        "cs": "Káva"
       },
       "drinks": {
         "en": "Drinks",
-        "sk": "Nápoje"
+        "sk": "Nápoje",
+        "cs": "Nápoje"
       },
       "carFuel": {
         "en": "Car and fuel",
-        "sk": "Auto a palivo"
+        "sk": "Auto a palivo",
+        "cs": "Auto a palivo"
       },
       "bike": {
         "en": "Bike",
-        "sk": "Bicykel"
+        "sk": "Bicykel",
+        "cs": "Kolo"
       },
       "gettingAround": {
         "en": "Getting around",
-        "sk": "Doprava"
+        "sk": "Doprava",
+        "cs": "Doprava po městě"
       },
       "travel": {
         "en": "Travel",
-        "sk": "Cestovanie"
+        "sk": "Cestovanie",
+        "cs": "Cestování"
       },
       "homeRent": {
         "en": "Home and rent",
-        "sk": "Bývanie"
+        "sk": "Bývanie",
+        "cs": "Bydlení a nájem"
       },
       "energy": {
         "en": "Energy",
-        "sk": "Energie"
+        "sk": "Energie",
+        "cs": "Energie"
       },
       "water": {
         "en": "Water",
-        "sk": "Voda"
+        "sk": "Voda",
+        "cs": "Voda"
       },
       "internet": {
         "en": "Internet",
-        "sk": "Internet"
+        "sk": "Internet",
+        "cs": "Internet"
       },
       "phone": {
         "en": "Phone",
-        "sk": "Telefón"
+        "sk": "Telefón",
+        "cs": "Telefon"
       },
       "bills": {
         "en": "Bills",
-        "sk": "Účty"
+        "sk": "Účty",
+        "cs": "Účty za služby"
       },
       "subscriptions": {
         "en": "Subscriptions",
-        "sk": "Predplatné"
+        "sk": "Predplatné",
+        "cs": "Předplatné"
       },
       "health": {
         "en": "Health",
-        "sk": "Zdravie"
+        "sk": "Zdravie",
+        "cs": "Zdraví"
       },
       "pharmacy": {
         "en": "Pharmacy",
-        "sk": "Lekáreň"
+        "sk": "Lekáreň",
+        "cs": "Lékárna"
       },
       "sport": {
         "en": "Sport",
-        "sk": "Šport"
+        "sk": "Šport",
+        "cs": "Sport"
       },
       "personalCare": {
         "en": "Personal care",
-        "sk": "Osobná starostlivosť"
+        "sk": "Osobná starostlivosť",
+        "cs": "Osobní péče"
       },
       "shopping": {
         "en": "Shopping",
-        "sk": "Nákupy"
+        "sk": "Nákupy",
+        "cs": "Nákupy"
       },
       "goingOut": {
         "en": "Going out",
-        "sk": "Zábava"
+        "sk": "Zábava",
+        "cs": "Zábava"
       },
       "games": {
         "en": "Games",
-        "sk": "Hry"
+        "sk": "Hry",
+        "cs": "Hry"
       },
       "music": {
         "en": "Music",
-        "sk": "Hudba"
+        "sk": "Hudba",
+        "cs": "Hudba"
       },
       "books": {
         "en": "Books",
-        "sk": "Knihy"
+        "sk": "Knihy",
+        "cs": "Knihy"
       },
       "education": {
         "en": "Education",
-        "sk": "Vzdelávanie"
+        "sk": "Vzdelávanie",
+        "cs": "Vzdělání"
       },
       "kids": {
         "en": "Kids",
-        "sk": "Deti"
+        "sk": "Deti",
+        "cs": "Děti"
       },
       "family": {
         "en": "Family",
-        "sk": "Rodina"
+        "sk": "Rodina",
+        "cs": "Rodina"
       },
       "pets": {
         "en": "Pets",
-        "sk": "Zvieratá"
+        "sk": "Zvieratá",
+        "cs": "Domácí mazlíčci"
       },
       "gifts": {
         "en": "Gifts",
-        "sk": "Darčeky"
+        "sk": "Darčeky",
+        "cs": "Dárky"
       },
       "garden": {
         "en": "Garden",
-        "sk": "Záhrada"
+        "sk": "Záhrada",
+        "cs": "Zahrada"
       },
       "cleaning": {
         "en": "Cleaning",
-        "sk": "Upratovanie"
+        "sk": "Upratovanie",
+        "cs": "Úklid"
       },
       "repairs": {
         "en": "Repairs",
-        "sk": "Opravy"
+        "sk": "Opravy",
+        "cs": "Opravy"
       },
       "work": {
         "en": "Work",
-        "sk": "Práca"
+        "sk": "Práca",
+        "cs": "Práce"
       },
       "savings": {
         "en": "Savings",
-        "sk": "Úspory"
+        "sk": "Úspory",
+        "cs": "Úspory"
       },
       "giving": {
         "en": "Giving",
-        "sk": "Dary"
+        "sk": "Dary",
+        "cs": "Dary"
       },
       "bankFees": {
         "en": "Bank and fees",
-        "sk": "Banka a poplatky"
+        "sk": "Banka a poplatky",
+        "cs": "Banka a poplatky"
       },
       "otherCategory": {
         "en": "Other",
-        "sk": "Ostatné"
+        "sk": "Ostatné",
+        "cs": "Ostatní"
       },
       "transport": {
         "en": "Transport",
-        "sk": "Doprava"
+        "sk": "Doprava",
+        "cs": "Doprava"
       },
       "colour": {
         "en": "Colour",
-        "sk": "Farba"
+        "sk": "Farba",
+        "cs": "Barva"
       },
       "category": {
         "en": "Category",
-        "sk": "Kategória"
+        "sk": "Kategória",
+        "cs": "Kategorie"
       },
       "categories": {
         "en": "Categories",
-        "sk": "Kategórie"
+        "sk": "Kategórie",
+        "cs": "Kategorie"
       },
       "name": {
         "en": "Name",
-        "sk": "Názov"
+        "sk": "Názov",
+        "cs": "Název"
       },
       "icon": {
         "en": "Icon",
-        "sk": "Ikona"
+        "sk": "Ikona",
+        "cs": "Ikona"
       },
       "amount": {
         "en": "Amount",
-        "sk": "Suma"
+        "sk": "Suma",
+        "cs": "Částka"
       },
       "note": {
         "en": "Note",
-        "sk": "Poznámka"
+        "sk": "Poznámka",
+        "cs": "Poznámka"
       },
       "date": {
         "en": "Date",
-        "sk": "Dátum"
+        "sk": "Dátum",
+        "cs": "Datum"
       },
       "addedFrom": {
         "en": "Added from",
-        "sk": "Pridané z"
+        "sk": "Pridané z",
+        "cs": "Přidáno z"
       },
       "repeats": {
         "en": "Repeats",
-        "sk": "Opakuje sa"
+        "sk": "Opakuje sa",
+        "cs": "Opakování"
       },
       "nextPayment": {
         "en": "Next payment",
-        "sk": "Ďalšia platba"
+        "sk": "Ďalšia platba",
+        "cs": "Příští platba"
       },
       "whenItIsDue": {
         "en": "When it is due",
-        "sk": "Keď je splatný"
+        "sk": "Keď je splatný",
+        "cs": "V den splatnosti"
       },
       "addItMe": {
         "en": "Add it for me",
-        "sk": "Pridať automaticky"
+        "sk": "Pridať automaticky",
+        "cs": "Přidat automaticky"
       },
       "askMeFirst": {
         "en": "Ask me first",
-        "sk": "Najprv sa opýtať"
+        "sk": "Najprv sa opýtať",
+        "cs": "Nejdřív se zeptat"
       },
       "active": {
         "en": "Active",
-        "sk": "Aktívny"
+        "sk": "Aktívny",
+        "cs": "Aktivní"
       },
       "addedSoFar": {
         "en": "Added so far",
-        "sk": "Doteraz pridané"
+        "sk": "Doteraz pridané",
+        "cs": "Dosud přidáno"
       },
       "spentThisMonth2": {
         "en": "Spent this month",
-        "sk": "Tento mesiac minuté"
+        "sk": "Tento mesiac minuté",
+        "cs": "Utraceno tento měsíc"
       },
       "budget2": {
         "en": "Budget",
-        "sk": "Rozpočet"
+        "sk": "Rozpočet",
+        "cs": "Rozpočet"
       },
       "rentPhoneStreaming": {
         "en": "Rent, phone, streaming…",
-        "sk": "Nájom, telefón, streamovanie…"
+        "sk": "Nájom, telefón, streamovanie…",
+        "cs": "Nájem, telefon, streamování…"
       },
       "skip": {
         "en": "Skip",
-        "sk": "Vynechať"
+        "sk": "Vynechať",
+        "cs": "Přeskočit"
       },
       "add": {
         "en": "Add",
-        "sk": "Pridať"
+        "sk": "Pridať",
+        "cs": "Přidat"
       },
       "skippedThisOne": {
         "en": "Skipped this one.",
-        "sk": "Tentoraz vynechané."
+        "sk": "Tentoraz vynechané.",
+        "cs": "Tentokrát přeskočeno."
       },
       "spentAnythingToday": {
         "en": "Spent anything today?",
-        "sk": "Minuli ste dnes niečo?"
+        "sk": "Minuli ste dnes niečo?",
+        "cs": "Máte dnes nějaké výdaje?"
       },
       "addItNowIt": {
         "en": "Add it now, it takes a few seconds.",
-        "sk": "Zapíšte to hneď, zaberie to pár sekúnd."
+        "sk": "Zapíšte to hneď, zaberie to pár sekúnd.",
+        "cs": "Zapište je teď, zabere to jen pár sekund."
       },
       "nearTitle": {
         "en": "{name}: budget almost used",
-        "sk": "{name}: rozpočet je takmer vyčerpaný"
+        "sk": "{name}: rozpočet je takmer vyčerpaný",
+        "cs": "{name} – rozpočet téměř vyčerpán"
       },
       "overTitle": {
         "en": "{name}: over budget",
-        "sk": "{name}: rozpočet je prekročený"
+        "sk": "{name}: rozpočet je prekročený",
+        "cs": "{name} – překročený rozpočet"
       },
       "budgetBody": {
         "en": "{spent} of {budget} spent this month.",
-        "sk": "Tento mesiac minuté {spent} z {budget}."
+        "sk": "Tento mesiac minuté {spent} z {budget}.",
+        "cs": "Tento měsíc jste utratili {spent} z {budget}."
       },
       "totalNearTitle": {
         "en": "Monthly budget almost used",
-        "sk": "Mesačný rozpočet je takmer vyčerpaný"
+        "sk": "Mesačný rozpočet je takmer vyčerpaný",
+        "cs": "Měsíční rozpočet je téměř vyčerpán"
       },
       "totalOverTitle": {
         "en": "Over your monthly budget",
-        "sk": "Mesačný rozpočet je prekročený"
+        "sk": "Mesačný rozpočet je prekročený",
+        "cs": "Překročili jste měsíční rozpočet"
       },
       "dueTitle": {
         "en": "{name} is due",
-        "sk": "Splatné: {name}"
+        "sk": "Splatné: {name}",
+        "cs": "Dnes je splatná platba {name}"
       },
       "addedTitle": {
         "en": "Added {name}",
-        "sk": "Pridané: {name}"
+        "sk": "Pridané: {name}",
+        "cs": "Přidáno – {name}"
       },
       "addedBody": {
         "en": "{amount}, as planned. Tap to check it.",
-        "sk": "{amount} podľa plánu. Klepnutím si ho pozriete."
+        "sk": "{amount} podľa plánu. Klepnutím si ho pozriete.",
+        "cs": "{amount} podle plánu. Klepnutím záznam zkontrolujete."
       },
       "aRecurringExpense": {
         "en": "a recurring expense",
-        "sk": "pravidelný výdavok"
+        "sk": "pravidelný výdavok",
+        "cs": "pravidelný výdaj"
       },
       "problemLine": {
         "en": "Line {row}: {reason}",
-        "sk": "Riadok {row}: {reason}"
+        "sk": "Riadok {row}: {reason}",
+        "cs": "Řádek {row} – {reason}"
       },
       "whatWasIt": {
         "en": "What was it for?",
-        "sk": "Za čo to bolo?"
+        "sk": "Za čo to bolo?",
+        "cs": "Za co to bylo?"
       },
       "moneyIcon": {
         "en": "Money",
-        "sk": "Peniaze"
+        "sk": "Peniaze",
+        "cs": "Peníze"
       },
       "salesIcon": {
         "en": "Sales",
-        "sk": "Predaj"
+        "sk": "Predaj",
+        "cs": "Prodej"
       },
       "investIcon": {
         "en": "Investments",
-        "sk": "Investície"
+        "sk": "Investície",
+        "cs": "Investice"
       },
       "businessIcon": {
         "en": "Business",
-        "sk": "Podnikanie"
+        "sk": "Podnikanie",
+        "cs": "Podnikání"
       },
       "bonusIcon": {
         "en": "Bonus",
-        "sk": "Prémia"
+        "sk": "Prémia",
+        "cs": "Prémie"
       },
       "salary": {
         "en": "Salary",
-        "sk": "Mzda"
+        "sk": "Mzda",
+        "cs": "Výplata"
       },
       "giftsRefunds": {
         "en": "Gifts and refunds",
-        "sk": "Dary a vratky"
+        "sk": "Dary a vratky",
+        "cs": "Dárky a vrácené peníze"
       },
       "otherIncome": {
         "en": "Other income",
-        "sk": "Iný príjem"
+        "sk": "Iný príjem",
+        "cs": "Ostatní příjmy"
       },
       "bankAccount": {
         "en": "Bank account",
-        "sk": "Bankový účet"
+        "sk": "Bankový účet",
+        "cs": "Bankovní účet"
       },
       "cashAccount": {
         "en": "Cash",
-        "sk": "Hotovosť"
+        "sk": "Hotovosť",
+        "cs": "Hotovost"
       },
       "prefs": {
         "en": "Preferences",
-        "sk": "Predvoľby"
+        "sk": "Predvoľby",
+        "cs": "Předvolby"
       },
       "mainCurrency": {
         "en": "Main currency",
-        "sk": "Hlavná mena"
+        "sk": "Hlavná mena",
+        "cs": "Hlavní měna"
       },
       "defaultAccount": {
         "en": "Usual account",
-        "sk": "Bežný účet pre záznamy"
+        "sk": "Bežný účet pre záznamy",
+        "cs": "Obvyklý účet"
       },
       "budgetAlertsLabel": {
         "en": "Budget warnings",
-        "sk": "Upozornenia na rozpočet"
+        "sk": "Upozornenia na rozpočet",
+        "cs": "Upozornění na rozpočet"
       },
       "remindAtLabel": {
         "en": "Reminder time",
-        "sk": "Čas pripomienky"
+        "sk": "Čas pripomienky",
+        "cs": "Čas připomínky"
       },
       "account": {
         "en": "Account",
-        "sk": "Účet"
+        "sk": "Účet",
+        "cs": "Účet"
       },
       "accounts": {
         "en": "Accounts",
-        "sk": "Účty"
+        "sk": "Účty",
+        "cs": "Účty"
       },
       "accountType": {
         "en": "Kind of account",
-        "sk": "Druh účtu"
+        "sk": "Druh účtu",
+        "cs": "Typ účtu"
       },
       "bankKind": {
         "en": "Bank account",
-        "sk": "Bankový účet"
+        "sk": "Bankový účet",
+        "cs": "Bankovní účet"
       },
       "cashKind": {
         "en": "Cash",
-        "sk": "Hotovosť"
+        "sk": "Hotovosť",
+        "cs": "Hotovost"
       },
       "cardKind": {
         "en": "Credit card",
-        "sk": "Kreditná karta"
+        "sk": "Kreditná karta",
+        "cs": "Kreditní karta"
       },
       "savingsKind": {
         "en": "Savings",
-        "sk": "Sporenie"
+        "sk": "Sporenie",
+        "cs": "Úspory"
       },
       "otherKind": {
         "en": "Other",
-        "sk": "Iné"
+        "sk": "Iné",
+        "cs": "Ostatní"
       },
       "currencyLabel": {
         "en": "Currency",
-        "sk": "Mena"
+        "sk": "Mena",
+        "cs": "Měna"
       },
       "openingBalance": {
         "en": "Starting balance",
-        "sk": "Počiatočný zostatok"
+        "sk": "Počiatočný zostatok",
+        "cs": "Počáteční zůstatek"
       },
       "inTotal": {
         "en": "Count in the total",
-        "sk": "Započítať do celku"
+        "sk": "Započítať do celku",
+        "cs": "Zahrnout do součtu"
       },
       "archived": {
         "en": "Hidden",
-        "sk": "Skryté"
+        "sk": "Skryté",
+        "cs": "Skryté"
       },
       "position": {
         "en": "Position",
-        "sk": "Poradie"
+        "sk": "Poradie",
+        "cs": "Pořadí"
       },
       "kind": {
         "en": "Type",
-        "sk": "Typ"
+        "sk": "Typ",
+        "cs": "Typ"
       },
       "expenseKind": {
         "en": "Expense",
-        "sk": "Výdavok"
+        "sk": "Výdavok",
+        "cs": "Výdaj"
       },
       "incomeKind": {
         "en": "Income",
-        "sk": "Príjem"
+        "sk": "Príjem",
+        "cs": "Příjem"
       },
       "transferKind": {
         "en": "Transfer",
-        "sk": "Prevod"
+        "sk": "Prevod",
+        "cs": "Převod"
       },
       "parentCategory": {
         "en": "Part of",
-        "sk": "Patrí pod"
+        "sk": "Patrí pod",
+        "cs": "Nadřazená kategorie"
       },
       "subcategories": {
         "en": "Subcategories",
-        "sk": "Podkategórie"
+        "sk": "Podkategórie",
+        "cs": "Podkategorie"
       },
       "entry": {
         "en": "Entry",
-        "sk": "Záznam"
+        "sk": "Záznam",
+        "cs": "Záznam"
       },
       "entries": {
         "en": "Entries",
-        "sk": "Záznamy"
+        "sk": "Záznamy",
+        "cs": "Záznamy"
       },
       "toAccount": {
         "en": "To account",
-        "sk": "Na účet"
+        "sk": "Na účet",
+        "cs": "Na účet"
       },
       "toAmount": {
         "en": "Amount received",
-        "sk": "Prijatá suma"
+        "sk": "Prijatá suma",
+        "cs": "Přijatá částka"
       },
       "rate": {
         "en": "Rate",
-        "sk": "Kurz"
+        "sk": "Kurz",
+        "cs": "Kurz"
       },
       "baseAmount": {
         "en": "In main currency",
-        "sk": "V hlavnej mene"
+        "sk": "V hlavnej mene",
+        "cs": "V hlavní měně"
       },
       "payee": {
         "en": "Payee",
-        "sk": "Príjemca platby"
+        "sk": "Príjemca platby",
+        "cs": "Příjemce platby"
       },
       "tags": {
         "en": "Tags",
-        "sk": "Štítky"
+        "sk": "Štítky",
+        "cs": "Štítky"
       },
       "usedPct": {
         "en": "Budget used",
-        "sk": "Využitý rozpočet"
+        "sk": "Využitý rozpočet",
+        "cs": "Využití rozpočtu"
       },
       "budgetShare": {
         "en": "Share of the category budget",
-        "sk": "Podiel na rozpočte kategórie"
+        "sk": "Podiel na rozpočte kategórie",
+        "cs": "Podíl na rozpočtu kategorie"
       },
       "parentShare": {
         "en": "Share of the parent budget",
-        "sk": "Podiel na nadradenom rozpočte"
+        "sk": "Podiel na nadradenom rozpočte",
+        "cs": "Podíl na rozpočtu nadřazené kategorie"
       },
       "recurringEntry": {
         "en": "Recurring entry",
-        "sk": "Pravidelný záznam"
+        "sk": "Pravidelný záznam",
+        "cs": "Pravidelný záznam"
       },
       "recurringEntries": {
         "en": "Recurring entries",
-        "sk": "Pravidelné záznamy"
+        "sk": "Pravidelné záznamy",
+        "cs": "Pravidelné záznamy"
       },
       "trackOnly": {
         "en": "Only track it",
-        "sk": "Len sledovať"
+        "sk": "Len sledovať",
+        "cs": "Jen sledovat"
       },
       "isSubscription": {
         "en": "Subscription",
-        "sk": "Predplatné"
+        "sk": "Predplatné",
+        "cs": "Předplatné"
       },
       "matchKey": {
         "en": "Matched by",
-        "sk": "Rozpoznané podľa"
+        "sk": "Rozpoznané podľa",
+        "cs": "Rozpoznáno podle"
       },
       "rateEntity": {
         "en": "Exchange rate",
-        "sk": "Výmenný kurz"
+        "sk": "Výmenný kurz",
+        "cs": "Směnný kurz"
       },
       "rates": {
         "en": "Exchange rates",
-        "sk": "Výmenné kurzy"
+        "sk": "Výmenné kurzy",
+        "cs": "Směnné kurzy"
       },
       "perMain": {
         "en": "Worth in the main currency",
-        "sk": "Hodnota v hlavnej mene"
+        "sk": "Hodnota v hlavnej mene",
+        "cs": "Hodnota v hlavní měně"
       },
       "updated": {
         "en": "Updated",
-        "sk": "Aktualizované"
+        "sk": "Aktualizované",
+        "cs": "Aktualizováno"
       },
       "importLog": {
         "en": "Import",
-        "sk": "Import"
+        "sk": "Import",
+        "cs": "Import"
       },
       "importLogs": {
         "en": "Imports",
-        "sk": "Importy"
+        "sk": "Importy",
+        "cs": "Importy"
       },
       "added": {
         "en": "Added",
-        "sk": "Pridané"
+        "sk": "Pridané",
+        "cs": "Přidáno"
       },
       "skippedRows": {
         "en": "Skipped",
-        "sk": "Vynechané"
+        "sk": "Vynechané",
+        "cs": "Přeskočeno"
       },
       "created": {
         "en": "Created",
-        "sk": "Vytvorené"
+        "sk": "Vytvorené",
+        "cs": "Vytvořeno"
       },
       "problems": {
         "en": "Problems",
-        "sk": "Problémy"
+        "sk": "Problémy",
+        "cs": "Problémy"
       },
       "at": {
         "en": "When",
-        "sk": "Kedy"
+        "sk": "Kedy",
+        "cs": "Kdy"
       },
       "dueBodyEntry": {
         "en": "{amount} on {date}. Add it to your entries?",
-        "sk": "{amount} dňa {date}. Pridať k záznamom?"
+        "sk": "{amount} dňa {date}. Pridať k záznamom?",
+        "cs": "{amount} dne {date}. Přidat do záznamů?"
       },
       "exportedEntries": {
         "en": "{n, plural, =0 {Saved an empty file.} one {Saved # entry.} other {Saved # entries.}}",
-        "sk": "{n, plural, =0 {Uložil sa prázdny súbor.} one {Uložený # záznam.} few {Uložené # záznamy.} many {Uložené # záznamu.} other {Uložených # záznamov.}}"
+        "sk": "{n, plural, =0 {Uložil sa prázdny súbor.} one {Uložený # záznam.} few {Uložené # záznamy.} many {Uložené # záznamu.} other {Uložených # záznamov.}}",
+        "cs": "{n, plural, =0 {Uložen prázdný soubor.} one {Uložen # záznam.} few {Uloženy # záznamy.} many {Uloženo # záznamu.} other {Uloženo # záznamů.}}"
       },
       "safeToday": {
         "en": "Safe to spend today",
-        "sk": "Dnes môžete minúť"
+        "sk": "Dnes môžete minúť",
+        "cs": "Dnes můžete utratit"
       },
       "safeLeft": {
         "en": "Today {today} · {left} left this month",
-        "sk": "Dnes {today} · tento mesiac zostáva {left}"
+        "sk": "Dnes {today} · tento mesiac zostáva {left}",
+        "cs": "Dnes {today} · Tento měsíc zbývá {left}"
       },
       "safeOver": {
         "en": "{over} over this month’s budget",
-        "sk": "O {over} nad mesačným rozpočtom"
+        "sk": "O {over} nad mesačným rozpočtom",
+        "cs": "Tento měsíc jste překročili rozpočet o {over}"
       },
       "safeNone": {
         "en": "–",
-        "sk": "–"
+        "sk": "–",
+        "cs": "–"
       },
       "safeSetBudget": {
         "en": "Set a monthly budget in the app",
-        "sk": "Nastavte si v aplikácii mesačný rozpočet"
+        "sk": "Nastavte si v aplikácii mesačný rozpočet",
+        "cs": "Nastavte v aplikaci měsíční rozpočet"
       },
       "nExpenses": {
         "en": "{n, plural, =0 {No expenses} one {# expense} other {# expenses}}",
-        "sk": "{n, plural, =0 {Žiadne výdavky} one {# výdavok} few {# výdavky} many {# výdavku} other {# výdavkov}}"
+        "sk": "{n, plural, =0 {Žiadne výdavky} one {# výdavok} few {# výdavky} many {# výdavku} other {# výdavkov}}",
+        "cs": "{n, plural, =0 {Žádné výdaje} one {# výdaj} few {# výdaje} many {# výdaje} other {# výdajů}}"
       },
       "srcTypeLabel": {
         "en": "Type as written in an imported file",
-        "sk": "Typ uvedený v importovanom súbore"
+        "sk": "Typ uvedený v importovanom súbore",
+        "cs": "Typ podle importovaného souboru"
       },
       "srcIncomeLabel": {
         "en": "Income mark in an imported file",
-        "sk": "Označenie príjmu v importovanom súbore"
+        "sk": "Označenie príjmu v importovanom súbore",
+        "cs": "Označení příjmu v importovaném souboru"
       },
       "srcTransferLabel": {
         "en": "Transfer mark in an imported file",
-        "sk": "Označenie prevodu v importovanom súbore"
+        "sk": "Označenie prevodu v importovanom súbore",
+        "cs": "Označení převodu v importovaném souboru"
       },
       "srcSignedLabel": {
         "en": "Amount with its sign in an imported file",
-        "sk": "Suma so znamienkom v importovanom súbore"
+        "sk": "Suma so znamienkom v importovanom súbore",
+        "cs": "Částka se znaménkem v importovaném souboru"
       },
       "srcIncomeAmountLabel": {
         "en": "Income amount in an imported file",
-        "sk": "Suma príjmu v importovanom súbore"
+        "sk": "Suma príjmu v importovanom súbore",
+        "cs": "Výše příjmu v importovaném souboru"
       },
       "srcSubLabel": {
         "en": "Subcategory in an imported file",
-        "sk": "Podkategória v importovanom súbore"
+        "sk": "Podkategória v importovanom súbore",
+        "cs": "Podkategorie v importovaném souboru"
       },
       "srcNewLabel": {
         "en": "Row of an import in progress",
-        "sk": "Riadok rozpracovaného importu"
+        "sk": "Riadok rozpracovaného importu",
+        "cs": "Řádek probíhajícího importu"
       },
       "srcStepLabel": {
         "en": "Import step reached",
-        "sk": "Dosiahnutý krok importu"
+        "sk": "Dosiahnutý krok importu",
+        "cs": "Dosažený krok importu"
       },
       "srcHalfLabel": {
         "en": "One half of an imported transfer",
-        "sk": "Polovica importovaného prevodu"
+        "sk": "Polovica importovaného prevodu",
+        "cs": "Jedna polovina importovaného převodu"
       },
       "paidWithBefore": {
         "en": "Earlier way of paying",
-        "sk": "Pôvodný spôsob platby"
+        "sk": "Pôvodný spôsob platby",
+        "cs": "Dřívější způsob platby"
       },
       "receiptBefore": {
         "en": "Earlier receipt photo",
-        "sk": "Pôvodná fotka bločku"
+        "sk": "Pôvodná fotka bločku",
+        "cs": "Dřívější fotka účtenky"
       },
       "hasReceiptBefore": {
         "en": "Has an earlier receipt photo",
-        "sk": "Má pôvodnú fotku bločku"
+        "sk": "Má pôvodnú fotku bločku",
+        "cs": "Má dřívější fotku účtenky"
       },
       "usualPayment": {
         "en": "Usual way to pay",
-        "sk": "Bežný spôsob platby"
+        "sk": "Bežný spôsob platby",
+        "cs": "Obvyklý způsob platby"
       },
       "payCard": {
         "en": "Card",
-        "sk": "Karta"
+        "sk": "Karta",
+        "cs": "Karta"
       },
       "payTransfer": {
         "en": "Bank transfer",
-        "sk": "Bankový prevod"
+        "sk": "Bankový prevod",
+        "cs": "Bankovní převod"
       },
       "payMobile": {
         "en": "Phone or watch",
-        "sk": "Telefón alebo hodinky"
+        "sk": "Telefón alebo hodinky",
+        "cs": "Telefon nebo hodinky"
       },
       "addExpense": {
         "en": "Add expense",
-        "sk": "Pridať výdavok"
+        "sk": "Pridať výdavok",
+        "cs": "Přidat výdaj"
       },
       "receiptSaved": {
         "en": "Receipt photo saved.",
-        "sk": "Fotka bločku je uložená."
+        "sk": "Fotka bločku je uložená.",
+        "cs": "Fotka účtenky uložena."
       }
     }
   },
@@ -720,9 +891,9 @@
     },
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "4a66b3385f29edfc273738179e96ce387ba2d329c7278e5e78bf748605e1845f", "size": 37024 },
-      "index.html": { "sha256": "a16c201412a7da85f3d9fed4de2455aae15f3e5880462c622b910d6f12884632", "size": 707 },
-      "js/app.mjs": { "sha256": "3b9fb1966e458604682e517c7f9d11f222b58ebb6baa8fb6280d23f007866a51", "size": 14174 },
+      "css/app.css": { "sha256": "5faf1e2d92031f1c7fbf23eedc5f26ed681cb63b583710abc94f045b51c7b844", "size": 38012 },
+      "index.html": { "sha256": "8b021ddf4fe2dd58726e3af17c27d318dbcf65aa052502af396fc2148a4f8158", "size": 4871 },
+      "js/app.mjs": { "sha256": "0817bf9ab5a317a05e260008d9ffa5df65771ae8002357d079da4bae7511df44", "size": 14864 },
       "js/calc.mjs": { "sha256": "5be33edfedfcdf35b36d5aca1214522ff15be8bf71be08b350eee67fe3027a40", "size": 4969 },
       "js/charts.mjs": { "sha256": "9e40dab044fe12d11673d2d513efef4295882e62087b49a82258ac893ac4115e", "size": 4290 },
       "js/csv.mjs": { "sha256": "48f5fd1335ac5ac838743a7819ccd8acd775d8e33324f6eb3bafec059dff8b6d", "size": 726 },
@@ -731,12 +902,12 @@
         "sha256": "4df0039f9bd93b894dfd16b7e5e5cccee2f0c09879070d15f6000d537aa68522",
         "size": 2635
       },
-      "js/i18n.mjs": { "sha256": "4fdef6cc1d2c4b52ae869854c4d284bbcd0c2c2550a4a250af22d1b88d0ed7c9", "size": 54755 },
-      "js/icons.mjs": { "sha256": "69074a151e12d1fb8b06826918bae6d21a9d45a21d35981d9862de777b7c61ee", "size": 7029 },
+      "js/i18n.mjs": { "sha256": "e1c237984d9447f8cda80c23cba93e0340488f1c150f7126488418850567f952", "size": 85460 },
+      "js/icons.mjs": { "sha256": "9863d14fa45aad8e802dd1c4c8097e8b8f6fbc7add3f752ac5b143cad0e5c2f8", "size": 7085 },
       "js/ledger.mjs": { "sha256": "bf45661e8c43eb4372162bc0410a52b245c02ba456b0b5900e2ae48a4794a05a", "size": 14063 },
       "js/money.mjs": { "sha256": "8ea8b486a9aee527d183d26fbfe53936db7abaeb4537ec4186e0cf62a856c719", "size": 7412 },
       "js/rrule.mjs": { "sha256": "f70e336b0c2dbb12e7c177d6b7cec08094fffb3106ffa7d8dccdf9a546e5caa4", "size": 8320 },
-      "js/sample.mjs": { "sha256": "b3f5230b5d1f437db0d43d26995ce7ee35d7109f51d38ed4c02987a4fe2e056b", "size": 8158 },
+      "js/sample.mjs": { "sha256": "6e9f46c781182197c3f5c792bfe8e7425dd90ea2d1d3056926244f3577a3df82", "size": 9836 },
       "js/screens/accounts.mjs": {
         "sha256": "009daccd1b861dbd68fbbccdbf0867ce5424c08758ffd777f5efeade8ee31cdf",
         "size": 12398
@@ -758,28 +929,32 @@
         "size": 4020
       },
       "js/screens/editor.mjs": {
-        "sha256": "1a46c25db0bc69f1e30e7040d12fe8520ab12386f0195122a7932c64001dc49f",
-        "size": 47281
+        "sha256": "ba90a005c97df7680eb54d4efbeaa00c4e4ff5e419e09f74798c040baa23cb7d",
+        "size": 47456
       },
       "js/screens/entries.mjs": {
         "sha256": "e6ed980792f349f1e21c33d009b67934e77c7ddcc5fc5535cbe7305f58613841",
         "size": 16471
       },
       "js/screens/home.mjs": {
-        "sha256": "2c503fa7c3e99ae015794998246b833155f918416aea2b55249b0703fc791884",
-        "size": 18844
+        "sha256": "1f3b5ca3d9af12c731e2093a8cb7e402f1b1367c6aa5edd20fe9a2247656ef0d",
+        "size": 19136
       },
       "js/screens/importer.mjs": {
         "sha256": "1d82664a5f3218b4f89570563d8236443287f28aa96794c8adb6f472b297b2f1",
         "size": 5427
+      },
+      "js/screens/localcopy.mjs": {
+        "sha256": "1a030801cc2e4b2335cb4c427395579f17f670714c649a8cdf251aa91011a35c",
+        "size": 3161
       },
       "js/screens/recurring.mjs": {
         "sha256": "9c7f495fc35fd1aa8f7b56541dcfc86dc087b01f3adb6b30066f2d84770a34be",
         "size": 15774
       },
       "js/screens/settings.mjs": {
-        "sha256": "93e3cd5fd732c4c1dcaedf3936427224eed87cc75997c63e1d17c946b08ef45a",
-        "size": 16126
+        "sha256": "55034d8e0c8723e21439f5d5921cbc9a819b2837c0bc5b204a01720d18695094",
+        "size": 16617
       },
       "js/screens/stats.mjs": {
         "sha256": "0a7fb67f4278c9599a9351b0c6b01b0c7f0390fa1d383aa881396c64fa2de6ef",
@@ -789,9 +964,9 @@
         "sha256": "984a9bbecbeb972e1aead7307ad70fd966648a07fe713a06263ef778a5726f85",
         "size": 7420
       },
-      "js/store.mjs": { "sha256": "c65a4b2edb3c2b3d28ddeee335ea43de98e707619c53f3514a016bd5ae1f0003", "size": 13548 },
-      "js/subs.mjs": { "sha256": "764a1cb65a8c8214f1743e30fd3c774abdf387b30bb71d88364b2f1601467d40", "size": 5935 },
-      "js/ui.mjs": { "sha256": "515b5a87b941468d243029bffc25ae9f5e4a23c28f329ec4111aa449ecb76239", "size": 18043 }
+      "js/store.mjs": { "sha256": "a1c63614c21d62f157d331a0b4f3b33486736a3c4bd0c8abb325fe3a5b5ed21e", "size": 15157 },
+      "js/subs.mjs": { "sha256": "ee1a613434abd034923e970dd13aa8cb2beb0ab2fb59d18403b8666dd3cc02f2", "size": 6265 },
+      "js/ui.mjs": { "sha256": "9dc6ea512c3597eec2592ede3e6ecd5e3607e1ae2da1f24369dc00d65c061e5e", "size": 18981 }
     }
   },
   "permissions": {
@@ -2977,7 +3152,7 @@
             },
             "fields": {
               "date": {
-                "from": ["Date", "Transaction date", "Booking date", "Dátum"]
+                "from": ["Date", "Transaction date", "Booking date", "Dátum", "Datum"]
               },
               "amount": {
                 "from": [
@@ -2988,15 +3163,19 @@
                   "Suma",
                   "In main currency",
                   "Expense amount",
-                  "Income amount"
+                  "Income amount",
+                  "Částka",
+                  "V hlavní měně",
+                  "Částka výdaje",
+                  "Částka příjmu"
                 ],
                 "absolute": true
               },
               "srcSigned": {
-                "from": ["Amount", "Sum", "Value", "Betrag", "Suma"]
+                "from": ["Amount", "Sum", "Value", "Betrag", "Suma", "Částka"]
               },
               "srcIncomeAmount": {
-                "from": ["Income amount"]
+                "from": ["Income amount", "Částka příjmu"]
               },
               "srcType": {
                 "from": ["Type", "Transaction type", "Income/Expense", "Typ"],
@@ -3022,7 +3201,12 @@
                   "Incoming transfer": "transferIn",
                   "Transfer-Out": "transferOut",
                   "Transfer out": "transferOut",
-                  "Outgoing transfer": "transferOut"
+                  "Outgoing transfer": "transferOut",
+                  "Výdaj": "expense",
+                  "Výdaje": "expense",
+                  "Příjem": "income",
+                  "Příjmy": "income",
+                  "Převod": "transfer"
                 }
               },
               "srcIncome": {
@@ -3032,10 +3216,10 @@
                 "from": ["transfer"]
               },
               "category": {
-                "from": ["Category", "Category name", "Kategória"]
+                "from": ["Category", "Category name", "Kategória", "Kategorie"]
               },
               "srcSub": {
-                "from": ["Subcategory", "Subcategory name", "Podkategória"]
+                "from": ["Subcategory", "Subcategory name", "Podkategória", "Podkategorie"]
               },
               "account": {
                 "from": ["Account", "Wallet", "Účet"]
@@ -3044,11 +3228,11 @@
                 "from": ["To account", "Na účet"]
               },
               "toAmount": {
-                "from": ["Amount received", "Prijatá suma"],
+                "from": ["Amount received", "Prijatá suma", "Přijatá částka"],
                 "absolute": true
               },
               "currency": {
-                "from": ["Main currency", "Currency", "Mena"]
+                "from": ["Main currency", "Currency", "Mena", "Měna", "Hlavní měna"]
               },
               "baseAmount": {
                 "from": [
@@ -3061,7 +3245,10 @@
                   "Value",
                   "Betrag",
                   "Suma",
-                  "Expense amount"
+                  "Expense amount",
+                  "V hlavní měně",
+                  "Částka",
+                  "Částka výdaje"
                 ],
                 "absolute": true
               },
@@ -3072,7 +3259,7 @@
                 "from": ["Note", "Notes", "Description", "Title", "Memo", "Comment", "Poznámka", "Popis"]
               },
               "payee": {
-                "from": ["Payee", "Merchant", "Shop", "Príjemca platby"]
+                "from": ["Payee", "Merchant", "Shop", "Príjemca platby", "Příjemce platby"]
               },
               "tags": {
                 "from": ["Tags", "Labels", "Štítky"]

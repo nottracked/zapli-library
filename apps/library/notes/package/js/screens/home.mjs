@@ -2,7 +2,21 @@
 // archive and the trash. A long press selects notes for the selection bar; in the main screen a sideways swipe
 // archives one; the dock at the bottom starts a new note, a checklist or a photo note in one tap.
 
-import { ctx, h, t, iconButton, button, chip, snack, haptic, menu, confirm, failed, askText } from "../ui.mjs";
+import {
+  ctx,
+  h,
+  t,
+  iconButton,
+  button,
+  chip,
+  snack,
+  haptic,
+  menu,
+  confirm,
+  failed,
+  askText,
+  exitButton,
+} from "../ui.mjs";
 import { icon } from "../icons.mjs";
 import { illustration } from "../illus.mjs";
 import { noteCard, watchGrid } from "../cards.mjs";
@@ -95,7 +109,7 @@ function notesFor(mode, label) {
 function searchPill() {
   return h(
     "button",
-    { type: "button", class: "search-pill", onClick: () => ctx.go("#/search") },
+    { type: "button", class: "search-pill", "aria-label": t("searchNotes"), onClick: () => ctx.go("#/search") },
     icon("search"),
     h("span", { class: "search-pill-text", text: t("searchNotes") }),
   );
@@ -112,7 +126,7 @@ function normalBar(mode, label, notes) {
   const here = mode === "label" ? "#/label/" + encodeURIComponent(label) : MODES[mode].hash;
   const menuButton = iconButton("menu", t("menu"), () => openDrawer(here));
   if (mode === "notes") {
-    return h("header", { class: "bar home-bar" }, menuButton, searchPill(), viewToggle());
+    return h("header", { class: "bar home-bar" }, menuButton, searchPill(), viewToggle(), exitButton());
   }
   const actions = [iconButton("search", t("search"), () => ctx.go("#/search")), viewToggle()];
   if (mode === "label") {
@@ -469,12 +483,13 @@ function fitDock(node) {
   if (typeof d.offsetHeight === "number") root.style.setProperty("--dock-h", d.offsetHeight + "px");
 }
 
-/** The search bar shows its hint ("Find a note") while it fits, and only "Search" when large text would cut it off. */
+/** Keep the labelled search button as an icon when even the shorter hint would be cut off. */
 function fitSearchPill(node) {
   const text = node.querySelector ? node.querySelector(".search-pill-text") : null;
   if (!text) return;
   text.textContent = t("searchNotes");
   if (overflows(text)) text.textContent = t("search");
+  if (overflows(text)) text.textContent = "";
 }
 
 // ---------------------------------------------------------------- the screen

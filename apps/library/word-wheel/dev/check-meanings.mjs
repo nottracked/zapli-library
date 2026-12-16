@@ -1,8 +1,8 @@
 // Checks the words' short meanings (package/data/meanings-<lang>.txt) against the word lists, without a browser
 // (Node 22):
-//  - every word a wheel may ask for has a meaning, in both languages, and so does every accepted Slovak word;
+//  - every word a wheel may ask for has a meaning, in all languages, as do all Czech and Slovak extras;
 //  - every word with a meaning is in its word list, once;
-//  - each line has its fields (English: meaning and Slovak translation; Slovak: meaning), none empty, within their
+//  - each line has its fields (English: meaning and Slovak translation; Czech or Slovak: meaning), none empty, within their
 //    lengths, with no straight double quote, and no Czech letter in Slovak text;
 //  - the page's reader reads every line.
 // Run: node dev/check-meanings.mjs
@@ -18,7 +18,7 @@ const problems = [];
 const MAX_MEANING = 80;
 const MAX_TRANSLATION = 40;
 
-for (const lang of ["en", "sk"]) {
+for (const lang of ["en", "sk", "cs"]) {
   const lists = parseWordList(readFileSync(join(data, `words-${lang}.txt`), "utf8"));
   const text = readFileSync(join(data, `meanings-${lang}.txt`), "utf8");
   const inList = new Set([...lists.answers, ...lists.accepted]);
@@ -46,9 +46,11 @@ for (const lang of ["en", "sk"]) {
       if (x.includes('"')) problems.push(`${at}: straight double quote`);
     });
     const slovak = lang === "en" ? sk : meaning;
-    if (/[řůěŘŮĚ]/.test(slovak)) problems.push(`${at}: Czech letter in Slovak text`);
+    if (lang !== "cs" && /[řůěŘŮĚ]/.test(slovak)) problems.push(`${at}: Czech letter in Slovak text`);
+    if (lang === "cs" && /[äôľĺŕ]/i.test(meaning)) problems.push(`${at}: Slovak letter in Czech text`);
+    if (word === meaning) problems.push(`${at}: the meaning only repeats the word`);
   });
-  const needed = lang === "sk" ? [...lists.answers, ...lists.accepted] : lists.answers;
+  const needed = lang !== "en" ? [...lists.answers, ...lists.accepted] : lists.answers;
   const missing = needed.filter((w) => !seen.has(w));
   if (missing.length)
     problems.push(`${lang}: ${missing.length} words have no meaning: ${missing.slice(0, 20).join(", ")}`);

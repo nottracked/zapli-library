@@ -222,6 +222,8 @@ input:focus-visible + span,
 }
 .top {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 0.25rem 0.5rem;
     min-height: 52px;
@@ -287,6 +289,9 @@ input:focus-visible + span,
 .top.tighter .lang-btn .globe {
     display: none;
 }
+[data-zapli-exit][hidden] {
+    display: none;
+}
 .tools {
     display: flex;
     gap: 0;
@@ -316,6 +321,13 @@ input:focus-visible + span,
     stroke-linejoin: round;
 }
 @media (max-width: 26rem) {
+    .top:has([data-zapli-exit]:not([hidden])) .brand {
+        position: static;
+        width: auto;
+        height: auto;
+        clip: auto;
+        font-size: min(1rem, 17px);
+    }
     .brand {
         position: absolute;
         width: 1px;
@@ -1420,12 +1432,13 @@ dialog.pop::backdrop {
 .cal .wd {
     padding: 0.25rem 0;
     color: var(--paper-muted);
-    font-size: 0.85rem;
+    font-size: calc(0.85rem * var(--cap));
     font-weight: 700;
     text-decoration: none;
 }
 .cal .d {
     position: relative;
+    font-size: calc(1rem * var(--cap));
     min-width: 0;
     min-height: 44px;
     padding: 0;
@@ -1540,21 +1553,25 @@ dialog.pop::backdrop {
 /* statistics */
 .stats {
     width: 100%;
+    font-size: calc(1rem * var(--cap));
     border-collapse: collapse;
     font-variant-numeric: tabular-nums;
 }
 .stats th,
 .stats td {
+    overflow-wrap: anywhere;
     padding: 0.5rem 0.25rem;
     border-bottom: 1px solid var(--paper-line);
     text-align: right;
 }
 .stats tbody th {
     text-align: left;
+    hyphens: auto;
     font-weight: 600;
 }
 .stats thead th {
-    font-size: 0.9rem;
+    white-space: nowrap;
+    font-size: calc(0.9rem * var(--cap));
     color: var(--paper-muted);
 }
 

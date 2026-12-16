@@ -16,13 +16,15 @@ export const INTERVALS = [
   { id: "year", min: 350, max: 380, perYear: 1, unit: "year", every: 1 },
 ];
 
-// Month names in English and Slovak, so "Rent October" and "Rent November" are one payee.
+// Month names in English, Slovak and Czech, so "Rent October" and "Rent November" are one payee.
 const MONTH_WORDS = new Set(
   (
     "january february march april may june july august september october november december " +
     "jan feb mar apr jun jul aug sep sept oct nov dec " +
     "januar februar marec april maj jun jul august september oktober november december " +
-    "januara februara marca aprila maja juna jula augusta septembra oktobra novembra decembra"
+    "januara februara marca aprila maja juna jula augusta septembra oktobra novembra decembra " +
+    "leden unor brezen duben kveten cerven cervenec srpen zari rijen listopad prosinec " +
+    "ledna unora brezna dubna kvetna cervna cervence srpna rijna listopadu prosince"
   ).split(" "),
 );
 
@@ -71,11 +73,13 @@ export function stepFrom(date, interval) {
  * `skip` holds keys the user dismissed or already keeps as recurring entries.
  */
 export function findSubscriptions(entries, { today, skip = new Set() } = {}) {
+  // Dismissals saved before Czech month names were recognised may still include the month.
+  const ignored = new Set([...skip].map(keyOf));
   const groups = new Map();
   for (const e of entries) {
     if (e.kind !== "expense" || e.recurring || !(e.cents > 0)) continue;
     const key = keyOf(labelOf(e));
-    if (!key || skip.has(key)) continue;
+    if (!key || ignored.has(key)) continue;
     const group = key + "|" + (e.currency || "");
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group).push(e);

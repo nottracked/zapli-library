@@ -3,11 +3,11 @@
   "app": {
     "id": "library/blood-pressure",
     "name": "Blood pressure",
-    "version": "2.4.3",
+    "version": "2.5.0",
     "icon": "monitor_heart",
     "category": "medical",
     "ageRating": "everyone",
-    "license": "MIT",
+    "license": "GPL-3.0-or-later",
     "iconData": "iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAAAXNSR0IArs4c6QAAMwVJREFUeJztfXmcXUWdb9W5595e0ul0d9LpbJ2whrAEUBBFAlFAxeCCCwQXUJ8oMg+QRZ7iqDN/OG8+HwEF1BE31BmfMwioEMIy7IQt7MRhk8QEY9Kd7jTp7nR30tutV6fWX9U5dc7pvmv0fnNTXXXOr371rV/9zq/qLPdc/PzRy1HVgBCEcZBS8AxN9yH8HfL3Eva7QWRKQDHIsPYJgyrGAOoJSLOU805kXwhq/IW8TKfH34tUD5VyImFCWKYYFIMMaxYzMDY43EkIlx4IaBRNie+KlJdpjX+p+ftR8qYu4I2KUFieSHmqPJBhTfIMVnVVH0CsdMlAncooyM0Bosa/bPx93iSXEnrdhBDPhGUgOa5dhT+ZgUbhfElIBoI3FOaGVENumRr/svH3UbAdI5MoYRV4A1hGQkvGUJrCo6GMQQK0JTIhPaK5kBomU+NfSf4+wlGeC6QI40C477IOI0lOVDHrWp5LVCdhCnrG/gp28Mgw9JuslU4mU+NfSf5+4GVIsJCK2R8iOqa3WjCV6qPBBYd8nrl5nnBjorxqy9CpU0ZYGMjkVuNfAf4+5qICsi7L8BTxOMYqEHk4sEqOECf7jKQVhBtjdqxhoVN1JmiFcRINS2vBcA3b4gJKJzYMV+Nfbv6+aoC2hbXfaxiV+RYUaoBVxLL/WgfWhw+U52WpXzu6qROB6KhUOw1U418R/r7aaXgWaJmYIUvyQfyw4B1zeSs8engRybpAhqtCUkZmQM+szmsrAEI1/hXh70c2bHqi9m7jKCEghUoBiOyzrQcYRcjpKoZCKcOFg7rOI6bGP4Qy8Pe0ElnBrKkcHmT4X8zVYZYRqWopQg+AWVcUmW7MU5WR8iJV7GlqGrDGvzL8femmyPZXEEIR8FYrA4oIQBSw46gS+03bIen+8iAQKwQpgKPa0jxr/AHKxz/6Vobdgs5AwM5DaEOEOpmoBxoxDQcX0tSt8ecoiL8n91nSEFimGBQRqGJ9ENCj67JNOKolqEd1xmgLSrjrmns0avxLyN/TQkSkKqOEnNU10nQSOepqqCPGOnTMuVmkdidr/CvB31dUMbjOhNjsKXnwDDFyZoHPrawK4hlCpE65YmetqmsVPGPrNDnoDDt9QHxuxrKKrFvjX0n+vmrAJAcueYqdsgElLxkJmK0KGX3B0+gk1GkiZF4uZmZVavCp8ZcyKi0Df183DFJIzlaprjlJt7SETNKmgUBdRciQCc4UZOTE0o6yYoShETAcSGv8y8afPw9kkzBIA0KIZyKVKnI8I7cjud3Q6Th6TCtqpiKASjHFnpOp8a8gfx9odVQAhJwy0nWZvOX2Up4VIq4xGHqijyqEQAboNK1S418B/r4tESJqwNFh5+FgkAANQJk0cBkdhTI1/uXl7wUTHkHWR/3jDivd1taJZA0k5fTWsDw7PsQpIkY8VZnwqaMLhh6Cavwry98PdKiDQEKd97MaCEtvJfDOMLhMjsCBROCNQMJu4LH4yJVgbOsMWiGyrUC7bNZ5h9laYdb4C00cZebP7oWxAvuDw84OK8OOGQ0gfaeXtaEqs3yIEJSB+k0ZnlGW0SaSehGcwGv8K8IfRCDoWQBci1KqGLGWkGxYFJHojOokKyrO0aR1XVOG7xIcojuGkbZbjX8l+AePtAovdnuiIo2A9/Gdsj3LKEqcCCLmDt6grBu0hlC8DM9gKYGl+uiQXuNfNv6+EEDCjcJexghg6YmYF1EEMNCjOq8UTgPaWKEjRhlOReIa/8rw942500AEIf6fyN0ERdYEe6CQ1XKkPCANt7s54Br/qIrl4+8rBnARZ5LTJbZwx1hWx64uqI38MJJHFSJKHhJNA6xSk4NuvsYfoHz8+QNlnHSgUSy+HJ2BzUo6BLnpwCOMgHmdHQlEhGV5KmLLw7MS0ACsK9us8a8Yf19ym3IDsrd2563uCO0qp8pY/QWGc3Bgiza1dFN/DdT4V4S/fh4IYcZSyiAs/B62G/JKkRUZHLfd7d2sUUEaLNYQ64xQpFMsLYRCpqrxj9leIv4+i4N2dwhTSqRraWCxi+dVGrCRlzCJdGmmUi/c2EVRlsZ0xgVgadghxA+XGv/K8feFElaSgki4Pw4pBYqMzYAcZwRUyg4bJIhKoVEMwxnGYjVDhmYbUY1/Bfnr54Hgogw2DJxYZNRUqDsstId6BuEkIXWoTLhdk1tmxowZRx1Vv99+9YuX1C9ZkuuY5zU2ZhobaUqjbn5sbHJ4eHznzvGeHXs2b96zaePwiy/u2bIFlZd/3ZL9mo46quHAg+r33z83tyM7Zw6l7eVydFTyIyOTIyP54eGxnh1733gj+GzZMrzhxYmhoX3C/ga3p5YfzpWGFlARRF0yzk4CnpAy7DosuI2FkOc1v/0ds05YMfOYYxuXLcPe1N7uOP7mmwOPrtv1wAMD6x7Jj4+j0vBHGb9l5cqWd53ccuKJ2bY2NBWQfH7ktVd3P/1M/6Prdj+9nkzmq8v+CoYijJ868vCQiKEIwkWuMBKgN1HbG5cdOvuDH5p92vvpQRxSNGWM9/f3rV2z49f/MbZtexH55xYu6Pj0OXNO/6Df0hKSnjLGdu588567dt5++8grr8DtFbF/vE68fnmEA0FNcMHlVOrikOIoiXHWme9454Lzzmt+23H2voJBJif77ly77YffH93ehQrjn503f9GFF81edTrOZCLbKgSDTz/V9bOfDTzxWEXsH+msUD/iDiScCbIAcDYAxY2O6TALd0yJNJ2nOr9yxYzDIp27aKCrpe5f3Lj9xzeQyYlp8KcT1oLzvzT/c/+LrmzcjRQBwy+/9Jerrtr97DNwY0ntb8k4tyNnBNIwPBHARSIdtB9bN+qyc2Z3Xn7FnNM/kKShaNjz500br7hiz+t/ShKEIA0HH3LQVVc1HHBgkmTR0Lf2jr9cc9VEXx8vlsj+U9WZ+ULHXFqH+0fYS0oEThczMNKYk569atUhP/pJ0xFHJNQvKrKtbe1nnDHW00PXsEmyAu1nfOTg667PtbcnCRYTjUuXzv3YmaNd20defz1JNgEu+5syIuWuxapERLXAgcI7oIem2w6AZcoaRlENmwg24lx2v3/8ZufFl5R6OogE9v3Wk0+m6eBT6xP5L7ro4sVfuYIKxygsEahx2k59T7a9feCJx9Fkvoj2T5IxlAIBwh0ovANUwEikKhMhDwEJQbiqYGqRQ2/8RctJK0O7yoqZxxxDz6HoeX4M/yVX/uP8z3w2tKusoEvD1pXv2vXQg/mRkaj9U7a/TG3n0Hq4F2Ic0oEz581tx7FTl+tSt+tyONhufZBqGcrXL15y6I2/bNj/AFQFaFq+3GtopMd3JP/Oy74y75xzk3SUA9k5c2go2rXu4cmBQVSY/dONI6hLmAyb86jneMqb1OVt66MUWR/eBhK6RdHaDnWqImCDG5cuO+xX/1G3cCGqGsz/7Oc6zlzN85D/3LNW012xVcsKarTDf/XrhqWHoALsbzmHS48Bs2rwepewo7gqu5wsAE8JKJo6ledy56UpNcGyH/84O3t2uKHKYvHXrmxcfgTk37T8yMVf/VpSvXKDmo4aMLdwwfTsz5W4nMwYa6AfifCDued4zE2w2hop5HAykSK2nEdiUc+cT86JRKYEFDn8WbMO+RH1niJcXC46vGz24O9cQ+cyThg3NBz0navpxoRqlQA1ID1vzQaXv6dmfwUYdUwn0z4Ax1eXWW2PeyO7AoBECkIQF4p2MpkyZxYpy4h/wKGDAj8PFBwy3tLv/6Bhv/2ielQVoNGx8+Ivc/6dl1xSVZOsBWrGg6//PvK8Kdhfn5ZzX5HRRT1eolbNIRldDhQTD6kKBIkUuIQFowEYg5TTcVcWDm3qlP/oZ9E/XDjzLW+NNUvl0fGJT9IlWuOyZR2rP5EkW2FQYy763xemtz+SE4sIESK1oHaZMoSIlHkCuJiBQbgR2gkSriHvhfFLlkTFQpnBsgZzT6zvGOurnMJTCWl+23ELPn8eqnpgz1t8+eUB6yne+a8IqEkHn3xy8OmnEu2PmDthGZ1cMnBMQUAyZeieJ5cfFpYXEqyCSUhtNmuYSjVMpbRAFxZH3rambt48W7KGgjHa3b3hQx/I79mjN4XsHzFecFANJ5MhJFaNx6oEINwZRR0Rp5A5dxJ52ZsAISSbEXWZEh5CCVPK5fkcuOC8L9S8p0Sghl3whS/G21+uRZBIg3p6rFVROYNYMwXKxHKF6eQKg42emJLk3BR2FNgwEyFiepXFuO08gDF/pRvrFy2q+GXcv21Q8+YWLnTZX6QseMhpBMnIgkGGQbkT8DjlGMKx2E8dCI/TYqwmUeHFQHRjoC1dZPslWdZq56WXVeRW198PqHkXX3KZy/4qGiE4e8jhtscd1NVFU57AH93Fxm19+EyJhtWGyrjqwrR+8eK2U9+D/laQHx3d/pvf9N61dmTjRlpsPPCg9lWr5n/ik5n6+qSqpUXbe95DTb33L39Bpv3TjC+EWZdX4dt5UYgF98KcOkLgzYvwJYspseiii2cuX54ktW9g77ZtL57zqd4714719pLJSfqhmf7HH995371t73q3P3NmkoISIhgU3+9/5JEkweKAnaCGpj8XnOEuCX5Ly9wPn5EktW8gPzb2P1/64p7Nm8O79vz5zy996XwanMK7yglq6oRHsx3LHpcMi0LyJEmmfG/gQBHzokytCq7tLvArDTRtO+00r9KxvVjouum/qKO49o5s2tj125tce8sDaurZp70fAfurjJAAA6l22GMKZNi0F+FvVK+HpCMSmRJQtCqkcVzTyfh33fCc01ZFye6T2PGH38cLbP9/v04fm0sE6kDQ/mmnGIA0wQKLt7TKAopqCiriUxeRc5hIze2YZbBURT91HR0z31rtNy5SYqy3Z/jVhCdf927d2v/E4/EypQY1ODU7HAVkjKmIO+qSdHwQgdvhWKNgDeQ4PVPOgaD3gVM7zDKCH8/wa0gsQ1R7CLWefMqUltvVjDfXrUsSCdB1U4VnMWrwlnefDEcBwXFMMZeoKjE+gPgiWgiBK5j6XI3FEiQjiirCkzzbK/lO0HLzMceivxXsWpfq7KbvwQdGe3qSpEqLWce+LfgjRx4GCFW0tmOkZw8E3Uqtkc3FMoHXgbTTIKR9CPoWAk4mi0ZGhxng0RiVc/7il2d61t5BF7P0KGw86KD2Vacv+MQnvbq6pKrJoKfru554IkmKYXJyx623LL7gH5LkSghh9sTQD8aOEPnABdtCpA/Y4wvmE3YaT4j2HhxxrVsDeCKRaYxHU++rW9RZtq+/jHZ1PX/mxzZf/Z3hV14mY2PUmYZeemnzVd+hG/du355UOxmDL7wwuXt3kpRA1y03U4dLkiohqNmp8fVsgLFIrfGF0cXlA44IhPitjPC0BZ0DQntlsKgRqXwUSDQGLzZSLU2HHYbKguDyzAXnj2zaFN5FNwaXZ8bGwrumhF2PploAcYx1d79Zrqt5Lsw49FA+CvZp/BQhFyOh5UpwM1VJKacznQNjmcpr4dKbZGqSIyACUeG6zk6bTmmw7Ve/jPnGXXB55qb/cu1NiZQraIXCWywQDUuWEH2DHIwdAAwKqqgGkeuBQQHzjJwb2UP1EUr5dIhUhm/H8rHZGMeCDSN2CyzUr+JjvL9/689+Gi/TffNv4wXiMdbXR2fGJCkDNGLt3bYtSaqEgEev6QQyNWcPCDWUtm/A5+WDKUw/JyvaQPa0qG/fc+H4kAiJ0gbqO8vhQFt/fMPk0FC8DJ3IhpIu4cRgSvOXACEFem2BoMZXB7bpBTJNN44Q0Acwfx4o7CjI9dC16X0qesWEwTJ8a2fv9m3b//M3SVIBeu9cmyTixK5HH00SiUD3727l77OqCKjxSdQ0pIoxgEEEOJ2YaoQzEXElOuwoxjSkgWWKQdFqTRUDAZxpaEAlxhvXXUfSDVLv3XcliUSD5PO7Hn8sSSoC4319fQ/cnyRVKmQamfEjDmxHIDDWPaqqLioBKU/A4+JGDZlanuJ2FFDXaC3T2IhKCTor9dyxJklKYHTbtsEXnk+SisDu//njRH9/klQ0KriUzjQw45PwKTpBcoZhgipY6AhhOBaYYdh+Hb08HWeAcxB5OZnNjuArIMq3Qo4C6gov5Zq9EjvQ5u9enSRiYHqz2K4pnn9BDKxfP7Jlc5JUSUCN7xhfOEbwhiuRqelYMeOLdWWkIo32Q1YPC1088BAZgeQD1nF1DW8tOnY9+UT/Y1ObWXrv+W86HyVJ2SjEgSi6f1uhpbRjpaNOvliGf2eLADexHUsVlX/J8cX8XhixVuPA4XQRAbcMe5NMzYYJKt3TVfQw2HLNNUlSNsZ39vY/tT5JysB4/y46hSVJxWHHH35fOjvEgDWKo8ZRDLc13bhkmNNE3COjG/UUBp0DyYfQpKfqQmSkgR/VXsAAo8mSGa73rjuHXn4pSSoCvXfemSRiYBcNcsqu08LEwEDvPXcnSRUfk6N7+ShYIw/HDg6vKlqOAmvAaISCC4lRloENGA4h/2n/5D5HZGp6Ma04Pjwc0UDBoOfGb1x3bZJUNPruu3dKp9YFzl8cFVlKjw8Hb6CS4yjSmPGCMw9GIo3xASRuporaMjWdQ+0JYLgucFHHdlpxz85eVALQ8dj7178mSUWDxoNdj6W9qEOD+/RO4C3sfuGFoddeS5IqMrjx48fRiDogGvEpKKKuCf2CKSvsaHdFoDZwMud2+EFopASPxUwMD2+94UdJUnFIfy429PLL4/LFqAWiu+zPSgfGl2NkXr9B6noPjDqqyHIytT7KPZjD6AhkNADuhQVIijTGdvihfdixAxUbf/35z8Z37UqSikPfgw9O7t2bJBUgzR0Mr77enzUrSQr1rLl9MvqthqVCYHw1Rq7BA5vV0Ns+YI4p0Am+lWHeyog+AYTeyluJ8mjgiAT1u7/AMD2M9fZu+/dfJUklID8y8uZDDyZJBUjzCOKs497eccZHkqTQ5PBwz9o7kqSKiYE/b+ajgOSFw/B1RC7AxwvepmAyWMqI1IpShN/K4EqJvFZpOQcElt9QBD5muyW850J1DEQ9oFMI3vi3HxgvoJguetcmz2ITg4ODGzYkSaG2FSvmnXVWklSAMj8rvWvT6zjy5rcRjKLPsk0ZIlLmFDI+BJ7ggYEXqeUcLIfVzTOM1XUFwlMwWyK9VTSA+6f2BvgEjGze3H3rrUlSqfDmo+smkm7g7wpex5z8VGHrihMb99t/1tvfniSIhl95efcfC7qkNCUMbNxIwI1PNXZscNQY6aCgikAAqYoiMkmX4J7Dp7BwBZFaShGYqoxIYzgW5inP7O3dOdzd7erhVLHl2u+lGVGU4pVQZGys795742XSnMDXL17csGQJzcw/a3WSbICync9Ts+/t6UXyQiIcU9fsYYYdtWDWI0/sKSy4maqeB4KPcOgKpvcBGakK6CRMAPGUh7SMh3ueew4VA4MvvtB3X8KQc+x/6WVpbuL23JUwi6U522878USemX3KqWmeXem96046MyZJFQHU7B4fNAY1qCwj0pBziKIaaDHuGPHUms4we0+0jBwsI11Ur7JUeyyjHwNAPMwID9KXrpUY5+IRtOO5ZyP6N3VsvjrVfdP6zs4F55w7O8WbQPqffDLmbG7otdfGUlyDoPMXz3jZ7LyPfixemCK/d++O229PkioCdjz3TEYMBweMLqpobdbrIT6NCN+QXmCFMgKfBxLRhBDglDy6gLu1qg3TExkFRdSAj/H2x9N9FSYW9MR7MJ0j7vflS+hYtq86PUkw+PJNzB2GNOdfOJudBX7ObN6ZZyF1yLvR/dtyzGLU7L7BRQ0TATOUdcDryKSH2HYsQ543IRMisywjvwym7tYyz0NiusKGd1s+pDMLcln0xuZ1hx+KyoKmww+fw94r0Hr88X5LS+JDPPRcbMHZ0S9hTXMFiHoPfGKufuHC1hNWJFYc2bSpDAYJvkuVy7KRiBgXq4hlQFIuR+Qj8EiOtXIiIMbfEx2aqsB6mrmb9FYsUyw2Vh32v+wrYn3o+3Pe+74kcUSj2mjUGn9ieHjw+eRHz9QCSGH+6rMjJasZwK0IT+3T/pAwERnxRCK2HcuooJXCT1iy4mhdsaLlHe9QxfZVqV4J0ntXxHOu/U8+QSYmwtstqAWQQtvKlbl98C2i4QFV6xUVfuS0hcDME3wvTD5hzzK8Apv7IhbIuliF/oPxfpdeDjfMOubYNF+KjbwvluYEvm7BgsYD7B8ZwpnMvI99PFK+qmEsfcUGpKIRRjxlbiH+cYfxlOu5K4jUXEtFkago5n7gg03LlsEt2PPSLKWHXn5pzxtvWBsT1zEoKvxwzPv4magEP8BbWoQnITBXqZiiooyahTwdjWx9PDVW3XBxVFWgZ0NLLr44vL39/elmMTMIDW/cONrV5RJWaDvxpMjtdXPnzn73yZG7qh1wgYOxSNnNECRviTDH0T4Af60HoejzfiRS5oHCD6ssAi345KfqF0T8HsrM5cvrFy0Kb7fQe5fxjGKa8ENdtsV972L+6lRXpasM1nQTfZlGhxb21xP+wV/iqu6JSP9jlYxnnLWTVQ0yTU2dXzzftTfNLBZ8aRU87ZVmAdT81rdmZsxw7W05/p315XopQFFAwmsgorYbH4RFyj3HUx6n9hHrvon0LcvJqgedX/hi1v1S0vbTkx0IgSA0uWfPgPkL7ZFocyyAODDGCz716RiBaoMIHHLoLR+AH9Y5JDyI3Y3X81l0XAExCzpZlQShpuXLF8b+fMKMgw5uPOjgGAEOtQzqX/9kmu+5toauAFmYv/rsGUuXxstUCdSAQqeBzmREICRCFc94OtIgHVeUPxG9ag6A5c35KolA1HsOu/4Hib8lmCYIBV9affEFlO478LmOjhkHJziHl8sdfsNPqt+HuAOEoVwixjcwBu9IxHrRbVSAIYiYayDtmKis8Orqmo444oCvXXnUv/+anvIkiac/FwtmsTS3wFwn8BbqOjqOvunmA678OmVblHfsFREqKKAU6x4YmRB0JvGORBGS+EqHi7BtWGrlCvgOJHYopUKBEnGgd2L8zYlJKp+pqzvrgYdmlPFybUNnJ41VQ0lPcvXefTedd9J82SN+AQRB49DCT59DP0mChWK4u/umd7+LfwuvNZOZG4rK1nixohhrfSuMyBE2C0S/flNURzLnCd2YifIU8ZBCokKTlpHOKirI1LgIKfgxNHni4bWJvXufvfZ7qLyYm+JcbHxn75bvfTdJip71ZVqOPz5JqNygJp0c3cvjwMyMF7Z/no0YTVVG7CAyVYPOC2q4Q1OSBsYeqAxuWWjvM50JyqiidaXScd+kwcs0ePwJWvynW27Z+fLU3vZVIOa877RoE5hI8yqW5qOOruzPqYRBjUlNym1bjzE1ddj+6iIPuNojdohUb7bHV/0D3sAQLKL1TIdkanwQUuIGlC5bqQNUoCW4wB9oJfn8Y9/6hupbGUCXI7OOLc7rqsN34CsLasbHvvVNkhdP+rY47qK4xkv5mT5ZCs0k6h82b2UQfjdeneHLFIGifjQIeBgh1s1X6NEGaZFyJU2ZjI/FY/w9zz3/pyI9Hp8S7e9PnsXSIPEEvsygZmQPDQdW9TGeCRzIsj+JGlMELhRjmcbMJBBYvp3Ddg74YTMZiXIs6ImquuZtgStpzXhKdv2/fHuktyRffI7EnPe9t/B7nNk5c2YsK/mzYOlBDbj+/36bZQOr0+UzdtsfqQhERIr4wpiI8VXDzYT1c2DKz6zxJQj8Wg+SKchipSXKUcCjrqIlAjJRWhGa5fsZ4YdodGDgsX/6FioXsi2trce/M0kqAa0nrNDPqVcBqAFH+we4wTOBeTPx9ucwvlHDMmHn0B6AkPIzxOOQjEYYvuYXyRvvwYdnRAV1Tm9tV75kNQ2g2pMV6elBq+8rP9ty912b7ijflzXTXFGMR1UtgKjptgRvfRT2b/Uz9reZQvZHoaAAo5FTRt6Qt1Y6RJ7G89GUV4JUJuzEhlvKxY/1MZxMe6tCCw1CWD8J+eg3vj6U4tmJomD2KafiQn71F+OWgmNYsUCNRk2nzE5N2uJn09ifAQykGkprrFVYcMcHKuzpqGMo0s6hgpO1TEdIrK5YRqSEuR1RzgeXZUhcWvAQmc1OxzjGBnc/eOml03jt3DTgz5jRtnJlkpQTM488KuaubTlBzfXQZZeODgwq+8+hR2U6+9vjBWYeVWQaME+DD5EXk/kuouvCt3OI1BJjFcX9L/hBSN+VZTksv3yI1CqBSEeziDZnMnVYr2e71j/5/L/9EJUFc1d9IEnEidYVK5JEygRqrq7165X9671MMz3BTW1/tlOFGg1eT44vwkpE1QhV1V9tho5iVAa1GR8cdjITOkph8K1WphyrttrZYlodLs9897t/TXEXs3DQCJTmS6uRcD2CWGZQQ1FzQfsHxpyK/WGUUkViOpkqWjoRmBXpJo97rRmluF4UbkDxYHUQT1UmfATETKQNntfMTqqxPI4evOTLZVgMeXV1dCWUJBUBv6Wl6fDDk6RKDmoiaihuMm72Zj/TmMlM1f4KqortZDKAWTIm+JXokGepBZFgJesaDcj1O1jI2w0rtdbRwKZj3J6h52NY1d3T13fvBedPpHvvUyFI+XUfC3T+wine2VBSUOPc+6XzqaGU0agBqRmnZ/+IsYPrJ6SnKqWWD7xI2Wb2ks34CgCuBvS0h9WqLU4n15PxcHvWhzI7N/zx4SuuQCUGPZPyZ015LZzyEY6S4uH/c0Xvhg3Qtu3BKS2env3DMjBwqH/2WMOghpEHC5HOZMAVEaGrEyRTt05ZfaaXCS69Sz20V5vuWPPc9dejUsLLZue8971JUjZaT6jwCvrZ667btIb9qIO0v7Aemr79rXE0nAzMMDF69K0MRERqK41uCxler4oWYGUeM0PyHbmsbx4xz3zvu6+W+H2UaZ60h6Crn1xbW5JUCUEN8gx7BkbZ3/e8jmy2cPtrnzCdwxh3t294SqdqwnIU6CeGjHRXBNxVNkTCJJhXq3lUFhmDwBBEs6TpI1deuSXp7U+FYNaxqb60qtBa0fMvaop1X7/Ssv88n70Yo2D7K7ND+5N0wYuSYd8LYyWewaCmbFimbC+JksEo+k4vJAE/kBBFo+fN9sHvR6PgQtn9F17Y9fTTqDSgy2H+Eo+USP8IYtFBjXDfhRfmJ/PQ/nN8n57GFsv+iTCcBjqWfB4IWR8YXRDPxAI2oIopZXhTbZlMA4t1RLY1OTZ69+c//2YBvzEYjzTPKHL4zc0zjzwySaok6Hv1VWoE9qihRsTxJtNp218GJm1/F1Sc4s4BXrIp0yCDMU+t+dLVmFEX3LlVQsTyXHgEyCbm53K+apEJj+0eXPuZc3f/dSsqAahPpPnSKmJnbbjg50CmAdrxOz9zLjUCtD81EZ28SmF/e6xlGqor5HjJU9EFehZrVTkZUjLSr9i1BOf7El1HQIJ+ejq6IJjXjRuBIz09t5999uDWkvhQym9rVOQC9ODWv9y+erV4Tbu0v4e9hdksXT6Xwv46E9oOnUn5Jd/rgdU78GMsU7dXIuN5IFXd6dFp9NdnvHlZ31I5tG3bbWedORB6gUbhSHku1rrihCSRIoN2lnrP0Pbtln06sn6d55XO/lAEqjRmHniTFd4LU3J2Bdd2mdpeDODS45bBTcEEn7V6MNLdvebs1QNbtoSrF4IZS5c2HnhQgsyyQ3PtyV89KyJoN29ffdZwV5dlN7ruUd9sKZ39eWrZ35x5RJHXYk8k8lN08D5oDO95gQqGIplaXpyGdDyopWZlMpaeoa4uatai/3DCvDPPjBfoOOOMeIHignaQhls6c1n2pwahZimP/TnS6MHweSBGDoedBipKAwycD4IwnTQlXJvUCeVVsd33Z7KlItw+vGMHDey7Xn893JNpY/7qsxsPPNC1t+GAA8r5zsNdG1+ngXYPe04c2r8pk2ln1kiDotg/ZjsEMp8HinYUqAh2TBUtIIfzYZYJTa/RoHvnZ7MN6ualPMhGdvb+4eMf6073vt80YN9g/3HD/vuHd9GNR9zwE6+QJxingu5nn73t4x8f7umx7N+YydDTLq+89rehgpwZ7Sgyn5kjX66O5SMdplAk75TAUV6cUp6Safb9ocnJCbPK5Ojoxttum33ooS2h9xNOD/7M5o6PfNRvbp7oH5gYHMS+P+OQZQs/87ml3/6XbGtrUu3i4I3777v7vPPGhoYs+9Mlc2ddHa6E/dPIB1UeWHaIECHygaA4celkCOnrA9Zm2LC5I1p/rAz1nq1jY+Nql2zTy2RO+td/XXZmqt/IqXK8evNvH77yyuClsGbfsxh38mtjCmW3f1gGy5YRy2TOjfx5B3UQWJ8UTkZAChvT1ZXyMEIydA6bmcnQOGQ9Mk3y+S333utlc/OP0y+K3xfx3A9/+Ng//zOyHgnHOPCeujrf8ypr/wgZE5lz58zGodM24NwGDELGDu1wGIkUg/sydl0XUaPIeAVvIsZNGW84TyZDjLY//jhdFXWetLLij3pNA/mJiXXf+tbzN/wobH8eezKh8auI/ZGpB4JuNNdAiEgSiKfWJ41jQRm1vZC6KPjJH2+m5w0TkufaJDeK3g0bdjz33JJTTvXr60O6qxejAwP3fPELm+64A6tN0v5Zuu6hMxe7V1ol9mf2lmd2pv3FZc3gw6ZNvmJHLIOkUiRlICGtyzxFVFUsKLcE/hkH2C4lQw/HRdng+RdNVX62Pvro7z76kaJfZiwdKFVKmNKGveCdoh2k3fTB6rVK7E+kb1j21y9X4JlwZRUJYUgMBKSjiSlZdlipsuRdDuoClqn6sMCezWFPdV21NbDpz7d++EPbnijCzwKVGpTk7z78oX72S6DQVjRTh71F7PG66rQ/BhulDA7WQKoCiRIqNUKc4uAFb5/w9hAyEep/fnT09dv+0Nje3r58eWTdasDL//mb+y66aDzqN18bPG9hLpuVkaE67R8GOwsLVyLSoRDwrBLB0RY8AhBon56WNPuZ0TwZzxOLGz01e+P++0d6ejpPPMmrxAMYMZgcG1v3zW88c+21hJ5Qhvo7w8sszOU8Na1Usf0teXzfIVN5jWiKjsEzTbXYLzqo+h3j44OO30+de/TR7/vRDU3z50fuLT+GurruueBLPS+8ELm3OZPpoKEncp+FqrG/AvitDCJTPqtG3ugFbkmISG0ZFwz94qEUaz5WqmJ0Eqmnw8+2+T6K4t/z/Au3nH56lSyJKI1bPnC69h7AEwVv9PHnce/Zp+yvZOBpvEz51QG+DDOvXUGPViksxmwXv3soNGP2brOIM4KwHsR6iOWJCdaX24OHO30Pj+Q5OSRS9pnYs+dPf/h9trFx3jHHoMrhxZ/+9P7LLh0fGg5HDtoBGnja1MOp+6D9Eb+QaO2IqQC3a0s4sw49UkC7vbSQ0Ra3l+iMOFO1OkyF6z2vHuPhPHMi3TDL5MnWRx7pe+3VzpNW+mV/TfPo4OB9X774j7+4kXWQbcJIZYLHL3PZJvZs4T5tf/2eHq5BhiZR1D1GQpNIuSqWYubaIuWkkQqPnL2tx7QnxrCk2rJipbCahUC40ct05uqyvCKRhpHim+++++ZVq3pefDGqeqlAm6ON0qbDfChy7EJzo+dBS+yj9s+cM7tNOJaMnCqDRQh13ZXFoUOeyWB9mRx2Eji6S951NGC2GYfrKhn+cslRQsYRQbIX0qLBw/mv3XJLrqmp4y1vCfWi+Nhw4433XnTRaP8uRDQH1d0GDy/M5sSPHcPpYN+0f3Aaj7kL8vgZJgoImb1EImUsZSoMI+pC1pCoqo5441hslkVDv6ABKMmCrsw2Nfv+RJ6M5s0usM4Skt/68MN9L7/SedJJpbvpMTowQKetDT//efC+LM7R5E9PuObnsup0HfLfR+1PHWhO2HNFUUqBIl/CRUazKECdxiGAk44es/OmUlkFh+s2+Rm6rB5W44dkIyzt37jp9TW3zz3yyJkLI36drkB0Pf30mnM+3fPc82FqATCam/Vn86+duPnvc/bnV6KDApGv7WUiohjbSXg0yNTqPBg9ItQiqR8ppxepjJli0Qc5QP0YyRRJHQb/OoxneJnh/GSEmTEaG9z92q230Cbmv+24Yt3Dz09OPnP9dQ9e8ZXRgUFlczhEPpu2moJ3aiXzR/uU/fG9S5dK0rrDmqgJ13wM64LumjLgLAN6N5QHpI09LhnT6Ab/yXy+a2Jij/mcDTyo5h177Huuv77wULR727b7Lr6465ngN+oMDhJ00TMvq+9wpeS/r9ifLaKZRxGxLw6qMq8vW0KgqF00JKNT0GVThnUPG1VtGQjIx+KP2bKaFveAJRFsdWj79tduvrl5yZK2An7Sa9PatXd89rODmzfzoj7+ZW9bfH9eNhf8uPoU+UeiCu1PHWi2KW43DJrGpi8ailQaGYpjDQQ749SfZLho/vRUuc7LjEROZ+zxauoBg1u3LjrhhMwUH54fGxp66GtfW3/11fwXlsKgTkMDD//limnzF1IirUb7Bw5kK+S7UihFssOQtAuJRsSgWDA0/1zw80f+XpKfMNmpYel75ZXX16yZu3x5+umMrpfvOOec7U8+iczhVcV6uujJ5Rqmv8baZ+wvIpCl1ATsDEJaBhSD/VhOklgULXloB6UyDpFDY0loI6piWCqD6fmzT1dDex1vox4bDC4UTY6NzT/uuPjb+JPj409dc81DX/0qPWN3ybT4GRp74MvUZcZGSv7VbH/838EKIKw12utLg6m265JP1jOUz+8YH8+71bcvX37qtde2HhT9feddGzfed8klve5fPqTTVgc929JPvEVi+vxLg6m2a8hnPt3WhkP9jbz+JCujeK80oeUJuJoJdU61Lbe8hksmh73mjDca9Twax0hPzys33ZRrapp79NEY6KXnL3/85S/vueCC3du3I4fJGzBelMvVYVw6/lVofxqB1E9iR5rFQGxjoq5xLcEhk8bT0xjaRLJ+roRGoDcnJvqDl35FjACvuXDFilOuuaaJ/bDrUHf3A5dfHvMedKqzNZNp4++cU3pKxr+q7I/vOfjgsCcaElMk6mo4jf40pAvRD/mPTE7umJgY5/yjTFs3a9bKbwc/xfXIN75BVzwuk2dx8GRSY4a/N6N8/KvE/sCBgIEMg8KGwQ6XjEEIGh0UUpKbWuenzn8SoZ7x8aEgEjnqQv4ASqYpE7wqVZ1rlZl/NdjfT67AMyGLEqRTXiUCDkZcYUQV0JYhA7anMlw6/l7wrtPsIJ7snZhw/FgQHALdMmHr5faM38xecq37UV7+KkWVs79vMVBKVcaowE40SVgRMLNJTj3XopSxP5hVCRvLAVdbKGTBafCf5WcaMh4NRSPyoTSgll95s/k3enhuNpuTg1FZ/pbOMtvfV15p7AE1TEKBNBfiGSLVElg52l21fnbQygtffCKfFgfzsJ1aXcg/i9CCbK5/cqJvYoLAyiFg9v6rlkxwc0Lck6oC/oZOVFb7+0A/uARO2FVLIo0oaiIpq8iB65kqJUh4uKqoqkfqMTIAjrqOPhbKn/5t9f3GTKZ7bHxMyxugIWdeNluHw7Qrz1+n5bW/j5G8NsAvFTBdRmfAXVzjbjDBQtBWq/+66mJ5WV1sl0ezsy0Asy4qLv8cQp257E56ks++MATbmpXx2oM36hOlvAr5izbKaH+fb0AW6RSdFNrEXz2pEjincmWKg02GVWVKIjrDMqAtUEFuhncIi8WfZuj6ZoaX2TE+zr51hv3g9ajZBg9H3m2qNv5ltr/PhLlizp7vQSipkwbMo4HwYvAfIzlP88ugWHcSS+fmjYYMp5s1ZOwjT7ZVXP50mbykLtczPkGLc7M5D6nlyr7BH5XL/j7SFTQ5rlpHL00YdBKAqVRLA6xSUyeWfQPdMqjJXMQOCKJSs8NF5p+hJ/lZf9/lj8pifx9pGe5u4drJWqGnW3VJVF1NwZRhwVPNuzyjzZFCT4RMjX+KdqfP31cV4BmlQZqASdUUArA6ZveQIZqEC2wRh+K5wYVejX9F+LMpDMd2hv/hMkyYh0Qj/Bp91Ct5SDRkBxK2g1sPNJrWyfbW+FeSv4+QksAqdXWG0ZWrO5FJNASRFtAyMkOQCWArLoOiOm90rMZf1qoMf/HDQcgkyuujWJhKCSuqKirDWcZ1jIBQycQJksZSRxjTjLl+Qx6gxr8i/H0k/VlK8ApIpTBsCu0hErCuZEx4XZVyJeIogTox382zmMiLDGaHgdfzhrCopFqt8a8If58pQxY5CLMyUilsQC7kRV3BzAQ7RrTnKhmo39QpqghhLKsEhGUWoxp/tqVi/H0mKb0Saa9khEINg+1Co+i83GXJIJABMEjDowF2zFgkgo4h2ZAlU+NfCf4+JKc9zphfRdHebvJUSiFsedVftkmkQjBOBmZijFvjb6EM/D3dMJEpV8FSLKsgkBHbxfrKFiKSkcpEVAYfpcrSSZBIWYZPuZjZA4lUEUYgU+NfXv4+kQsrtkN2A8siMrxYiHERFuz4tEuQCr6wqlngh5GSh01prxdFhKwjj2B1pCLeEu8RWB/U+NtVy8FfXweCShHRqdEAlAHgzHCYKCQE9JiVjU7qBkwOSHMQrYH6dtUa/7LxZ/fC4ok6GoCtmAWdMauCRaI8fpBsPcrr4ZEHGTnq1vhXgj98tzXhqcqI7bIB2JIFrgRjnRF1ZcrpSUPx3VIIQC3crBWcmqmDD0Yitduq8a8Afx8Q0nqZswkaBGnfM6H3EHZBg6gLGkTVwFIM5GydsASlkMoQkJoFVOOPKsrfNysgKRNsFIcC28/7aSz6EEzDGZuqnI4NTiF5mIFwmdHqsJKu8S8Tf99RQSs1oyJnH2cIAi46mR0GnQHzq0vGNK7VSYgaf1RB/nwRHW5Mw03IgthoTcNA1mUUBBRqGbNd0We5N9FYGmlkGGr8DZmU/PV1IBdRmLpknNvhyh86N0AaPQj0FuoMZGr8K8qfv3VWKFIpVAQjmdFhcA/FZQjEM0IzU4NtEqIJmLGK8R2r8a8of/08ECSKWBtADYnSKvcgZNxVRtE1XR3jGUXD6JWqDFImjzRthRr/SvD3uTohLw8HnlFnhcx7CZLMRFXo3QgpnwT9EmySjhLehFCqWBsdA20ZLWA9Odf4V4Q/+2pzmBzIwE4agB1jCnmHidjHqrI4iUOEiCjbMlAnUGMAGoirq/GvIH/2Ui0cVVnXgJQAYMdAXcwyWG7HUYQMGXFYhEwH9MMjBvOiUhTFwUCNfyn5+8oruUQ4xDl4Gh0zlAIQ6K2yaNVlG4mWIREynFPY6CbPGn8bZeDvy7pIBDezqNRyJZhlMKdk9kx5Ou9JhB6jB6BgWEXD6Dwwri1f448qyR++3iXaWy1Cds/D26USZDYMjyopYncSbk3DwZCp8ZcoJ//oV6krRUY7bmCZYlBEsknCgCADWJd1DzOoIpo6B4ip1q3xnzZ/+N34ZKIuWG1MSY/Vt8hOulBIuxCF6Pk75///ARcxPftsdhReAAAAAElFTkSuQmCC"
   },
   "theme": {
@@ -19,639 +19,798 @@
     "strings": {
       "readings": {
         "en": "{n, plural, =0 {No readings} one {# reading} other {# readings}}",
-        "sk": "{n, plural, =0 {Žiadne merania} one {# meranie} few {# merania} many {# merania} other {# meraní}}"
+        "sk": "{n, plural, =0 {Žiadne merania} one {# meranie} few {# merania} many {# merania} other {# meraní}}",
+        "cs": "{n, plural, =0 {Žádná měření} one {# měření} few {# měření} many {# měření} other {# měření}}"
       },
       "saved": {
         "en": "{n, plural, =0 {Saved an empty file.} one {Saved # reading.} other {Saved # readings.}}",
-        "sk": "{n, plural, =0 {Uložil sa prázdny súbor.} one {Uložené # meranie.} few {Uložené # merania.} many {Uložené # merania.} other {Uložených # meraní.}}"
+        "sk": "{n, plural, =0 {Uložil sa prázdny súbor.} one {Uložené # meranie.} few {Uložené # merania.} many {Uložené # merania.} other {Uložených # meraní.}}",
+        "cs": "{n, plural, =0 {Uložen prázdný soubor.} one {Uloženo # měření.} few {Uložena # měření.} many {Uloženo # měření.} other {Uloženo # měření.}}"
       },
       "report": {
         "en": "Blood pressure readings, {from} to {to}\n\nAverage: {n, plural, =0 {none} one {{s}/{d} mmHg} other {{s}/{d} mmHg}}, pulse {p, plural, =0 {not logged} one {# bpm} other {# bpm}} ({n, plural, one {# reading} other {# readings}})\nMorning average: {mn, plural, =0 {none} one {{ms}/{md} mmHg} other {{ms}/{md} mmHg}}\nEvening average: {en, plural, =0 {none} one {{es}/{ed} mmHg} other {{es}/{ed} mmHg}}\nCategories: {b, select, esc {ESC 2024} other {AHA/ACC}}\n\nReadings, newest first (time, mmHg, pulse):\n{lines}\n\nMeasured at home and logged by the patient.",
-        "sk": "Merania krvného tlaku, {from} – {to}\n\nPriemer: {n, plural, =0 {žiadny} one {{s}/{d} mmHg} few {{s}/{d} mmHg} many {{s}/{d} mmHg} other {{s}/{d} mmHg}}, pulz {p, plural, =0 {nezapísaný} one {#/min} few {#/min} many {#/min} other {#/min}} ({n, plural, one {# meranie} few {# merania} many {# merania} other {# meraní}})\nRanný priemer: {mn, plural, =0 {žiadny} one {{ms}/{md} mmHg} few {{ms}/{md} mmHg} many {{ms}/{md} mmHg} other {{ms}/{md} mmHg}}\nVečerný priemer: {en, plural, =0 {žiadny} one {{es}/{ed} mmHg} few {{es}/{ed} mmHg} many {{es}/{ed} mmHg} other {{es}/{ed} mmHg}}\nKategórie: {b, select, esc {ESC 2024} other {AHA/ACC}}\n\nMerania od najnovšieho (čas, mmHg, pulz):\n{lines}\n\nNamerané doma a zapísané pacientom."
+        "sk": "Merania krvného tlaku, {from} – {to}\n\nPriemer: {n, plural, =0 {žiadny} one {{s}/{d} mmHg} few {{s}/{d} mmHg} many {{s}/{d} mmHg} other {{s}/{d} mmHg}}, pulz {p, plural, =0 {nezapísaný} one {#/min} few {#/min} many {#/min} other {#/min}} ({n, plural, one {# meranie} few {# merania} many {# merania} other {# meraní}})\nRanný priemer: {mn, plural, =0 {žiadny} one {{ms}/{md} mmHg} few {{ms}/{md} mmHg} many {{ms}/{md} mmHg} other {{ms}/{md} mmHg}}\nVečerný priemer: {en, plural, =0 {žiadny} one {{es}/{ed} mmHg} few {{es}/{ed} mmHg} many {{es}/{ed} mmHg} other {{es}/{ed} mmHg}}\nKategórie: {b, select, esc {ESC 2024} other {AHA/ACC}}\n\nMerania od najnovšieho (čas, mmHg, pulz):\n{lines}\n\nNamerané doma a zapísané pacientom.",
+        "cs": "Měření krevního tlaku od {from} do {to}\n\nPrůměr {n, plural, =0 {není k dispozici} one {{s}/{d} mmHg} few {{s}/{d} mmHg} many {{s}/{d} mmHg} other {{s}/{d} mmHg}}, tep {p, plural, =0 {nezaznamenán} one {#/min} few {#/min} many {#/min} other {#/min}} ({n, plural, one {# měření} few {# měření} many {# měření} other {# měření}})\nRanní průměr {mn, plural, =0 {není k dispozici} one {{ms}/{md} mmHg} few {{ms}/{md} mmHg} many {{ms}/{md} mmHg} other {{ms}/{md} mmHg}}\nVečerní průměr {en, plural, =0 {není k dispozici} one {{es}/{ed} mmHg} few {{es}/{ed} mmHg} many {{es}/{ed} mmHg} other {{es}/{ed} mmHg}}\nKategorie podle {b, select, esc {ESC 2024} other {AHA/ACC}}\n\nMěření od nejnovějšího (čas, mmHg, tep)\n{lines}\n\nNaměřeno doma a zaznamenáno pacientem."
       },
       "imported": {
         "en": "{added, plural, =0 {No readings imported} one {Imported # reading} other {Imported # readings}}{duplicates, plural, =0 {} one {; # was already in the app} other {; # were already in the app}}{skipped, plural, =0 {.} one {; # row skipped.} other {; # rows skipped.}}",
-        "sk": "{added, plural, =0 {Neimportovalo sa žiadne meranie} one {Importované # meranie} few {Importované # merania} many {Importované # merania} other {Importovaných # meraní}}{duplicates, plural, =0 {} one {; # už v aplikácii bolo} few {; # už v aplikácii boli} many {; # už v aplikácii bolo} other {; # už v aplikácii bolo}}{skipped, plural, =0 {.} one {; # riadok sa vynechal.} few {; # riadky sa vynechali.} many {; # riadka sa vynechalo.} other {; # riadkov sa vynechalo.}}"
+        "sk": "{added, plural, =0 {Neimportovalo sa žiadne meranie} one {Importované # meranie} few {Importované # merania} many {Importované # merania} other {Importovaných # meraní}}{duplicates, plural, =0 {} one {; # už v aplikácii bolo} few {; # už v aplikácii boli} many {; # už v aplikácii bolo} other {; # už v aplikácii bolo}}{skipped, plural, =0 {.} one {; # riadok sa vynechal.} few {; # riadky sa vynechali.} many {; # riadka sa vynechalo.} other {; # riadkov sa vynechalo.}}",
+        "cs": "{added, plural, =0 {Nebylo importováno žádné měření.} one {Importováno # měření.} few {Importována # měření.} many {Importováno # měření.} other {Importováno # měření.}}{duplicates, plural, =0 {} one { # měření už v aplikaci bylo.} few { # měření už v aplikaci byla.} many { # měření už v aplikaci bylo.} other { # měření už v aplikaci bylo.}}{skipped, plural, =0 {} one { Přeskočen # řádek.} few { Přeskočeny # řádky.} many { Přeskočeno # řádku.} other { Přeskočeno # řádků.}}"
       },
       "problemLine": {
         "en": "Line {row}: {reason}",
-        "sk": "Riadok {row}: {reason}"
+        "sk": "Riadok {row}: {reason}",
+        "cs": "Řádek {row} – {reason}"
       },
       "moreProblems": {
         "en": "{n, plural, one {…and # more row} other {…and # more rows}}",
-        "sk": "{n, plural, one {…a ešte # riadok} few {…a ešte # riadky} many {…a ešte # riadka} other {…a ešte # riadkov}}"
+        "sk": "{n, plural, one {…a ešte # riadok} few {…a ešte # riadky} many {…a ešte # riadka} other {…a ešte # riadkov}}",
+        "cs": "{n, plural, one {…a ještě # řádek} few {…a ještě # řádky} many {…a ještě # řádku} other {…a ještě # řádků}}"
       },
       "vsAverage": {
         "en": "{dir, select, same {Same as your 30-day average} lower {{s}/{d} below your 30-day average} higher {{s}/{d} above your 30-day average} other {{up, select, yes {Upper {s} above, lower {d} below your 30-day average} other {Upper {s} below, lower {d} above your 30-day average}}}}",
-        "sk": "{dir, select, same {Rovnako ako 30-dňový priemer} lower {O {s}/{d} pod 30-dňovým priemerom} higher {O {s}/{d} nad 30-dňovým priemerom} other {{up, select, yes {Horný o {s} vyšší, dolný o {d} nižší ako 30-dňový priemer} other {Horný o {s} nižší, dolný o {d} vyšší ako 30-dňový priemer}}}}"
+        "sk": "{dir, select, same {Rovnako ako 30-dňový priemer} lower {O {s}/{d} pod 30-dňovým priemerom} higher {O {s}/{d} nad 30-dňovým priemerom} other {{up, select, yes {Horný o {s} vyšší, dolný o {d} nižší ako 30-dňový priemer} other {Horný o {s} nižší, dolný o {d} vyšší ako 30-dňový priemer}}}}",
+        "cs": "{dir, select, same {Stejné jako váš průměr za 30 dní} lower {O {s}/{d} méně než váš průměr za 30 dní} higher {O {s}/{d} více než váš průměr za 30 dní} other {{up, select, yes {Oproti průměru za 30 dní je horní tlak o {s} vyšší a dolní o {d} nižší} other {Oproti průměru za 30 dní je horní tlak o {s} nižší a dolní o {d} vyšší}}}}"
       },
       "keepReadingsBehindFingerprint": {
         "en": "Keep your readings behind your fingerprint, face or screen lock",
-        "sk": "Chrániť vaše merania odtlačkom prsta, tvárou alebo zámkou obrazovky"
+        "sk": "Chrániť vaše merania odtlačkom prsta, tvárou alebo zámkou obrazovky",
+        "cs": "Chránit vaše měření otiskem prstu, rozpoznáním obličeje nebo zámkem obrazovky"
       },
       "remindMeasureAtTimes": {
         "en": "Remind you to measure at the times you set, such as morning and evening",
-        "sk": "Pripomínať vám meranie v nastavených časoch, napríklad ráno a večer"
+        "sk": "Pripomínať vám meranie v nastavených časoch, napríklad ráno a večer",
+        "cs": "Připomínat vám měření v nastavených časech, například ráno a večer"
       },
       "sendReadingsReportDoctor": {
         "en": "Send a readings report to your doctor through an app you pick",
-        "sk": "Poslať správu o meraniach lekárovi cez aplikáciu, ktorú vyberiete"
+        "sk": "Poslať správu o meraniach lekárovi cez aplikáciu, ktorú vyberiete",
+        "cs": "Poslat zprávu s výsledky měření lékaři prostřednictvím aplikace, kterou vyberete"
       },
       "saveReadingsAsCsv": {
         "en": "Save your readings as a CSV file for your doctor, and import readings from another app’s file",
-        "sk": "Uložiť merania ako súbor CSV pre lekára a importovať merania zo súboru inej aplikácie"
+        "sk": "Uložiť merania ako súbor CSV pre lekára a importovať merania zo súboru inej aplikácie",
+        "cs": "Uložit měření pro lékaře do souboru CSV a importovat měření ze souboru z jiné aplikace"
       },
       "readingsPeriodPickAre": {
         "en": "Your readings for the period you pick are saved as a CSV file where you choose",
-        "sk": "Merania za vybrané obdobie sa uložia ako súbor CSV tam, kde vyberiete"
+        "sk": "Merania za vybrané obdobie sa uložia ako súbor CSV tam, kde vyberiete",
+        "cs": "Měření za zvolené období se uloží jako soubor CSV na místo, které vyberete"
       },
       "textReportReadingsGoes": {
         "en": "A text report of your readings goes to the app and person you pick",
-        "sk": "Textová správa o meraniach sa pošle do aplikácie a osobe, ktorú vyberiete"
+        "sk": "Textová správa o meraniach sa pošle do aplikácie a osobe, ktorú vyberiete",
+        "cs": "Textová zpráva s výsledky měření se předá vybrané aplikaci a příjemci"
       },
       "categoryBands": {
         "en": "Category bands",
-        "sk": "Pásma kategórií"
+        "sk": "Pásma kategórií",
+        "cs": "Rozmezí hodnot pro jednotlivé kategorie"
       },
       "americanAhaAcc": {
         "en": "American (AHA/ACC)",
-        "sk": "Americké (AHA/ACC)"
+        "sk": "Americké (AHA/ACC)",
+        "cs": "Americká doporučení (AHA/ACC)"
       },
       "europeanEsc2024": {
         "en": "European (ESC 2024)",
-        "sk": "Európske (ESC 2024)"
+        "sk": "Európske (ESC 2024)",
+        "cs": "Evropská doporučení (ESC 2024)"
       },
       "whichGuidelineNamesCategories": {
         "en": "Which guideline names the categories. Ask your doctor which one they use.",
-        "sk": "Podľa ktorých odporúčaní sa kategórie pomenúvajú. Opýtajte sa lekára, ktoré používa."
+        "sk": "Podľa ktorých odporúčaní sa kategórie pomenúvajú. Opýtajte sa lekára, ktoré používa.",
+        "cs": "Kategorie se řídí vybranými doporučeními. Zeptejte se lékaře, která používá."
       },
       "myTargetUpperNumber": {
         "en": "My target, upper number",
-        "sk": "Môj cieľ, horný tlak"
+        "sk": "Môj cieľ, horný tlak",
+        "cs": "Můj cílový horní tlak"
       },
       "doctorCanTellOwn": {
         "en": "Your doctor can tell you your own target. Many guidelines aim for below 130/80.",
-        "sk": "Váš osobný cieľ vám povie lekár. Mnohé odporúčania uvádzajú cieľ pod 130/80."
+        "sk": "Váš osobný cieľ vám povie lekár. Mnohé odporúčania uvádzajú cieľ pod 130/80.",
+        "cs": "Váš cílový tlak vám určí lékař. Řada doporučení uvádí jako cíl hodnoty pod 130/80."
       },
       "myTargetLowerNumber": {
         "en": "My target, lower number",
-        "sk": "Môj cieľ, dolný tlak"
+        "sk": "Môj cieľ, dolný tlak",
+        "cs": "Můj cílový dolní tlak"
       },
       "armIUsuallyUse": {
         "en": "Arm I usually use",
-        "sk": "Ruka, na ktorej zvyčajne meriam"
+        "sk": "Ruka, na ktorej zvyčajne meriam",
+        "cs": "Na které paži obvykle měřím"
       },
       "leftArm": {
         "en": "Left arm",
-        "sk": "Ľavá ruka"
+        "sk": "Ľavá ruka",
+        "cs": "Levá paže"
       },
       "rightArm": {
         "en": "Right arm",
-        "sk": "Pravá ruka"
+        "sk": "Pravá ruka",
+        "cs": "Pravá paže"
       },
       "datesImportedFiles": {
         "en": "Dates in imported files",
-        "sk": "Dátumy v importovaných súboroch"
+        "sk": "Dátumy v importovaných súboroch",
+        "cs": "Data v importovaných souborech"
       },
       "monthFirst1015": {
         "en": "Month first (10/15/2026)",
-        "sk": "Najprv mesiac (10/15/2026)"
+        "sk": "Najprv mesiac (10/15/2026)",
+        "cs": "Nejdřív měsíc (10/15/2026)"
       },
       "dayFirst1510": {
         "en": "Day first (15/10/2026)",
-        "sk": "Najprv deň (15/10/2026)"
+        "sk": "Najprv deň (15/10/2026)",
+        "cs": "Nejdřív den (15/10/2026)"
       },
       "datesSuchAs03": {
         "en": "For dates such as 03/04/2026 when no date in the file shows the order. Dates with dots are always read day first.",
-        "sk": "Pre dátumy ako 03/04/2026, keď zo žiadneho dátumu v súbore nie je jasné poradie. Dátumy s bodkami sa vždy čítajú ako deň, mesiac, rok."
+        "sk": "Pre dátumy ako 03/04/2026, keď zo žiadneho dátumu v súbore nie je jasné poradie. Dátumy s bodkami sa vždy čítajú ako deň, mesiac, rok.",
+        "cs": "Pro data jako 03/04/2026, pokud z žádného data v souboru nelze určit pořadí. U dat s tečkami se vždy čte nejdřív den, pak měsíc a rok."
       },
       "reading": {
         "en": "Reading",
-        "sk": "Meranie"
+        "sk": "Meranie",
+        "cs": "Měření"
       },
       "readings2": {
         "en": "Readings",
-        "sk": "Merania"
+        "sk": "Merania",
+        "cs": "Měření"
       },
       "upperSystolic": {
         "en": "Upper (systolic)",
-        "sk": "Horný (systolický)"
+        "sk": "Horný (systolický)",
+        "cs": "Horní (systolický)"
       },
       "lowerDiastolic": {
         "en": "Lower (diastolic)",
-        "sk": "Dolný (diastolický)"
+        "sk": "Dolný (diastolický)",
+        "cs": "Dolní (diastolický)"
       },
       "lowerNumberMustBe": {
         "en": "The lower number must be below the upper number.",
-        "sk": "Dolný tlak musí byť nižší ako horný."
+        "sk": "Dolný tlak musí byť nižší ako horný.",
+        "cs": "Dolní tlak musí být nižší než horní."
       },
       "pulse": {
         "en": "Pulse",
-        "sk": "Pulz"
+        "sk": "Pulz",
+        "cs": "Tep"
       },
       "bpm": {
         "en": "bpm",
-        "sk": "tepov/min"
+        "sk": "tepov/min",
+        "cs": "tepů/min"
       },
       "dateTime": {
         "en": "Date and time",
-        "sk": "Dátum a čas"
+        "sk": "Dátum a čas",
+        "cs": "Datum a čas"
       },
       "arm": {
         "en": "Arm",
-        "sk": "Ruka"
+        "sk": "Ruka",
+        "cs": "Paže"
       },
       "position": {
         "en": "Position",
-        "sk": "Poloha"
+        "sk": "Poloha",
+        "cs": "Poloha"
       },
       "sitting": {
         "en": "Sitting",
-        "sk": "V sede"
+        "sk": "V sede",
+        "cs": "Vsedě"
       },
       "standing": {
         "en": "Standing",
-        "sk": "V stoji"
+        "sk": "V stoji",
+        "cs": "Vestoje"
       },
       "lyingDown": {
         "en": "Lying down",
-        "sk": "V ľahu"
+        "sk": "V ľahu",
+        "cs": "Vleže"
       },
       "monitorShowedIrregularHeartbeat": {
         "en": "Monitor showed an irregular heartbeat",
-        "sk": "Tlakomer ukázal nepravidelný tep"
+        "sk": "Tlakomer ukázal nepravidelný tep",
+        "cs": "Tlakoměr zaznamenal nepravidelný tep"
       },
       "context": {
         "en": "Context",
-        "sk": "Okolnosti"
+        "sk": "Okolnosti",
+        "cs": "Okolnosti"
       },
       "beforeMedication": {
         "en": "Before medication",
-        "sk": "Pred liekmi"
+        "sk": "Pred liekmi",
+        "cs": "Před užitím léků"
       },
       "afterMedication": {
         "en": "After medication",
-        "sk": "Po liekoch"
+        "sk": "Po liekoch",
+        "cs": "Po užití léků"
       },
       "afterExercise": {
         "en": "After exercise",
-        "sk": "Po cvičení"
+        "sk": "Po cvičení",
+        "cs": "Po cvičení"
       },
       "afterCoffeeTea": {
         "en": "After coffee or tea",
-        "sk": "Po káve alebo čaji"
+        "sk": "Po káve alebo čaji",
+        "cs": "Po kávě nebo čaji"
       },
       "stressedAnxious": {
         "en": "Stressed or anxious",
-        "sk": "Stres alebo úzkosť"
+        "sk": "Stres alebo úzkosť",
+        "cs": "Stres nebo úzkost"
       },
       "feelingUnwell": {
         "en": "Feeling unwell",
-        "sk": "Nevoľnosť"
+        "sk": "Nevoľnosť",
+        "cs": "Nevolnost"
       },
       "pain": {
         "en": "In pain",
-        "sk": "Bolesť"
+        "sk": "Bolesť",
+        "cs": "Bolest"
       },
       "note": {
         "en": "Note",
-        "sk": "Poznámka"
+        "sk": "Poznámka",
+        "cs": "Poznámka"
       },
       "day": {
         "en": "Day",
-        "sk": "Deň"
+        "sk": "Deň",
+        "cs": "Den"
       },
       "timeDay": {
         "en": "Time of day",
-        "sk": "Časť dňa"
+        "sk": "Časť dňa",
+        "cs": "Denní doba"
       },
       "morning": {
         "en": "Morning",
-        "sk": "Ráno"
+        "sk": "Ráno",
+        "cs": "Ráno"
       },
       "afternoon": {
         "en": "Afternoon",
-        "sk": "Popoludnie"
+        "sk": "Popoludnie",
+        "cs": "Odpoledne"
       },
       "evening": {
         "en": "Evening",
-        "sk": "Večer"
+        "sk": "Večer",
+        "cs": "Večer"
       },
       "categoryAhaAcc": {
         "en": "Category (AHA/ACC)",
-        "sk": "Kategória (AHA/ACC)"
+        "sk": "Kategória (AHA/ACC)",
+        "cs": "Kategorie (AHA/ACC)"
       },
       "low": {
         "en": "Low",
-        "sk": "Nízky"
+        "sk": "Nízky",
+        "cs": "Nízký"
       },
       "normal": {
         "en": "Normal",
-        "sk": "Normálny"
+        "sk": "Normálny",
+        "cs": "Normální"
       },
       "elevated": {
         "en": "Elevated",
-        "sk": "Zvýšený"
+        "sk": "Zvýšený",
+        "cs": "Zvýšený"
       },
       "highStage1": {
         "en": "High, stage 1",
-        "sk": "Vysoký, 1. stupeň"
+        "sk": "Vysoký, 1. stupeň",
+        "cs": "Vysoký, 1. stupeň"
       },
       "highStage2": {
         "en": "High, stage 2",
-        "sk": "Vysoký, 2. stupeň"
+        "sk": "Vysoký, 2. stupeň",
+        "cs": "Vysoký, 2. stupeň"
       },
       "veryHigh": {
         "en": "Very high",
-        "sk": "Veľmi vysoký"
+        "sk": "Veľmi vysoký",
+        "cs": "Velmi vysoký"
       },
       "categoryEsc2024": {
         "en": "Category (ESC 2024)",
-        "sk": "Kategória (ESC 2024)"
+        "sk": "Kategória (ESC 2024)",
+        "cs": "Kategorie (ESC 2024)"
       },
       "notElevated": {
         "en": "Not elevated",
-        "sk": "Nezvýšený"
+        "sk": "Nezvýšený",
+        "cs": "Nezvýšený"
       },
       "high": {
         "en": "High",
-        "sk": "Vysoký"
+        "sk": "Vysoký",
+        "cs": "Vysoký"
       },
       "pulsePressure": {
         "en": "Pulse pressure",
-        "sk": "Pulzový tlak"
+        "sk": "Pulzový tlak",
+        "cs": "Pulzní tlak"
       },
       "meanArterialPressure": {
         "en": "Mean arterial pressure",
-        "sk": "Stredný arteriálny tlak"
+        "sk": "Stredný arteriálny tlak",
+        "cs": "Střední arteriální tlak"
       },
       "reminder": {
         "en": "Reminder",
-        "sk": "Pripomienka"
+        "sk": "Pripomienka",
+        "cs": "Připomínka"
       },
       "reminders": {
         "en": "Reminders",
-        "sk": "Pripomienky"
+        "sk": "Pripomienky",
+        "cs": "Připomínky"
       },
       "name": {
         "en": "Name",
-        "sk": "Názov"
+        "sk": "Názov",
+        "cs": "Název"
       },
       "time": {
         "en": "Time",
-        "sk": "Čas"
+        "sk": "Čas",
+        "cs": "Čas"
       },
       "repeat": {
         "en": "Repeat",
-        "sk": "Opakovanie"
+        "sk": "Opakovanie",
+        "cs": "Opakování"
       },
       "remindMe": {
         "en": "Remind me",
-        "sk": "Pripomínať"
+        "sk": "Pripomínať",
+        "cs": "Připomenout"
       },
       "overview": {
         "en": "Overview",
-        "sk": "Prehľad"
+        "sk": "Prehľad",
+        "cs": "Přehled"
       },
       "trends": {
         "en": "Trends",
-        "sk": "Vývoj"
+        "sk": "Vývoj",
+        "cs": "Vývoj"
       },
       "report2": {
         "en": "Report",
-        "sk": "Správa"
+        "sk": "Správa",
+        "cs": "Zpráva"
       },
       "bloodPressure": {
         "en": "Blood pressure",
-        "sk": "Blood pressure"
+        "sk": "Blood pressure",
+        "cs": "Blood pressure"
       },
       "noReadingsYet": {
         "en": "No readings yet",
-        "sk": "Zatiaľ žiadne merania"
+        "sk": "Zatiaľ žiadne merania",
+        "cs": "Zatím žádná měření"
       },
       "tapAfterMeasureLog": {
         "en": "Tap + after you measure to log the upper and lower numbers.",
-        "sk": "Po meraní klepnite na + a zapíšte horný a dolný tlak."
+        "sk": "Po meraní klepnite na + a zapíšte horný a dolný tlak.",
+        "cs": "Po měření klepněte na + a zapište horní i dolní tlak."
       },
       "reportDoctor": {
         "en": "Report for your doctor",
-        "sk": "Správa pre lekára"
+        "sk": "Správa pre lekára",
+        "cs": "Zpráva pro lékaře"
       },
       "period": {
         "en": "Period",
-        "sk": "Obdobie"
+        "sk": "Obdobie",
+        "cs": "Období"
       },
       "n7Days": {
         "en": "7 days",
-        "sk": "7 dní"
+        "sk": "7 dní",
+        "cs": "7 dní"
       },
       "n30Days": {
         "en": "30 days",
-        "sk": "30 dní"
+        "sk": "30 dní",
+        "cs": "30 dní"
       },
       "n90Days": {
         "en": "90 days",
-        "sk": "90 dní"
+        "sk": "90 dní",
+        "cs": "90 dní"
       },
       "n1Year": {
         "en": "1 year",
-        "sk": "1 rok"
+        "sk": "1 rok",
+        "cs": "1 rok"
       },
       "noReminders": {
         "en": "No reminders",
-        "sk": "Žiadne pripomienky"
+        "sk": "Žiadne pripomienky",
+        "cs": "Žádné připomínky"
       },
       "doctorsOftenAskReadings": {
         "en": "Doctors often ask for readings each morning and evening. Tap + to add a reminder.",
-        "sk": "Lekári často chcú merania každé ráno a večer. Klepnutím na + pridáte pripomienku."
+        "sk": "Lekári často chcú merania každé ráno a večer. Klepnutím na + pridáte pripomienku.",
+        "cs": "Lékaři často žádají o měření každé ráno a večer. Klepnutím na + přidáte připomínku."
       },
       "settings": {
         "en": "Settings",
-        "sk": "Nastavenia"
+        "sk": "Nastavenia",
+        "cs": "Nastavení"
       },
       "importFinished": {
         "en": "Import finished",
-        "sk": "Import je dokončený"
+        "sk": "Import je dokončený",
+        "cs": "Import dokončen"
       },
       "logFirstReading": {
         "en": "Log your first reading",
-        "sk": "Zapíšte prvé meranie"
+        "sk": "Zapíšte prvé meranie",
+        "cs": "Zapsat první měření"
       },
       "sitQuietlyFiveMinutes": {
         "en": "Sit quietly for five minutes with your back supported and your arm resting at heart level. Then measure and log both numbers. Moving from another app? Import its CSV file.",
-        "sk": "Päť minút pokojne seďte, s opretým chrbtom a rukou položenou vo výške srdca. Potom si zmerajte tlak a zapíšte obe hodnoty. Prechádzate z inej aplikácie? Importujte jej súbor CSV."
+        "sk": "Päť minút pokojne seďte, s opretým chrbtom a rukou položenou vo výške srdca. Potom si zmerajte tlak a zapíšte obe hodnoty. Prechádzate z inej aplikácie? Importujte jej súbor CSV.",
+        "cs": "Pět minut v klidu seďte s opřenými zády a paží podepřenou ve výši srdce. Pak změřte tlak a zapište obě hodnoty. Přecházíte z jiné aplikace? Importujte z ní soubor CSV."
       },
       "importReadingsFromFile": {
         "en": "Import readings from a file",
-        "sk": "Importovať merania zo súboru"
+        "sk": "Importovať merania zo súboru",
+        "cs": "Importovat měření ze souboru"
       },
       "latestReading": {
         "en": "Latest reading",
-        "sk": "Posledné meranie"
+        "sk": "Posledné meranie",
+        "cs": "Poslední měření"
       },
       "thisReadingIsVery": {
         "en": "This reading is very high. Rest quietly for five minutes and measure again. If it stays this high, contact your doctor straight away. If you also have chest pain, shortness of breath, back pain, numbness, weakness, a change in vision or trouble speaking, call your local emergency number now.",
-        "sk": "Toto meranie je veľmi vysoké. Päť minút pokojne odpočívajte a zmerajte si tlak znova. Ak zostane takto vysoký, ihneď kontaktujte lekára. Ak máte aj bolesť na hrudi, dýchavičnosť, bolesť chrbta, necitlivosť, slabosť, zmenu videnia alebo problémy s rečou, hneď volajte záchrannú službu."
+        "sk": "Toto meranie je veľmi vysoké. Päť minút pokojne odpočívajte a zmerajte si tlak znova. Ak zostane takto vysoký, ihneď kontaktujte lekára. Ak máte aj bolesť na hrudi, dýchavičnosť, bolesť chrbta, necitlivosť, slabosť, zmenu videnia alebo problémy s rečou, hneď volajte záchrannú službu.",
+        "cs": "Naměřený tlak je velmi vysoký. Pět minut v klidu odpočívejte a změřte tlak znovu. Pokud zůstane tak vysoký, ihned kontaktujte lékaře. Pokud máte také bolest na hrudi, dušnost, bolest zad, necitlivost, slabost, změny vidění nebo potíže s řečí, ihned volejte místní tísňovou linku."
       },
       "logReading": {
         "en": "Log a reading",
-        "sk": "Zapísať meranie"
+        "sk": "Zapísať meranie",
+        "cs": "Zapsat měření"
       },
       "averages": {
         "en": "Averages",
-        "sk": "Priemery"
+        "sk": "Priemery",
+        "cs": "Průměry"
       },
       "last7Days": {
         "en": "Last 7 days",
-        "sk": "Posledných 7 dní"
+        "sk": "Posledných 7 dní",
+        "cs": "Posledních 7 dní"
       },
       "last30Days": {
         "en": "Last 30 days",
-        "sk": "Posledných 30 dní"
+        "sk": "Posledných 30 dní",
+        "cs": "Posledních 30 dní"
       },
       "mornings30Days": {
         "en": "Mornings, 30 days",
-        "sk": "Rána, 30 dní"
+        "sk": "Rána, 30 dní",
+        "cs": "Ráno za 30 dní"
       },
       "evenings30Days": {
         "en": "Evenings, 30 days",
-        "sk": "Večery, 30 dní"
+        "sk": "Večery, 30 dní",
+        "cs": "Večer za 30 dní"
       },
       "belowMyTarget30": {
         "en": "Below my target, 30 days",
-        "sk": "Pod mojím cieľom, 30 dní"
+        "sk": "Pod mojím cieľom, 30 dní",
+        "cs": "Pod mým cílem za 30 dní"
       },
       "dailyAveragesLast30": {
         "en": "Daily averages, last 30 days",
-        "sk": "Denné priemery za 30 dní"
+        "sk": "Denné priemery za 30 dní",
+        "cs": "Denní průměry za posledních 30 dní"
       },
       "upperTarget": {
         "en": "Upper target",
-        "sk": "Horný cieľ"
+        "sk": "Horný cieľ",
+        "cs": "Cílový horní tlak"
       },
       "lowerTarget": {
         "en": "Lower target",
-        "sk": "Dolný cieľ"
+        "sk": "Dolný cieľ",
+        "cs": "Cílový dolní tlak"
       },
       "routine": {
         "en": "Routine",
-        "sk": "Pravidelnosť"
+        "sk": "Pravidelnosť",
+        "cs": "Pravidelnost"
       },
       "daysWithReadingThis": {
         "en": "Days with a reading this week",
-        "sk": "Dni s meraním tento týždeň"
+        "sk": "Dni s meraním tento týždeň",
+        "cs": "Dny s měřením v tomto týdnu"
       },
       "editReminders": {
         "en": "Edit reminders",
-        "sk": "Upraviť pripomienky"
+        "sk": "Upraviť pripomienky",
+        "cs": "Upravit připomínky"
       },
       "notMedicalAdviceThis": {
         "en": "Not medical advice. This app does not measure blood pressure; use a validated cuff. Categories describe single readings, using the AHA/ACC guideline (2017, kept in 2025) or the ESC 2024 guideline as you choose in Settings. Only your doctor can diagnose high or low blood pressure, from several readings.",
-        "sk": "Nejde o lekársku radu. Táto aplikácia tlak nemeria; použite overený tlakomer. Kategórie opisujú jednotlivé merania podľa odporúčaní AHA/ACC (2017, platné aj v roku 2025) alebo ESC 2024, podľa voľby v Nastaveniach. Vysoký alebo nízky tlak môže určiť len lekár, z viacerých meraní."
+        "sk": "Nejde o lekársku radu. Táto aplikácia tlak nemeria; použite overený tlakomer. Kategórie opisujú jednotlivé merania podľa odporúčaní AHA/ACC (2017, platné aj v roku 2025) alebo ESC 2024, podľa voľby v Nastaveniach. Vysoký alebo nízky tlak môže určiť len lekár, z viacerých meraní.",
+        "cs": "Aplikace nenahrazuje radu lékaře. Krevní tlak sama neměří. Používejte ověřený tlakoměr s manžetou. Kategorie popisují jednotlivá měření podle doporučení AHA/ACC (2017, zachována v roce 2025) nebo ESC 2024 podle vaší volby v Nastavení. Vysoký nebo nízký krevní tlak může diagnostikovat jen lékař na základě více měření."
       },
       "notEnoughReadingsYet": {
         "en": "Not enough readings yet",
-        "sk": "Zatiaľ málo meraní"
+        "sk": "Zatiaľ málo meraní",
+        "cs": "Zatím málo měření"
       },
       "chartsAppearOnceHave": {
         "en": "Charts appear once you have readings on two different days.",
-        "sk": "Grafy sa zobrazia, keď budete mať merania aspoň z dvoch rôznych dní."
+        "sk": "Grafy sa zobrazia, keď budete mať merania aspoň z dvoch rôznych dní.",
+        "cs": "Grafy se objeví, až budete mít měření ze dvou různých dnů."
       },
       "upperNumberDailyAverages": {
         "en": "Upper number, daily averages (mmHg)",
-        "sk": "Horný tlak, denné priemery (mmHg)"
+        "sk": "Horný tlak, denné priemery (mmHg)",
+        "cs": "Horní tlak, denní průměry (mmHg)"
       },
       "lowerNumberDailyAverages": {
         "en": "Lower number, daily averages (mmHg)",
-        "sk": "Dolný tlak, denné priemery (mmHg)"
+        "sk": "Dolný tlak, denné priemery (mmHg)",
+        "cs": "Dolní tlak, denní průměry (mmHg)"
       },
       "notHigh": {
         "en": "Not high",
-        "sk": "Nie je vysoký"
+        "sk": "Nie je vysoký",
+        "cs": "Není vysoký"
       },
       "weeklyAveragesLast6": {
         "en": "Weekly averages, last 6 months (mmHg)",
-        "sk": "Týždenné priemery za 6 mesiacov (mmHg)"
+        "sk": "Týždenné priemery za 6 mesiacov (mmHg)",
+        "cs": "Týdenní průměry za posledních 6 měsíců (mmHg)"
       },
       "pulseDailyAveragesBpm": {
         "en": "Pulse, daily averages (bpm)",
-        "sk": "Pulz, denné priemery (tepov/min)"
+        "sk": "Pulz, denné priemery (tepov/min)",
+        "cs": "Tep, denní průměry (tepů/min)"
       },
       "readingsByCategoryLast": {
         "en": "Readings by category, last 30 days",
-        "sk": "Merania podľa kategórií za 30 dní"
+        "sk": "Merania podľa kategórií za 30 dní",
+        "cs": "Měření podle kategorií za posledních 30 dní"
       },
       "howMeasureAtHome": {
         "en": "How to measure at home",
-        "sk": "Ako merať doma"
+        "sk": "Ako merať doma",
+        "cs": "Jak měřit tlak doma"
       },
       "noCoffeeExerciseSmoking": {
         "en": "- No coffee, exercise or smoking for 30 minutes before.\n- Empty your bladder, then sit with your back supported and feet flat for five minutes.\n- Rest your arm on a table at heart level, with the cuff on bare skin.\n- Don’t talk while measuring.\n- Take two readings a minute apart, in the morning before medication and in the evening, and log both.\n- For a check before a doctor’s visit, many doctors ask for this every day for a week.",
-        "sk": "- 30 minút pred meraním nepite kávu, necvičte a nefajčite.\n- Vyprázdnite močový mechúr a potom päť minút seďte s opretým chrbtom a chodidlami na zemi.\n- Ruku položte na stôl vo výške srdca, manžetu na holú kožu.\n- Počas merania nehovorte.\n- Zmerajte si tlak dvakrát s minútovým odstupom, ráno pred liekmi a večer, a zapíšte obe merania.\n- Pred návštevou lekára mnohí lekári chcú takto merať každý deň počas jedného týždňa."
+        "sk": "- 30 minút pred meraním nepite kávu, necvičte a nefajčite.\n- Vyprázdnite močový mechúr a potom päť minút seďte s opretým chrbtom a chodidlami na zemi.\n- Ruku položte na stôl vo výške srdca, manžetu na holú kožu.\n- Počas merania nehovorte.\n- Zmerajte si tlak dvakrát s minútovým odstupom, ráno pred liekmi a večer, a zapíšte obe merania.\n- Pred návštevou lekára mnohí lekári chcú takto merať každý deň počas jedného týždňa.",
+        "cs": "- Půl hodiny před měřením nepijte kávu, necvičte a nekuřte.\n- Vyprázdněte močový měchýř. Pak pět minut seďte s opřenými zády a chodidly na podlaze.\n- Položte paži na stůl ve výši srdce. Manžetu nasaďte na holou paži.\n- Během měření nemluvte.\n- Ráno před užitím léků a večer proveďte vždy dvě měření s odstupem jedné minuty. Zapište obě hodnoty každého měření.\n- Před návštěvou ordinace lékaři často žádají o taková měření každý den po dobu jednoho týdne."
       },
       "aboutCategories": {
         "en": "About the categories",
-        "sk": "O kategóriách"
+        "sk": "O kategóriách",
+        "cs": "O kategoriích"
       },
       "ahaAccAmericanHeart": {
         "en": "AHA/ACC (American Heart Association and American College of Cardiology): normal below 120/80; elevated 120–129 and below 80; high stage 1 130–139 or 80–89; high stage 2 140 or more, or 90 or more; very high above 180 or above 120. Low means below 90/60 (a common threshold, used by the NHS).",
-        "sk": "AHA/ACC (Americká kardiologická asociácia a Americké kardiologické kolégium): normálny pod 120/80; zvýšený 120 – 129 a pod 80; vysoký 1. stupňa 130 – 139 alebo 80 – 89; vysoký 2. stupňa 140 a viac alebo 90 a viac; veľmi vysoký nad 180 alebo nad 120. Nízky znamená pod 90/60 (bežná hranica, ktorú používa aj britská NHS)."
+        "sk": "AHA/ACC (Americká kardiologická asociácia a Americké kardiologické kolégium): normálny pod 120/80; zvýšený 120 – 129 a pod 80; vysoký 1. stupňa 130 – 139 alebo 80 – 89; vysoký 2. stupňa 140 a viac alebo 90 a viac; veľmi vysoký nad 180 alebo nad 120. Nízky znamená pod 90/60 (bežná hranica, ktorú používa aj britská NHS).",
+        "cs": "AHA/ACC (Americká kardiologická asociace a Americká kardiologická společnost) uvádí jako normální tlak pod 120/80. Zvýšený tlak znamená horní 120–129 a dolní pod 80. Vysoký tlak 1. stupně znamená horní 130–139 nebo dolní 80–89, u 2. stupně je horní alespoň 140 nebo dolní alespoň 90. Velmi vysoký tlak znamená horní nad 180 nebo dolní nad 120. Nízký tlak je pod 90/60 (běžná hranice používaná britskou NHS)."
       },
       "esc2024EuropeanSociety": {
         "en": "ESC 2024 (European Society of Cardiology): not elevated below 120/70; elevated 120–139 or 70–89; high (hypertension) 140/90 or more; very high 180 or more, or 110 or more. Low means below 90/60.",
-        "sk": "ESC 2024 (Európska kardiologická spoločnosť): nezvýšený pod 120/70; zvýšený 120 – 139 alebo 70 – 89; vysoký (hypertenzia) 140/90 a viac; veľmi vysoký 180 a viac alebo 110 a viac. Nízky znamená pod 90/60."
+        "sk": "ESC 2024 (Európska kardiologická spoločnosť): nezvýšený pod 120/70; zvýšený 120 – 139 alebo 70 – 89; vysoký (hypertenzia) 140/90 a viac; veľmi vysoký 180 a viac alebo 110 a viac. Nízky znamená pod 90/60.",
+        "cs": "Podle ESC 2024 (Evropské kardiologické společnosti) je tlak pod 120/70 nezvýšený. Zvýšený tlak znamená horní 120–139 nebo dolní 70–89. Vysoký tlak (hypertenze) je 140/90 nebo vyšší. Velmi vysoký tlak znamená horní alespoň 180 nebo dolní alespoň 110. Nízký tlak je pod 90/60."
       },
       "average": {
         "en": "Average",
-        "sk": "Priemer"
+        "sk": "Priemer",
+        "cs": "Průměr"
       },
       "belowMyTarget": {
         "en": "Below my target",
-        "sk": "Pod mojím cieľom"
+        "sk": "Pod mojím cieľom",
+        "cs": "Pod mým cílem"
       },
       "mornings": {
         "en": "Mornings",
-        "sk": "Rána"
+        "sk": "Rána",
+        "cs": "Ráno"
       },
       "evenings": {
         "en": "Evenings",
-        "sk": "Večery"
+        "sk": "Večery",
+        "cs": "Večer"
       },
       "highest": {
         "en": "Highest",
-        "sk": "Najvyšší"
+        "sk": "Najvyšší",
+        "cs": "Nejvyšší"
       },
       "upperLowerEachAt": {
         "en": "Upper and lower, each at its highest",
-        "sk": "Najvyšší horný a najvyšší dolný tlak"
+        "sk": "Najvyšší horný a najvyšší dolný tlak",
+        "cs": "Nejvyšší hodnota horního a dolního tlaku zvlášť"
       },
       "lowest": {
         "en": "Lowest",
-        "sk": "Najnižší"
+        "sk": "Najnižší",
+        "cs": "Nejnižší"
       },
       "upperLowerEachAt2": {
         "en": "Upper and lower, each at its lowest",
-        "sk": "Najnižší horný a najnižší dolný tlak"
+        "sk": "Najnižší horný a najnižší dolný tlak",
+        "cs": "Nejnižší hodnota horního a dolního tlaku zvlášť"
       },
       "dailyAveragesMmhg": {
         "en": "Daily averages (mmHg)",
-        "sk": "Denné priemery (mmHg)"
+        "sk": "Denné priemery (mmHg)",
+        "cs": "Denní průměry (mmHg)"
       },
       "shareAsText": {
         "en": "Share as text",
-        "sk": "Zdieľať ako text"
+        "sk": "Zdieľať ako text",
+        "cs": "Sdílet jako text"
       },
       "saveAsCsvFile": {
         "en": "Save as CSV file",
-        "sk": "Uložiť ako súbor CSV"
+        "sk": "Uložiť ako súbor CSV",
+        "cs": "Uložit jako soubor CSV"
       },
       "textReportListsEvery": {
         "en": "The text report lists every reading in the period with its time, pulse, arm, position and notes. The CSV file opens in any spreadsheet. A PDF report is not available yet.",
-        "sk": "Textová správa obsahuje každé meranie z obdobia s časom, pulzom, rukou, polohou a poznámkami. Súbor CSV otvoríte v akomkoľvek tabuľkovom editore. Správa vo formáte PDF zatiaľ nie je k dispozícii."
+        "sk": "Textová správa obsahuje každé meranie z obdobia s časom, pulzom, rukou, polohou a poznámkami. Súbor CSV otvoríte v akomkoľvek tabuľkovom editore. Správa vo formáte PDF zatiaľ nie je k dispozícii.",
+        "cs": "Textová zpráva obsahuje všechna měření za dané období včetně času, tepu, paže, polohy a poznámek. Soubor CSV otevřete v libovolném tabulkovém procesoru. Zpráva ve formátu PDF zatím není k dispozici."
       },
       "sendTestReminder": {
         "en": "Send a test reminder",
-        "sk": "Poslať skúšobnú pripomienku"
+        "sk": "Poslať skúšobnú pripomienku",
+        "cs": "Odeslat zkušební připomínku"
       },
       "theseRowsWereLeft": {
         "en": "These rows were left out, with the reason for each:",
-        "sk": "Tieto riadky sa vynechali, pri každom je dôvod:"
+        "sk": "Tieto riadky sa vynechali, pri každom je dôvod:",
+        "cs": "U těchto vynechaných řádků najdete důvod"
       },
       "bloodPressureReadings": {
         "en": "Blood pressure readings",
-        "sk": "Merania krvného tlaku"
+        "sk": "Merania krvného tlaku",
+        "cs": "Měření krevního tlaku"
       },
       "sitQuietlyFiveMinutes2": {
         "en": "Sit quietly for five minutes, then take two readings a minute apart.",
-        "sk": "Päť minút pokojne seďte, potom si zmerajte tlak dvakrát s minútovým odstupom."
+        "sk": "Päť minút pokojne seďte, potom si zmerajte tlak dvakrát s minútovým odstupom.",
+        "cs": "Pět minut v klidu seďte a pak proveďte dvě měření s odstupem jedné minuty."
       },
       "remindersAre": {
         "en": "Reminders are on",
-        "sk": "Pripomienky sú zapnuté"
+        "sk": "Pripomienky sú zapnuté",
+        "cs": "Připomínky jsou zapnuté"
       },
       "llGetReminderAt": {
         "en": "You’ll get a reminder at the times you set. Tap one to log a reading.",
-        "sk": "Pripomienky prídu v nastavených časoch. Klepnutím na pripomienku zapíšete meranie."
+        "sk": "Pripomienky prídu v nastavených časoch. Klepnutím na pripomienku zapíšete meranie.",
+        "cs": "Připomínka přijde v nastavených časech. Klepnutím na ni zapíšete měření."
       },
       "testReminderSent": {
         "en": "Test reminder sent.",
-        "sk": "Skúšobná pripomienka je odoslaná."
+        "sk": "Skúšobná pripomienka je odoslaná.",
+        "cs": "Zkušební připomínka odeslána."
       },
       "importReadingsFromFile2": {
         "en": "Import readings from a file?",
-        "sk": "Importovať merania zo súboru?"
+        "sk": "Importovať merania zo súboru?",
+        "cs": "Importovat měření ze souboru?"
       },
       "pickCsvFileSaved": {
         "en": "Pick a CSV file saved by this app or by another blood-pressure app. Date, time, upper and lower numbers, pulse, arm, position, irregular heartbeat, context tags and notes are read, in mmHg or kPa; rows without both numbers or with an unreadable date are skipped. A reading already in the app, with the same time and both numbers, is left out, so a newer file from the same app adds only what is new. Check the date order in Settings first.",
-        "sk": "Vyberte súbor CSV uložený touto aplikáciou alebo inou aplikáciou na krvný tlak. Načíta sa dátum, čas, horný a dolný tlak, pulz, ruka, poloha, nepravidelný tep, okolnosti a poznámky, v mmHg alebo kPa; riadky bez oboch hodnôt tlaku alebo s nečitateľným dátumom sa vynechajú. Meranie, ktoré už v aplikácii je s rovnakým časom a oboma hodnotami, sa vynechá, takže novší súbor z tej istej aplikácie pridá len nové merania. Najprv si v Nastaveniach overte poradie v dátumoch."
+        "sk": "Vyberte súbor CSV uložený touto aplikáciou alebo inou aplikáciou na krvný tlak. Načíta sa dátum, čas, horný a dolný tlak, pulz, ruka, poloha, nepravidelný tep, okolnosti a poznámky, v mmHg alebo kPa; riadky bez oboch hodnôt tlaku alebo s nečitateľným dátumom sa vynechajú. Meranie, ktoré už v aplikácii je s rovnakým časom a oboma hodnotami, sa vynechá, takže novší súbor z tej istej aplikácie pridá len nové merania. Najprv si v Nastaveniach overte poradie v dátumoch.",
+        "cs": "Vyberte soubor CSV uložený touto nebo jinou aplikací pro sledování krevního tlaku. Načte se datum, čas, horní a dolní tlak v mmHg nebo kPa, tep, paže, poloha, nepravidelný tep, okolnosti a poznámky. Řádky s chybějící hodnotou tlaku nebo nečitelným datem se přeskočí. Pokud už máte měření se stejným časem i oběma hodnotami tlaku, znovu se nepřidá. Z novějšího souboru téže aplikace se tak přidají jen nová měření. Nejdřív v Nastavení zkontrolujte pořadí dne a měsíce."
       },
       "pickFile": {
         "en": "Pick a file",
-        "sk": "Vybrať súbor"
+        "sk": "Vybrať súbor",
+        "cs": "Vybrat soubor"
       },
       "morningReading": {
         "en": "Morning reading",
-        "sk": "Ranné meranie"
+        "sk": "Ranné meranie",
+        "cs": "Ranní měření"
       },
       "eveningReading": {
         "en": "Evening reading",
-        "sk": "Večerné meranie"
+        "sk": "Večerné meranie",
+        "cs": "Večerní měření"
       },
       "pulseN": {
         "en": "pulse {n}",
-        "sk": "pulz {n}"
+        "sk": "pulz {n}",
+        "cs": "tep {n}"
       },
       "irregularBeat": {
         "en": "irregular heartbeat",
-        "sk": "nepravidelný tep"
+        "sk": "nepravidelný tep",
+        "cs": "nepravidelný tep"
       },
       "ruleAt": {
         "en": "{rule} at {time}",
-        "sk": "{rule} o {time}"
+        "sk": "{rule} o {time}",
+        "cs": "{rule} v {time}"
       },
       "off": {
         "en": "Off",
-        "sk": "Vypnuté"
+        "sk": "Vypnuté",
+        "cs": "Vypnuto"
       },
       "pulseBpm": {
         "en": "pulse {n} bpm",
-        "sk": "pulz {n}/min"
+        "sk": "pulz {n}/min",
+        "cs": "tep {n}/min"
       },
       "targetBelow": {
         "en": "Target: below {s}/{d} mmHg",
-        "sk": "Cieľ: pod {s}/{d} mmHg"
+        "sk": "Cieľ: pod {s}/{d} mmHg",
+        "cs": "Cíl pod {s}/{d} mmHg"
       },
       "remindersList": {
         "en": "Reminders: {list}",
-        "sk": "Pripomienky: {list}"
+        "sk": "Pripomienky: {list}",
+        "cs": "Připomínky – {list}"
       },
       "labelAt": {
         "en": "{label} at {time}",
-        "sk": "{label} o {time}"
+        "sk": "{label} o {time}",
+        "cs": "{label} v {time}"
       },
       "noRemindersOn": {
         "en": "No reminders are on.",
-        "sk": "Žiadna pripomienka nie je zapnutá."
+        "sk": "Žiadna pripomienka nie je zapnutá.",
+        "cs": "Nejsou zapnuté žádné připomínky."
       },
       "pulseCap": {
         "en": "Pulse {n} bpm",
-        "sk": "Pulz {n}/min"
+        "sk": "Pulz {n}/min",
+        "cs": "Tep {n}/min"
       },
       "noPulse": {
         "en": "No pulse logged",
-        "sk": "Pulz nie je zapísaný"
+        "sk": "Pulz nie je zapísaný",
+        "cs": "Tep nezaznamenán"
       },
       "belowTarget": {
         "en": "Below {s}/{d} mmHg",
-        "sk": "Pod {s}/{d} mmHg"
+        "sk": "Pod {s}/{d} mmHg",
+        "cs": "Pod {s}/{d} mmHg"
       },
       "irregular": {
         "en": "irregular",
-        "sk": "nepravidelný"
+        "sk": "nepravidelný",
+        "cs": "nepravidelný"
       },
       "bloodPressureCheck": {
         "en": "Blood pressure check",
-        "sk": "Meranie tlaku"
+        "sk": "Meranie tlaku",
+        "cs": "Kontrola krevního tlaku"
       }
     }
   },
@@ -2435,7 +2594,8 @@
                   "Date",
                   "Datum",
                   "Dátum",
-                  "Dátum a čas"
+                  "Dátum a čas",
+                  "Datum a čas"
                 ],
                 "timeFrom": ["Time", "Measurement time", "Uhrzeit", "Zeit", "Čas"]
               },
@@ -2450,7 +2610,9 @@
                   "BP Systolic",
                   "Systole",
                   "Systolisch",
-                  "Horný (systolický)"
+                  "Horný (systolický)",
+                  "Horní (systolický)",
+                  "Systolický tlak"
                 ],
                 "units": {
                   "kPa": 7.50062
@@ -2467,17 +2629,19 @@
                   "BP Diastolic",
                   "Diastole",
                   "Diastolisch",
-                  "Dolný (diastolický)"
+                  "Dolný (diastolický)",
+                  "Dolní (diastolický)",
+                  "Diastolický tlak"
                 ],
                 "units": {
                   "kPa": 7.50062
                 }
               },
               "pulse": {
-                "from": ["Pulse", "Pulse rate", "Heart rate", "HR", "BPM", "Puls", "Pulz", "PUL"]
+                "from": ["Pulse", "Pulse rate", "Heart rate", "HR", "BPM", "Puls", "Pulz", "PUL", "Tep"]
               },
               "arm": {
-                "from": ["Arm", "Side", "Measurement arm", "Ruka"],
+                "from": ["Arm", "Side", "Measurement arm", "Ruka", "Paže"],
                 "values": {
                   "L": "left",
                   "links": "left",
@@ -2488,7 +2652,10 @@
                   "Left arm": "left",
                   "Ľavá ruka": "left",
                   "Right arm": "right",
-                  "Pravá ruka": "right"
+                  "Pravá ruka": "right",
+                  "levá": "left",
+                  "Levá paže": "left",
+                  "Pravá paže": "right"
                 }
               },
               "position": {
@@ -2502,7 +2669,10 @@
                   "V sede": "sitting",
                   "V stoji": "standing",
                   "Lying down": "lying",
-                  "V ľahu": "lying"
+                  "V ľahu": "lying",
+                  "Vsedě": "sitting",
+                  "Vestoje": "standing",
+                  "Vleže": "lying"
                 }
               },
               "irregular": {
@@ -2515,13 +2685,17 @@
                   "Arrhythmia",
                   "AFib",
                   "Monitor showed an irregular heartbeat",
-                  "Tlakomer ukázal nepravidelný tep"
+                  "Tlakomer ukázal nepravidelný tep",
+                  "Tlakoměr zaznamenal nepravidelný tep",
+                  "Nepravidelný tep"
                 ],
                 "values": {
                   "Detected": "true",
                   "Not detected": "false",
                   "None": "false",
-                  "-": "false"
+                  "-": "false",
+                  "ano": "true",
+                  "ne": "false"
                 }
               },
               "tags": {
@@ -2550,7 +2724,13 @@
                   "Feeling unwell": "unwell",
                   "Nevoľnosť": "unwell",
                   "In pain": "pain",
-                  "Bolesť": "pain"
+                  "Bolesť": "pain",
+                  "Před užitím léků": "beforeMeds",
+                  "Po užití léků": "afterMeds",
+                  "Po kávě nebo čaji": "caffeine",
+                  "Stres nebo úzkost": "stress",
+                  "Nevolnost": "unwell",
+                  "Bolest": "pain"
                 }
               },
               "note": {

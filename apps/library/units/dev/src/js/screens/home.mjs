@@ -8,7 +8,7 @@ import { convert, readInput } from "../convert.mjs";
 import { asksForCurrency, searchCategories, searchUnits } from "../search.mjs";
 import { kindOrder } from "../regions.mjs";
 import { systemFor } from "../store.mjs";
-import { button, ctx, h, t, topBar } from "../ui.mjs";
+import { button, ctx, exitButton, h, t, topBar } from "../ui.mjs";
 import { icon, picture } from "../icons.mjs";
 import { openPair, pairOf } from "./convert.mjs";
 import { withUnit } from "./sheets.mjs";
@@ -305,7 +305,7 @@ export function render() {
     topBar({
       title: t("appName"),
       titleClass: "app-title",
-      actions: [button(t("settings"), () => ctx.go("#/settings"), "icon", { iconName: "settings" })],
+      actions: [button(t("settings"), () => ctx.go("#/settings"), "icon", { iconName: "settings" }), exitButton()],
     }),
     searchBox(),
     resultsEl,

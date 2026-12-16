@@ -4,7 +4,7 @@
     "id": "library/notes",
     "kind": "web",
     "name": "Notes",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "icon": "edit_note",
     "category": "productivity",
     "ageRating": "everyone",
@@ -20,227 +20,283 @@
     "strings": {
       "lockPurpose": {
         "en": "Keep your notes behind your fingerprint, face or screen lock if you turn the lock on",
-        "sk": "Chrániť vaše poznámky odtlačkom prsta, tvárou alebo zámkou obrazovky, ak zámku zapnete"
+        "sk": "Chrániť vaše poznámky odtlačkom prsta, tvárou alebo zámkou obrazovky, ak zámku zapnete",
+        "cs": "Po zapnutí zámku chránit poznámky otiskem prstu, rozpoznáním obličeje nebo zámkem obrazovky"
       },
       "notifyPurpose": {
         "en": "Remind you of a note at the date and time you choose",
-        "sk": "Pripomenúť vám poznámku v deň a čas, ktorý si vyberiete"
+        "sk": "Pripomenúť vám poznámku v deň a čas, ktorý si vyberiete",
+        "cs": "Připomenout vám poznámku ve zvolený den a čas"
       },
       "filesPurpose": {
         "en": "Save your notes as a file, or add notes from a file you pick",
-        "sk": "Uložiť poznámky do súboru alebo pridať poznámky zo súboru, ktorý vyberiete"
+        "sk": "Uložiť poznámky do súboru alebo pridať poznámky zo súboru, ktorý vyberiete",
+        "cs": "Uložit poznámky do souboru nebo přidat poznámky z vybraného souboru"
       },
       "widgetPurpose": {
         "en": "Show your pinned and recent notes on the home screen",
-        "sk": "Zobraziť pripnuté a nedávne poznámky na ploche"
+        "sk": "Zobraziť pripnuté a nedávne poznámky na ploche",
+        "cs": "Zobrazit na ploše připnuté a nedávné poznámky"
       },
       "sharePurpose": {
         "en": "Send a note’s text and photos to another app when you tap Share",
-        "sk": "Poslať text a fotky poznámky do inej aplikácie, keď ťuknete na Zdieľať"
+        "sk": "Poslať text a fotky poznámky do inej aplikácie, keď ťuknete na Zdieľať",
+        "cs": "Klepnutím na Sdílet odeslat text a fotky z poznámky do jiné aplikace"
       },
       "cameraPurpose": {
         "en": "Take a photo to keep in a note",
-        "sk": "Odfotiť niečo a uložiť fotku do poznámky"
+        "sk": "Odfotiť niečo a uložiť fotku do poznámky",
+        "cs": "Pořídit fotku a uložit ji do poznámky"
       },
       "pickPurpose": {
         "en": "Add pictures from your photos to a note",
-        "sk": "Pridať do poznámky obrázky z vašich fotiek"
+        "sk": "Pridať do poznámky obrázky z vašich fotiek",
+        "cs": "Přidat do poznámky obrázky z vašich fotek"
       },
       "uxPurpose": {
         "en": "Give a short vibration when you tick an item or select notes",
-        "sk": "Krátko zavibrovať, keď odškrtnete položku alebo označíte poznámky"
+        "sk": "Krátko zavibrovať, keď odškrtnete položku alebo označíte poznámky",
+        "cs": "Krátce zavibrovat při zaškrtnutí položky nebo výběru poznámek"
       },
       "filesFlow": {
         "en": "Your notes, saved as a file in a place you choose",
-        "sk": "Vaše poznámky sa uložia do súboru na miesto, ktoré vyberiete"
+        "sk": "Vaše poznámky sa uložia do súboru na miesto, ktoré vyberiete",
+        "cs": "Poznámky se uloží do souboru na místo, které vyberete"
       },
       "shareFlow": {
         "en": "The text and photos of the note you share, sent to the app you pick",
-        "sk": "Text a fotky zdieľanej poznámky sa pošlú do aplikácie, ktorú vyberiete"
+        "sk": "Text a fotky zdieľanej poznámky sa pošlú do aplikácie, ktorú vyberiete",
+        "cs": "Text a fotky ze sdílené poznámky se odešlou do vybrané aplikace"
       },
       "note": {
         "en": "Note",
-        "sk": "Poznámka"
+        "sk": "Poznámka",
+        "cs": "Poznámka"
       },
       "notes": {
         "en": "Notes",
-        "sk": "Poznámky"
+        "sk": "Poznámky",
+        "cs": "Poznámky"
       },
       "title": {
         "en": "Title",
-        "sk": "Nadpis"
+        "sk": "Nadpis",
+        "cs": "Název"
       },
       "text": {
         "en": "Text",
-        "sk": "Text"
+        "sk": "Text",
+        "cs": "Text"
       },
       "kind": {
         "en": "Kind",
-        "sk": "Druh"
+        "sk": "Druh",
+        "cs": "Druh"
       },
       "textKind": {
         "en": "Text",
-        "sk": "Text"
+        "sk": "Text",
+        "cs": "Text"
       },
       "listKind": {
         "en": "Checklist",
-        "sk": "Zoznam"
+        "sk": "Zoznam",
+        "cs": "Seznam"
       },
       "colour": {
         "en": "Colour",
-        "sk": "Farba"
+        "sk": "Farba",
+        "cs": "Barva"
       },
       "colourNone": {
         "en": "No colour",
-        "sk": "Bez farby"
+        "sk": "Bez farby",
+        "cs": "Bez barvy"
       },
       "red": {
         "en": "Red",
-        "sk": "Červená"
+        "sk": "Červená",
+        "cs": "Červená"
       },
       "orange": {
         "en": "Orange",
-        "sk": "Oranžová"
+        "sk": "Oranžová",
+        "cs": "Oranžová"
       },
       "yellow": {
         "en": "Yellow",
-        "sk": "Žltá"
+        "sk": "Žltá",
+        "cs": "Žlutá"
       },
       "green": {
         "en": "Green",
-        "sk": "Zelená"
+        "sk": "Zelená",
+        "cs": "Zelená"
       },
       "teal": {
         "en": "Teal",
-        "sk": "Tyrkysová"
+        "sk": "Tyrkysová",
+        "cs": "Tyrkysová"
       },
       "blue": {
         "en": "Blue",
-        "sk": "Modrá"
+        "sk": "Modrá",
+        "cs": "Modrá"
       },
       "purple": {
         "en": "Purple",
-        "sk": "Fialová"
+        "sk": "Fialová",
+        "cs": "Fialová"
       },
       "pink": {
         "en": "Pink",
-        "sk": "Ružová"
+        "sk": "Ružová",
+        "cs": "Růžová"
       },
       "brown": {
         "en": "Brown",
-        "sk": "Hnedá"
+        "sk": "Hnedá",
+        "cs": "Hnědá"
       },
       "grey": {
         "en": "Grey",
-        "sk": "Sivá"
+        "sk": "Sivá",
+        "cs": "Šedá"
       },
       "pinned": {
         "en": "Pinned",
-        "sk": "Pripnutá"
+        "sk": "Pripnutá",
+        "cs": "Připnuté"
       },
       "archived": {
         "en": "Archived",
-        "sk": "Archivovaná"
+        "sk": "Archivovaná",
+        "cs": "Archivované"
       },
       "trashedAt": {
         "en": "Moved to the trash",
-        "sk": "Presunutá do koša"
+        "sk": "Presunutá do koša",
+        "cs": "Přesunuto do koše"
       },
       "labels": {
         "en": "Labels",
-        "sk": "Štítky"
+        "sk": "Štítky",
+        "cs": "Štítky"
       },
       "photos": {
         "en": "Photos",
-        "sk": "Fotky"
+        "sk": "Fotky",
+        "cs": "Fotky"
       },
       "created": {
         "en": "Created",
-        "sk": "Vytvorená"
+        "sk": "Vytvorená",
+        "cs": "Vytvořeno"
       },
       "edited": {
         "en": "Edited",
-        "sk": "Upravená"
+        "sk": "Upravená",
+        "cs": "Upraveno"
       },
       "remindAt": {
         "en": "Reminder",
-        "sk": "Pripomienka"
+        "sk": "Pripomienka",
+        "cs": "Připomínka"
       },
       "repeat": {
         "en": "Repeats",
-        "sk": "Opakuje sa"
+        "sk": "Opakuje sa",
+        "cs": "Opakování"
       },
       "reminded": {
         "en": "Last reminded",
-        "sk": "Naposledy pripomenutá"
+        "sk": "Naposledy pripomenutá",
+        "cs": "Poslední připomínka"
       },
       "imported": {
         "en": "Just imported",
-        "sk": "Práve importovaná"
+        "sk": "Práve importovaná",
+        "cs": "Právě importováno"
       },
       "importBatch": {
         "en": "Import",
-        "sk": "Import"
+        "sk": "Import",
+        "cs": "Import"
       },
       "label": {
         "en": "Label",
-        "sk": "Štítok"
+        "sk": "Štítok",
+        "cs": "Štítek"
       },
       "labelName": {
         "en": "Name",
-        "sk": "Názov"
+        "sk": "Názov",
+        "cs": "Název"
       },
       "prefs": {
         "en": "Preferences",
-        "sk": "Nastavenia"
+        "sk": "Nastavenia",
+        "cs": "Předvolby"
       },
       "privateReminders": {
         "en": "Hide note text in reminders",
-        "sk": "Skryť text poznámky v pripomienkach"
+        "sk": "Skryť text poznámky v pripomienkach",
+        "cs": "Skrýt text poznámek v připomínkách"
       },
       "untitled": {
         "en": "Untitled note",
-        "sk": "Poznámka bez nadpisu"
+        "sk": "Poznámka bez nadpisu",
+        "cs": "Poznámka bez názvu"
       },
       "reminderTitle": {
         "en": "Note reminder",
-        "sk": "Pripomienka poznámky"
+        "sk": "Pripomienka poznámky",
+        "cs": "Připomínka poznámky"
       },
       "reminderPrivateBody": {
         "en": "Open Notes to see it",
-        "sk": "Otvorte Notes a pozrite si ju"
+        "sk": "Otvorte Notes a pozrite si ju",
+        "cs": "Zobrazíte ji v aplikaci Notes"
       },
       "doneButton": {
         "en": "Done",
-        "sk": "Hotovo"
+        "sk": "Hotovo",
+        "cs": "Hotovo"
       },
       "pinnedWidget": {
         "en": "Pinned notes",
-        "sk": "Pripnuté poznámky"
+        "sk": "Pripnuté poznámky",
+        "cs": "Připnuté poznámky"
       },
       "recentWidget": {
         "en": "Recent notes",
-        "sk": "Nedávne poznámky"
+        "sk": "Nedávne poznámky",
+        "cs": "Nedávné poznámky"
       },
       "importLog": {
         "en": "Import",
-        "sk": "Import"
+        "sk": "Import",
+        "cs": "Import"
       },
       "importLogs": {
         "en": "Imports",
-        "sk": "Importy"
+        "sk": "Importy",
+        "cs": "Importy"
       },
       "skippedRows": {
         "en": "Rows left out",
-        "sk": "Vynechané riadky"
+        "sk": "Vynechané riadky",
+        "cs": "Vynechané řádky"
       },
       "problems": {
         "en": "Why",
-        "sk": "Prečo"
+        "sk": "Prečo",
+        "cs": "Důvody"
       },
       "problemLine": {
         "en": "Row {row}: {reason}",
-        "sk": "Riadok {row}: {reason}"
+        "sk": "Riadok {row}: {reason}",
+        "cs": "Řádek {row} – {reason}"
       }
     }
   },
@@ -259,40 +315,44 @@
     },
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "6d37aca3a2d2d14552cc9e013900c0ecb7907c82c5ce709830297e846b91a44a", "size": 47555 },
-      "index.html": { "sha256": "1fc4fbd9bd682f2a697701f9073ce25c3cdd079050c6100d3cc76a8d8aec729b", "size": 704 },
+      "css/app.css": { "sha256": "f11e0a58a6ced706d997e7162b32a7d6a855c755b2692d42b0c3ce75ff63183c", "size": 48498 },
+      "index.html": { "sha256": "7168b4e8277c7e5d7f0231bb5877d58aef57bbd3bf1047f0ecfaf6d3d7e01f67", "size": 4865 },
       "js/actions.mjs": { "sha256": "8e5bec17ba7b97aa9e00adda5a77ed7545345c337a28423b8c1ef3c1d5af5d9c", "size": 15586 },
-      "js/app.mjs": { "sha256": "af7f6395dd268c8360d1d42ae3430f1eb6de82f3963989b8c3ddb3056768ec63", "size": 8718 },
+      "js/app.mjs": { "sha256": "646f7118964c7cc0d893c669830e4856fcc793fa6ce2c2df1fba8c7d5bdc63b5", "size": 8774 },
       "js/cards.mjs": { "sha256": "fd00e6be2bfed93b2f5f6b3d1f89c6093a7f7a30da8097c361eca58cda9fb470", "size": 11689 },
       "js/drawer.mjs": { "sha256": "435696fe40e33c225ff033007e057734499960c600426c60d445568fa1c31ab5", "size": 3200 },
-      "js/i18n.mjs": { "sha256": "3acc4dd2e33e9637241a88edddf8d7a790b905b5bab26766dec3265a442a7e36", "size": 29284 },
-      "js/icons.mjs": { "sha256": "0e1c4722936541e6669aa5b4d70bf30357501a24bd8def1aa3d164d3cbdc95ae", "size": 6392 },
+      "js/i18n.mjs": { "sha256": "014631ace0d6de08e3049b2806e4a8cc052b5d6e318884d0a924f6ad8ec2866b", "size": 47240 },
+      "js/icons.mjs": { "sha256": "43d97ee11ea530b0fde9d922e792314e3699c83abfc45127224fea66f1f37630", "size": 6472 },
       "js/illus.mjs": { "sha256": "fd05b34668a04ece83e5da3cad42307dc013a90debb20d051d8b5a2c3159f414", "size": 3392 },
       "js/model.mjs": { "sha256": "b2dc96ee5575ada963ddac13bb142304bcd6f60c4b9a8c8c7940bb5b48d920da", "size": 18930 },
       "js/photos.mjs": { "sha256": "5ad7c2cbe693ecd226d55414cf92a832dc53fdf0018b6fbaff9c06ef67e400fe", "size": 4437 },
-      "js/sample.mjs": { "sha256": "ce0f54e0ee8cda4daf14c3e6b600ed964cb11650cedd73292b3b31bba20b9d2d", "size": 8502 },
+      "js/sample.mjs": { "sha256": "7ba42b4461d3347ad39f51807d186cfa5599e6668e29bfdc4bff6e9e4e72cd35", "size": 11723 },
       "js/screens/editor.mjs": {
-        "sha256": "7aa2f81180518bed6345825478bb0a8bf137a2033aebc007ace078b8d3b63f7d",
-        "size": 40762
+        "sha256": "0470a935a96fbdf9254f6cd7381946b66eb3df9840c8f6a7674af4096606727f",
+        "size": 41359
       },
       "js/screens/home.mjs": {
-        "sha256": "fe99e34829a2788b0b4ea0f17c3fef989ec866b3ebe8b50e28bb59a2534ac4e4",
-        "size": 19277
+        "sha256": "20f33f0e3473b0a9bf512b755bdf61feea3c8af2a433a6ed14928f608dd127e1",
+        "size": 19383
       },
       "js/screens/labels.mjs": {
         "sha256": "d8ff8c4cff3d169170068c7a7d564a4153171912bf4e1e36b8fe7c798a7ab86b",
         "size": 3692
+      },
+      "js/screens/localcopy.mjs": {
+        "sha256": "a2237b23a8013452180a006ef62bb8bc8cf61b8949d2792e03e48a72e151a070",
+        "size": 2031
       },
       "js/screens/search.mjs": {
         "sha256": "a963104d2a9c52b862a8d45fc3f9db39737cd8f1e5492ac7b48d749e0ee117d0",
         "size": 7441
       },
       "js/screens/settings.mjs": {
-        "sha256": "23e75c809492e8f1dd0a1520da047008b5603aff24bf897c4f98b4dca94c4756",
-        "size": 11472
+        "sha256": "319b245f0d471d65d56bf77ad1eaa6307685b499e2fe8e3209fa2b51597d4d1a",
+        "size": 11694
       },
-      "js/store.mjs": { "sha256": "e587da6c0bf1a68908aff5f3b8b958e4cc18d11f266da953f1f7197059515c8c", "size": 17181 },
-      "js/ui.mjs": { "sha256": "fe03b7a0d3d54541556ad49d4fb79247dd2f14003eb33bc0cf8b146755c46fea", "size": 15975 }
+      "js/store.mjs": { "sha256": "c3690b88402d9760eae66c6527becb584fde89f5747f473d9eb054b8f8e56934", "size": 19890 },
+      "js/ui.mjs": { "sha256": "afda0695da6758d07cfc74e4744fc109c6b99d4fef31a4ee23dc793696b9724e", "size": 17472 }
     }
   },
   "permissions": {
@@ -728,12 +788,24 @@
             "onlyRows": [
               {
                 "from": ["trashed", "isTrashed", "In trash", "Deleted", "V koši"],
-                "except": ["true", "yes", "1", "áno"]
+                "except": ["true", "yes", "1", "áno", "ano"]
               }
             ],
             "fields": {
               "title": {
-                "from": ["title", "Title", "Name", "Subject", "Heading", "Názov", "Nadpis", "Titulok", "Titel"],
+                "from": [
+                  "title",
+                  "Title",
+                  "Name",
+                  "Subject",
+                  "Heading",
+                  "Názov",
+                  "Nadpis",
+                  "Titulok",
+                  "Titel",
+                  "Název",
+                  "Titulek"
+                ],
                 "values": {
                   "*": ""
                 }
@@ -752,7 +824,8 @@
                   "Obsah",
                   "Poznámka",
                   "Poznámky",
-                  "Telo"
+                  "Telo",
+                  "Tělo"
                 ],
                 "values": {
                   "*": ""
@@ -768,11 +841,13 @@
                   "checklist": "list",
                   "todo": "list",
                   "zoznam": "list",
-                  "*": ""
+                  "*": "",
+                  "seznam": "list",
+                  "kontrolní seznam": "list"
                 }
               },
               "color": {
-                "from": ["color", "Colour", "Color name", "Farba"],
+                "from": ["color", "Colour", "Color name", "Farba", "Barva"],
                 "values": {
                   "default": "none",
                   "white": "none",
@@ -802,19 +877,39 @@
                   "ružová": "pink",
                   "hnedá": "brown",
                   "sivá": "grey",
-                  "*": "none"
+                  "*": "none",
+                  "bez barvy": "none",
+                  "žlutá": "yellow",
+                  "růžová": "pink",
+                  "hnědá": "brown",
+                  "šedá": "grey"
                 }
               },
               "pinned": {
-                "from": ["pinned", "isPinned", "Pinned", "Starred", "Favourite", "Favorite", "Pripnutá", "Pripnuté"],
+                "from": [
+                  "pinned",
+                  "isPinned",
+                  "Pinned",
+                  "Starred",
+                  "Favourite",
+                  "Favorite",
+                  "Pripnutá",
+                  "Pripnuté",
+                  "Připnutá",
+                  "Připnuté"
+                ],
                 "values": {
-                  "*": ""
+                  "*": "",
+                  "ano": "true",
+                  "ne": "false"
                 }
               },
               "archived": {
                 "from": ["archived", "isArchived", "Archived", "Archivovaná", "Archivované"],
                 "values": {
-                  "*": ""
+                  "*": "",
+                  "ano": "true",
+                  "ne": "false"
                 }
               },
               "labels": {
@@ -830,7 +925,8 @@
                   "Notebook",
                   "Štítky",
                   "Štítok",
-                  "Kategória"
+                  "Kategória",
+                  "Štítek"
                 ],
                 "values": {
                   "*": ""
@@ -848,7 +944,10 @@
                   "Date",
                   "Vytvorená",
                   "Vytvorené",
-                  "Dátum"
+                  "Dátum",
+                  "Vytvořeno",
+                  "Vytvořená",
+                  "Datum"
                 ],
                 "values": {
                   "*": ""
@@ -867,20 +966,22 @@
                   "modifiedAt",
                   "Upravená",
                   "Upravené",
-                  "Zmenené"
+                  "Zmenené",
+                  "Upraveno",
+                  "Změněno"
                 ],
                 "values": {
                   "*": ""
                 }
               },
               "remindAt": {
-                "from": ["remindAt", "Reminder", "Remind at", "Pripomienka"],
+                "from": ["remindAt", "Reminder", "Remind at", "Pripomienka", "Připomínka"],
                 "values": {
                   "*": ""
                 }
               },
               "repeat": {
-                "from": ["repeat", "Repeat", "Repeats", "Opakuje sa"],
+                "from": ["repeat", "Repeat", "Repeats", "Opakuje sa", "Opakování"],
                 "values": {
                   "*": ""
                 }

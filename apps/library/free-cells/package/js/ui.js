@@ -19,7 +19,7 @@ import {
   measureTextScale,
   autoSize,
 } from "./cards.js";
-import { t, tn, cap, setLang } from "./i18n.js";
+import { t, tn, cap, setLang, isLanguage } from "./i18n.js";
 import { createStore } from "./store.js";
 import {
   todayKey,
@@ -70,7 +70,7 @@ function normSettings(raw) {
     shape: SHAPE_IDS.includes(s.shape) ? s.shape : "rect",
     back: BACK_IDS.includes(s.back) ? s.back : "stripes",
     table: TABLE_IDS.includes(s.table) ? s.table : "felt",
-    lang: s.lang === "sk" || s.lang === "en" ? s.lang : "auto",
+    lang: isLanguage(s.lang) ? s.lang : "auto",
     deck: s.deck === "crisp" ? "crisp" : "bold",
     hints: s.hints !== false,
     autoFinish: s.autoFinish !== false,
@@ -424,8 +424,23 @@ function tick() {
 }
 
 // The clock runs from the first move until the win, and only while the game is on screen.
+let exitPending = false;
+let heldFinish = null;
+
+function pauseForExit() {
+  if (exitPending) return false;
+  exitPending = true;
+  if (game) syncTimer();
+  return true;
+}
+
+function resumeAfterExit() {
+  exitPending = false;
+  if (game) syncTimer();
+}
+
 function syncTimer() {
-  const run = game.started && !game.won && !document.hidden && !hostPaused;
+  const run = game.started && !game.won && !document.hidden && !hostPaused && !exitPending;
   if (run) {
     if (runningSince === null) runningSince = Date.now();
     if (!ticker) ticker = window.setInterval(tick, 1000);
@@ -440,6 +455,11 @@ function syncTimer() {
     }
   }
   updateStatus();
+  if (heldFinish && !exitPending && !hostPaused && !document.hidden) {
+    const resume = heldFinish;
+    heldFinish = null;
+    resume();
+  }
 }
 
 function updateControls() {
@@ -1004,6 +1024,10 @@ function keyMove(cardEl, dst) {
 }
 
 function runFinish() {
+  if (exitPending) {
+    heldFinish = runFinish;
+    return;
+  }
   if (busy || !finishPlan) return;
   dropSelection(false);
   const steps = finishPlan;
@@ -1018,6 +1042,10 @@ function runFinish() {
   }
   let n = 0;
   const next = () => {
+    if (exitPending) {
+      heldFinish = next;
+      return;
+    }
     if (n >= steps.length) {
       busy = false;
       afterChange();
@@ -1073,9 +1101,12 @@ function askNewGame(opts) {
   if (game.started && !game.won && game.history.length > 0) {
     const next = pendingNew.deal;
     $("new-progress").textContent = `${t("dealN", { n: game.deal.n })} · ${tn("nMoves", game.history.length)}`;
-    $("new-deal").textContent = next?.kind === "daily"
-      ? t("dailyOf", { date: formatDay(next.day) })
-      : next ? t("dealN", { n: next.n }) : t("newDeal");
+    $("new-deal").textContent =
+      next?.kind === "daily"
+        ? t("dailyOf", { date: formatDay(next.day) })
+        : next
+          ? t("dealN", { n: next.n })
+          : t("newDeal");
     openDialog($("dlg-new"));
   } else newGame(pendingNew);
 }
@@ -1879,7 +1910,7 @@ $("dlg-settings").addEventListener("change", (e) => {
     saveSettings();
     lookChanged();
   } else if (input.name === "lang") {
-    settings.lang = v === "sk" || v === "en" ? v : "auto";
+    settings.lang = isLanguage(v) ? v : "auto";
     saveSettings();
     setLang(settings.lang);
     describePiles();
@@ -2014,3 +2045,26 @@ async function start() {
 }
 
 start();
+
+// Keep the game available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled || !pauseForExit()) return;
+      try {
+        if (!(await window.confirmToolExit())) return;
+        button.disabled = true;
+        persist(true);
+        Store.flush();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      } finally {
+        if (!button.disabled) resumeAfterExit();
+      }
+    });
+  }
+}
+if (host?.ready) host.ready.then(offerExit).catch(() => {});

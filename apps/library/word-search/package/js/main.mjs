@@ -12,7 +12,7 @@
 import { createStore } from "./core/store.mjs";
 import { createI18n, pickLang } from "./core/i18n.mjs";
 import { isoDay, isDay, FIRST_DAY, daysBetween, dayNumber, streaks } from "./core/dates.mjs";
-import { collator, displayWord } from "./core/letters.mjs";
+import { LANGS, ALPHABETS, collator, displayWord } from "./core/letters.mjs";
 import { hashText } from "./core/rng.mjs";
 import { STRINGS } from "./search/strings.mjs";
 import { generate } from "./search/generator.mjs";
@@ -35,7 +35,8 @@ import { createCalendar } from "./ui/calendar-view.mjs";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
-const LANGS = ["sk", "en"];
+const LANGUAGE_PILL = { sk: "langPillSk", en: "langPillEn", cs: "langPillCs" };
+const LANGUAGE_NOTICE = { sk: "langNowSk", en: "langNowEn", cs: "langNowCs" };
 const GLYPH = { normal: 0.56, large: 0.65, largest: 0.74 };
 const OPEN_DAYS_KEPT = 10;
 const RECENT_MESSAGES = 24;
@@ -82,7 +83,7 @@ function randomSeed() {
 function normSettings(raw) {
   const s = raw || {};
   return {
-    ui: ["auto", "sk", "en"].includes(s.ui) ? s.ui : "auto",
+    ui: LANGS.includes(s.ui) ? s.ui : "auto",
     words: LANGS.includes(s.words) ? s.words : null,
     difficulty: DIFFICULTIES.includes(s.difficulty) ? s.difficulty : "grow",
     letters: s.letters in GLYPH ? s.letters : null,
@@ -141,6 +142,22 @@ function progressOf(lang) {
 
 const saveProgress = (lang, p, now) => store.set(`progress-${lang}`, p, now);
 
+// Keep credit for entries replaced in the Slovak themes, including finds in a saved puzzle from an older version.
+const OLD_SK_WORDS = new Map([
+  ["klokan", "kengura"],
+  ["kos", "bažant"],
+  ["mol", "moľa"],
+  ["kiwi", "kivi"],
+  ["rajčina", "paradajka"],
+  ["artičok", "artičoka"],
+  ["cedník", "cedidlo"],
+  ["lehátko", "ležadlo"],
+  ["jez", "hať"],
+  ["čižmy", "čižma"],
+  ["vlasy", "vlas"],
+  ["palčiaky", "palčiak"],
+]);
+
 function collectionOf(lang) {
   const c = store.get(`collection-${lang}`);
   const out = {};
@@ -150,8 +167,10 @@ function collectionOf(lang) {
       if (!theme || !x || typeof x !== "object") continue;
       const known = new Set(theme.words.map((w) => w.w));
       const n = (v) => (Number.isInteger(v) && v >= 0 ? v : 0);
+      const words = Array.isArray(x.w) ? x.w : [];
+      const current = lang === "sk" ? words.map((w) => OLD_SK_WORDS.get(w) || w) : words;
       out[id] = {
-        w: Array.isArray(x.w) ? x.w.filter((w, i, all) => known.has(w) && all.indexOf(w) === i) : [],
+        w: [...new Set(current.filter((w) => known.has(w)))],
         s: n(x.s),
         p: n(x.p),
       };
@@ -195,7 +214,18 @@ function uiLang() {
   return pickLang(settings.ui === "auto" ? null : settings.ui, phone);
 }
 
-const wordsLang = () => settings.words || uiLang();
+function wordsLang() {
+  if (settings.words) return settings.words;
+  const lang = uiLang();
+  if (lang !== "cs" || settings.ui !== "auto") return lang;
+  // Before the Czech translation a Czech phone started with English words.
+  // Resume that puzzle until the player chooses another language.
+  function hasProgress(code) {
+    const saved = progressOf(code);
+    return saved.level > 0 || Boolean(saved.endless) || Object.keys(saved.open).length > 0;
+  }
+  return hasProgress("en") && !hasProgress("cs") ? "en" : "cs";
+}
 
 function translatePage() {
   root.lang = i18n.lang;
@@ -589,7 +619,7 @@ function switchLang(lang) {
   store.set("settings", settings);
   syncSettingsForm();
   openActive(lang);
-  if (game) notice(t(lang === "sk" ? "langNowSk" : "langNowEn"), "good");
+  if (game) notice(t(LANGUAGE_NOTICE[lang]), "good");
 }
 
 // ---- playing
@@ -881,7 +911,7 @@ function refresh() {
   chip.textContent = game.kind === "daily" ? t("toEndless") : t("toToday");
   $("btn-hint").disabled = state.done;
   $("lang-code").textContent = game.lang.toUpperCase();
-  $("btn-lang").setAttribute("aria-label", t(game.lang === "sk" ? "langPillSk" : "langPillEn"));
+  $("btn-lang").setAttribute("aria-label", t(LANGUAGE_PILL[game.lang]));
   $("btn-lang").title = $("btn-lang").getAttribute("aria-label");
   $("daily-dot").hidden = todayDone;
   $("btn-daily").setAttribute("aria-label", todayDone ? t("daily") : t("dailyTodo"));
@@ -897,7 +927,7 @@ function hideSolved() {
 }
 
 // The hidden message letter by letter: each letter appears as its square lights in the grid (the same delays as
-// the board's), a Slovak CH as one letter.
+// the board's), a Czech or Slovak CH as one letter.
 function revealText(text, lang, base, step, animate) {
   const out = $("reveal-text");
   out.textContent = "";
@@ -908,8 +938,8 @@ function revealText(text, lang, base, step, animate) {
     const span = document.createElement("span");
     span.textContent = ch;
     if (/\p{L}/u.test(ch)) {
-      // A Slovak CH is one square of the grid: its H appears with its C.
-      if (!(lang === "sk" && ch === "H" && chars[i - 1] === "C")) k++;
+      // A Czech or Slovak CH is one square of the grid: its H appears with its C.
+      if (!(ALPHABETS[lang].includes("ch") && ch === "H" && chars[i - 1] === "C")) k++;
       span.className = "rl";
       if (animate) span.style.animationDelay = `${base + k * step}ms`;
     }
@@ -1289,6 +1319,8 @@ function onSetting(e) {
   } else if (input.name === "letters") settings.letters = input.value;
   else if (input.name === "theme") settings.theme = input.value;
   else if (input.name === "ui") {
+    // Keep the word language on the next launch, even when it came from the phone.
+    if (!settings.words) settings.words = wordsLang();
     settings.ui = input.value;
     i18n.setLang(uiLang());
     translatePage();
@@ -1407,6 +1439,25 @@ if (host && host.app && typeof host.app.on === "function") {
   }
 }
 
+// Keep the game available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled) return;
+      if (!(await window.confirmToolExit())) return;
+      button.disabled = true;
+      try {
+        persist();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      }
+    });
+  }
+}
+
 // Waits for Zapli's bridge at most a moment; a page outside Zapli has none.
 async function hostReady() {
   if (!host) return false;
@@ -1423,6 +1474,7 @@ async function start() {
   if (host) await store.loadKv(host);
   settings = normSettings(store.get("settings"));
   if (await hostReady()) {
+    offerExit();
     try {
       canBuzz = Boolean(host.haptics && typeof host.supports === "function" && host.supports("haptics.impact"));
     } catch (e) {

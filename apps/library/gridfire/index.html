@@ -18,7 +18,7 @@
                     "id": "library/gridfire",
                     "kind": "web",
                     "name": "Litadlo",
-                    "version": "2.1.0",
+                    "version": "2.2.0",
                     "icon": "my_location",
                     "category": "game_arcade",
                     "ageRating": "everyone",
@@ -365,6 +365,11 @@
             .home-head {
                 display: flex;
                 justify-content: flex-end;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+            .home-head [data-zapli-exit] {
+                margin-inline-end: auto;
             }
             .home-head .btn {
                 width: auto;
@@ -1767,6 +1772,9 @@
                 <circle cx="15.5" cy="7" r="2.3" />
                 <circle cx="8.5" cy="17" r="2.3" />
             </symbol>
+            <symbol id="i-exit" viewBox="0 0 24 24">
+                <path d="M10 4H4v16h6M10 12h11m-5-5 5 5-5 5" />
+            </symbol>
             <symbol id="i-help" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 17.2v.1" />
@@ -1795,6 +1803,10 @@
             <section id="screen-home" class="screen home" data-route="" aria-labelledby="home-h" hidden>
                 <div class="wrap home-wrap stagger">
                     <div class="home-head">
+                        <button class="btn" type="button" data-zapli-exit hidden>
+                            <svg class="ico" aria-hidden="true"><use href="#i-exit" /></svg>
+                            <span data-t="exit">Exit</span>
+                        </button>
                         <a class="btn" href="#/help"><svg class="ico"><use href="#i-help" /></svg>
                             <span data-t="howToPlay">How to play</span></a>
                     </div>
@@ -1856,6 +1868,9 @@
                             ><svg class="ico"><use href="#i-tune" /></svg><span data-t="settings">Settings</span></a
                         >
                     </div>
+                    <p class="hint" id="save-hint" data-t="saveHint" hidden>
+                        Two saves found. You can switch between them in Settings.
+                    </p>
                     <div class="pilot" id="home-pilot">
                         <div class="pilot-head"><b id="pilot-l"></b><span id="pilot-n"></span></div>
                         <div class="xp-bar" aria-hidden="true"><span id="pilot-bar"></span></div>
@@ -2123,13 +2138,24 @@
                         <h2 id="g-data" data-t="progress">Progress</h2>
                         <p class="s-desc" id="storage-line"></p>
                         <div class="stack">
+                            <p class="s-desc" id="other-save" hidden></p>
+                            <button
+                                class="btn"
+                                type="button"
+                                id="btn-switch"
+                                aria-describedby="other-save"
+                                data-t="switchSave"
+                                hidden
+                            >
+                                Switch saves
+                            </button>
                             <button class="btn danger" type="button" id="btn-reset" data-t="erase">
                                 Erase progress…
                             </button>
                         </div>
                     </section>
                     <p class="about" id="about" data-t="about">
-                        Litadlo 2.0.1, one HTML file that runs entirely offline.
+                        Litadlo 2.2.0, one HTML file that runs entirely offline.
                     </p>
                 </div>
             </section>
@@ -2285,8 +2311,14 @@
                         Restart sector
                     </button>
                     <button class="btn" type="button" data-close="settings" data-t="settings">Settings</button>
-                    <button class="btn" type="button" data-close="exit" data-t="saveExit">Save and exit</button>
+                    <button class="btn" type="button" data-close="exit" data-t="saveExit">
+                        Save and return to sectors
+                    </button>
                     <button class="btn" type="button" data-close="end" data-t="endRun">End run</button>
+                    <button class="btn" type="button" data-zapli-exit hidden>
+                        <svg class="ico" aria-hidden="true"><use href="#i-exit" /></svg>
+                        <span data-t="exit">Exit</span>
+                    </button>
                 </div>
             </div>
         </dialog>
@@ -2370,7 +2402,7 @@
                 /* =========================================================
    Platform and small helpers
    ========================================================= */
-                const host = window.zapli; // the Zapli bridge; undefined in a plain browser
+                let host = window.zapli; // the Zapli bridge; undefined in a plain browser
                 const can = (f) => {
                     try {
                         return Boolean(host && typeof host.supports === "function" && host.supports(f));
@@ -2387,10 +2419,10 @@
                 const $ = (s, r = document) => r.querySelector(s);
                 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
                 /* =========================================================
-   Words: English and Slovak, picked by the phone's language
+   Words: English, Slovak and Czech, picked by the phone's language
    ========================================================= */
                 // Zapli tells the page the phone's language; a browser has its own. A value is text, a function of
-                // its arguments, or the plural forms of a count. Slovak also renames the game's own things below.
+                // its arguments, or the plural forms of a count. Czech and Slovak also rename the game's own things below.
                 const STRINGS = {
                     en: {
                         appName: "Litadlo",
@@ -2439,7 +2471,7 @@
                         oneThumbSub: "Your ship aims and fires at the nearest enemy by itself.",
                         progress: "Progress",
                         erase: "Erase progress…",
-                        about: (a) => `Litadlo ${a.version || "2.1.0"}, one HTML file that runs entirely offline.`,
+                        about: (a) => `Litadlo ${a.version || "2.2.0"}, one HTML file that runs entirely offline.`,
                         twoThumbs: "Two thumbs",
                         help1: "Put a thumb down anywhere on the **left half** and drag to fly.",
                         help2: "Drag on the **right half** to aim. Your ship fires for as long as that thumb is down.",
@@ -2466,7 +2498,18 @@
                         resume: "Resume",
                         restartSector: "Restart sector",
                         restartRun: "Restart run",
-                        saveExit: "Save and exit",
+                        saveExit: "Save and return to sectors",
+                        exit: "Exit",
+                        exitRetry: "Couldn’t exit. Try again.",
+                        saveFailed: "Couldn’t save your game.",
+                        exitWarning: "Try saving again by cancelling and tapping Exit. If you leave now, you may lose your latest progress.",
+                        exitAnyway: "Exit without saving",
+                        saveHint: "Two saves found. You can switch between them in Settings.",
+                        otherSave: (a) => `Other save · ${a.sectors} of ${a.total} sectors cleared · ${a.xp} XP`,
+                        switchSave: "Switch saves",
+                        switchTitle: "Open the other save?",
+                        switchDetail: "Your current game and settings will be kept. You can switch back here.",
+                        eraseBoth: "This clears both saves, including all sectors, scores, pilots and runs. Your current settings stay as they are.",
                         endRun: "End run",
                         sectorClear: "Sector clear",
                         runOver: "Run over",
@@ -2655,7 +2698,7 @@
                         progress: "Postup",
                         erase: "Vymazať postup…",
                         about: (a) =>
-                            `Litadlo ${a.version || "2.1.0"}, jeden súbor HTML, ktorý funguje úplne bez internetu.`,
+                            `Litadlo ${a.version || "2.2.0"}, jeden súbor HTML, ktorý funguje úplne bez internetu.`,
                         twoThumbs: "Dva palce",
                         help1: "Položte palec kdekoľvek na **ľavú polovicu** a ťahaním leťte.",
                         help2: "Ťahaním na **pravej polovici** mierite. Loď strieľa, kým tento palec držíte na obrazovke.",
@@ -2682,7 +2725,18 @@
                         resume: "Pokračovať",
                         restartSector: "Začať sektor odznova",
                         restartRun: "Začať odznova",
-                        saveExit: "Uložiť a odísť",
+                        saveExit: "Uložiť a vrátiť sa k sektorom",
+                        exit: "Ukončiť",
+                        exitRetry: "Hru sa nepodarilo ukončiť. Skúste to znova.",
+                        saveFailed: "Hru sa nepodarilo uložiť.",
+                        exitWarning: "Ak chcete uloženie zopakovať, zrušte túto voľbu a znova ťuknite na Ukončiť. Ak odídete teraz, môžete prísť o posledný postup.",
+                        exitAnyway: "Ukončiť bez uloženia",
+                        saveHint: "Našli sa dve uložené hry. Môžete medzi nimi prepínať v nastaveniach.",
+                        otherSave: (a) => `Druhá hra · ${a.sectors} z ${a.total} sektorov · ${a.xp} skúseností`,
+                        switchSave: "Prepnúť uloženú hru",
+                        switchTitle: "Otvoriť druhú uloženú hru?",
+                        switchDetail: "Aktuálna hra aj nastavenia zostanú uložené. Tu sa k nim môžete vrátiť.",
+                        eraseBoth: "Vymažú sa obe hry vrátane všetkých sektorov, skóre, pilotov a pokusov. Aktuálne nastavenia zostanú tak, ako sú.",
                         endRun: "Ukončiť pokus",
                         sectorClear: "Sektor vyčistený",
                         runOver: "Koniec pokusu",
@@ -3035,6 +3089,443 @@
                             chorus: { name: "Zbor", info: "Ozveny sa navádzajú na nepriateľov." },
                         },
                     },
+                    cs: {
+                        appName: "Litadlo",
+                        tagline: "Tažením vlevo se pohybujete. Vpravo míříte a střílíte.",
+                        continue: "Pokračovat",
+                        play: "Hrát",
+                        howToPlay: "Jak hrát",
+                        settings: "Nastavení",
+                        poolHint: "Klepněte na hladinu a stébly se prožene vánek.",
+                        back: "Zpět",
+                        sectors: "Sektory",
+                        lede: "Zvládněte všech šest vln a otevře se další sektor. V každém potkáte nového protivníka.",
+                        playHeading: "Hra. Tažením po levé polovině se pohybujete, na pravé míříte a střílíte.",
+                        pause: "Pozastavit",
+                        chooseUpgrade: "Vybrat vylepšení",
+                        coachMove: "Pohyb",
+                        coachMoveSub: "Táhněte kdekoli vlevo",
+                        coachAim: "Míření a střelba",
+                        coachAimSub: "Táhněte kdekoli vpravo",
+                        coachKeys: "Na klávesnici [WASD] pohyb, šipky nebo myš míření, [Mezerník] výboj, [P] pauza",
+                        sound: "Zvuk",
+                        sfx: "Zvukové efekty",
+                        sfxSub: "Zvuk každého výstřelu i výbuchu vzniká přímo při hře.",
+                        music: "Hudba",
+                        musicSub: "Hudba se skládá za pochodu a s každou vlnou sílí.",
+                        volume: "Hlasitost",
+                        display: "Obraz a pohyb",
+                        theme: "Motiv",
+                        opt_theme_system: "Systém",
+                        opt_theme_light: "Světlý",
+                        opt_theme_dark: "Tmavý",
+                        motion: "Omezit pohyb",
+                        motionSub: "Zklidní stébla a vypne otřesy obrazovky, záblesky a blikání.",
+                        opt_motion_system: "Systém",
+                        opt_motion_on: "Zapnuto",
+                        opt_motion_off: "Vypnuto",
+                        graphics: "Grafika",
+                        graphicsSub: "Automaticky sníží rozlišení, když klesne počet snímků za sekundu.",
+                        opt_quality_auto: "Automaticky",
+                        opt_quality_high: "Vysoká",
+                        opt_quality_low: "Nízká",
+                        showFps: "Zobrazit počet snímků za sekundu",
+                        controls: "Ovládání",
+                        oneThumb: "Ovládání jedním palcem",
+                        oneThumbSub: "Loď sama míří a střílí na nejbližšího nepřítele.",
+                        progress: "Postup",
+                        erase: "Smazat postup…",
+                        about: (a) => `Litadlo ${a.version || "2.2.0"} v jediném souboru HTML funguje i bez internetu.`,
+                        twoThumbs: "Dva palce",
+                        help1: "Položte palec kamkoli na **levou polovinu** a tažením určete směr letu.",
+                        help2: "Tažením po **pravé polovině** míříte. Loď střílí, dokud palec nezvednete.",
+                        help3: "Klepnutím na kulaté tlačítko vyšlete **výboj**, který smete všechny nepřátele v dosahu. Kroužek kolem tlačítka se plní ničením nepřátel. V zásobě můžete mít až tři výboje.",
+                        help4: "Chcete, aby loď mířila za vás? V nastavení zapněte ovládání jedním palcem.",
+                        help5: "Na klávesnici se pohybujete pomocí [WASD], šipkami nebo myší míříte a střílíte. [Mezerník] vyšle výboj a [P] pozastaví hru.",
+                        scoring: "Bodování",
+                        scoring1:
+                            "Po zničených nepřátelích zůstanou zářící jiskry. Proleťte jimi a naplníte ukazatel pod skóre. Pokaždé, když se naplní, vzroste násobič o jeden stupeň až na ×8.",
+                        scoring2:
+                            "Dokud jsou v jezírku nepřátelé, ukazatel klesá. Jakmile se vyprázdní, násobič se o stupeň sníží. Vyšší násobič rozšíří střelbu ze dvou proudů až na vějíř v pěti směrech.",
+                        scoring3:
+                            "Trup vydrží čtyři zásahy. Každý vás stojí jeden dílek trupu a dva stupně násobiče. Po každé zvládnuté vlně se jeden dílek opraví.",
+                        powerUps: "Posílení",
+                        powerUpsText:
+                            "V každé vlně se objeví alespoň jeden elitní nepřítel se zlatým kroužkem. Vydrží o pár zásahů víc, má trojnásobnou hodnotu a zanechá kapsli. Proleťte jí a získáte posílení. Zbývající čas ukazuje kroužek kolem ikony pod tlačítkem pauzy.",
+                        upgrades: "Vylepšení",
+                        upgradesText:
+                            "Po 1., 3. a 5. vlně, v nekonečném režimu po každé druhé vlně, se hra zastaví. Vyberete si jedno ze tří vylepšení. Jejich účinky se sčítají až do konce sektoru.",
+                        fieldGuide: "Atlas nepřátel",
+                        fieldGuideText:
+                            "Většina nepřátel se pohybuje v rytmu hudby, i když ji vypnete. Sledujte rytmus a odhadnete jejich další pohyb.",
+                        paused: "Pozastaveno",
+                        resume: "Pokračovat",
+                        restartSector: "Začít sektor znovu",
+                        restartRun: "Začít znovu",
+                        saveExit: "Uložit a vrátit se k sektorům",
+                        exit: "Ukončit",
+                        exitRetry: "Hru se nepodařilo ukončit. Zkuste to znovu.",
+                        saveFailed: "Hru se nepodařilo uložit.",
+                        exitWarning: "Pokud chcete uložení zopakovat, klepněte na Zrušit a znovu na Ukončit. Při odchodu teď můžete přijít o poslední postup.",
+                        exitAnyway: "Ukončit bez uložení",
+                        saveHint: "Našly se dvě uložené hry. Přepínat mezi nimi můžete v nastavení.",
+                        otherSave: (a) => `Druhá hra · ${a.sectors} z ${a.total} sektorů · ${a.xp} XP`,
+                        switchSave: "Přepnout uloženou hru",
+                        switchTitle: "Otevřít druhou uloženou hru?",
+                        switchDetail: "Aktuální hra a nastavení zůstanou uložené. Tady se k nim můžete vrátit.",
+                        eraseBoth: "Smažou se obě uložené hry včetně všech sektorů, skóre, pilotů a pokusů. Aktuální nastavení zůstane beze změny.",
+                        endRun: "Ukončit pokus",
+                        sectorClear: "Sektor vyčištěn",
+                        runOver: "Konec pokusu",
+                        gameOver: "Konec hry",
+                        kills: "Zničeno",
+                        topMult: "Nejvyšší násobič",
+                        time: "Čas",
+                        nextSector: "Další sektor",
+                        playAgain: "Hrát znovu",
+                        pressKeys: "Vyberte klávesou 1, 2 nebo 3.",
+                        cancel: "Zrušit",
+                        sectorNames: [
+                            "Zážeh",
+                            "Unášení",
+                            "Výsev",
+                            "Obchvat",
+                            "Oběžná dráha",
+                            "Spodní proud",
+                            "Přetížení",
+                            "Zenit",
+                        ],
+                        enemies: {
+                            pouncer: {
+                                name: "Skokan",
+                                info: "Přikrádá se blíž a v rytmu vyskočí. Před skokem uhněte a po dopadu ho sestřelte.",
+                            },
+                            firefly: {
+                                name: "Světluška",
+                                info: "Létá v malých rojích a bliká do rytmu. Je plachá a před vámi uletí.",
+                            },
+                            lancer: {
+                                name: "Kopiník",
+                                info: "Letí rovně a odráží se od břehu. Sledujte úhly odrazu.",
+                            },
+                            sower: {
+                                name: "Rozsévač",
+                                info: "Každých pár dob po vás hodí okvětní lístek, ze kterého se stane úlomek. Každým zásahem přijde o jeden lístek, tak ho sestřelte co nejdřív.",
+                            },
+                            fragment: {
+                                name: "Úlomek",
+                                info: "Lístek, který po vás hodil rozsévač. Je malý, rychlý a nevyzpytatelný.",
+                            },
+                            shieldback: {
+                                name: "Štítonoš",
+                                info: "Natáčí k vám štít a odráží vaše střely. Obleťte ho a zasáhněte ho z boku nebo zezadu.",
+                            },
+                            warden: {
+                                name: "Strážce",
+                                info: "Kolem velkého oka krouží tři stráže. Dokud zbývá aspoň jedna, střely se od oka odrážejí. Sestřelte stráže a zasáhněte oko, než se objeví nová stráž.",
+                            },
+                            guard: {
+                                name: "Stráž",
+                                info: "Krouží kolem strážce a zachytává vaše střely.",
+                            },
+                        },
+                        powers: {
+                            ricochet: { name: "Odraz", info: "Střely se dvakrát odrazí od břehu a doletí dál." },
+                            pierce: { name: "Průraz", info: "Každá střela proletí až třemi nepřáteli." },
+                            homing: {
+                                name: "Navádění",
+                                info: "Střely se stáčejí k nejbližšímu nepříteli před vámi.",
+                            },
+                            drones: {
+                                name: "Drony",
+                                info: "Kolem vás krouží dva drony, střílejí a narážejí do nepřátel.",
+                            },
+                            warp: {
+                                name: "Zpomalení času",
+                                info: "Nepřátelé se pohybují poloviční rychlostí. Vy letíte stále stejně rychle.",
+                            },
+                            shield: { name: "Štít", info: "Zachytí jeden zásah a odhodí nepřátele v okolí." },
+                            echo: { name: "Ozvěna", info: "Každá dávka se po půl době zopakuje." },
+                            bounty: {
+                                name: "Odměna",
+                                info: "Zničení nepřátelé zanechají dvakrát víc jisker a ukazatel neklesá.",
+                            },
+                            prism: { name: "Hranol", info: "Při každém zásahu vyletí další dvě střely." },
+                        },
+                        upgradeTexts: {
+                            side: {
+                                name: "Boční děla",
+                                desc: (l) =>
+                                    l === 1
+                                        ? "Do stran míří dva další proudy střel."
+                                        : "Další dva boční proudy rozšíří vějíř střel.",
+                            },
+                            rapid: { name: "Rychlá palba", desc: () => "Střílíte o 14\u00a0% rychleji." },
+                            tail: { name: "Zadní dělo", desc: () => "S každou dávkou vystřelíte i jednou dozadu." },
+                            chain: {
+                                name: "Řetězový blesk",
+                                desc: (l) =>
+                                    l === 1
+                                        ? "Z každého zničeného nepřítele přeskočí blesk na dalšího."
+                                        : "Blesk přeskočí i na druhého nepřítele.",
+                            },
+                            shrapnel: {
+                                name: "Střepiny",
+                                desc: (l) =>
+                                    l === 1
+                                        ? "Zničení nepřátelé se rozletí na 4 střepiny, které zasáhnou jejich sousedy."
+                                        : "Zničení nepřátelé se rozletí až na 7 střepin.",
+                            },
+                            magnet: {
+                                name: "Magnet",
+                                desc: () => "Dosah přitahování jisker a kapslí se prodlouží o 60\u00a0%.",
+                            },
+                            thrust: { name: "Motory", desc: () => "Letíte o 12\u00a0% rychleji." },
+                            meter: {
+                                name: "Rychlejší násobič",
+                                desc: () => "Každá jiskra se do násobiče započítá dvakrát.",
+                            },
+                            recharge: {
+                                name: "Rychlé nabíjení",
+                                desc: (l) =>
+                                    l === 1
+                                        ? "Výboje se nabíjejí o 40\u00a0% rychleji."
+                                        : "Výboje se nabíjejí o 80\u00a0% rychleji.",
+                            },
+                            fuse: { name: "Dlouhá pojistka", desc: () => "Posílení vydrží o 50\u00a0% déle." },
+                            scav: { name: "Sběrač", desc: () => "V každé vlně potkáte o jednoho elitního nosiče víc." },
+                            aegis: {
+                                name: "Záštita",
+                                desc: () => "Ihned získáte štít. Po rozbití se za 20 sekund obnoví.",
+                            },
+                            ship: {
+                                name: "Pancéřování",
+                                desc: () => "Trup získá další dílek a hned se celý opraví.",
+                            },
+                            bombs: { name: "Balíček výbojů", desc: () => "Okamžitě získáte dva výboje navíc." },
+                        },
+                        surge: "Nápor",
+                        waveN: (a) => `Vlna ${a.n}`,
+                        endless: "Nekonečno",
+                        endlessMode: "Nekonečný režim",
+                        sectorN: (a) => `Sektor ${a.n}`,
+                        sectorName: (a) => `Sektor ${a.n}, ${a.name}`,
+                        lastHow: "Jak dlouho vydržíte?",
+                        nOfM: (a) => `${a.n} z ${a.m}`,
+                        waveSay: (a) => `Vlna ${a.n}.`,
+                        finalSurge: "Poslední nápor",
+                        waveOf: (a) => `Vlna ${a.n} z ${a.m}`,
+                        scoreSay: (a) => `Skóre ${a.score}.`,
+                        nSeconds: { one: "# sekunda", few: "# sekundy", many: "# sekundy", other: "# sekund" },
+                        blocksHit: "Zachytí jeden zásah",
+                        powerEnded: (a) => `${a.name}: konec účinku.`,
+                        shieldRebuilt: "Štít je obnoven.",
+                        bombRecharged: (a) => `Výboj nabit. K dispozici: ${a.n}.`,
+                        upgradeTaken: (a) => `Vybráno: ${a.name}.`,
+                        upgradesList: (a) => `Vylepšení: ${a.list}.`,
+                        noUpgrades: "Zatím žádná vylepšení.",
+                        shieldBroken: "Štít je rozbitý.",
+                        hullHit: "Zásah do trupu.",
+                        hullLeft: (a) => `Trup ${a.n} z ${a.m}.`,
+                        hullMended: (a) => `Trup opraven, ${a.n} z ${a.m}.`,
+                        hullBreached: "Trup proražen",
+                        bombSay: (a) => `Výboj. Zbývá: ${a.n}.`,
+                        bonus: (a) => `Bonus ${a.bonus}`,
+                        hudEndless: (a) => `Nekonečno, vlna ${a.n}`,
+                        hudSector: (a) => `Sektor ${a.s}, ${a.rest}`,
+                        surgeLower: "nápor",
+                        waveOfLower: (a) => `vlna ${a.n} z ${a.m}`,
+                        hudHull: (a) => `Trup ${a.n} z ${a.m}`,
+                        bombLeft: (a) => `Výboj, k dispozici: ${a.n}`,
+                        eyeOpen: "Oko strážce je otevřené.",
+                        pauseEndless: (a) => `Nekonečno, vlna ${a.n}. Skóre ${a.score}.`,
+                        pauseSector: (a) => `Sektor ${a.s}, ${a.name}. Vlna ${a.n} z ${a.m}. Skóre ${a.score}.`,
+                        pausedSay: "Pozastaveno.",
+                        reachedWave: (a) => `Nekonečno, dosažená vlna ${a.n}`,
+                        newBest: "Nový rekord",
+                        bestN: (a) => `Rekord ${a.n}`,
+                        sectorOpen: (a) => `Sektor ${a.n} je otevřený.`,
+                        endlessOpen: "Nekonečný režim je otevřený.",
+                        allCleared: "Všechny sektory jsou vyčištěné. Čeká vás nekonečný režim.",
+                        playing: "Hra",
+                        pickedUp: "Pokračujete tam, kde jste skončili.",
+                        continueSector: (a) => `Sektor ${a.s}, vlna ${a.n}, ${a.points}`,
+                        nPoints: { one: "# bod", few: "# body", many: "# bodu", other: "# bodů" },
+                        chooseSector: "Vybrat sektor",
+                        sectorsCleared: "Vyčištěné sektory",
+                        best: "Rekord",
+                        openAfter: (a) => `Otevře se po sektoru ${a.n}`,
+                        wavesNoEnd: "Vlny bez konce",
+                        notPlayed: "Zatím nehráno",
+                        cleared: "Vyčištěný",
+                        locked: "Zamčený",
+                        endlessLockedToast: "Nekonečný režim se otevře po sektoru 2",
+                        clearFirst: (a) => `Nejdřív vyčistěte sektor ${a.n}`,
+                        percent: (a) => `${a.n}\u00a0%`,
+                        storageApp:
+                            "Postup a nastavení se ukládají do dat aplikace a přenesou se i při exportu.",
+                        storageDevice: "Postup a nastavení se ukládají v tomto zařízení.",
+                        storageNone: "Ukládání je zablokované. Po zavření aplikace o svůj postup přijdete.",
+                        lasts: (a) => `Doba trvání: ${tn("nSeconds", a.n)}.`,
+                        upToLevel: (a) => `, až do úrovně ${a.n}`,
+                        supply: "Zásoby",
+                        newUpgrade: "Nové",
+                        levelOf: (a) => `Úroveň ${a.l} z ${a.m}`,
+                        waveCleared: (a) => `Vlna ${a.n} zvládnuta.`,
+                        waveOfCleared: (a) => `Vlna ${a.n} z ${a.m} zvládnuta.`,
+                        chooseUpgradeSay: "Vyberte vylepšení.",
+                        eraseTitle: "Smazat postup?",
+                        eraseMessage:
+                            "Smažou se odemčené sektory, rekordy, úroveň pilota, talenty, obsah hangáru i uložená hra. Nastavení zůstane beze změny.",
+                        eraseOk: "Smazat",
+                        erased: "Postup smazán",
+                        fpsLine: (a) => `${a.fps} sn./s, ${a.w}×${a.h}, částice: ${a.n}`,
+                        hangar: "Hangár",
+                        talents: "Talenty",
+                        change: "Změnit",
+                        hangarLede: "Vyberte si loď a zbraň pro další pokus. Na vyšších úrovních pilota se otevřou další.",
+                        shipH: "Loď",
+                        weaponH: "Zbraň",
+                        optionsH: "Možnosti startu",
+                        nextRunNote: "Změny platí od dalšího pokusu.",
+                        opensAt: (a) => `Otevře se na úrovni ${a.n}`,
+                        selected: "Vybráno",
+                        pilotLevel: (a) => `Úroveň pilota ${a.n}`,
+                        levelShort: (a) => `Úroveň ${a.n}`,
+                        xpToNext: (a) => `${a.n} do úrovně ${a.l}`,
+                        xpTop: "Nejvyšší úroveň",
+                        pointsFree: {
+                            one: "# volný talentový bod",
+                            few: "# volné talentové body",
+                            many: "# volného talentového bodu",
+                            other: "# volných talentových bodů",
+                        },
+                        noPoints: "Všechny talentové body jsou rozdělené.",
+                        talentsLede:
+                            "Na každé úrovni pilota získáte talentový bod. V každém řádku si vyberte jeden talent. Tím se otevře následující řádek. Výběr můžete kdykoli zdarma změnit.",
+                        taken: "Vybráno",
+                        rowLocked: "Nejdřív vyberte talent o řádek výš",
+                        needPts: {
+                            one: "Potřebujete # bod",
+                            few: "Potřebujete # body",
+                            many: "Potřebujete # bodu",
+                            other: "Potřebujete # bodů",
+                        },
+                        talentOn: (a) => `Vybráno: ${a.name}.`,
+                        talentOff: (a) => `Vráceno: ${a.name}.`,
+                        respec: "Vrátit talenty",
+                        respecDone: "Talentové body jsou zpět",
+                        expGain: (a) => `Zkušenosti +${a.n}`,
+                        expBanked: (a) => `Zkušenosti za pokus +${a.n}`,
+                        xpEvery: "Každý pokus",
+                        xpScore: "Skóre",
+                        xpWaves: "Zvládnuté vlny",
+                        xpClear: "Vyčištěný sektor",
+                        xpTide: "Stoupající příliv",
+                        levelUp: (a) => `Úroveň ${a.n}!`,
+                        unlockedItem: (a) => `${a.name}: novinka v hangáru.`,
+                        unlockedOption: (a) => `Nová možnost startu: ${a.name}.`,
+                        openingSub: "Před první vlnou.",
+                        synergy: "Souhra",
+                        synergySay: (a) => `Souhra: ${a.name}. ${a.info}`,
+                        helpSyn: "Souhry",
+                        helpSynText:
+                            "Dvě posílení, která se doplňují, vytvoří souhru po dobu, kdy jsou obě aktivní. Kapsle často obsahují posílení, které se hodí k tomu vašemu.",
+                        helpGear: "Zbraně a lodě",
+                        helpGearText:
+                            "Před pokusem si je vyberete v hangáru. S každou zbraní se hraje jinak. Posílení i vylepšení fungují se všemi.",
+                        helpPilot: "Úroveň pilota a talenty",
+                        helpPilotText:
+                            "I za krátký pokus získáte zkušenosti. Počítá se skóre, každá zvládnutá vlna i každý vyčištěný sektor. Za každou úroveň získáte talentový bod, za některé také novou loď, zbraň nebo možnost startu. Jak sílíte, vlny se trochu zvětšují.",
+                        shipTexts: {
+                            skiff: { name: "Člun", info: "Vyvážená loď se čtyřmi dílky trupu." },
+                            swallow: {
+                                name: "Vlaštovka",
+                                info: "Lehká loď se třemi dílky trupu. Letí o 18\u00a0% rychleji a přitahuje jiskry z větší dálky.",
+                            },
+                            barge: {
+                                name: "Bárka",
+                                info: "Těžší a pomalejší loď se šesti dílky trupu. Po každé zvládnuté vlně se jí dva opraví.",
+                            },
+                        },
+                        weaponTexts: {
+                            twin: {
+                                name: "Dvojitý proud",
+                                info: "Dva rychlé proudy střel se s rostoucím násobičem rozšiřují.",
+                            },
+                            scatter: { name: "Rozptyl", info: "Krátká sprška broků zblízka roztrhá všechno." },
+                            beam: {
+                                name: "Paprsek",
+                                info: "Souvislý paprsek protne vše v řadě, dokud ho nezastaví štít.",
+                            },
+                            pulse: {
+                                name: "Pulz",
+                                info: "Dvakrát za dobu proletí celým rojem kruh světla. Pulz drží rytmus, takže zrychlení střelby místo toho zvýší jeho sílu.",
+                            },
+                        },
+                        optionTexts: {
+                            opening: { name: "Úvodní volba", info: "Před první vlnou si vyberete vylepšení." },
+                            tide: {
+                                name: "Stoupající příliv",
+                                info: "Nepřátelé jsou o 15\u00a0% rychlejší a vlny o 20\u00a0% větší. Získáte o polovinu víc zkušeností.",
+                            },
+                            headstart: { name: "Náskok", info: "Každý pokus začnete s násobičem ×3." },
+                        },
+                        treeNames: { offence: "Útok", defence: "Obrana", utility: "Podpora" },
+                        talentTexts: {
+                            quick: { name: "Rychlá spoušť", info: "Střílíte o 12\u00a0% rychleji." },
+                            heavy: {
+                                name: "Těžké střely",
+                                info: "Zásahy jsou o 50\u00a0% silnější, ale střílíte o 15\u00a0% pomaleji.",
+                            },
+                            onbeat: { name: "Do rytmu", info: "Výstřely přesně na dobu mají dvojnásobnou sílu." },
+                            splinter: { name: "Třísky", info: "Každý čtvrtý zničený nepřítel se rozletí na čtyři třísky." },
+                            overcharge: { name: "Přebití", info: "Od násobiče ×5 proletí střely jedním nepřítelem." },
+                            arcs: { name: "Jiskření", info: "Z každého čtvrtého zničeného nepřítele přeskočí blesk na dalšího." },
+                            plating: { name: "Pancíř", info: "Získáte jeden dílek trupu navíc." },
+                            shock: {
+                                name: "Rázová vlna",
+                                info: "Zásah zničí okolní světlušky a úlomky a ostatní nepřátele odhodí dvakrát dál.",
+                            },
+                            skin: { name: "Druhá kůže", info: "Každý sektor začnete se štítem." },
+                            steady: {
+                                name: "Pevná ruka",
+                                info: "Při zásahu ztratíte jen jeden stupeň násobiče místo dvou.",
+                            },
+                            laststand: {
+                                name: "Poslední odpor",
+                                info: "Když zbývá poslední dílek, čas se na šest sekund zpomalí. Platí jednou za vlnu.",
+                            },
+                            reprieve: {
+                                name: "Druhá šance",
+                                info: "Jednou za pokus vám místo zničení lodi zůstane jeden dílek a výboj.",
+                            },
+                            reach: {
+                                name: "Větší dosah",
+                                info: "Dosah přitahování jisker a kapslí se prodlouží o 50\u00a0%.",
+                            },
+                            slowburn: { name: "Pomalé hoření", info: "Posílení vydrží o 30\u00a0% déle." },
+                            spare: { name: "Náhradní výboj", info: "Začnete se dvěma výboji." },
+                            charger: { name: "Nabíječka", info: "Výboje se nabíjejí o 30\u00a0% rychleji." },
+                            matchmaker: {
+                                name: "Dohazovač",
+                                info: "Kapsle mnohem častěji přinesou posílení, které doplní to vaše.",
+                            },
+                            scout: { name: "Průzkumník", info: "V každé vlně potkáte o jednoho elitního nepřítele víc." },
+                        },
+                        synergyTexts: {
+                            needle: { name: "Bouře jehel", info: "Střely proletí vším a třikrát se odrazí." },
+                            hive: { name: "Úl", info: "Drony střílejí dvakrát rychleji a jejich střely se samy navádějí." },
+                            gleaners: { name: "Sběrači", info: "Jiskry k vám přiletí z celého jezírka." },
+                            starburst: { name: "Ohňostroj", info: "Střely se rozštěpí na pět a každá z nich proráží dál." },
+                            haven: {
+                                name: "Útočiště",
+                                info: "Nepřátelé, kteří narazí do štítu, shoří a štít vydrží.",
+                            },
+                            stillwater: { name: "Klidná hladina", info: "Každá dávka se zopakuje dvakrát." },
+                            chorus: { name: "Sbor", info: "Ozvěny se navádějí na nepřátele." },
+                        },
+                    },
                 };
                 const lang = (() => {
                     let loc = "";
@@ -3045,7 +3536,8 @@
                         loc = "";
                     }
                     if (!loc) loc = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
-                    return /^sk([-_]|$)/i.test(loc) ? "sk" : "en";
+                    const code = loc.split(/[-_]/, 1)[0].toLowerCase();
+                    return code === "sk" || code === "cs" ? code : "en";
                 })();
                 const words = STRINGS[lang];
                 function t(key, args) {
@@ -3053,7 +3545,7 @@
                     if (typeof v === "function") return v(args || {});
                     return v === undefined ? key : v;
                 }
-                // A count with its noun: {one: "# ship", other: "# ships"} (Slovak adds few and many). `shown` is the
+                // A count with its noun: {one: "# ship", other: "# ships"} (Czech and Slovak also use few). `shown` is the
                 // number as written, when it is formatted (1 250).
                 function tn(key, n, shown) {
                     const forms = t(key);
@@ -3061,7 +3553,7 @@
                     try {
                         cat = new Intl.PluralRules(lang).select(n);
                     } catch (e) {
-                        cat = n === 1 ? "one" : lang === "sk" && n >= 2 && n <= 4 ? "few" : "other";
+                        cat = n === 1 ? "one" : forms.few && n >= 2 && n <= 4 ? "few" : "other";
                     }
                     return (forms[cat] || forms.other).replace("#", shown === undefined ? String(n) : shown);
                 }
@@ -3090,7 +3582,7 @@
                 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
                 const lerp = (a, b, t) => a + (b - a) * t;
                 const TAU = Math.PI * 2;
-                const NF = new Intl.NumberFormat();
+                const NF = new Intl.NumberFormat(lang);
                 const fmt = (n) => NF.format(Math.round(n));
                 const mmss = (s) => {
                     s = Math.max(0, Math.round(s));
@@ -3187,63 +3679,120 @@
                     }
                     return base;
                 }
+                // Read a complete run from one place. Mixing two copies can join a pilot to another run,
+                // or bring back a snapshot after the player deliberately ended it.
+                function readGame(value) {
+                    if (!value || value.v !== 1) return null;
+                    const { progress } = value;
+                    if (!progress || typeof progress !== "object" || Array.isArray(progress)) return null;
+                    return merge(clone(DEFAULTS), value);
+                }
+                function readSave(value) {
+                    const game = readGame(value);
+                    if (!game) return null;
+                    // Ignore impossible dates, but tolerate a small clock adjustment and rapid successive saves.
+                    const at = value.savedAt;
+                    const stamp = Number.isSafeInteger(at) && at > 0 && at <= Date.now() + 86400000 ? at : 0;
+                    return { game, stamp, alternate: readGame(value.alternate) };
+                }
                 const Store = {
                     data: clone(DEFAULTS),
+                    alternate: null,
+                    stamp: 0,
                     ls: null,
                     kv: null,
                     where: "memory",
+                    pending: Promise.resolve(),
+                    switching: false,
                     async init() {
+                        let device = null, app = null;
                         try {
-                            const t = "__gf_probe";
-                            localStorage.setItem(t, "1");
-                            localStorage.removeItem(t);
+                            const raw = localStorage.getItem(SAVE_KEY);
+                            if (raw) device = readSave(JSON.parse(raw));
                             this.ls = localStorage;
-                            this.where = "device";
-                        } catch (e) {
-                            this.ls = null;
-                        }
-                        if (this.ls) {
-                            try {
-                                const raw = this.ls.getItem(SAVE_KEY);
-                                if (raw) merge(this.data, JSON.parse(raw));
-                            } catch (e) {
-                                /* corrupt: keep defaults */
-                            }
+                        } catch {
+                            // A failed read does not give us permission to overwrite the unread copy.
                         }
                         const kv = host && host.data && host.data.kv;
                         if (kv && typeof kv.set === "function" && avail(["data.kv", "data.kv.get", "data"], kv.get)) {
                             try {
-                                const v = await withTimeout(kv.get(SAVE_KEY), 1500);
+                                app = readSave(await withTimeout(kv.get(SAVE_KEY), 1500));
                                 this.kv = kv;
-                                this.where = "app";
-                                if (v && typeof v === "object") merge(this.data, v);
-                                else this.save();
-                            } catch (e) {
-                                this.kv = null;
+                            } catch {
+                                // Keep playing from the device copy while the app store is unavailable.
                             }
                         }
+                        const [first, second] = !device || (app && app.stamp > device.stamp)
+                            ? [app, device] : [device, app];
+                        if (!first) return;
+                        this.data = first.game;
+                        this.stamp = first.stamp;
+                        this.alternate = first.alternate;
+                        // Older games had no save date. Prefer the device in a tie and keep both games
+                        // together under the same key, so a failed write cannot lose the other pilot.
+                        if (
+                            second &&
+                            !this.alternate &&
+                            (!second.stamp || first.stamp === second.stamp) &&
+                            JSON.stringify(first.game) !== JSON.stringify(second.game)
+                        ) {
+                            this.alternate = second.game;
+                            // If only one store accepts the pair, prefer its complete copy next time.
+                            this.stamp = Math.max(this.stamp + 1, Date.now());
+                        }
                     },
-                    save() {
+                    async save({ unchanged = false } = {}) {
+                        if (this.switching) return false;
+                        return this.write(this.data, this.alternate, unchanged);
+                    },
+                    async write(game, alternate, unchanged) {
+                        // Simply opening an older copy while the other store is offline must not make it newer.
+                        if (!unchanged) this.stamp = Math.max(Date.now(), this.stamp + 1);
                         let json;
                         try {
-                            json = JSON.stringify(this.data);
-                        } catch (e) {
-                            return;
+                            json = JSON.stringify({ ...game, savedAt: this.stamp, alternate });
+                        } catch {
+                            return false;
                         }
+                        let local = false;
                         if (this.ls) {
                             try {
                                 this.ls.setItem(SAVE_KEY, json);
-                            } catch (e) {
-                                /* quota or blocked */
+                                local = true;
+                            } catch {
+                                // The app store may still be writable.
                             }
                         }
-                        if (this.kv) {
+                        this.where = local ? "device" : "memory";
+                        if (!this.kv) return local;
+                        // Serialize immutable snapshots. A slow earlier write must never undo a later one.
+                        const write = this.pending.then(async () => {
                             try {
-                                const r = this.kv.set(SAVE_KEY, JSON.parse(json));
-                                if (r && r.catch) r.catch(() => {});
-                            } catch (e) {
-                                /* ignore */
+                                await this.kv.set(SAVE_KEY, JSON.parse(json));
+                                return true;
+                            } catch {
+                                return false;
                             }
+                        });
+                        this.pending = write;
+                        const saved = await write;
+                        if (saved && this.pending === write) this.where = "app";
+                        return saved || local;
+                    },
+                    async switchSave() {
+                        if (!this.alternate || this.switching) return false;
+                        const before = this.stamp;
+                        this.switching = true;
+                        try {
+                            // Keep the old run active until the complete pair has been saved in its new order.
+                            if (!(await this.write(this.alternate, this.data, false))) {
+                                this.stamp = before;
+                                return false;
+                            }
+                            [this.data, this.alternate] = [this.alternate, this.data];
+                            return true;
+                        } finally {
+                            this.switching = false;
                         }
                     },
                 };
@@ -8309,6 +8858,7 @@ void main(){
                     c.y += (ty - c.y) * k;
                 }
                 function saveSnapshot() {
+                    if (Store.switching) return;
                     if (!run || run.done || run.state === "clear" || run.state === "over") return;
                     const p = world.p;
                     Store.data.snapshot = {
@@ -9309,6 +9859,7 @@ void main(){
                     return `rgb(${Math.round(t[0] * 255 * k)},${Math.round(t[1] * 255 * k)},${Math.round(t[2] * 255 * k)})`;
                 }
                 function renderHome() {
+                    $("#save-hint").hidden = !Store.alternate;
                     const snap = Store.data.snapshot,
                         live = run && !run.done ? run : null;
                     const c = $("#btn-continue"),
@@ -9621,6 +10172,15 @@ void main(){
                     // VIBRATION: grey out the toggle where the device has no vibration
                     // const hp = $('[data-setting="haptics"]');
                     // if (hp && typeof navigator.vibrate !== "function") { hp.disabled = true; $("#haptics-desc").textContent = "This device does not offer vibration to apps like this one."; }
+                    const other = Store.alternate;
+                    $("#btn-switch").hidden = $("#other-save").hidden = !other;
+                    if (other) {
+                        $("#other-save").textContent = t("otherSave", {
+                            sectors: other.progress.cleared.length,
+                            total: NSECT,
+                            xp: fmt(other.meta.xp),
+                        });
+                    }
                     $("#storage-line").textContent =
                         Store.where === "app"
                             ? t("storageApp")
@@ -9904,7 +10464,8 @@ void main(){
                     dp.addEventListener("close", () => {
                         const v = dp.returnValue;
                         needsRender = true;
-                        if (v === "route" || !run) return;
+                        // A refused Exit may have reopened Pause before the old close event arrives.
+                        if (dp.open || v === "route" || !run) return;
                         if (v === "restart") {
                             // A restarted run still earns its experience.
                             P.kills += run.kills;
@@ -9964,10 +10525,35 @@ void main(){
                         renderTalents();
                         toast(t("respecDone"));
                     });
+                    $("#btn-switch").addEventListener("click", async () => {
+                        if (!Store.alternate) return;
+                        const confirmed = await ownConfirm({
+                            title: t("switchTitle"),
+                            message: t("switchDetail"),
+                            confirmLabel: t("switchSave"),
+                        });
+                        if (!confirmed) return;
+                        const settings = $("#screen-settings");
+                        settings.inert = true;
+                        const switched = await Store.switchSave();
+                        settings.inert = false;
+                        if (!switched) {
+                            localToast(t("saveFailed"));
+                            return;
+                        }
+                        run = null;
+                        pendingStart = null;
+                        bindProgress();
+                        applyTheme();
+                        applyMotion();
+                        Sound.apply();
+                        syncRoster();
+                        go("#/");
+                    });
                     $("#btn-reset").addEventListener("click", async () => {
                         const ok = await confirmBox({
                             title: t("eraseTitle"),
-                            message: t("eraseMessage"),
+                            message: t(Store.alternate ? "eraseBoth" : "eraseMessage"),
                             confirmLabel: t("eraseOk"),
                             danger: true,
                         });
@@ -9979,9 +10565,11 @@ void main(){
                         for (const k of Object.keys(M)) delete M[k];
                         Object.assign(M, pilot, { v: 1 });
                         Store.data.snapshot = null;
+                        Store.alternate = null;
                         run = null;
-                        Store.save();
-                        toast(t("erased"));
+                        const saved = await Store.save();
+                        renderSettings();
+                        toast(t(saved ? "erased" : "saveFailed"));
                     });
                     $("#screen-home").addEventListener("pointerdown", (e) => {
                         if (e.target.closest("a,button,svg.logo,p,h1")) return;
@@ -10038,6 +10626,38 @@ void main(){
                     lastNow = 0;
                     needsRender = true;
                 }
+                let leaving = false;
+                async function exitGame(event) {
+                    if (leaving) return;
+                    leaving = true;
+                    const trigger = event.currentTarget;
+                    const stillHere = () => !document.hidden && trigger.getClientRects().length > 0;
+                    const pause = $("#dlg-pause");
+                    const wasPaused = pause.open;
+                    try {
+                        // Pause already captured the live run. Finish the writes before leaving the page.
+                        const saved = await withTimeout(Store.save({ unchanged: true }), 1800).catch(() => false);
+                        if (!stillHere() || (wasPaused && !pause.open)) return;
+                        if (saved) {
+                            if (!(await window.confirmToolExit())) return;
+                        } else {
+                            const confirmed = await ownConfirm({
+                                title: t("saveFailed"),
+                                message: t("exitWarning"),
+                                confirmLabel: t("exitAnyway"),
+                            });
+                            if (!confirmed) return;
+                        }
+                        if (!stillHere() || (wasPaused && !pause.open)) return;
+                        if (wasPaused) pause.close("route");
+                        await window.zapli.app.close();
+                    } catch {
+                        if (wasPaused && route === "play" && run && run.paused) pauseGame(t("exitRetry"));
+                        else localToast(t("exitRetry"));
+                    } finally {
+                        leaving = false;
+                    }
+                }
                 function wirePlatform() {
                     document.addEventListener("visibilitychange", () => {
                         if (document.hidden) onBackground();
@@ -10045,6 +10665,12 @@ void main(){
                     });
                     window.addEventListener("pagehide", saveSnapshot);
                     const app = host && host.app;
+                    if (app && typeof app.close === "function" && can("app.close")) {
+                        for (const button of $$("[data-zapli-exit]")) {
+                            button.hidden = false;
+                            button.addEventListener("click", exitGame);
+                        }
+                    }
                     if (app && avail(["app.on", "app.events", "app"], app.on)) {
                         try {
                             app.on("pause", onBackground);
@@ -10131,14 +10757,24 @@ void main(){
                 /* =========================================================
    Boot
    ========================================================= */
-                async function boot() {
-                    translatePage();
-                    await Store.init();
+                function bindProgress() {
                     S = Store.data.settings;
                     P = Store.data.progress;
                     M = Store.data.meta;
                     settleMeta();
-                    Store.save();
+                }
+                async function boot() {
+                    translatePage();
+                    if (host) {
+                        try {
+                            await withTimeout(host.ready, 1500);
+                        } catch {
+                            host = null;
+                        }
+                    }
+                    await Store.init();
+                    bindProgress();
+                    Store.save({ unchanged: true });
                     applyTheme();
                     setupRenderer();
                     applyMotion();
@@ -10152,5 +10788,98 @@ void main(){
                 boot();
             })();
         </script>
+<script data-exit-dialog>
+(function installExitDialog(appName) {
+  // The page stays open unless the person presses Exit in this dialog.
+  let asking = false;
+  window.confirmToolExit = async (locale) => {
+    if (asking || document.hidden) return false;
+    const lang = (locale || document.documentElement.lang || "en").toLowerCase().split("-")[0];
+    const [question, stay, leave] = lang === "cs"
+      ? [`Ukončit ${appName}?`, "Zůstat", "Ukončit"]
+      : lang === "sk"
+        ? [`Ukončiť ${appName}?`, "Zostať", "Ukončiť"]
+        : [`Exit ${appName}?`, "Stay", "Exit"];
+    const box = document.createElement("dialog");
+    box.id = "zapli-exit-confirm";
+    box.lang = lang;
+    box.setAttribute("aria-labelledby", "zapli-exit-title");
+    const style = document.createElement("style");
+    style.textContent = `
+        #zapli-exit-confirm[open] {
+          all: revert; position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+          display: block; width: min(22rem, 92vw); max-height: 90vh; overflow: auto;
+          padding: 22px; background: #fff; color: #17213a; border: 0; border-radius: 22px;
+          box-shadow: 0 16px 54px #07102844; font: 1rem/1.35 system-ui, sans-serif;
+        }
+        #zapli-exit-confirm::backdrop { background: rgba(8, 15, 32, .55); }
+        #zapli-exit-confirm h2 {
+          all: unset; display: block; font-size: 1.24em; font-weight: 700;
+          text-align: center; overflow-wrap: anywhere; margin-bottom: 20px;
+        }
+        #zapli-exit-confirm div { all: unset; display: flex; flex-wrap: wrap; gap: 10px; }
+        #zapli-exit-confirm button {
+          all: unset; display: block; flex: 1 1 5em; padding: 4px 12px; min-height: 44px;
+          text-align: center; overflow-wrap: anywhere; border-radius: 14px; cursor: pointer;
+          font-weight: 650; color: #203458; background: #e9eef8;
+        }
+        #zapli-exit-confirm button[data-leave] { background: #3156bc; color: white; }
+        #zapli-exit-confirm button:focus-visible { outline: 3px solid #7998ef; outline-offset: 2px; }
+        #zapli-exit-confirm button:active { opacity: .8; }
+        @media (prefers-color-scheme: dark) {
+          #zapli-exit-confirm[open] { background: #20283a; color: #f7f9ff; }
+          #zapli-exit-confirm button { background: #36435b; color: #fff; }
+          #zapli-exit-confirm button[data-leave] { background: #b7caff; color: #132854; }
+        }
+    `;
+    const heading = document.createElement("h2");
+    heading.id = "zapli-exit-title";
+    heading.textContent = question;
+    const actions = document.createElement("div");
+    const cancel = document.createElement("button");
+    const confirm = document.createElement("button");
+    cancel.type = confirm.type = "button";
+    cancel.setAttribute("data-stay", "");
+    cancel.setAttribute("autofocus", "");
+    confirm.setAttribute("data-leave", "");
+    cancel.textContent = stay;
+    confirm.textContent = leave;
+    actions.append(cancel, confirm);
+    box.append(style, heading, actions);
+    if (typeof box.showModal !== "function") return window.confirm(question);
+    asking = true;
+    return new Promise((resolve) => {
+      let done = false;
+      function finish(leave) {
+        if (done) return;
+        done = true;
+        window.removeEventListener("pagehide", dismiss);
+        document.removeEventListener("visibilitychange", dismiss);
+        if (box.open) box.close();
+        box.remove();
+        asking = false;
+        resolve(leave);
+      }
+      const dismiss = () => finish(false);
+      cancel.addEventListener("click", dismiss);
+      confirm.addEventListener("click", () => finish(!document.hidden));
+      box.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        dismiss();
+      });
+      box.addEventListener("close", dismiss);
+      box.addEventListener("keydown", (event) => event.stopPropagation());
+      window.addEventListener("pagehide", dismiss);
+      document.addEventListener("visibilitychange", dismiss);
+      document.body.append(box);
+      try {
+        box.showModal();
+      } catch {
+        dismiss();
+      }
+    });
+  };
+})("Litadlo");
+</script>
     </body>
 </html>

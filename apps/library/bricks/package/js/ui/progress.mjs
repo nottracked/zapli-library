@@ -33,7 +33,7 @@ export function normSettings(s) {
     effects: ["auto", "full", "calm"].includes(v.effects) ? v.effects : "auto",
     openAll: v.openAll === true,
     theme: ["device", "light", "dark"].includes(v.theme) ? v.theme : "device",
-    ui: ["auto", "en", "sk"].includes(v.ui) ? v.ui : "auto",
+    ui: ["auto", "en", "sk", "cs"].includes(v.ui) ? v.ui : "auto",
     seenHelp: v.seenHelp === true,
   };
 }

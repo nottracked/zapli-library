@@ -1,5 +1,5 @@
 // Every text the game shows or speaks, by language, and the helpers that pick the language and fill the page.
-// Counts use plural forms ({one, few, other}: Slovak has "few" for 2-4).
+// Counts use plural forms ({one, few, other}: Slovak and Czech have "few" for 2-4).
 
 const COMMON = {
   en: {
@@ -8,6 +8,7 @@ const COMMON = {
     statistics: "Statistics",
     howToPlay: "How to play",
     settings: "Settings",
+    exitTool: "Exit",
     cardTable: "Card table",
     gameBar: "Game",
     newGame: "New game",
@@ -154,6 +155,7 @@ const COMMON = {
     statistics: "Štatistiky",
     howToPlay: "Ako hrať",
     settings: "Nastavenia",
+    exitTool: "Ukončiť",
     cardTable: "Herný stôl",
     gameBar: "Hra",
     newGame: "Nová hra",
@@ -320,6 +322,179 @@ const COMMON = {
     tldrTip2: "Otočte telefón *na šírku* a karty budú väčšie.",
     turnTip: "Otočte telefón na šírku a karty budú väčšie",
     sidewaysNote: "Najväčšie karty budú, keď telefón otočíte na šírku.",
+  },
+  cs: {
+    moves: "Tahy",
+    time: "Čas",
+    statistics: "Statistiky",
+    howToPlay: "Jak hrát",
+    settings: "Nastavení",
+    exitTool: "Ukončit",
+    cardTable: "Herní stůl",
+    gameBar: "Hra",
+    newGame: "Nová hra",
+    undo: "Zpět",
+    hint: "Nápověda",
+    finish: "Dokončit",
+    newTitle: "Opustit rozdání?",
+    newBody: "Pokud začnete znovu nebo si necháte rozdat nové karty, tato hra se započítá jako prohra.",
+    keepPlaying: "Hrát dál",
+    replayDeal: "Začít znovu",
+    newDeal: "Nové rozdání",
+    done: "Hotovo",
+    close: "Zavřít",
+    tabLook: "Vzhled",
+    tabGame: "Hra",
+    cardSize: "Velikost karet",
+    sizeNormal: "Běžné",
+    sizeLarge: "Velké",
+    sizeLargest: "Největší",
+    sizeAuto: "Podle velikosti písma v telefonu. Pokud si vyberete jinou velikost, uloží se.",
+    sizeKept: "Zvolená velikost zůstane stejná, i když v telefonu změníte velikost písma.",
+    colours: "Barvy",
+    four: "Čtyři barvy",
+    contrast: "Vysoký kontrast",
+    contrastSub: "Čistě bílé karty, silnější okraje a tmavší barvy.",
+    theme: "Světlý nebo tmavý režim",
+    themeDevice: "Podle telefonu",
+    themeLight: "Světlý",
+    themeDark: "Tmavý",
+    helpers: "Pomůcky",
+    gamesPlayed: "Odehrané hry",
+    gamesWon: "Vyhrané hry",
+    winRate: "Úspěšnost",
+    bestTime: "Nejlepší čas",
+    fewestMoves: "Nejméně tahů",
+    winStreak: "Série výher",
+    longestStreak: "Nejdelší série",
+    statsNote: "Hra se započítá po prvním tahu. Statistiky zůstávají jen v tomto zařízení.",
+    resetYes: "Smazat statistiky",
+    resetNo: "Ponechat",
+    reset: "Vynulovat…",
+    statsCleared: "Statistiky byly smazány.",
+    helpMoving: "Přesouvání karet",
+    helpKeys: "Klávesnice",
+    helpStorage: "Rozehraná hra, nastavení a statistiky se ukládají jen v tomto zařízení.",
+    solved: "Vyhráli jste!",
+    newBestTime: "Nový nejlepší čas",
+    fewestYet: "Zatím nejméně tahů",
+    suits: ["piky", "srdce", "kříže", "káry"],
+    ranks: [
+      "",
+      "eso",
+      "dvojka",
+      "trojka",
+      "čtyřka",
+      "pětka",
+      "šestka",
+      "sedmička",
+      "osmička",
+      "devítka",
+      "desítka",
+      "kluk",
+      "dáma",
+      "král",
+    ],
+    card: (a) => {
+      const forms = [
+        ["pikové", "pikový", "piková"],
+        ["srdcové", "srdcový", "srdcová"],
+        ["křížové", "křížový", "křížová"],
+        ["kárové", "kárový", "kárová"],
+      ][a.s];
+      return `${forms[a.r === 1 ? 0 : a.r === 11 || a.r === 13 ? 1 : 2]} ${a.rank}`;
+    },
+    nCards: { one: "# karta", few: "# karty", other: "# karet" },
+    nMoves: { one: "# tah", few: "# tahy", other: "# tahů" },
+    nWins: { one: "# výhra", few: "# výhry", other: "# výher" },
+    nGames: { one: "# hra", few: "# hry", other: "# her" },
+    nGamesOf: { one: "# hry", few: "# her", other: "# her" },
+    columnEmptyLabel: (a) => `Sloupec ${a.i} je prázdný`,
+    placeColumn: (a) => `sloupec ${a.i}`,
+    moved: (a) => `${a.card}${a.more ? ` a ${a.more}` : ""} na ${a.place}.`,
+    undone: "Poslední tah byl vrácen.",
+    noMove: (a) => `${a.Card}: žádný možný tah.`,
+    noFit: (a) => `${a.Card} nepatří na ${a.place}.`,
+    hintMove: (a) => `Zkuste tento tah: ${a.card} na ${a.place}.`,
+    solvedSr: (a) => `Vyhráli jste za ${a.time}. Počet tahů: ${a.n}.`,
+    winRecord: (a) => `${a.mode}${a.wins} z ${a.gamesOf}, série výher: ${a.streak}.`,
+    picked: (a) => `Zvednutá karta: ${a.card}. Klepněte, kam ji chcete dát.`,
+    pickedRun: (a) => `Zvednuté karty: ${a.card} a ${a.more}. Klepněte, kam je chcete dát.`,
+    putBack: "Karta je zpátky na místě.",
+    cardShape: "Tvar karet",
+    cardBack: "Rub karet",
+    tableLabel: "Stůl",
+    language: "Jazyk",
+    langAuto: "Automaticky",
+    tapMode: "Klepnutí na kartu",
+    tapSelect: "Zvedne ji",
+    tapSend: "Přesune ji na nejlepší místo",
+    tapNote:
+      "Zvednutou kartu přesunete klepnutím na cílové místo. Když je zapnuté zvýraznění cílů, dalším klepnutím na kartu ji pošlete na nejlepší místo.",
+    shape_rect: "Obdélník",
+    shape_heart: "Srdce",
+    shape_lace: "Krajka",
+    shape_ticket: "Lístek",
+    shape_pebble: "Oblázek",
+    shape_flower: "Květ",
+    shapeSmaller: (a) => `${a.names}: při této velikosti jsou čísla o něco menší, aby se na kartu vešla.`,
+    shapeNone: (a) => `${a.names}: při této velikosti karet nelze použít.`,
+    back_stripes: "Pruhy",
+    back_hearts: "Srdíčka",
+    back_flowers: "Květy",
+    back_stars: "Hvězdy",
+    back_checks: "Kostky",
+    back_waves: "Vlny",
+    back_zigzag: "Cikcak",
+    back_contrast: "Vysoký kontrast",
+    table_felt: "Zelené sukno",
+    table_seed: "Barva aplikace",
+    table_blue: "Modrý",
+    table_wine: "Vínový",
+    table_grey: "Světle šedý",
+    table_black: "Klidný kontrastní",
+    daily: "Denní hra",
+    playToday: "Hrát dnešní hru",
+    prevMonth: "Předchozí měsíc",
+    nextMonth: "Další měsíc",
+    nDaysSolved: {
+      one: "Tento měsíc máte vyřešený # den.",
+      few: "Tento měsíc máte vyřešené # dny.",
+      other: "Tento měsíc máte vyřešeno # dní.",
+    },
+    dayLabel: (a) => `${a.date}${a.won ? ", vyřešeno" : ""}${a.today ? ", dnes" : ""}`,
+    dailyOf: (a) => `Denní hra ${a.date}`,
+    dailyWon: (a) => `Denní hra ${a.date} je vyřešená.`,
+    hintsOpt: "Nápověda",
+    autoFinish: "Automaticky dohrát",
+    showTargets: "Ukázat, kam karta patří",
+    showTargetsSub: "Když zvednete kartu, vhodná místa se rozsvítí. Dalším klepnutím ji přesunete na nejlepší z nich.",
+    clock: "Zobrazovat čas",
+    clockSub: "Pro osobní rekordy se čas měří, i když ho nevidíte.",
+    undoNote: "Vždy můžete vrátit libovolný počet tahů.",
+    deckStyle: "Styl karet",
+    deck_bold: "Výrazný",
+    deck_crisp: "Jednoduchý",
+    lightOpt: "Upozornit, když už nelze vyhrát",
+    lightWin: "Stále lze vyhrát",
+    lightLost: "Už nelze vyhrát",
+    lightUnsure: "Není jisté, zda ještě lze vyhrát",
+    lightChecking: "Ověřuji, zda ještě lze vyhrát",
+    lightOff: "Ověřování je vypnuté",
+    lostNotice: "Z této pozice už nelze vyhrát.",
+    backWinnable: (a) => `Zpět o ${a.moves} do pozice, ze které lze vyhrát`,
+    backDone: "Z této pozice můžete zase vyhrát.",
+    hintThinking: "Hledám tah, který vede k výhře…",
+    hintLost: "Odtud už žádný tah k výhře nevede.",
+    keepLooking: "Hledat dál",
+    noMovesLeft: "Žádný další tah není možný. Vraťte několik tahů nebo začněte novou hru.",
+    tldrTitle: "Za 15 sekund",
+    goalLabel: "Cíl:",
+    tipLabel: "Tip:",
+    moreRules: "Více o pravidlech",
+    tldrTip2: "Otočte telefon *na šířku* a karty budou větší.",
+    turnTip: "Otočte telefon na šířku a karty budou větší",
+    sidewaysNote: "Největší karty uvidíte, když telefon otočíte na šířku.",
   },
 };
 
@@ -661,11 +836,179 @@ const GAME = {
     dealEasy: "Riešiteľné rozdanie",
     dealAny: "Akékoľvek rozdanie",
   },
+  cs: {
+    appName: "Patience",
+    allGames: "Všechny hry",
+    chooseGame: "Vyberte hru",
+    gameName: { pyramid: "Pyramida", golf: "Golf", peaks: "Vrcholy" },
+    gameTag: {
+      pyramid: "Dvojice se součtem 13",
+      golf: "O jednu výš nebo níž v sedmi sloupcích",
+      peaks: "Vyčistěte tři vrcholy tahy o jednu výš nebo níž",
+    },
+    fresh: "Hrát",
+    inPlay: (a) => `Pokračovat · ${a.moves}`,
+    winsLine: (a) => `Výhry: ${a.won} z ${a.played}`,
+    dailyChip: "Dnešní rozdání",
+    dailyChipDone: "Dnešní rozdání vyřešeno",
+    openGame: (a) => `Hrát hru ${a.game}`,
+    openDaily: (a) => `Dnešní rozdání · ${a.game}`,
+    firstHelp: (a) => `${a.game} · Jak hrát`,
+    turnTipShort: "Na šířku jsou karty větší",
+    lightTap: "Klepnutím zjistíte, co ukazatel znamená",
+    lightIntro: "Zelená tečka u počtu tahů znamená, že rozdání lze ještě vyhrát. Kdykoli na ni můžete klepnout.",
+    lightTipWin:
+      "Zelená tečka znamená, že stále můžete vyhrát. Po tahu, který výhru znemožní, se zbarví oranžově a jedním klepnutím se můžete vrátit.",
+    lightTipLost:
+      "Oranžová tečka znamená, že odtud už nelze vyhrát. Tlačítkem Zpět na dolní liště se vrátíte do řešitelné pozice.",
+    lightTipUnsure: "Prázdný kroužek znamená, že hra ještě hledá řešení nebo ho včas nedokázala ověřit.",
+    lightTipOff: "Ukazatel možnosti výhry je vypnutý. Zapnete ho v Nastavení na kartě Hra.",
+    fourSub: "Kříže budou zelené a káry modré.",
+    pyrGoal: "Odstraňte všech 28 karet z *pyramidy*.",
+    pyrRule1: "Odstraňujte *dvě volné karty se součtem 13*, třeba 6 a 7 nebo kluka a dvojku.",
+    pyrRule2: "*Král* má hodnotu 13 a stačí na něj klepnout. Dáma má 12 a kluk 11.",
+    pyrRule3: "Karta je *volná*, když ji už žádná jiná karta nezakrývá.",
+    pyrRule4: "Nevíte, jak dál? *Klepnutím na balíček* otočíte kartu. I tu lze použít do dvojice.",
+    pyrTip: "Před výběrem dvojice se podívejte, která karta uvolní víc dalších karet.",
+    golfGoal: "Přesuňte všech *sedm sloupců* na odkládací hromádku.",
+    golfRule1:
+      "Zahrajte *odkrytou kartu* ze sloupce, je-li *o jednu vyšší nebo nižší* než odložená karta. Na 7 patří 6 či 8.",
+    golfRule2: {
+      none: "Na barvě nezáleží. *Na krále nelze nic položit.*",
+      queen: "Na barvě nezáleží. *Na krále patří jen dáma.*",
+      wrap: "Na barvě nezáleží. *Král a eso* mohou následovat po sobě.",
+    },
+    golfRule3: "Nevíte, jak dál? *Klepnutím na balíček* otočíte novou kartu na odkládací hromádku.",
+    golfTip: "Střídejte směr. Třeba 5, 6, 5, 4 vám pomůže zahrát víc karet za sebou.",
+    peaksGoal: "Přesuňte všechny *tři vrcholy* na odkládací hromádku.",
+    peaksRule1: "Zahrajte kartu *lícem nahoru*, která je *o jednu vyšší nebo nižší* než odložená karta.",
+    peaksRule2: {
+      wrap: "Na barvě nezáleží. *Král a eso* mohou následovat po sobě.",
+      nowrap: "Na barvě nezáleží. Král a eso po sobě následovat *nemohou*.",
+    },
+    peaksRule3: "Karta se *otočí*, jakmile ji žádná jiná karta nezakrývá.",
+    peaksRule4: "Nevíte, jak dál? *Klepněte na balíček*. Tím skončí vaše *série* karet.",
+    peaksTip: "Než otočíte kartu z balíčku, zahrajte co nejdelší sérii.",
+    pyrHelpGoal:
+      "Odstraňte všech 28 karet pyramidy. Součet hodnot dvojice musí být 13. Eso má hodnotu 1, kluk 11, dáma 12 a král 13, takže krále odstraňujete samostatně. Karty, které zbudou v balíčku, se nepočítají.",
+    pyrHelpFree: "Karta je volná, když odstraníte obě karty, které ji překrývají. Spodní řada je volná od začátku.",
+    pyrHelpWaste:
+      "Volná je i horní karta odkládací hromádky. Spárujte ji s kartou z pyramidy. Pokud je to král, stačí na něj klepnout.",
+    pyrHelpStock: {
+      0: "Klepnutím na balíček otočíte další kartu na odkládací hromádku. Až balíček dojde, klepnutím hromádku otočíte zpátky. Můžete to opakovat, kolikrát chcete.",
+      1: "Klepnutím na balíček otočíte další kartu na odkládací hromádku. Balíček můžete projít jen jednou.",
+      3: "Klepnutím na balíček otočíte další kartu na odkládací hromádku. Až balíček dojde, klepnutím hromádku otočíte zpátky. Balíček můžete projít celkem třikrát.",
+    },
+    pyrHelpMoving:
+      "Klepněte na volnou kartu a pak na kartu, která s ní dá součet 13. Dalším klepnutím na zvednutou kartu ji vrátíte. Můžete také přetáhnout jednu kartu na druhou.",
+    golfHelpGoal:
+      "Přesuňte všech 35 karet ze sedmi sloupců na odkládací hromádku. Karty, které zbudou v balíčku, se nepočítají.",
+    golfHelpPlay:
+      "Z každého sloupce lze přesunout jen odkrytou kartu. Můžete ji položit na odkládací hromádku, pokud je o jednu vyšší nebo nižší než horní karta hromádky. Na barvě nezáleží.",
+    golfHelpKings:
+      "V klasickém Golfu nelze na krále nic položit a na eso patří jen dvojka. V Nastavení můžete na krále povolit dámu nebo dámu i eso. Ve druhém případě smíte položit i krále na eso.",
+    golfHelpStock: "Klepnutím na balíček otočíte další kartu na odkládací hromádku. Balíček můžete projít jen jednou.",
+    peaksHelpGoal:
+      "Přesuňte všech 28 karet ze tří vrcholů na odkládací hromádku. Karty, které zbudou v balíčku, se nepočítají.",
+    peaksHelpPlay:
+      "Na odkládací hromádku můžete položit libovolnou kartu lícem nahoru, která je o jednu vyšší nebo nižší než horní karta hromádky. Na barvě nezáleží. Král a eso mohou následovat po sobě, pokud to v Nastavení nevypnete.",
+    peaksHelpTurn:
+      "Zakrytá karta se otočí, jakmile odstraníte obě karty, které ji překrývají. Když v Nastavení zvolíte všechny karty lícem nahoru, můžete si naplánovat celou hru.",
+    peaksHelpStock: "Klepnutím na balíček otočíte novou kartu na odkládací hromádku. Balíček můžete projít jen jednou.",
+    peaksHelpRun:
+      "Série udává, kolik karet z vrcholů zahrajete za sebou. Po otočení karty z balíčku se počítá od začátku. Ve statistikách najdete nejdelší sérii.",
+    helpRules: "Pravidla",
+    helpHelpers: "Zpět, nápověda a ukazatel",
+    helpTap:
+      "Kartu zahrajete klepnutím. V Pyramidě klepněte na dvě karty se součtem 13. Pokud kartu nelze zahrát, hra vysvětlí proč. Karty můžete také přetahovat.",
+    helpUndo: "Tlačítkem Zpět vrátíte libovolný počet tahů. Nápověda ukáže další tah na cestě k výhře.",
+    helpLight:
+      "Dokud můžete vyhrát, tečka u počtu tahů je zelená. Když už výhra není možná, zbarví se oranžově a jejím tlačítkem se vrátíte do řešitelné pozice. Hra zná pořadí karet v balíčku, proto je výsledek přesný. Prázdný kroužek značí, že na výpočet nezbyl čas.",
+    helpFinish:
+      "Jakmile můžete dohrát bez balíčku, tlačítkem Dokončit dohrajete zbytek hry. Pokud automatické dohrání nevypnete, proběhne samo.",
+    helpKeys1: "Klávesou [Tab] přejdete na kartu, klávesou [Enter] ji zahrajete nebo zvednete. [Esc] ji vrátí.",
+    helpKeys2:
+      "[D] otočí kartu z balíčku, [U] vrátí tah, [H] zobrazí nápovědu, [N] rozdá znovu a [G] zobrazí všechny hry.",
+    toWaste: (a) => `${a.Card} na odkládací hromádku.`,
+    turnedUp: (a) => `Otočená karta: ${a.card}.`,
+    paired: (a) => `Odstraněná dvojice: ${a.card} a ${a.other}.`,
+    kingAway: (a) => `Odstraněná karta: ${a.card}.`,
+    redealt: (a) => `Odložené karty jsou zpět v balíčku. Průchod ${a.n} z ${a.of}.`,
+    redealtFree: (a) => `Odložené karty jsou zpět v balíčku. Průchod č. ${a.n}.`,
+    notOneApart: (a) => `${a.Card} a ${a.top} na sebe nepatří. Karty se musí lišit o jednu.`,
+    nothingOnKing: "Na krále nelze nic položit. Otočte kartu z balíčku.",
+    onlyQueenOnKing: "Na krále patří jen dáma.",
+    covered: "Tato karta je ještě zakrytá.",
+    notThirteen: (a) => `${a.Card} a ${a.other} dávají dohromady ${a.sum}. Potřebujete 13.`,
+    pickedPair: (a) => `Zvednutá karta: ${a.card}. Klepněte na kartu, která s ní dá součet 13.`,
+    noPartner: "Žádná volná karta s ní teď nedá součet 13.",
+    stockEmpty: "Balíček je prázdný.",
+    noMoreRounds: "Balíček už nelze znovu otočit.",
+    stockLabel: (a) => `Balíček, zbývá ${a.cards}. Otočit kartu`,
+    stockRedealLabel: "Balíček je prázdný. Otočit odkládací hromádku",
+    stockEmptyLabel: "Balíček je prázdný",
+    wasteLabel: (a) => `Odkládací hromádka: ${a.card}`,
+    wasteEmptyLabel: "Odkládací hromádka je prázdná",
+    outLabel: (a) => `Odstraněno: ${a.cards}`,
+    passesLabel: (a) => `Průchod balíčkem ${a.n} z ${a.of}`,
+    passesFreeLabel: (a) => `Průchod balíčkem č. ${a.n}`,
+    columnLabel: (a) => `Sloupec ${a.i}: ${a.cards}`,
+    run: "Série",
+    runLabel: (a) => `Délka série: ${a.n}`,
+    longestRun: "Nejdelší série",
+    winRun: (a) => `Nejdelší série: ${a.n}.`,
+    hintPlay: (a) => `Zkuste tento tah na odkládací hromádku: ${a.card}.`,
+    hintPair: (a) => `Zkuste tuto dvojici: ${a.card} a ${a.other}.`,
+    hintKing: (a) => `Odstraňte krále: ${a.card}.`,
+    hintDraw: "Otočte kartu z balíčku.",
+    hintRedeal: "Vraťte odkládací hromádku do balíčku.",
+    hintNone: "V časovém limitu se nepodařilo najít tah, který zaručí výhru. Možná ještě můžete vyhrát.",
+    lostAtStart: "Toto rozdání nelze vyhrát.",
+    stuck: "Žádný další tah není možný.",
+    restart: "Začít znovu",
+    newGameSr: (a) => `Nové rozdání · ${a.game}.`,
+    passesOpt: "Kolikrát projít balíček",
+    passes1: "Jednou",
+    passes3: "Třikrát",
+    passes0: "Bez omezení",
+    passesNote: "Běžně se balíček prochází třikrát. Nejtěžší je projít ho jen jednou.",
+    kingsOpt: "Co lze položit na krále",
+    kingsNone: "Nic",
+    kingsQueen: "Dámu",
+    kingsWrap: "Dámu nebo eso",
+    kingsNote: "V klasickém Golfu nelze na krále nic položit. Při volbě „Dámu nebo eso“ můžete položit i krále na eso.",
+    wrapOpt: "Král a eso mohou následovat po sobě",
+    wrapOptSub: "Když tuto možnost vypnete, u krále a esa série končí.",
+    openOpt: "Všechny karty lícem nahoru",
+    openOptSub: "Klidnější hra. Vidíte celé rozdání a můžete si naplánovat každý tah.",
+    dealsLabel: "Rozdání",
+    dealsWinnable: "Řešitelná",
+    dealsAny: "Libovolná",
+    dealsNote: "Řešitelné rozdání už počítač dokázal vyhrát. Možná ale budete potřebovat tlačítko Zpět.",
+    nextGameNote: "Změny pravidel se projeví od další hry.",
+    hintsOptSub: "Tlačítko Nápověda ukáže další tah na cestě k výhře.",
+    autoFinishSub: "Jakmile lze dohrát bez balíčku, hra se sama dohraje.",
+    showTargetsSub: "Zvýrazní karty, které právě můžete zahrát. V Pyramidě ukáže karty do dvojice ke zvednuté kartě.",
+    lightOptSub:
+      "Když už nelze vyhrát, tečka u počtu tahů se zbarví oranžově. Jedním klepnutím se vrátíte do řešitelné pozice.",
+    stockRight: "Balíček vpravo",
+    stockRightSub: "Snáze na něj dosáhnete pravým palcem.",
+    vibration: "Vibrace",
+    vibrationSub: "Krátké zavibrování při přesunu karet, delší při výhře.",
+    dailyIntro:
+      "Každý den nové řešitelné rozdání pro každou hru podle vašich pravidel. Můžete si zahrát i vynechané dny z tohoto a minulého měsíce.",
+    dailyStreak: { one: "Vyřešeno # den v řadě.", few: "Vyřešeno # dny v řadě.", other: "Vyřešeno # dní v řadě." },
+    resetAsk: "Smazat statistiky všech tří her? Tento krok nelze vrátit.",
+    dailySolved: "Vyřešená denní rozdání",
+    dealEasy: "Řešitelné rozdání",
+    dealAny: "Libovolné rozdání",
+  },
 };
 
 export const STRINGS = {
   en: Object.assign({}, COMMON.en, GAME.en),
   sk: Object.assign({}, COMMON.sk, GAME.sk),
+  cs: Object.assign({}, COMMON.cs, GAME.cs),
 };
 
 let current = "en";
@@ -679,14 +1022,14 @@ export function t(key, args) {
   return v === undefined ? key : v;
 }
 
-// A count with its noun: {one: "# card", other: "# cards"} (Slovak adds few and many).
+// A count with its noun: {one: "# card", other: "# cards"} (Slovak and Czech add few).
 export function tn(key, n) {
   const forms = t(key);
   let cat = "other";
   try {
     cat = new Intl.PluralRules(current).select(n);
   } catch (e) {
-    cat = n === 1 ? "one" : "other";
+    cat = n === 1 ? "one" : current !== "en" && n >= 2 && n <= 4 ? "few" : "other";
   }
   const form = forms[cat] || forms.other;
   return form.replace("#", String(n));
@@ -734,8 +1077,9 @@ export function translatePage() {
 }
 
 // The language: the player's choice, else the phone's (Zapli tells the page; a browser has its own).
+export const isLanguage = (choice) => Object.keys(STRINGS).includes(choice);
 function pickLang(choice) {
-  if (choice === "en" || choice === "sk") return choice;
+  if (isLanguage(choice)) return choice;
   let loc = "";
   try {
     const app = window.zapli && window.zapli.app;
@@ -744,7 +1088,8 @@ function pickLang(choice) {
     loc = "";
   }
   if (!loc) loc = navigator.language || "en";
-  return /^sk([-_]|$)/i.test(loc) ? "sk" : "en";
+  const code = loc.split(/[-_]/, 1)[0].toLowerCase();
+  return isLanguage(code) ? code : "en";
 }
 
 export function setLang(choice) {

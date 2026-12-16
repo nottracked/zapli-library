@@ -1,0 +1,63 @@
+{
+  "id": "library/still-places",
+  "category": "game_simulation",
+  "replaces": "Virtual walking tour",
+  "title": "Still Places",
+  "summary": "Walk through Kyoto in the rain, Roman baths and three more quiet places",
+  "description": "**Still Places** lets you walk at your own pace. Watch the rain on a street in Kyoto, walk beside a pool in Granada or follow the sunset across La Jolla. Step inside Roman baths and look up at a ceiling of painted glass in Aurelia.\n\n**To explore**, choose a place and tap Explore. Drag on the left to walk and on the right to look around. Turn on sound to hear the surroundings.\n\nThese offline 3D walks need WebGL 2. If the graphics cannot start, the app explains what happened.",
+  "license": "GPL-3.0-or-later",
+  "tags": [
+    "exploration",
+    "3d",
+    "walking",
+    "architecture",
+    "relaxing",
+    "ambient",
+    "travel",
+    "offline"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-kyoto-dark.webp",
+      "caption": "An evening walk through the rain in Kyoto",
+      "theme": "dark",
+      "sha256": "28ddf6e91467019f5c23c0e4c37b558425b214257b35a6d711a4fc9cc6d0ca7e",
+      "size": 125856
+    },
+    {
+      "file": "screenshots/02-granada-dark.webp",
+      "caption": "Reflections in the Court of the Myrtles in Granada",
+      "theme": "dark",
+      "sha256": "a3b2041633378730ad129645433ab6573adac81ff9bf3719f77bc28c6b3016dd",
+      "size": 158836
+    },
+    {
+      "file": "screenshots/03-aurelia-dark.webp",
+      "caption": "Painted glass above the hall of Aurelia",
+      "theme": "dark",
+      "sha256": "aed43a32824ee136e0a0ae09c9a961c1940e048ce33d093b9b6b259600f7284e",
+      "size": 430684
+    },
+    {
+      "file": "screenshots/04-thermae-dark.webp",
+      "caption": "Walk beside the water in the Roman baths",
+      "theme": "dark",
+      "sha256": "f0100e2db8cfbc3c72eccf01a68ef9d14db335970bee01cf291c7b496bc89da0",
+      "size": 307506
+    },
+    {
+      "file": "screenshots/05-salk-dark.webp",
+      "caption": "Sunset at the Salk Institute in La Jolla",
+      "theme": "dark",
+      "sha256": "ceeb47b0b2c1ddfd0ac0818cb17915f34284c6c5c8331f12645de59048495ddc",
+      "size": 112066
+    },
+    {
+      "file": "screenshots/06-gallery-dark.webp",
+      "caption": "Choose from five places to explore",
+      "theme": "dark",
+      "sha256": "3629e92405bfd40a50b9930c703c3e1d626a9070335dbf798e7a6c997879df08",
+      "size": 268278
+    }
+  ]
+}

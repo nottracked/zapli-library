@@ -29,7 +29,7 @@ import { AMBIENT_MS, RESULT_WAIT_MS, HIT_STOP_MS, STAR_AT, COUNT_FROM, countAt, 
 import { createBackstack, isPlay } from "./ui/backstack.mjs";
 import { createSwipe } from "./ui/swipe.mjs";
 
-export const VERSION = "1.1.0";
+export const VERSION = "1.2.0";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -75,9 +75,15 @@ function today() {
 }
 /** The language to show: the player's choice, else the phone's (the page's own language setting follows it). */
 function uiLang() {
-  return pickLang(settings.ui === "auto" ? null : settings.ui, null);
+  let phone = "";
+  try {
+    if (host && host.app && typeof host.app.locale === "function") phone = String(host.app.locale() || "");
+  } catch (e) {
+    phone = "";
+  }
+  return pickLang(settings.ui === "auto" ? null : settings.ui, phone);
 }
-const locale = () => (i18n.lang === "sk" ? "sk-SK" : "en-GB");
+const locale = () => (i18n.lang === "en" ? "en-GB" : i18n.lang);
 const num = (n) => new Intl.NumberFormat(locale()).format(n);
 /** A level's or a puzzle's number ("2-4") as shown: a no-break hyphen keeps it on one line. */
 const idText = (id) => String(id).replace(/-/g, "‑");
@@ -1876,6 +1882,25 @@ const onLookChange = () => applyLook();
 if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", onLookChange);
 if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener("change", onLookChange);
 
+// Keep the game available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled) return;
+      if (!(await window.confirmToolExit())) return;
+      button.disabled = true;
+      try {
+        onBackground();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      }
+    });
+  }
+}
+
 async function hostReady() {
   if (!host) return false;
   try {
@@ -1899,6 +1924,7 @@ async function start() {
   loadValues();
   if (host && (await store.loadKv(host))) loadValues();
   if (await hostReady()) {
+    offerExit();
     try {
       canBuzz = Boolean(host.haptics && typeof host.supports === "function" && host.supports("haptics.impact"));
     } catch (e) {

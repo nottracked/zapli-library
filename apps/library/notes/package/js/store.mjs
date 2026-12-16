@@ -8,6 +8,13 @@ import { sampleData } from "./sample.mjs";
 
 const PAGE = 2000;
 const PREVIEW_KEY = "notes-preview-v1";
+const LEGACY_DRAFT = "notes-draft-v1";
+const PREVIEW_DRAFT = "notes-draft-local-v2:";
+
+/** A new note and an existing note have separate drafts, even when two stores use the same id. */
+export function draftKey(live, id) {
+  return (live ? "notes-draft-live-v2:" : PREVIEW_DRAFT) + (id ? "note:" + id : "new");
+}
 
 /** Adds what the page reads often to a stored note: its labels and photos as lists, and its text folded for search. */
 function normalize(note) {
@@ -22,6 +29,9 @@ function normalize(note) {
 class Store {
   constructor() {
     this.live = false;
+    this.canExit = false;
+    this.pendingWrites = 0;
+    this.unsavedLocal = false;
     this.zapli = null;
     this.notes = new Map();
     this.labelRecords = [];
@@ -97,11 +107,17 @@ class Store {
   /** Starts the store: inside Zapli on the app's records, else on example notes in this browser. */
   async open(lang) {
     const zapli = typeof window !== "undefined" ? window.zapli : undefined;
-    if (zapli && zapli.data) {
+    if (zapli) {
       this.zapli = zapli;
       try {
         await zapli.ready;
-        this.live = zapli.supports("data.entities");
+        try {
+          this.canExit = typeof zapli.app?.close === "function" && zapli.supports("app.close");
+        } catch {
+          // Older hosts may reject an unknown capability.
+          this.canExit = false;
+        }
+        this.live = Boolean(zapli.data && zapli.supports("data.entities"));
       } catch {
         this.live = false;
       }
@@ -224,13 +240,23 @@ class Store {
 
   // ---------------------------------------------------------------- writes
 
+  /** An editor may have returned to Home before the phone finishes saving its last change. */
+  async writing(operation) {
+    this.pendingWrites++;
+    try {
+      return await operation();
+    } finally {
+      this.pendingWrites--;
+    }
+  }
+
   /** Adds a note; values left empty are not sent. Resolves with the stored note. */
   async add(values) {
     const given = Object.fromEntries(
       Object.entries(values).filter(([, v]) => v !== null && v !== undefined && v !== ""),
     );
     if (!this.live) return this.previewWrite("add", null, given);
-    const record = await this.zapli.data.add("note", given);
+    const record = await this.writing(() => this.zapli.data.add("note", given));
     this.applyLocal(record);
     return this.notes.get(record.id);
   }
@@ -238,7 +264,7 @@ class Store {
   /** Changes a note; a null value clears that field. */
   async update(id, patch) {
     if (!this.live) return this.previewWrite("update", id, patch);
-    const record = await this.zapli.data.update("note", id, patch);
+    const record = await this.writing(() => this.zapli.data.update("note", id, patch));
     this.applyLocal(record);
     return this.notes.get(record.id);
   }
@@ -248,7 +274,7 @@ class Store {
     const note = this.notes.get(id);
     if (!this.live) this.previewWrite("remove", id);
     else {
-      await this.zapli.data.remove("note", id);
+      await this.writing(() => this.zapli.data.remove("note", id));
       this.notes.delete(id);
       this.changed();
     }
@@ -367,7 +393,7 @@ class Store {
     this.changed();
     if (this.live) {
       try {
-        await this.zapli.data.kv.set("ui", this.ui);
+        await this.writing(() => this.zapli.data.kv.set("ui", this.ui));
       } catch {
         // Kept for this session.
       }
@@ -450,14 +476,55 @@ class Store {
 
   // ---------------------------------------------------------------- the browser preview
 
-  openPreview(lang) {
-    let saved = null;
+  /** The old draft key had no store identity. Read it alongside any earlier records, never into an editor. */
+  localCopy() {
+    const copy = { notes: [], labels: [], drafts: [], kv: {}, damaged: false };
+    const read = (key) => {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return null;
+      try {
+        const value = JSON.parse(raw);
+        if (value && typeof value === "object" && !Array.isArray(value)) return value;
+      } catch {
+        // The other records and drafts may still be readable.
+      }
+      copy.damaged = true;
+      return null;
+    };
     try {
-      saved = JSON.parse(localStorage.getItem(PREVIEW_KEY) || "null");
+      const draft = read(LEGACY_DRAFT);
+      if (draft) copy.drafts.push(draft);
+      if (this.live) {
+        const saved = read(PREVIEW_KEY);
+        if (saved) {
+          if (Array.isArray(saved.note)) copy.notes = saved.note.filter((n) => n && typeof n === "object");
+          else copy.damaged = true;
+          if (Array.isArray(saved.label))
+            copy.labels = saved.label.map((l) => l?.name).filter((n) => typeof n === "string");
+          copy.kv = saved.kv || {};
+        }
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key?.startsWith(PREVIEW_DRAFT)) continue;
+          const localDraft = read(key);
+          if (localDraft) copy.drafts.push(localDraft);
+        }
+      }
     } catch {
-      saved = null;
+      // Storage is unavailable. Leave any saved copy alone.
     }
-    this.preview = saved || sampleData(new Date(), lang);
+    return copy.damaged || copy.notes.length || copy.labels.length || copy.drafts.length ? copy : null;
+  }
+
+  openPreview(lang) {
+    let raw = null;
+    try {
+      raw = localStorage.getItem(PREVIEW_KEY);
+    } catch {
+      // The preview can still run in memory.
+    }
+    // Let the load error screen handle a damaged copy. Never replace it with sample records.
+    this.preview = raw === null ? sampleData(new Date(), lang) : JSON.parse(raw);
     this.ui = this.preview.ui || {};
     this.syncPreview();
     this.loaded = true;
@@ -475,8 +542,10 @@ class Store {
     this.preview.ui = this.ui;
     try {
       localStorage.setItem(PREVIEW_KEY, JSON.stringify(this.preview));
+      this.unsavedLocal = false;
     } catch {
-      // Storage blocked or full: the preview keeps working in memory.
+      // Keep the draft and warn on Exit when storage is blocked or full.
+      this.unsavedLocal = true;
     }
   }
 

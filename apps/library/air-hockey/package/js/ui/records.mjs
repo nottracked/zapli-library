@@ -18,7 +18,7 @@ export function normSettings(v) {
     replays: bool(x.replays, true),
     effects: pick(x.effects, ["auto", "full", "calm"], "auto"),
     theme: pick(x.theme, ["device", "light", "dark"], "device"),
-    ui: pick(x.ui, ["auto", "en", "sk"], "auto"),
+    ui: pick(x.ui, ["auto", "en", "sk", "cs"], "auto"),
     leftHanded: bool(x.leftHanded, false),
     bigMallet: bool(x.bigMallet, false),
     opponent: pick(x.opponent, ["computer", "human"], "computer"),

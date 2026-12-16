@@ -13,7 +13,7 @@ node dev/check-match.mjs    # first to a target, timed with sudden death, practi
                             # push), the comeback goals, two pucks, saving and resuming exactly at any moment, the
                             # rally (only hits that alternate between the ends, never a rebound off a mallet held
                             # still), the statistics
-node dev/check-i18n.mjs     # English and Slovak texts complete, alike and all used; number groups never break
+node dev/check-i18n.mjs     # English, Slovak and Czech texts complete, alike and all used; number groups never break
 node dev/check-page.mjs     # ids, the version, saving, every control's name (on the control, never from text
                             # inside aria-hidden) and size, the space above Settings' headings, and the draw loop with the
                             # real page script on a stand-in page: still when nothing moves, a goal and its replay,
@@ -32,8 +32,8 @@ each has its own saved values) and always closes the browser. Each run makes a f
 `CHROME_PROFILE` names a folder to reuse and keep instead:
 
 ```sh
-node dev/check-layout.mjs [--shots <dir>]  # the words on the play screen fit at 100 and 200 % text, in English and
-                                           # Slovak, against the computer and for two: sudden death and the serve
+node dev/check-layout.mjs [--shots <dir>]  # the words on the play screen fit at 100 and 200 % text, in English,
+                                           # Slovak and Czech, against the computer and for two: sudden death and the serve
                                            # each show an announcement that lies whole on the table (never across
                                            # the rail into a band), on the screen and on at most two lines; the
                                            # table keeps its size; once it is over no text covers a goal mouth
@@ -62,7 +62,7 @@ After a change to any file of `package/`, run `zapli library inventory apps/libr
   moments start, and nothing that plays on while the puck glides.
 - `package/js/ui/`: the texts (`strings.mjs`), settings and statistics (`records.mjs`), the timing of the motion
   (`motion.mjs`) and the page's history (`backstack.mjs`).
-- `package/js/core/`: shared with the library's other games: repeatable randomness, texts in two languages and saved
+- `package/js/core/`: shared with the library's other games: repeatable randomness, texts in three languages and saved
   values in Zapli's store with a local copy.
 - `package/js/main.mjs`: the page: screens, the start screen's choices, the match loop, touches, the goal and its
   replay, results, statistics, settings and the app's life cycle.

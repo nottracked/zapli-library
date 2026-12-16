@@ -1,5 +1,5 @@
 # Answer words, nouns: sport and games, time, feelings, shapes, ideas.
-# Hand-written for this list (CC0 1.0). Base forms: nominative singular; plural-only nouns in the plural.
+# Released under CC0 1.0. Base forms: nominative singular; plural-only nouns in the plural.
 
 # sport and games
 šport futbal hokej tenis volejbal basketbal hádzaná lyžovanie plávanie beh skok hod gól

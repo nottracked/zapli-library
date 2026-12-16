@@ -1,5 +1,5 @@
 # Answer words, nouns: home, furniture, objects, tools, school things, toys, food and drink.
-# Hand-written for this list (CC0 1.0). Base forms: nominative singular; plural-only nouns in the plural.
+# Released under CC0 1.0. Base forms: nominative singular; plural-only nouns in the plural.
 
 # the home
 dom domov byt izba kuchyňa spálňa obývačka kúpeľňa záchod chodba predsieň pivnica povala
@@ -19,9 +19,9 @@ kolíska lavica lavička taburetka vešiak stolček rohožka kôš kľúčik
 # kitchen
 sporák rúra chladnička mraznička umývačka práčka sušička mikrovlnka hrniec panvica
 pokrievka tanier miska šálka hrnček pohár fľaša krčah kanvica čajník lyžica lyžička
-vidlička nôž naberačka varecha metlička strúhadlo sitko cedník doska valček forma
+vidlička nôž naberačka varecha metlička strúhadlo sitko doska valček forma
 plech misa podnos tácka obrúsok utierka špongia vedro džbán hrnčiar dóza pohárik
-slánka cukornička mlynček otvárač vývrtka
+cukornička mlynček otvárač vývrtka
 
 # tools and things around the house
 kladivo klinec skrutka skrutkovač kliešte píla sekera hoblík dláto vrták vŕtačka

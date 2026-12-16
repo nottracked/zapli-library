@@ -4,7 +4,7 @@
     "id": "library/bubbles",
     "kind": "web",
     "name": "Bubbles",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "icon": "sports_esports",
     "category": "game_arcade",
     "ageRating": "everyone",
@@ -17,7 +17,8 @@
     "strings": {
       "vibratePurpose": {
         "en": "A short vibration when bubbles pop and drop, and when you clear a level",
-        "sk": "Krátke zavibrovanie, keď bubliny praskajú a padajú, a keď prejdete úroveň"
+        "sk": "Krátke zavibrovanie, keď bubliny praskajú a padajú, a keď prejdete úroveň",
+        "cs": "Krátká vibrace při praskání a pádu bublin a po dokončení úrovně"
       }
     }
   },
@@ -35,7 +36,7 @@
     },
     "files": {
       "css/app.css": { "sha256": "72cc09a664fd60e883fd8364638b22beda62a2d0d311bdce709d1e7200fa9ce1", "size": 47143 },
-      "index.html": { "sha256": "ff48bee8f7bacb360fd0a3ff7b4a695a516ea0bb7b33736b815822e63347d3b2", "size": 25571 },
+      "index.html": { "sha256": "411934da7bf97fa14ac96c31d296e7b757a5f8358ab06c74a48fdc9a88291e09", "size": 30302 },
       "js/audio/sound.mjs": {
         "sha256": "229d534346467fb599de3c4140d30873c8d36f0eed0b75539a0b5c20659e9f4e",
         "size": 9694
@@ -45,8 +46,8 @@
         "size": 2141
       },
       "js/core/i18n.mjs": {
-        "sha256": "74062520d866aedd1e51353007644da5c27e890cb444a84ed6e5dd21acc5ce3d",
-        "size": 2401
+        "sha256": "390e4eb85ab9bf4c1f56037a68cc48a8db36428236c9c11e8d8a3fc0e15a603f",
+        "size": 2505
       },
       "js/core/rng.mjs": { "sha256": "b0f5ddfbc0e213d14c7e0634e197cc5a6964a4a0f1c3ef28cb5de0a136af4200", "size": 1446 },
       "js/core/store.mjs": {
@@ -58,8 +59,8 @@
         "size": 12242
       },
       "js/game/generate.mjs": {
-        "sha256": "c0b278b561994181abc043671b8ffc4ae89e8f841d570fb6f03651a0d890d632",
-        "size": 13879
+        "sha256": "1890bfcd05094ac05a6671cde46db1d4de5d3251dba7ab23089bb70207a4bb6f",
+        "size": 14243
       },
       "js/game/hex.mjs": { "sha256": "81e22dc426d2b8eb1744b26df9588ea6ca10287cb47060edc9fbb70aa6f5fb9a", "size": 8052 },
       "js/game/levels.mjs": {
@@ -70,7 +71,7 @@
         "sha256": "b4f852f274a241c4a0a675543ff2de350f8e8d29ef8c6d5f4b0436c07bd562f5",
         "size": 6816
       },
-      "js/main.mjs": { "sha256": "91b346bcd248d90938449f7d3a067989f08d174ccfacfb0199549b5e69765a01", "size": 72149 },
+      "js/main.mjs": { "sha256": "242409801b5f3a3f44d4a38b884f3864e81536209c254c00776c0084bbca6d22", "size": 72777 },
       "js/render/backdrop.mjs": {
         "sha256": "496b2476d28975f0805954b596f2eabc79dfcbbcbd75cbba87837fbab955d08e",
         "size": 23740
@@ -92,16 +93,16 @@
         "size": 1578
       },
       "js/ui/progress.mjs": {
-        "sha256": "e01d0f908f79ae58ee620218cf93c61f2c6f97db7dd8c398b6938c47a2e2a617",
-        "size": 6433
+        "sha256": "9dc240a4a2a396a2a030f496270747f07061a81548d3b60aceaf65f2200af73f",
+        "size": 6439
       },
       "js/ui/steady.mjs": {
         "sha256": "2f134cc5e8f9275210a0e093531b94bb00ed02623c601c08782c513dd6fdc5ca",
         "size": 2451
       },
       "js/ui/strings.mjs": {
-        "sha256": "4d38a6b7847ce5d0dbad724faf4052f32fea89473270695588532af5b0f39ecd",
-        "size": 21945
+        "sha256": "4bdac3afabb1376ea87bc5c0e893081d1804e2faeada7fde6591ffbd85159916",
+        "size": 33975
       }
     }
   }

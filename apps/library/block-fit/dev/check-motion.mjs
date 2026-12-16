@@ -8,7 +8,7 @@
 //  - calm effects show the result at once; a tap's skip ends every effect at once; the end of a game, a deal, a turn
 //    and a game opening all end, so the draw loop stops; the start picture's scene and the result's burst stop too;
 //  - the page: reduced motion and calm effects turn every CSS animation off, and every control has a name in English
-//    and in Slovak.
+//    and in Slovak and Czech.
 // Run: node dev/check-motion.mjs
 
 import { readFileSync } from "node:fs";
@@ -399,8 +399,8 @@ const BOARD = ["0.......", "0.......", "0...5...", "02..55..", "0.......", "0...
     const attrs = m[1];
     const id = (attrs.match(/\sid="([^"]+)"/) || [])[1];
     const keys = [...(m[1] + m[2]).matchAll(/data-t(?:-label)?="([^"]+)"/g)].map((k) => k[1]);
-    const named = namedInCode.has(id) || keys.some((k) => STRINGS.en[k] && STRINGS.sk[k]);
-    check(named, `the button ${id || m[0].slice(0, 60)} has a name in English and Slovak`);
+    const named = namedInCode.has(id) || keys.some((k) => STRINGS.en[k] && STRINGS.sk[k] && STRINGS.cs[k]);
+    check(named, `the button ${id || m[0].slice(0, 60)} has a name in English, Slovak and Czech`);
   }
   for (const m of html.matchAll(/<input\b([^>]*)>/g)) {
     controls++;
@@ -409,7 +409,7 @@ const BOARD = ["0.......", "0.......", "0...5...", "02..55..", "0.......", "0...
     const id = (m[1].match(/\sid="([^"]+)"/) || [])[1];
     const sizeRadio = /size-radio-/.test(id || "");
     check(
-      Boolean((key && STRINGS.en[key] && STRINGS.sk[key]) || label || sizeRadio),
+      Boolean((key && STRINGS.en[key] && STRINGS.sk[key] && STRINGS.cs[key]) || label || sizeRadio),
       `the input ${id || m[1].slice(0, 50)} has a name`,
     );
   }

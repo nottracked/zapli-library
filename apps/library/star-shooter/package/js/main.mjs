@@ -28,7 +28,7 @@ import { createRenderer } from "./render/renderer.mjs";
 import { createHero, drawHangar, drawSector, drawPortrait, SCENES } from "./render/hero.mjs";
 import { createSound } from "./audio/sound.mjs";
 
-export const VERSION = "1.1.0";
+export const VERSION = "1.2.0";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -75,7 +75,7 @@ const hero = createHero($("hero"));
 
 const today = () => isoDay(new Date());
 const uiLang = () => pickLang(settings.ui === "auto" ? null : settings.ui, phoneLocale);
-const locale = () => (i18n.lang === "sk" ? "sk-SK" : "en-GB");
+const locale = () => (i18n.lang === "en" ? "en-GB" : i18n.lang);
 const num = (n) => new Intl.NumberFormat(locale()).format(Math.round(n));
 const clock = (sec) => {
   const s = Math.max(0, Math.floor(sec));
@@ -1452,6 +1452,25 @@ if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change"
 if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener("change", () => applyLook());
 if (sidewaysQuery && sidewaysQuery.addEventListener) sidewaysQuery.addEventListener("change", onResize);
 
+// Keep the game available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled) return;
+      if (!(await window.confirmToolExit())) return;
+      button.disabled = true;
+      try {
+        onBackground();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      }
+    });
+  }
+}
+
 async function hostReady() {
   if (!host) return false;
   try {
@@ -1477,6 +1496,7 @@ async function start() {
   loadValues();
   if (host && (await store.loadKv(host))) loadValues();
   if (await hostReady()) {
+    offerExit();
     try {
       canBuzz = Boolean(host.haptics && typeof host.supports === "function" && host.supports("haptics.impact"));
     } catch (e) {

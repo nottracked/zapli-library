@@ -6,12 +6,13 @@
 <p align="center"><sub>Zapli on a phone: a racing game an AI made, Pocket Scan from this library, and Gloamreach, a
 role-playing game installed from GitHub.</sub></p>
 
-This repository holds the apps of **Zapli**: everyday ones such as an expense tracker, a water
-reminder, a to-do list, flashcards, a document scanner, and games such as Solitaire, Free Cells, Spider and Word
-Wheel (in English and Slovak, with a Slovak word list of its own). Zapli ships with the single-file apps built in, and later
-versions of Zapli will install and update them from this repository, so a fix merged here can reach phones without a
-new release of Zapli. Package apps (apps made of many files, below) are never built in: Zapli downloads them from
-here when someone installs one.
+The **Zapli** library includes an expense tracker, a water reminder, a to-do list, flashcards, a document scanner
+and games such as Solitaire, Free Cells, Spider and Word Wheel. The apps support English and Czech, and most also
+support Slovak. The three word games have separate word lists for all three languages.
+
+The built-in selection depends on the platform. Android bundles single-file apps. The iOS selection also includes
+supported package apps. Zapli can install and update apps from this repository, so a fix can reach phones
+without a new release of Zapli.
 
 Every app is an **original**: written from scratch for this library, or adapted from openly licensed work with credit
 to its author, free of ads, tracking and accounts, and free to copy and remix under its licence. Each one works offline
@@ -141,8 +142,8 @@ apps/library/<name>/
 7. **Accessible.** Real labels on every control, touch targets of at least 48 px, readable at large text sizes, and
    nothing told by colour alone.
 8. **Light and dark.** Every screen works in both.
-9. **English first, translations welcome.** Every app works in English and Slovak, following the phone's language;
-   an app's name stays the same in every language.
+9. **English first, translations welcome.** Apps follow the phone's language unless the user chooses another language
+   in the app. Keep the app's name the same in every language.
 
 ## Versions
 
@@ -165,8 +166,9 @@ the same one.
   its next version. Anyone may use, study, change and share them, also in apps of their own, as long as what they
   share is under the same licence with its whole source. Versions published earlier stay under the MIT licence for
   those who have them.
-- **Data written for an app** says its own licence where it lives: Word Wheel's Slovak word list is dedicated to the
-  public domain (CC0 1.0), and its English lists come from public-domain sources (`apps/library/word-wheel/dev/`).
+- **Data written for an app** says its own licence where it lives: Word Wheel's Czech and Slovak word lists use CC0 1.0.
+  Its English lists come from public-domain sources. See the [vocabulary review](apps/library/word-wheel/dev/VOCABULARY.md)
+  for coverage by language and the remaining gaps.
 - **Everything else** in this repository (the gallery, the guide, the icons' sources and the render script, these
   documents) is under the MIT licence in `LICENSE`.
 - Other licences an app may declare: MIT, Apache-2.0, MIT-0, 0BSD and CC0-1.0. Non-commercial and no-derivatives
@@ -176,6 +178,15 @@ the same one.
 
 Contributions come as pull requests. Fixes, better wording, accessibility improvements, new import formats and
 **translations from native speakers** are especially welcome.
+
+Run `node dev/check-locales.mjs` to check Czech translations in the app definitions, including plurals and CSV
+column names. Run `node dev/check-resume-words.mjs` to check which puzzles reopen when a phone
+first gets Czech menus. For web apps, also run the checks in the app's own `dev/` folder to test the page text.
+
+Each web app keeps its own offline copy of the Exit dialog. Edit `dev/exit-dialog.js` and run
+`node dev/exit-pages.mjs --write` to refresh the copies. Update each affected package inventory.
+Run `node dev/exit-pages.mjs`, `node dev/check-exit.mjs` and `node dev/check-game-exit.mjs` to verify
+the copies, the choice to stay or exit and how the games respond when the host declines to close.
 
 1. Fork the repository and make your change in the app's folder (`apps/library/<name>/`).
 2. Raise `app.version` and update `listing.json` when the change is one users should get (see Versions).

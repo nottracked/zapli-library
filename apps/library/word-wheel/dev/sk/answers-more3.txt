@@ -1,5 +1,5 @@
 # Answer words: everyday verbs with prefixes, more adjectives, traditions, school, music and machines.
-# Hand-written for this list (CC0 1.0). Base forms as in the other answer files.
+# Released under CC0 1.0. Base forms as in the other answer files.
 
 # everyday verbs
 napísať prečítať uvariť upiecť vypiť zjesť zavolať nakresliť namaľovať zobrať spýtať

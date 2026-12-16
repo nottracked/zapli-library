@@ -4,8 +4,8 @@
 //
 // Back is sent the way Zapli sends it: first the page's top modal <dialog> is asked to close (a cancel event, then
 // close()), and only when none closed, one step back in the page's history; with no history left, Back would leave
-// the app. The checks: Back during a run pauses it, Back on the pause screen plays on, End run ends the run, Save and
-// exit keeps it, Back outside a run goes back through the screens to the start screen, a run that has just ended
+// the app. Back during a run pauses it, Back on the pause screen plays on, End run ends the run, Save and return
+// keeps it, Back outside a run goes back through the screens to the start screen, a run that has just ended
 // shows its results, a hidden page pauses, a page opened straight onto the play screen still pauses on Back, and many
 // runs leave the history no longer than one run does.
 //
@@ -81,7 +81,7 @@ const send = (method, params = {}, sessionId) =>
   });
 
 const errors = [];
-async function openPage(hash, seed) {
+async function openPage(hash, seed, locale, options = {}) {
   const { targetId } = await send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
   const call = (method, params) => send(method, params, sessionId);
@@ -91,12 +91,40 @@ async function openPage(hash, seed) {
   });
   await call("Page.enable");
   await call("Runtime.enable");
-  await call("Emulation.setDeviceMetricsOverride", { width: 412, height: 915, deviceScaleFactor: 1, mobile: true });
+  await call("Emulation.setDeviceMetricsOverride", {
+    width: locale ? 360 : 412,
+    height: 915,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
   if (seed)
     await call("Page.addScriptToEvaluateOnNewDocument", {
       source: `if (!sessionStorage.getItem("seeded")) { localStorage.setItem("gridfire.save", ${JSON.stringify(
         JSON.stringify(seed),
       )}); sessionStorage.setItem("seeded", "1"); }`,
+    });
+  if (locale)
+    await call("Page.addScriptToEvaluateOnNewDocument", {
+      source: `window.exits = [];
+      window.saved = ${JSON.stringify(options.remote ?? null)};
+      if (${Boolean(options.full)}) Storage.prototype.setItem = () => { throw new Error("full"); };
+      let connected = false;
+      window.zapli = {
+        ready: new Promise(resolve => setTimeout(() => { connected = true; resolve(); }, 120)),
+        supports: name => connected && (name === 'app.close' && "${locale}" !== "unsupported" || name.startsWith("data.kv")),
+        app: { locale: () => "${locale}", async close() {
+          exits.push({saved: window.saved, dialog: !!document.querySelector("dialog[open]")});
+          throw new Error("cancelled");
+        } },
+        data: { kv: {
+          get: async () => window.saved,
+          set: async (_, value) => {
+            await new Promise(resolve => setTimeout(resolve, window.slow ? 450 : 30));
+            if (${Boolean(options.full)}) throw new Error("full");
+            window.saved = value;
+          }
+        } }
+      };`,
     });
   await call("Page.navigate", { url: url + hash });
   const evaluate = async (expression) => {
@@ -118,6 +146,21 @@ async function openPage(hash, seed) {
   return {
     evaluate,
     history,
+    settle,
+    async tap(selector) {
+      const point = await evaluate(`(() => {
+        const button = document.querySelector(${JSON.stringify(selector)});
+        if (!button) return null;
+        button.scrollIntoView({block: "center"});
+        const r = button.getBoundingClientRect();
+        return {x:r.x+r.width/2, y:r.y+r.height/2};
+      })()`);
+      if (!point) return check("there is a " + selector + " to tap", false);
+      for (const type of ["mousePressed", "mouseReleased"]) {
+        await call("Input.dispatchMouseEvent", { type, ...point, button: "left", clickCount: 1 });
+      }
+      await settle(260);
+    },
     async click(selector) {
       const ok = await evaluate(
         `(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.click(); return true; })()`,
@@ -176,6 +219,10 @@ const seed = {
 
 // Play now goes straight into a run. Back still pauses it.
 const direct = await openPage("#/", seed);
+check(
+  "a plain browser has no Exit",
+  await direct.evaluate("Array.from(document.querySelectorAll('[data-zapli-exit]')).every(b => b.hidden)"),
+);
 await direct.click("#btn-play");
 await sleep(600);
 check("Play starts a run in one tap", running(await direct.state()));
@@ -233,14 +280,14 @@ how = await p.back();
 check("Back on the start screen has nowhere to go in the page", how === "leave", { how });
 const len1 = (await p.history()).entries.length;
 
-// Save and exit keeps the run; Continue brings it back paused, and Back still pauses it.
+// Save and return keeps the run. Continue brings it back paused and Back still pauses it.
 await p.click("#btn-sectors");
 await p.click("#sector-list button.sector");
 await sleep(300);
 await p.back();
 await p.click('#dlg-pause [data-close="exit"]');
 s = await p.state();
-check("Save and exit goes to the sectors and keeps the run", s.screen === "levels" && s.run && !s.run.done, s);
+check("Save and return goes to the sectors and keeps the run", s.screen === "levels" && s.run && !s.run.done, s);
 await p.back();
 s = await p.state();
 check("the start screen offers to continue it", s.screen === "home" && s.continueShown, s);
@@ -334,7 +381,7 @@ await p.click('#dlg-pause [data-close="exit"]');
 await p.close();
 
 // A page opened straight onto the play screen (as after the phone turns): the saved run waits, Back plays it on,
-// Back pauses it, and Save and exit leaves no way back into the play screen.
+// Back pauses it, and Save and return leaves no way back into the play screen.
 const q = await openPage("#/play", null);
 s = await q.state();
 check("a page opened on the play screen shows the saved run paused", pausedOnPlay(s), s);
@@ -346,11 +393,147 @@ s = await q.state();
 check("Back pauses it, with no screen before it in the page", how === "history" && pausedOnPlay(s), { how, s });
 await q.click('#dlg-pause [data-close="exit"]');
 s = await q.state();
-check("Save and exit goes to the sectors", s.screen === "levels", s);
+check("Save and return goes to the sectors", s.screen === "levels", s);
 how = await q.back();
 s = await q.state();
 check("Back there has nowhere to go in the page", how === "leave" && s.screen === "levels", { how, s });
 await q.close();
+
+// A tap goes through the real page controls and the bridge sees the persisted run before Exit.
+for (const locale of ["en", "sk", "cs"]) {
+  const x = await openPage("#/", seed, locale);
+  const label = { en: "Exit", sk: "Ukončiť", cs: "Ukončit" }[locale];
+  check("no automatic exit " + locale, (await x.evaluate("window.exits.length")) === 0);
+  const button = "#screen-home [data-zapli-exit]";
+  const hasExit = await x.evaluate(`!!document.querySelector("${button}")`);
+  check("Exit belongs to the home screen " + locale, hasExit);
+  if (hasExit) {
+    await x.evaluate("document.documentElement.style.fontSize = '200%'");
+    await x.settle(100);
+    const box = await x.evaluate(`(() => {
+      const button = document.querySelector("${button}");
+      const {width, height, left, right} = button.getBoundingClientRect();
+      return {text:button.textContent.trim(), width, height, left, right};
+    })()`);
+    check(
+      "large text and touch target " + locale,
+      box.text === label && box.width >= 48 && box.height >= 48 && box.left >= 0 && box.right <= 360,
+      box,
+    );
+    const stay = "#zapli-exit-confirm [data-stay]";
+    const leave = "#zapli-exit-confirm [data-leave]";
+    await x.tap(button);
+    check("Exit waits for confirmation " + locale, await x.evaluate("!window.exits.length"));
+    await x.tap(stay);
+    check("Stay keeps the game open " + locale, await x.evaluate("!window.exits.length"));
+    await x.tap(button);
+    await x.tap(leave);
+    check(
+      "confirmation leaves once after saving " + locale,
+      await x.evaluate("window.exits.length === 1 && window.exits[0].saved && !window.exits[0].dialog"),
+    );
+    await x.evaluate("document.documentElement.style.fontSize = ''");
+    await x.click("#btn-play");
+    await x.click("#btn-pause");
+    await x.tap("#dlg-pause [data-zapli-exit]");
+    await x.tap(stay);
+    check(
+      "Stay keeps the pause screen " + locale,
+      pausedOnPlay(await x.state()) && (await x.evaluate("window.exits.length === 1")),
+    );
+    await x.tap("#dlg-pause [data-zapli-exit]");
+    await x.tap(leave);
+    check(
+      "a refused Exit keeps the paused run " + locale,
+      pausedOnPlay(await x.state()) &&
+        (await x.evaluate("window.exits.length === 2 && !window.exits[1].dialog && !!window.exits[1].saved.snapshot")),
+    );
+    await x.back();
+    check("the paused run can still be played " + locale, running(await x.state()));
+  }
+  await x.close();
+}
+
+const recovery = await openPage("#/", seed, "en", {
+  remote: {
+    ...seed,
+    progress: { games: 4, unlocked: 3, cleared: [0, 1] },
+    snapshot: { si: 1, wave: 1, score: 200 },
+  },
+});
+const settings = '#screen-home a[href="#/settings"]';
+check("home points to the second save", await recovery.evaluate("!document.querySelector('#save-hint').hidden"));
+await recovery.tap(settings);
+await recovery.tap("#btn-switch");
+await recovery.tap('#dlg-confirm [data-close="cancel"]');
+check("cancelling keeps the current pilot", await recovery.evaluate("window.saved.progress.unlocked === 8"));
+await recovery.tap("#btn-switch");
+await recovery.tap("#cf-ok");
+check(
+  "switching restores the other run and keeps the original",
+  (await recovery.state()).continueShown &&
+    (await recovery.evaluate("window.saved.progress.unlocked === 3 && window.saved.alternate.progress.unlocked === 8")),
+);
+await recovery.tap(settings);
+await recovery.tap("#btn-switch");
+await recovery.tap("#cf-ok");
+check(
+  "switching back restores the original",
+  !(await recovery.state()).continueShown && (await recovery.evaluate("window.saved.progress.unlocked === 8")),
+);
+await recovery.tap(settings);
+await recovery.tap("#btn-reset");
+check(
+  "erase explains that both saves will be cleared",
+  await recovery.evaluate("document.querySelector('#cf-msg').textContent.includes('both saves')"),
+);
+await recovery.tap("#cf-ok");
+check(
+  "erase clears both saves",
+  await recovery.evaluate(
+    "!window.saved.alternate && !window.saved.snapshot && window.saved.progress.unlocked === 1 && document.querySelector('#btn-switch').hidden",
+  ),
+);
+await recovery.close();
+
+const blocked = await openPage("#/", seed, "en", { full: true });
+await blocked.tap("#screen-home [data-zapli-exit]");
+check(
+  "a failed write keeps the game open",
+  await blocked.evaluate("document.querySelector('#dlg-confirm').open && !window.exits.length"),
+);
+await blocked.tap('#dlg-confirm [data-close="cancel"]');
+check(
+  "the player can cancel leaving",
+  await blocked.evaluate("!document.querySelector('#dlg-confirm').open && !window.exits.length"),
+);
+await blocked.tap("#screen-home [data-zapli-exit]");
+await blocked.tap("#cf-ok");
+check(
+  "leaving without saving takes a separate tap",
+  await blocked.evaluate("window.exits.length === 1 && !window.exits[0].dialog"),
+);
+await blocked.close();
+
+const changed = await openPage("#/", seed, "en");
+await changed.evaluate(`(() => {
+  window.slow = true;
+  document.querySelector("#screen-home [data-zapli-exit]").click();
+  document.querySelector("#btn-play").click();
+})()`);
+await changed.settle(700);
+check(
+  "a slow save never closes a newly started game",
+  running(await changed.state()) && (await changed.evaluate("window.exits.length === 0")),
+);
+await changed.close();
+
+const unsupported = await openPage("#/", seed, "unsupported");
+check(
+  "an older host has no Exit",
+  await unsupported.evaluate("Array.from(document.querySelectorAll('[data-zapli-exit]')).every(b => b.hidden)"),
+);
+await unsupported.close();
 
 check("no page errors", errors.length === 0, errors);
 const exited = new Promise((resolve) => proc.once("exit", resolve));

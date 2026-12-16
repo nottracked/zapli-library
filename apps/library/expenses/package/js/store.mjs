@@ -26,6 +26,9 @@ function byPosition(a, b) {
 class Store {
   constructor() {
     this.live = false;
+    this.canExit = false;
+    this.pendingUi = null;
+    this.unsaved = false;
     this.zapli = null;
     this.lists = { prefs: [], account: [], category: [], recurring: [], rate: [], importLog: [] };
     this.entries = new Map();
@@ -120,18 +123,23 @@ class Store {
   }
 
   /** Starts the store: inside Zapli on the app's records, else on example data in this browser. */
-  async open() {
+  async open(lang) {
     const zapli = typeof window !== "undefined" ? window.zapli : undefined;
-    if (zapli && zapli.data) {
+    if (zapli) {
       this.zapli = zapli;
       try {
         await zapli.ready;
-        this.live = zapli.supports("data.entities");
+        this.live = Boolean(zapli.data && zapli.supports("data.entities"));
+        try {
+          this.canExit = Boolean(zapli.supports("app.close") && typeof zapli.app?.close === "function");
+        } catch {
+          this.canExit = false;
+        }
       } catch {
         this.live = false;
       }
     }
-    if (!this.live) return this.openPreview();
+    if (!this.live) return this.openPreview(lang);
     try {
       this.ui = (await this.zapli.data.kv.get("ui")) || {};
     } catch {
@@ -295,11 +303,17 @@ class Store {
   async saveUi(patch) {
     this.ui = { ...this.ui, ...patch };
     if (this.live) {
-      try {
-        await this.zapli.data.kv.set("ui", this.ui);
-      } catch {
-        // Kept for this session.
-      }
+      // Finish earlier draft writes first, so a slow write cannot replace a newer draft or undo a discard.
+      const snapshot = this.ui;
+      const write = (this.pendingUi || Promise.resolve())
+        .then(() => this.zapli.data.kv.set("ui", snapshot))
+        .then(
+          () => (this.unsaved = false),
+          () => (this.unsaved = true),
+        );
+      this.pendingUi = write;
+      await write;
+      if (this.pendingUi === write) this.pendingUi = null;
     } else this.persistPreview();
     this.changed();
   }
@@ -337,14 +351,33 @@ class Store {
 
   // ---------------------------------------------------------------- the browser preview
 
-  openPreview() {
+  /** A separate, read-only view of earlier records. Never seed this view with new examples. */
+  localCopy() {
+    if (!this.live) return null;
+    try {
+      const copy = JSON.parse(localStorage.getItem(PREVIEW_KEY));
+      if (!copy || typeof copy !== "object") return null;
+      const lists = ["expense", "account", "category", "prefs", "recurring", "rate"];
+      for (const list of lists) {
+        if (copy[list] === undefined) copy[list] = [];
+        if (!Array.isArray(copy[list])) return null;
+        copy[list] = copy[list].filter((r) => r && typeof r === "object" && !Array.isArray(r));
+      }
+      copy.drafts = Object.values(copy.ui?.drafts || {}).filter((r) => r && typeof r === "object");
+      return copy.drafts.length || lists.some((list) => copy[list].length) ? copy : null;
+    } catch {
+      return null;
+    }
+  }
+
+  openPreview(lang) {
     let saved = null;
     try {
       saved = JSON.parse(localStorage.getItem(PREVIEW_KEY) || "null");
     } catch {
       saved = null;
     }
-    this.preview = saved || { ...sampleData(new Date()), receipts: {} };
+    this.preview = saved || { ...sampleData(new Date(), { lang }), receipts: {} };
     this.ui = this.preview.ui || {};
     this.syncPreview();
     this.loaded = true;
@@ -362,7 +395,9 @@ class Store {
     this.preview.ui = this.ui;
     try {
       localStorage.setItem(PREVIEW_KEY, JSON.stringify(this.preview));
+      this.unsaved = false;
     } catch {
+      this.unsaved = true;
       // Storage blocked: the preview keeps working in memory.
     }
   }
@@ -414,8 +449,9 @@ class Store {
   }
 
   /** Starts the preview again from the example data. */
-  resetPreview() {
-    this.preview = { ...sampleData(new Date()), receipts: {} };
+  resetPreview(lang) {
+    this.preview = { ...sampleData(new Date(), { lang }), receipts: {} };
+    this.ui = this.ui.lang ? { lang: this.ui.lang } : {};
     this.persistPreview();
     this.syncPreview();
     this.changed();

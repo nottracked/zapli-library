@@ -1,7 +1,7 @@
 // Builds the word list files the game ships (package/data/words-<lang>.txt) from their sources.
 //
-//   node dev/build-lists.mjs sk
-//       Slovak, from the hand-written sources in dev/sk/ (answers-*.txt and accepted-*.txt).
+//   node dev/build-lists.mjs cs or sk
+//       Czech or Slovak, from the sources in dev/cs/ or dev/sk/ (answers-*.txt and accepted-*.txt).
 //   node dev/build-lists.mjs en --enable <enable1.txt> --esl <3esl.txt> --core <2of5core.txt>
 //       English, from the public-domain ENABLE list and the 12dicts 3esl and 2of5core lists (dev/README.md says where
 //       to get them; their SHA-256 must match the ones recorded below). 2of5core marks the answer words that count as
@@ -40,7 +40,7 @@ function args(argv) {
     else if (a === "--core") out.core = argv[++i];
     else throw new Error(`unknown option ${a}`);
   }
-  if (out.lang !== "sk" && out.lang !== "en") throw new Error("say which list to build: sk or en");
+  if (!["cs", "sk", "en"].includes(out.lang)) throw new Error("say which list to build: cs, sk or en");
   return out;
 }
 
@@ -144,8 +144,10 @@ function finish(lang, answersIn, acceptedIn, opt, header, commonIn) {
   }
 }
 
-function buildSlovak(opt) {
-  const dir = join(here, "sk");
+function buildBaseForms(opt) {
+  const lang = opt.lang;
+  const name = lang === "cs" ? "Czech" : "Slovak";
+  const dir = join(here, lang);
   const files = readdirSync(dir)
     .filter((f) => f.endsWith(".txt"))
     .sort();
@@ -163,8 +165,8 @@ function buildSlovak(opt) {
         errors++;
         continue;
       }
-      if (!tiles(word, "sk")) {
-        console.error(`${at}: "${raw}" has a character that is no Slovak letter`);
+      if (!tiles(word, lang)) {
+        console.error(`${at}: "${raw}" has a character that is no ${name} letter`);
         errors++;
         continue;
       }
@@ -173,7 +175,7 @@ function buildSlovak(opt) {
         if (process.env.SHOW_DUPLICATES) console.log(`${at}: "${word}" again (first at ${seen.at})`);
       } else if (!seen) {
         firstAt.set(word, { tier, at });
-        for (const w of slovakWarnings(word)) {
+        for (const w of lang === "sk" ? slovakWarnings(word) : []) {
           console.log(`${at}: "${word}": ${w}`);
           warnings++;
         }
@@ -181,11 +183,11 @@ function buildSlovak(opt) {
       tiers[tier].push(word);
     }
   }
-  if (errors) throw new Error(`${errors} errors in the Slovak sources`);
-  console.log(`sk: ${warnings} spelling warnings to look at`);
-  finish("sk", tiers.answers, tiers.accepted, opt, [
-    "Word Wheel word list: Slovak. Dedicated to the public domain under CC0 1.0 (dev/README.md).",
-    "Built from the hand-written sources in dev/sk/ by dev/build-lists.mjs; do not edit by hand.",
+  if (errors) throw new Error(`${errors} errors in the ${name} sources`);
+  if (lang === "sk") console.log(`sk: ${warnings} spelling warnings to look at`);
+  finish(lang, tiers.answers, tiers.accepted, opt, [
+    `Word Wheel word list: ${name}. Dedicated to the public domain under CC0 1.0 (dev/README.md).`,
+    `Built from the sources in dev/${lang}/ by dev/build-lists.mjs; do not edit by hand.`,
     "Base forms only: nouns in the nominative singular (or plural for plural-only nouns), verbs in the infinitive,",
     "adjectives, pronouns and numerals in the masculine nominative, and uninflected words.",
   ]);
@@ -225,6 +227,10 @@ function buildEnglish(opt) {
     .split(/\r?\n/)
     .map((w) => w.trim())
     .filter(ok);
+  const supplement = readFileSync(join(here, "en", "supplement.txt"), "utf8")
+    .split(/\r?\n/)
+    .filter((line) => line && !line.startsWith("#"));
+  if (supplement.some((w) => !ok(w))) throw new Error("invalid or blocked word in the English supplement");
   const inEnable = new Set(enable);
   const esl = eslBytes
     .toString("latin1")
@@ -234,12 +240,12 @@ function buildEnglish(opt) {
   finish(
     "en",
     esl,
-    enable,
+    enable.concat(supplement),
     opt,
     [
       "Word Wheel word list: English, from public-domain sources (dev/README.md).",
       "Answer words: the 3esl list of 12dicts by Alan Beale (public domain), as far as ENABLE has them.",
-      "Accepted words: the ENABLE word list (public domain).",
+      "Accepted words: ENABLE (public domain) and the library’s CC0 supplement.",
       "Common words (hidden words a wheel counts): the 2of5core list of 12dicts (public domain), as far as the answers",
       "have them. Built by dev/build-lists.mjs; do not edit by hand. Some offensive words are left out of both tiers.",
     ],
@@ -248,5 +254,5 @@ function buildEnglish(opt) {
 }
 
 const opt = args(process.argv.slice(2));
-if (opt.lang === "sk") buildSlovak(opt);
-else buildEnglish(opt);
+if (opt.lang === "en") buildEnglish(opt);
+else buildBaseForms(opt);

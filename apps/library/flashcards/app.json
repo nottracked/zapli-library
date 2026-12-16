@@ -3,11 +3,11 @@
   "app": {
     "id": "library/flashcards",
     "name": "Flashcards",
-    "version": "2.3.3",
+    "version": "2.4.0",
     "icon": "school",
     "category": "education",
     "ageRating": "everyone",
-    "license": "MIT",
+    "license": "GPL-3.0-or-later",
     "iconData": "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"
   },
   "theme": { "seedColor": "#00897B", "shape": "rounded" },
@@ -16,691 +16,863 @@
     "strings": {
       "ivl": {
         "en": "{n, plural, =0 {again today} one {# day} other {# days}}",
-        "sk": "{n, plural, =0 {znova dnes} one {# deň} few {# dni} many {# dňa} other {# dní}}"
+        "sk": "{n, plural, =0 {znova dnes} one {# deň} few {# dni} many {# dňa} other {# dní}}",
+        "cs": "{n, plural, =0 {ještě dnes} one {# den} few {# dny} many {# dne} other {# dní}}"
       },
       "ivlMonths": {
         "en": "{n, plural, one {# month} other {# months}}",
-        "sk": "{n, plural, one {# mesiac} few {# mesiace} many {# mesiaca} other {# mesiacov}}"
+        "sk": "{n, plural, one {# mesiac} few {# mesiace} many {# mesiaca} other {# mesiacov}}",
+        "cs": "{n, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}}"
       },
       "ivlYears": {
         "en": "{n, plural, one {# year} other {# years}}",
-        "sk": "{n, plural, one {# rok} few {# roky} many {# roka} other {# rokov}}"
+        "sk": "{n, plural, one {# rok} few {# roky} many {# roka} other {# rokov}}",
+        "cs": "{n, plural, one {# rok} few {# roky} many {# roku} other {# let}}"
       },
       "days": {
         "en": "{n, plural, one {# day} other {# days}}",
-        "sk": "{n, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}"
+        "sk": "{n, plural, one {# deň} few {# dni} many {# dňa} other {# dní}}",
+        "cs": "{n, plural, one {# den} few {# dny} many {# dne} other {# dní}}"
       },
       "deckDue": {
         "en": "{due} to review · {fresh} new",
-        "sk": "Na opakovanie {due} · nové {fresh}"
+        "sk": "Na opakovanie {due} · nové {fresh}",
+        "cs": "K opakování {due} · Nové {fresh}"
       },
       "deckDone": {
         "en": "{n, plural, =0 {No cards yet} one {All done for today · # card} other {All done for today · # cards}}",
-        "sk": "{n, plural, =0 {Zatiaľ žiadne kartičky} one {Na dnes hotovo · # kartička} few {Na dnes hotovo · # kartičky} many {Na dnes hotovo · # kartičky} other {Na dnes hotovo · # kartičiek}}"
+        "sk": "{n, plural, =0 {Zatiaľ žiadne kartičky} one {Na dnes hotovo · # kartička} few {Na dnes hotovo · # kartičky} many {Na dnes hotovo · # kartičky} other {Na dnes hotovo · # kartičiek}}",
+        "cs": "{n, plural, =0 {Zatím žádné kartičky} one {Dnes hotovo · # kartička} few {Dnes hotovo · # kartičky} many {Dnes hotovo · # kartičky} other {Dnes hotovo · # kartiček}}"
       },
       "left": {
         "en": "{due} to review · {fresh} new",
-        "sk": "Na opakovanie {due} · nové {fresh}"
+        "sk": "Na opakovanie {due} · nové {fresh}",
+        "cs": "K opakování {due} · Nové {fresh}"
       },
       "dueNow": {
         "en": "{n, plural, one {# card is ready for you. A few minutes keeps it fresh.} other {# cards are ready for you. A few minutes keeps them fresh.}}",
-        "sk": "{n, plural, one {Na rade je # kartička. Pár minút a zostane vám v pamäti.} few {Na rade sú # kartičky. Pár minút a zostanú vám v pamäti.} many {Na rade je # kartičky. Pár minút a zostanú vám v pamäti.} other {Na rade je # kartičiek. Pár minút a zostanú vám v pamäti.}}"
+        "sk": "{n, plural, one {Na rade je # kartička. Pár minút a zostane vám v pamäti.} few {Na rade sú # kartičky. Pár minút a zostanú vám v pamäti.} many {Na rade je # kartičky. Pár minút a zostanú vám v pamäti.} other {Na rade je # kartičiek. Pár minút a zostanú vám v pamäti.}}",
+        "cs": "{n, plural, one {Čeká na vás # kartička.} few {Čekají na vás # kartičky.} many {Čeká na vás # kartičky.} other {Čeká na vás # kartiček.}} Stačí pár minut na osvěžení paměti."
       },
       "imported": {
         "en": "{added, plural, =0 {No cards added} one {# card added} other {# cards added}}{decks, plural, =0 {} one {, # new deck} other {, # new decks}}{skipped, plural, =0 {.} one {, # row skipped.} other {, # rows skipped.}}",
-        "sk": "{added, plural, =0 {Nepridala sa žiadna kartička} one {Pridaná # kartička} few {Pridané # kartičky} many {Pridané # kartičky} other {Pridaných # kartičiek}}{decks, plural, =0 {} one {, # nový balíček} few {, # nové balíčky} many {, # nového balíčka} other {, # nových balíčkov}}{skipped, plural, =0 {.} one {, # riadok sa vynechal.} few {, # riadky sa vynechali.} many {, # riadka sa vynechalo.} other {, # riadkov sa vynechalo.}}"
+        "sk": "{added, plural, =0 {Nepridala sa žiadna kartička} one {Pridaná # kartička} few {Pridané # kartičky} many {Pridané # kartičky} other {Pridaných # kartičiek}}{decks, plural, =0 {} one {, # nový balíček} few {, # nové balíčky} many {, # nového balíčka} other {, # nových balíčkov}}{skipped, plural, =0 {.} one {, # riadok sa vynechal.} few {, # riadky sa vynechali.} many {, # riadka sa vynechalo.} other {, # riadkov sa vynechalo.}}",
+        "cs": "{added, plural, =0 {Nebyla přidána žádná kartička.} one {Přidána # kartička.} few {Přidány # kartičky.} many {Přidáno # kartičky.} other {Přidáno # kartiček.}}{decks, plural, =0 {} one { Přibyl # balíček.} few { Přibyly # balíčky.} many { Přibylo # balíčku.} other { Přibylo # balíčků.}}{skipped, plural, =0 {} one { Přeskočen # řádek.} few { Přeskočeny # řádky.} many { Přeskočeno # řádku.} other { Přeskočeno # řádků.}}"
       },
       "exported": {
         "en": "{n, plural, one {# card exported} other {# cards exported}}",
-        "sk": "{n, plural, one {Exportovaná # kartička} few {Exportované # kartičky} many {Exportované # kartičky} other {Exportovaných # kartičiek}}"
+        "sk": "{n, plural, one {Exportovaná # kartička} few {Exportované # kartičky} many {Exportované # kartičky} other {Exportovaných # kartičiek}}",
+        "cs": "{n, plural, one {Exportována # kartička} few {Exportovány # kartičky} many {Exportováno # kartičky} other {Exportováno # kartiček}}"
       },
       "moved": {
         "en": "{n, plural, one {# card moved to this deck} other {# cards moved to this deck}}",
-        "sk": "{n, plural, one {# kartička sa presunula do tohto balíčka} few {# kartičky sa presunuli do tohto balíčka} many {# kartičky sa presunulo do tohto balíčka} other {# kartičiek sa presunulo do tohto balíčka}}"
+        "sk": "{n, plural, one {# kartička sa presunula do tohto balíčka} few {# kartičky sa presunuli do tohto balíčka} many {# kartičky sa presunulo do tohto balíčka} other {# kartičiek sa presunulo do tohto balíčka}}",
+        "cs": "{n, plural, one {Do tohoto balíčku byla přesunuta # kartička} few {Do tohoto balíčku byly přesunuty # kartičky} many {Do tohoto balíčku bylo přesunuto # kartičky} other {Do tohoto balíčku bylo přesunuto # kartiček}}"
       },
       "unsorted": {
         "en": "{n, plural, one {Move # card without a deck here} other {Move # cards without a deck here}}",
-        "sk": "{n, plural, one {Presunúť sem # kartičku bez balíčka} few {Presunúť sem # kartičky bez balíčka} many {Presunúť sem # kartičky bez balíčka} other {Presunúť sem # kartičiek bez balíčka}}"
+        "sk": "{n, plural, one {Presunúť sem # kartičku bez balíčka} few {Presunúť sem # kartičky bez balíčka} many {Presunúť sem # kartičky bez balíčka} other {Presunúť sem # kartičiek bez balíčka}}",
+        "cs": "{n, plural, one {Přesunout sem # kartičku bez balíčku} few {Přesunout sem # kartičky bez balíčku} many {Přesunout sem # kartičky bez balíčku} other {Přesunout sem # kartiček bez balíčku}}"
       },
       "problemLine": {
         "en": "Line {row}: {reason}",
-        "sk": "Riadok {row}: {reason}"
+        "sk": "Riadok {row}: {reason}",
+        "cs": "Řádek {row} – {reason}"
       },
       "moreProblems": {
         "en": "{n, plural, one {…and # more row} other {…and # more rows}}",
-        "sk": "{n, plural, one {…a ešte # riadok} few {…a ešte # riadky} many {…a ešte # riadka} other {…a ešte # riadkov}}"
+        "sk": "{n, plural, one {…a ešte # riadok} few {…a ešte # riadky} many {…a ešte # riadka} other {…a ešte # riadkov}}",
+        "cs": "{n, plural, one {…a ještě # řádek} few {…a ještě # řádky} many {…a ještě # řádku} other {…a ještě # řádků}}"
       },
       "answers": {
         "en": "{n, plural, one {# answer} other {# answers}}",
-        "sk": "{n, plural, one {# odpoveď} few {# odpovede} many {# odpovede} other {# odpovedí}}"
+        "sk": "{n, plural, one {# odpoveď} few {# odpovede} many {# odpovede} other {# odpovedí}}",
+        "cs": "{n, plural, one {# odpověď} few {# odpovědi} many {# odpovědi} other {# odpovědí}}"
       },
       "studiedOf": {
         "en": "{done} of {total}",
-        "sk": "{done} z {total}"
+        "sk": "{done} z {total}",
+        "cs": "{done} z {total}"
       },
       "toStudy": {
         "en": "{n, plural, one {# to study} other {# to study}}",
-        "sk": "{n, plural, one {# na učenie} few {# na učenie} many {# na učenie} other {# na učenie}}"
+        "sk": "{n, plural, one {# na učenie} few {# na učenie} many {# na učenie} other {# na učenie}}",
+        "cs": "{n, plural, one {# k procvičení} few {# k procvičení} many {# k procvičení} other {# k procvičení}}"
       },
       "remindStudyPerDeck": {
         "en": "Remind you to study, per deck or once a day for all decks, only when cards are due",
-        "sk": "Pripomínať vám učenie, pri každom balíčku alebo raz denne pre všetky, len keď sú kartičky na rade"
+        "sk": "Pripomínať vám učenie, pri každom balíčku alebo raz denne pre všetky, len keď sú kartičky na rade",
+        "cs": "Připomenout vám učení pro každý balíček zvlášť nebo jednou denně pro všechny, jen když je co opakovat"
       },
       "importCardsFromCsv": {
         "en": "Import cards from a CSV file and export a deck or all your cards as CSV",
-        "sk": "Importovať kartičky zo súboru CSV a exportovať balíček alebo všetky kartičky do CSV"
+        "sk": "Importovať kartičky zo súboru CSV a exportovať balíček alebo všetky kartičky do CSV",
+        "cs": "Importovat kartičky ze souboru CSV a exportovat balíček nebo všechny kartičky do CSV"
       },
       "showHowManyCards": {
         "en": "Show how many cards are waiting for you on your home screen",
-        "sk": "Zobraziť na ploche, koľko kartičiek na vás čaká"
+        "sk": "Zobraziť na ploche, koľko kartičiek na vás čaká",
+        "cs": "Zobrazit na ploše, kolik kartiček na vás čeká"
       },
       "cardsFrontBackHint": {
         "en": "Your cards (front, back, hint and deck) saved as a CSV file where you choose",
-        "sk": "Vaše kartičky (predná a zadná strana, nápoveda a balíček) sa uložia ako súbor CSV tam, kde vyberiete"
+        "sk": "Vaše kartičky (predná a zadná strana, nápoveda a balíček) sa uložia ako súbor CSV tam, kde vyberiete",
+        "cs": "Uložit kartičky včetně obou stran, nápovědy a balíčku jako soubor CSV na místo, které vyberete"
       },
       "oneDailyReminderAll": {
         "en": "One daily reminder for all decks",
-        "sk": "Jedna denná pripomienka pre všetky balíčky"
+        "sk": "Jedna denná pripomienka pre všetky balíčky",
+        "cs": "Jedna denní připomínka pro všechny balíčky"
       },
       "replacesRemindersSetEach": {
         "en": "Replaces the reminders you set on each deck.",
-        "sk": "Nahradí pripomienky nastavené pri jednotlivých balíčkoch."
+        "sk": "Nahradí pripomienky nastavené pri jednotlivých balíčkoch.",
+        "cs": "Nahradí připomínky nastavené u jednotlivých balíčků."
       },
       "reminderTime": {
         "en": "Reminder time",
-        "sk": "Čas pripomienky"
+        "sk": "Čas pripomienky",
+        "cs": "Čas připomínky"
       },
       "deck": {
         "en": "Deck",
-        "sk": "Balíček"
+        "sk": "Balíček",
+        "cs": "Balíček"
       },
       "decks": {
         "en": "Decks",
-        "sk": "Balíčky"
+        "sk": "Balíčky",
+        "cs": "Balíčky"
       },
       "spanishVerbs": {
         "en": "Spanish verbs",
-        "sk": "Španielske slovesá"
+        "sk": "Španielske slovesá",
+        "cs": "Španělská slovesa"
       },
       "whatThisDeckIs": {
         "en": "What this deck is for",
-        "sk": "Na čo je tento balíček"
+        "sk": "Na čo je tento balíček",
+        "cs": "K čemu tento balíček slouží"
       },
       "iconColour": {
         "en": "Icon and colour",
-        "sk": "Ikona a farba"
+        "sk": "Ikona a farba",
+        "cs": "Ikona a barva"
       },
       "study": {
         "en": "Study",
-        "sk": "Učenie"
+        "sk": "Učenie",
+        "cs": "Učení"
       },
       "languages": {
         "en": "Languages",
-        "sk": "Jazyky"
+        "sk": "Jazyky",
+        "cs": "Jazyky"
       },
       "reading": {
         "en": "Reading",
-        "sk": "Čítanie"
+        "sk": "Čítanie",
+        "cs": "Čtení"
       },
       "geography": {
         "en": "Geography",
-        "sk": "Zemepis"
+        "sk": "Zemepis",
+        "cs": "Zeměpis"
       },
       "history": {
         "en": "History",
-        "sk": "Dejepis"
+        "sk": "Dejepis",
+        "cs": "Dějepis"
       },
       "mindMemory": {
         "en": "Mind and memory",
-        "sk": "Myseľ a pamäť"
+        "sk": "Myseľ a pamäť",
+        "cs": "Mysl a paměť"
       },
       "medicine": {
         "en": "Medicine",
-        "sk": "Medicína"
+        "sk": "Medicína",
+        "cs": "Medicína"
       },
       "nature": {
         "en": "Nature",
-        "sk": "Príroda"
+        "sk": "Príroda",
+        "cs": "Příroda"
       },
       "animals": {
         "en": "Animals",
-        "sk": "Zvieratá"
+        "sk": "Zvieratá",
+        "cs": "Zvířata"
       },
       "ideas": {
         "en": "Ideas",
-        "sk": "Nápady"
+        "sk": "Nápady",
+        "cs": "Nápady"
       },
       "music": {
         "en": "Music",
-        "sk": "Hudba"
+        "sk": "Hudba",
+        "cs": "Hudba"
       },
       "art": {
         "en": "Art",
-        "sk": "Umenie"
+        "sk": "Umenie",
+        "cs": "Umění"
       },
       "computers": {
         "en": "Computers",
-        "sk": "Počítače"
+        "sk": "Počítače",
+        "cs": "Počítače"
       },
       "money": {
         "en": "Money",
-        "sk": "Peniaze"
+        "sk": "Peniaze",
+        "cs": "Peníze"
       },
       "food": {
         "en": "Food",
-        "sk": "Jedlo"
+        "sk": "Jedlo",
+        "cs": "Jídlo"
       },
       "travel": {
         "en": "Travel",
-        "sk": "Cestovanie"
+        "sk": "Cestovanie",
+        "cs": "Cestování"
       },
       "sport": {
         "en": "Sport",
-        "sk": "Šport"
+        "sk": "Šport",
+        "cs": "Sport"
       },
       "work": {
         "en": "Work",
-        "sk": "Práca"
+        "sk": "Práca",
+        "cs": "Práce"
       },
       "favourites": {
         "en": "Favourites",
-        "sk": "Obľúbené"
+        "sk": "Obľúbené",
+        "cs": "Oblíbené"
       },
       "newCardsPerDay": {
         "en": "New cards per day",
-        "sk": "Nové kartičky za deň"
+        "sk": "Nové kartičky za deň",
+        "cs": "Nové kartičky za den"
       },
       "howManyCardsHave": {
         "en": "How many cards you have never seen come into your study each day. Due reviews always come first.",
-        "sk": "Koľko kartičiek, ktoré ste ešte nevideli, pribudne každý deň do učenia. Opakovania na rade majú vždy prednosť."
+        "sk": "Koľko kartičiek, ktoré ste ešte nevideli, pribudne každý deň do učenia. Opakovania na rade majú vždy prednosť.",
+        "cs": "Kolik dosud neviděných kartiček se každý den přidá k procvičování. Na řadu vždy přijdou nejdřív kartičky k opakování."
       },
       "studyReminder": {
         "en": "Study reminder",
-        "sk": "Pripomienka učenia"
+        "sk": "Pripomienka učenia",
+        "cs": "Připomínka učení"
       },
       "remindMe": {
         "en": "Remind me",
-        "sk": "Pripomínať"
+        "sk": "Pripomínať",
+        "cs": "Připomenout"
       },
       "cards": {
         "en": "Cards",
-        "sk": "Kartičky"
+        "sk": "Kartičky",
+        "cs": "Kartičky"
       },
       "answers2": {
         "en": "Answers",
-        "sk": "Odpovede"
+        "sk": "Odpovede",
+        "cs": "Odpovědi"
       },
       "review2": {
         "en": "To review",
-        "sk": "Na opakovanie"
+        "sk": "Na opakovanie",
+        "cs": "K opakování"
       },
       "newCards": {
         "en": "New",
-        "sk": "Nové"
+        "sk": "Nové",
+        "cs": "Nové"
       },
       "newToday": {
         "en": "New today",
-        "sk": "Nové dnes"
+        "sk": "Nové dnes",
+        "cs": "Dnes nové"
       },
       "newLeftToday": {
         "en": "New left today",
-        "sk": "Zostáva nových na dnes"
+        "sk": "Zostáva nových na dnes",
+        "cs": "Dnes zbývá nových"
       },
       "study2": {
         "en": "To study",
-        "sk": "Na učenie"
+        "sk": "Na učenie",
+        "cs": "K procvičení"
       },
       "learned": {
         "en": "Learned",
-        "sk": "Naučené"
+        "sk": "Naučené",
+        "cs": "Naučené"
       },
       "nextReview": {
         "en": "Next review",
-        "sk": "Ďalšie opakovanie"
+        "sk": "Ďalšie opakovanie",
+        "cs": "Příští opakování"
       },
       "card": {
         "en": "Card",
-        "sk": "Kartička"
+        "sk": "Kartička",
+        "cs": "Kartička"
       },
       "cardsWithoutDeckAre": {
         "en": "Cards without a deck are kept but not studied",
-        "sk": "Kartičky bez balíčka zostanú uložené, ale neopakujú sa"
+        "sk": "Kartičky bez balíčka zostanú uložené, ale neopakujú sa",
+        "cs": "Kartičky bez balíčku zůstanou uložené, ale při procvičování se nezobrazí"
       },
       "questionWordPrompt": {
         "en": "Question, word or prompt",
-        "sk": "Otázka, slovo alebo zadanie"
+        "sk": "Otázka, slovo alebo zadanie",
+        "cs": "Otázka, slovo nebo zadání"
       },
       "answer": {
         "en": "Answer",
-        "sk": "Odpoveď"
+        "sk": "Odpoveď",
+        "cs": "Odpověď"
       },
       "optionalNudge": {
         "en": "Optional nudge",
-        "sk": "Nepovinná nápoveda"
+        "sk": "Nepovinná nápoveda",
+        "cs": "Volitelná nápověda"
       },
       "shownOnlyWhenAsk": {
         "en": "Shown only when you ask for it while studying",
-        "sk": "Zobrazí sa, len keď si ju počas učenia vyžiadate"
+        "sk": "Zobrazí sa, len keď si ju počas učenia vyžiadate",
+        "cs": "Zobrazí se, jen když si o ni při procvičování řeknete"
       },
       "paused": {
         "en": "Paused",
-        "sk": "Pozastavená"
+        "sk": "Pozastavená",
+        "cs": "Pozastaveno"
       },
       "pausedCardStaysDeck": {
         "en": "A paused card stays in the deck but is left out of study",
-        "sk": "Pozastavená kartička zostane v balíčku, ale z učenia sa vynechá"
+        "sk": "Pozastavená kartička zostane v balíčku, ale z učenia sa vynechá",
+        "cs": "Pozastavená kartička zůstane v balíčku, ale při procvičování se vynechá"
       },
       "ease": {
         "en": "Ease",
-        "sk": "Ľahkosť"
+        "sk": "Ľahkosť",
+        "cs": "Snadnost"
       },
       "howFastGapGrows": {
         "en": "How fast the gap grows after a Good answer. It drops when a card is hard or forgotten and rises when it is easy.",
-        "sk": "Ako rýchlo rastie odstup po odpovedi Dobré. Klesá, keď je kartička ťažká alebo zabudnutá, a stúpa, keď je ľahká."
+        "sk": "Ako rýchlo rastie odstup po odpovedi Dobré. Klesá, keď je kartička ťažká alebo zabudnutá, a stúpa, keď je ľahká.",
+        "cs": "Jak rychle se po hodnocení Dobře prodlužuje interval. Snadnost klesá, když je odpověď těžká nebo ji zapomenete, a roste, když je snadná."
       },
       "currentGap": {
         "en": "Current gap",
-        "sk": "Aktuálny odstup"
+        "sk": "Aktuálny odstup",
+        "cs": "Aktuální interval"
       },
       "days2": {
         "en": "days",
-        "sk": "dní"
+        "sk": "dní",
+        "cs": "dní"
       },
       "forgotten": {
         "en": "Forgotten",
-        "sk": "Zabudnuté"
+        "sk": "Zabudnuté",
+        "cs": "Zapomenuto"
       },
       "hardAnswers": {
         "en": "Hard answers",
-        "sk": "Odpovede Ťažké"
+        "sk": "Odpovede Ťažké",
+        "cs": "Těžké odpovědi"
       },
       "easyAnswers": {
         "en": "Easy answers",
-        "sk": "Odpovede Ľahké"
+        "sk": "Odpovede Ľahké",
+        "cs": "Snadné odpovědi"
       },
       "lastStudied": {
         "en": "Last studied",
-        "sk": "Naposledy opakované"
+        "sk": "Naposledy opakované",
+        "cs": "Naposledy procvičeno"
       },
       "answeredAt": {
         "en": "Answered at",
-        "sk": "Čas odpovede"
+        "sk": "Čas odpovede",
+        "cs": "Čas odpovědi"
       },
       "newLabel": {
         "en": "New",
-        "sk": "Nová"
+        "sk": "Nová",
+        "cs": "Nová"
       },
       "gapAfterHard": {
         "en": "Gap after Hard",
-        "sk": "Odstup po Ťažké"
+        "sk": "Odstup po Ťažké",
+        "cs": "Interval po hodnocení Těžké"
       },
       "gapAfterGood": {
         "en": "Gap after Good",
-        "sk": "Odstup po Dobré"
+        "sk": "Odstup po Dobré",
+        "cs": "Interval po hodnocení Dobře"
       },
       "gapAfterEasy": {
         "en": "Gap after Easy",
-        "sk": "Odstup po Ľahké"
+        "sk": "Odstup po Ľahké",
+        "cs": "Interval po hodnocení Snadné"
       },
       "stage": {
         "en": "Stage",
-        "sk": "Fáza"
+        "sk": "Fáza",
+        "cs": "Fáze"
       },
       "learning": {
         "en": "Learning",
-        "sk": "V učení"
+        "sk": "V učení",
+        "cs": "V učení"
       },
       "young": {
         "en": "Young",
-        "sk": "Mladá"
+        "sk": "Mladá",
+        "cs": "Krátký interval"
       },
       "mature": {
         "en": "Mature",
-        "sk": "Zrelá"
+        "sk": "Zrelá",
+        "cs": "Dlouhý interval"
       },
       "frontWithoutMarkup": {
         "en": "Front without markup",
-        "sk": "Predná strana bez značiek"
+        "sk": "Predná strana bez značiek",
+        "cs": "Přední strana bez formátování"
       },
       "backWithoutMarkup": {
         "en": "Back without markup",
-        "sk": "Zadná strana bez značiek"
+        "sk": "Zadná strana bez značiek",
+        "cs": "Zadní strana bez formátování"
       },
       "again": {
         "en": "Again",
-        "sk": "Znova"
+        "sk": "Znova",
+        "cs": "Znovu"
       },
       "hard": {
         "en": "Hard",
-        "sk": "Ťažké"
+        "sk": "Ťažké",
+        "cs": "Těžké"
       },
       "good": {
         "en": "Good",
-        "sk": "Dobré"
+        "sk": "Dobré",
+        "cs": "Dobře"
       },
       "easy": {
         "en": "Easy",
-        "sk": "Ľahké"
+        "sk": "Ľahké",
+        "cs": "Snadné"
       },
       "firstTime": {
         "en": "First time",
-        "sk": "Prvýkrát"
+        "sk": "Prvýkrát",
+        "cs": "Poprvé"
       },
       "nextGap": {
         "en": "Next gap",
-        "sk": "Ďalší odstup"
+        "sk": "Ďalší odstup",
+        "cs": "Příští interval"
       },
       "remembered": {
         "en": "Remembered",
-        "sk": "Zapamätané"
+        "sk": "Zapamätané",
+        "cs": "Vybaveno"
       },
       "forgot": {
         "en": "Forgot",
-        "sk": "Zabudnuté"
+        "sk": "Zabudnuté",
+        "cs": "Zapomenuto"
       },
       "stats": {
         "en": "Stats",
-        "sk": "Štatistiky"
+        "sk": "Štatistiky",
+        "cs": "Statistiky"
       },
       "noDecksYet": {
         "en": "No decks yet",
-        "sk": "Zatiaľ žiadne balíčky"
+        "sk": "Zatiaľ žiadne balíčky",
+        "cs": "Zatím žádné balíčky"
       },
       "makeDeckAddCards": {
         "en": "Make a deck and add cards, or import a CSV or text file with front and back columns. A deck column sorts cards into decks.",
-        "sk": "Vytvorte balíček a pridajte kartičky alebo importujte súbor CSV či textový súbor so stĺpcami pre prednú a zadnú stranu. Stĺpec s balíčkom roztriedi kartičky do balíčkov."
+        "sk": "Vytvorte balíček a pridajte kartičky alebo importujte súbor CSV či textový súbor so stĺpcami pre prednú a zadnú stranu. Stĺpec s balíčkom roztriedi kartičky do balíčkov.",
+        "cs": "Vytvořte balíček a přidejte kartičky nebo importujte CSV či textový soubor se sloupci pro přední a zadní stranu. Sloupec Balíček rozdělí kartičky do balíčků."
       },
       "newCard": {
         "en": "New card",
-        "sk": "Nová kartička"
+        "sk": "Nová kartička",
+        "cs": "Nová kartička"
       },
       "editCard": {
         "en": "Edit card",
-        "sk": "Upraviť kartičku"
+        "sk": "Upraviť kartičku",
+        "cs": "Upravit kartičku"
       },
       "allCards": {
         "en": "All cards",
-        "sk": "Všetky kartičky"
+        "sk": "Všetky kartičky",
+        "cs": "Všechny kartičky"
       },
       "noCardsYet": {
         "en": "No cards yet",
-        "sk": "Zatiaľ žiadne kartičky"
+        "sk": "Zatiaľ žiadne kartičky",
+        "cs": "Zatím žádné kartičky"
       },
       "openDeckAddCards": {
         "en": "Open a deck to add cards one by one, or import a CSV file there.",
-        "sk": "Otvorte balíček a pridávajte kartičky po jednej alebo tam importujte súbor CSV."
+        "sk": "Otvorte balíček a pridávajte kartičky po jednej alebo tam importujte súbor CSV.",
+        "cs": "Otevřete balíček a přidávejte kartičky po jedné nebo do něj importujte soubor CSV."
       },
       "importFinished": {
         "en": "Import finished",
-        "sk": "Import je dokončený"
+        "sk": "Import je dokončený",
+        "cs": "Import dokončen"
       },
       "exportAllCardsAs": {
         "en": "Export all cards as CSV",
-        "sk": "Exportovať všetky kartičky do CSV"
+        "sk": "Exportovať všetky kartičky do CSV",
+        "cs": "Exportovat všechny kartičky do CSV"
       },
       "cardsStudied": {
         "en": "Cards studied",
-        "sk": "Prebraté kartičky"
+        "sk": "Prebraté kartičky",
+        "cs": "Procvičené kartičky"
       },
       "studied": {
         "en": "studied",
-        "sk": "prebraté"
+        "sk": "prebraté",
+        "cs": "procvičeno"
       },
       "cardsHaveStudied": {
         "en": "Cards you have studied",
-        "sk": "Kartičky, ktoré ste už prebrali"
+        "sk": "Kartičky, ktoré ste už prebrali",
+        "cs": "Kartičky, které jste procvičovali"
       },
       "studyNow": {
         "en": "Study now",
-        "sk": "Učiť sa"
+        "sk": "Učiť sa",
+        "cs": "Procvičit"
       },
       "addCardsBelowImport": {
         "en": "Add cards below, or import a CSV file whose first row is front,back.",
-        "sk": "Pridajte kartičky nižšie alebo importujte súbor CSV, ktorého prvý riadok je front,back."
+        "sk": "Pridajte kartičky nižšie alebo importujte súbor CSV, ktorého prvý riadok je front,back.",
+        "cs": "Níže přidejte kartičky nebo importujte soubor CSV s prvním řádkem front,back."
       },
       "addCards": {
         "en": "Add cards",
-        "sk": "Pridať kartičky"
+        "sk": "Pridať kartičky",
+        "cs": "Přidat kartičky"
       },
       "importCsv": {
         "en": "Import CSV",
-        "sk": "Importovať CSV"
+        "sk": "Importovať CSV",
+        "cs": "Importovat CSV"
       },
       "exportCsv": {
         "en": "Export CSV",
-        "sk": "Exportovať CSV"
+        "sk": "Exportovať CSV",
+        "cs": "Exportovat CSV"
       },
       "importCsvTextFile": {
         "en": "Import a CSV or text file with the front and the back in two columns, separated by commas, semicolons or tabs. A first line naming the columns (front and back, question and answer, or term and definition) is used when there is one; without it the first column is the front and the second the back. Lines starting with # are skipped. A Deck column sends each card to the deck it names, made for you if it is new.",
-        "sk": "Importujte súbor CSV alebo textový súbor s prednou a zadnou stranou v dvoch stĺpcoch oddelených čiarkami, bodkočiarkami alebo tabulátormi. Ak prvý riadok pomenúva stĺpce (napríklad front a back, question a answer alebo term a definition), použije sa; inak je prvý stĺpec predná strana a druhý zadná. Riadky, ktoré začínajú znakom #, sa vynechajú. Stĺpec Deck pošle každú kartičku do balíčka, ktorý uvádza; nový balíček sa vytvorí sám."
+        "sk": "Importujte súbor CSV alebo textový súbor s prednou a zadnou stranou v dvoch stĺpcoch oddelených čiarkami, bodkočiarkami alebo tabulátormi. Ak prvý riadok pomenúva stĺpce (napríklad front a back, question a answer alebo term a definition), použije sa; inak je prvý stĺpec predná strana a druhý zadná. Riadky, ktoré začínajú znakom #, sa vynechajú. Stĺpec Deck pošle každú kartičku do balíčka, ktorý uvádza; nový balíček sa vytvorí sám.",
+        "cs": "Importujte CSV nebo textový soubor se dvěma sloupci oddělenými čárkou, středníkem nebo tabulátorem. První řádek může obsahovat názvy sloupců (přední a zadní strana, otázka a odpověď nebo pojem a definice). Bez záhlaví se první sloupec použije jako přední strana a druhý jako zadní. Řádky začínající znakem # se přeskočí. Sloupec Balíček určí, do kterého balíčku kartička patří. Nový balíček se vytvoří automaticky."
       },
       "showHint": {
         "en": "Show hint",
-        "sk": "Zobraziť nápovedu"
+        "sk": "Zobraziť nápovedu",
+        "cs": "Zobrazit nápovědu"
       },
       "showAnswer": {
         "en": "Show answer",
-        "sk": "Zobraziť odpoveď"
+        "sk": "Zobraziť odpoveď",
+        "cs": "Zobrazit odpověď"
       },
       "againToday": {
         "en": "Again · today",
-        "sk": "Znova · dnes"
+        "sk": "Znova · dnes",
+        "cs": "Znovu · dnes"
       },
       "undoLastAnswer": {
         "en": "Undo last answer",
-        "sk": "Vrátiť poslednú odpoveď"
+        "sk": "Vrátiť poslednú odpoveď",
+        "cs": "Vrátit poslední odpověď"
       },
       "allDoneNow": {
         "en": "All done for now",
-        "sk": "Zatiaľ je všetko hotové"
+        "sk": "Zatiaľ je všetko hotové",
+        "cs": "Prozatím hotovo"
       },
       "backDeck": {
         "en": "Back to the deck",
-        "sk": "Späť na balíček"
+        "sk": "Späť na balíček",
+        "cs": "Zpět do balíčku"
       },
       "haveForgottenThisCard": {
         "en": "You have forgotten this card many times. Try splitting it into smaller cards, rewording it or adding a hint.",
-        "sk": "Túto kartičku ste už veľakrát zabudli. Skúste ju rozdeliť na menšie, preformulovať alebo k nej pridať nápovedu."
+        "sk": "Túto kartičku ste už veľakrát zabudli. Skúste ju rozdeliť na menšie, preformulovať alebo k nej pridať nápovedu.",
+        "cs": "Odpověď na této kartičce vám už mnohokrát vypadla z paměti. Zkuste kartičku rozdělit na menší, přeformulovat ji nebo přidat nápovědu."
       },
       "pauseCard": {
         "en": "Pause card",
-        "sk": "Pozastaviť kartičku"
+        "sk": "Pozastaviť kartičku",
+        "cs": "Pozastavit kartičku"
       },
       "studyItAgain": {
         "en": "Study it again",
-        "sk": "Znova zaradiť do učenia"
+        "sk": "Znova zaradiť do učenia",
+        "cs": "Znovu procvičovat"
       },
       "resetProgress": {
         "en": "Reset progress",
-        "sk": "Vynulovať pokrok"
+        "sk": "Vynulovať pokrok",
+        "cs": "Vynulovat pokrok"
       },
       "streak": {
         "en": "Streak",
-        "sk": "Séria"
+        "sk": "Séria",
+        "cs": "Série"
       },
       "today": {
         "en": "Today",
-        "sk": "Dnes"
+        "sk": "Dnes",
+        "cs": "Dnes"
       },
       "cardsAnswered": {
         "en": "Cards answered",
-        "sk": "Zodpovedané kartičky"
+        "sk": "Zodpovedané kartičky",
+        "cs": "Zodpovězené kartičky"
       },
       "last30Days": {
         "en": "Last 30 days",
-        "sk": "Posledných 30 dní"
+        "sk": "Posledných 30 dní",
+        "cs": "Posledních 30 dní"
       },
       "wellKnown": {
         "en": "Well known",
-        "sk": "Dobre známe"
+        "sk": "Dobre známe",
+        "cs": "Dobře zvládnuté"
       },
       "gap3WeeksMore": {
         "en": "Gap of 3 weeks or more",
-        "sk": "Odstup 3 týždne a viac"
+        "sk": "Odstup 3 týždne a viac",
+        "cs": "Interval alespoň 3 týdny"
       },
       "dueNow2": {
         "en": "Due now",
-        "sk": "Na rade teraz"
+        "sk": "Na rade teraz",
+        "cs": "Teď na řadě"
       },
       "reviewsWaiting": {
         "en": "Reviews waiting",
-        "sk": "Čakajúce opakovania"
+        "sk": "Čakajúce opakovania",
+        "cs": "Čeká na opakování"
       },
       "answersLast30Days": {
         "en": "Answers, last 30 days",
-        "sk": "Odpovede za 30 dní"
+        "sk": "Odpovede za 30 dní",
+        "cs": "Odpovědi za posledních 30 dní"
       },
       "studyDaysLast13": {
         "en": "Study days, last 13 weeks",
-        "sk": "Dni učenia za 13 týždňov"
+        "sk": "Dni učenia za 13 týždňov",
+        "cs": "Dny učení za posledních 13 týdnů"
       },
       "reviewsComingUpNext": {
         "en": "Reviews coming up, next 14 days",
-        "sk": "Opakovania na najbližších 14 dní"
+        "sk": "Opakovania na najbližších 14 dní",
+        "cs": "Opakování v příštích 14 dnech"
       },
       "answersLast30Days2": {
         "en": "Your answers, last 30 days",
-        "sk": "Vaše odpovede za 30 dní"
+        "sk": "Vaše odpovede za 30 dní",
+        "cs": "Vaše odpovědi za posledních 30 dní"
       },
       "spacedRepetitionEachAnswer": {
         "en": "Spaced repetition: each answer sets when you see a card next. Again brings it back today. Hard, Good and Easy push it further out, and the gap grows each time you remember it.",
-        "sk": "Opakovanie s odstupom: každá odpoveď určí, kedy kartičku uvidíte nabudúce. Znova ju vráti ešte dnes. Ťažké, Dobré a Ľahké ju posunú ďalej a odstup rastie zakaždým, keď si ju zapamätáte."
+        "sk": "Opakovanie s odstupom: každá odpoveď určí, kedy kartičku uvidíte nabudúce. Znova ju vráti ešte dnes. Ťažké, Dobré a Ľahké ju posunú ďalej a odstup rastie zakaždým, keď si ju zapamätáte.",
+        "cs": "Po každé odpovědi se nastaví termín dalšího opakování. Po volbě Znovu se kartička vrátí ještě dnes. Volby Těžké, Dobře a Snadné ji odloží na později. Pokaždé, když si odpověď vybavíte, se interval prodlouží."
       },
       "importCardsFromCsv2": {
         "en": "Import cards from a CSV or text file",
-        "sk": "Importovať kartičky zo súboru CSV alebo textového súboru"
+        "sk": "Importovať kartičky zo súboru CSV alebo textového súboru",
+        "cs": "Importovat kartičky ze souboru CSV nebo textového souboru"
       },
       "theseRowsWereLeft": {
         "en": "These rows were left out, with the reason for each:",
-        "sk": "Tieto riadky sa vynechali, pri každom je dôvod:"
+        "sk": "Tieto riadky sa vynechali, pri každom je dôvod:",
+        "cs": "U těchto vynechaných řádků najdete důvod"
       },
       "lastAnswerUndone": {
         "en": "Last answer undone",
-        "sk": "Posledná odpoveď je vrátená"
+        "sk": "Posledná odpoveď je vrátená",
+        "cs": "Poslední odpověď vrácena zpět"
       },
       "cardAddedHereIs": {
         "en": "Card added. Here is a fresh one for the next.",
-        "sk": "Kartička je pridaná. Tu je prázdna na ďalšiu."
+        "sk": "Kartička je pridaná. Tu je prázdna na ďalšiu.",
+        "cs": "Kartička přidána. Můžete zadat další."
       },
       "resetThisCardProgress": {
         "en": "Reset this card's progress?",
-        "sk": "Vynulovať pokrok tejto kartičky?"
+        "sk": "Vynulovať pokrok tejto kartičky?",
+        "cs": "Vynulovat pokrok u této kartičky?"
       },
       "itBecomesNewCard": {
         "en": "It becomes a new card again. Its past answers stay in your stats.",
-        "sk": "Znova bude ako nová. Jej predchádzajúce odpovede zostanú v štatistikách."
+        "sk": "Znova bude ako nová. Jej predchádzajúce odpovede zostanú v štatistikách.",
+        "cs": "Kartička se bude znovu učit jako nová. Dosavadní odpovědi zůstanou ve statistikách."
       },
       "reset": {
         "en": "Reset",
-        "sk": "Vynulovať"
+        "sk": "Vynulovať",
+        "cs": "Vynulovat"
       },
       "progressReset": {
         "en": "Progress reset",
-        "sk": "Pokrok je vynulovaný"
+        "sk": "Pokrok je vynulovaný",
+        "cs": "Pokrok vynulován"
       },
       "flashcards": {
         "en": "Flashcards",
-        "sk": "Flashcards"
+        "sk": "Flashcards",
+        "cs": "Flashcards"
       },
       "cardsStudyToday": {
         "en": "cards to study today",
-        "sk": "na učenie dnes"
+        "sk": "na učenie dnes",
+        "cs": "kartiček na dnešek"
       },
       "dueShort": {
         "en": "Due",
-        "sk": "Na rade"
+        "sk": "Na rade",
+        "cs": "Na řadě"
       },
       "deletedCard": {
         "en": "Deleted card",
-        "sk": "Odstránená kartička"
+        "sk": "Odstránená kartička",
+        "cs": "Smazaná kartička"
       },
       "doneNextReview": {
         "en": "All done for today. Next review {when}.",
-        "sk": "Na dnes je všetko hotové. Ďalšie opakovanie {when}."
+        "sk": "Na dnes je všetko hotové. Ďalšie opakovanie {when}.",
+        "cs": "Na dnešek vše hotovo. Příští opakování {when}."
       },
       "doneForToday": {
         "en": "All done for today.",
-        "sk": "Na dnes je všetko hotové."
+        "sk": "Na dnes je všetko hotové.",
+        "cs": "Na dnešek vše hotovo."
       },
       "review": {
         "en": "Review",
-        "sk": "Opakovanie"
+        "sk": "Opakovanie",
+        "cs": "Opakování"
       },
       "hintLine": {
         "en": "Hint: {hint}",
-        "sk": "Nápoveda: {hint}"
+        "sk": "Nápoveda: {hint}",
+        "cs": "Nápověda – {hint}"
       },
       "newLimit": {
         "en": "You have reached today’s new-card limit. Come back tomorrow, or raise New cards per day in the deck.",
-        "sk": "Dosiahli ste dnešný limit nových kartičiek. Vráťte sa zajtra alebo v balíčku zvýšte počet nových kartičiek za deň."
+        "sk": "Dosiahli ste dnešný limit nových kartičiek. Vráťte sa zajtra alebo v balíčku zvýšte počet nových kartičiek za deň.",
+        "cs": "Dosáhli jste dnešního limitu nových kartiček. Vraťte se zítra nebo v balíčku zvyšte počet nových kartiček za den."
       },
       "nothingElseDue": {
         "en": "Nothing else is due in this deck today. Well done.",
-        "sk": "V tomto balíčku už dnes nič nie je na rade. Výborne."
+        "sk": "V tomto balíčku už dnes nič nie je na rade. Výborne.",
+        "cs": "V tomto balíčku už dnes není co opakovat. Výborně!"
       },
       "bestStreak": {
         "en": "Best: {days}",
-        "sk": "Najdlhšia: {days}"
+        "sk": "Najdlhšia: {days}",
+        "cs": "Nejdelší série – {days}"
       },
       "cardsInAll": {
         "en": "{n, plural, one {# card in all} other {# cards in all}}",
-        "sk": "{n, plural, one {spolu # kartička} few {spolu # kartičky} many {spolu # kartičky} other {spolu # kartičiek}}"
+        "sk": "{n, plural, one {spolu # kartička} few {spolu # kartičky} many {spolu # kartičky} other {spolu # kartičiek}}",
+        "cs": "{n, plural, one {Celkem # kartička} few {Celkem # kartičky} many {Celkem # kartičky} other {Celkem # kartiček}}"
       },
       "name": {
         "en": "Name",
-        "sk": "Názov"
+        "sk": "Názov",
+        "cs": "Název"
       },
       "description": {
         "en": "Description",
-        "sk": "Popis"
+        "sk": "Popis",
+        "cs": "Popis"
       },
       "front": {
         "en": "Front",
-        "sk": "Predná strana"
+        "sk": "Predná strana",
+        "cs": "Přední strana"
       },
       "back": {
         "en": "Back",
-        "sk": "Zadná strana"
+        "sk": "Zadná strana",
+        "cs": "Zadní strana"
       },
       "hint": {
         "en": "Hint",
-        "sk": "Nápoveda"
+        "sk": "Nápoveda",
+        "cs": "Nápověda"
       },
       "hardText": {
         "en": "Hard text",
-        "sk": "Text pre Ťažké"
+        "sk": "Text pre Ťažké",
+        "cs": "Text pro Těžké"
       },
       "goodText": {
         "en": "Good text",
-        "sk": "Text pre Dobré"
+        "sk": "Text pre Dobré",
+        "cs": "Text pro Dobře"
       },
       "easyText": {
         "en": "Easy text",
-        "sk": "Text pre Ľahké"
+        "sk": "Text pre Ľahké",
+        "cs": "Text pro Snadné"
       },
       "grade": {
         "en": "Grade",
-        "sk": "Hodnotenie"
+        "sk": "Hodnotenie",
+        "cs": "Hodnocení"
       },
       "date": {
         "en": "Date",
-        "sk": "Dátum"
+        "sk": "Dátum",
+        "cs": "Datum"
       },
       "at": {
         "en": "At",
-        "sk": "Čas"
+        "sk": "Čas",
+        "cs": "V"
       },
       "prevInterval": {
         "en": "Prev interval",
-        "sk": "Predchádzajúci odstup"
+        "sk": "Predchádzajúci odstup",
+        "cs": "Předchozí interval"
       },
       "prevLastReviewed": {
         "en": "Prev last reviewed",
-        "sk": "Predtým naposledy opakované"
+        "sk": "Predtým naposledy opakované",
+        "cs": "Předchozí opakování"
       },
       "prevAnsweredAt": {
         "en": "Prev answered at",
-        "sk": "Predchádzajúci čas odpovede"
+        "sk": "Predchádzajúci čas odpovede",
+        "cs": "Předchozí čas odpovědi"
       }
     }
   },
@@ -1832,6 +2004,7 @@
                   "Expression",
                   "Card front",
                   "Predná strana",
+                  "Přední strana",
                   1
                 ]
               },
@@ -1847,10 +2020,11 @@
                   "Side B",
                   "Card back",
                   "Zadná strana",
+                  "Zadní strana",
                   2
                 ]
               },
-              "hint": { "from": ["Hint", "Clue", "Extra", "Note", "Notes", "Nápoveda"] },
+              "hint": { "from": ["Hint", "Clue", "Extra", "Note", "Notes", "Nápoveda", "Nápověda"] },
               "deck": { "from": ["Deck", "Deck name", "Set", "Set name", "Balíček"] }
             },
             "createMissing": ["deck"],

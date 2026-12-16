@@ -1,41 +1,48 @@
 # Abyssal Garden: development notes
 
-Abyssal Garden is one page, `../index.html`, with no other file and no network request. It draws the reef with
-WebGPU and builds the seabed with WebAssembly; where either is missing it shows a calm explanation over a 2D sea
-instead.
+Abyssal Garden runs offline in `../index.html`. The detailed reef uses WebGPU. The light reef projects a
+three-dimensional scene onto a Canvas 2D surface. Both use the same camera, tour, controls, sound, logbook and
+settings. Graphics detail changes the light reef's draw distance, school size and pixel budget.
+
+The page checks for the WebAssembly API before starting the expensive scene generator on a phone. It never loads
+or compiles WebAssembly. A missing API, no WebGPU or three refused requests for an adapter lead to the light reef.
+A stalled request has a bounded wait. A phone without Web Audio can dive silently. In the light reef, **Settings →
+Try WebGPU** can switch to the detailed reef once the device offers an adapter. Phones without WebAssembly skip
+that option. Only a browser that can start neither renderer shows a static explanation.
 
 ## Provenance and licences
 
 - **The original work** is "Abyssal Garden" by Maksymilian Dendura, published at
-  https://github.com/Noniv/abyssal-garden under the MIT licence. It made everything that is seen and heard: the
-  underwater world and its generator, the shaders, the plants and creatures, the light, the sound and the camera path.
+  https://github.com/Noniv/abyssal-garden under the MIT licence. The detailed underwater world, its generator, the
+  shaders, its plants and creatures, the light, the shared sound and the camera path come from this work.
   Its copyright line and licence notice stay at the top of `../index.html`, and the menu shows its credit line.
-- **The changes for Zapli** (listed at the top of `../index.html`: the manifest, a lighter load for phones, the fixes
-  for phone GPUs, auto-dive, the touch, keyboard and gamepad controls, the settings, the logbook, the Slovak texts and
-  the calm screen) are under the GNU General Public License, version 3 or later, like the library's other apps. The
-  page as a whole is shared under that licence; the original parts remain available under the MIT licence.
+- **The changes for Zapli** include the manifest, phone GPU fixes, auto-dive, controls, settings, logbook, Slovak
+  and Czech texts, Exit and the new light reef. Its projection, scenery, animals and animations are drawn from code written
+  for this page. The changes and combined page are under the GNU General Public License, version 3 or later.
+  The original parts remain available under the MIT licence.
 - **No bundled data, pictures or sounds:** every picture and sound is computed on the device from code.
 - **The icon** (`icons/svg/abyssal-garden.svg` in this repository) was drawn for the library from plain shapes: a
   manta ray gliding over seaweed under light from the surface, with a small fish.
 
 ## Checks
 
-Each runs with Node 22 and no dependency, from this app's folder:
+Run these checks with Node 22 from this app's folder. They use no third-party packages.
 
-| Script              | What it checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `check-i18n.mjs`    | Every text in English and Slovak, none empty, every key the page names exists and is used, the name never translated, no plain space in a number group; the calm screen's Try again, the wait before it and the hint to reopen the app in both languages, the hint never speaking of computers or other phones; ▲, ▼ and » kept on one line with their words (no-break spaces).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `check-page.mjs`    | The manifest and the listing agree (id, licence, name); no permission, host or network call; WebGPU named as a need; the MIT notice, its copyright line and the credit line kept; every element the script looks up exists; every button and the stick have a name in both languages; the calm screen has its Try again button; touch targets of at least 48 px; a phone on its side: 24 px above the title, the short-window sizes after the rules they replace, closed panels taking no room there, no text enlarged by iOS on its own, a panel opening at its top, and the first-run card's foot line, the auto-dive hint and a toast clear of the controls.                                                                                                                                                                                                                                                                                                                                                              |
-| `check-motion.mjs`  | Every CSS animation is switched off for reduced motion; the only endless one ends with the first-run card; the 2D ambience is still under reduced motion, stops while hidden and ends, with its listeners, once the scene has its GPU; the scene's loop stops while hidden and on Zapli's pause.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `browser-check.mjs` | In a headless Chrome with WebGPU, as a phone in landscape with touch: the scene loads, the title keeps 24 px from the top edge and the whole menu fits, auto-dive glides, the stick takes over and swims, a drag on the right looks, a hold button rises, the logbook ticks a place, Back brings the menu, the panels open and close with Back, Slovak from the phone and from Settings, everything readable at double text size; a GPU that answers late (an adapter that is null twice, a device refused once: the scene loads with no touch, and the 2D ambience shown meanwhile stops); a request that never answers (a quiet Starting… over the ambience, then the calm screen within about 15 s, the loading bar hidden, and at double text size Try again from the calm screen scrolled to its end shows Starting… on the screen); the calm screen without an adapter and without WebGPU, each with Try again, which starts the scene once it is there, without a reload; and without WebAssembly, with no Try again. |
+| Script                                            | Coverage                                                                                                          |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `node dev/check-i18n.mjs`                         | English, Slovak and Czech strings, all nine places, controls and graphics status                                         |
+| `node dev/check-page.mjs`                         | Manifest, listing, credits, permissions, optional WebGPU, touch targets and layout                                |
+| `node dev/check-motion.mjs`                       | Reduced motion, background playback and cleanup of the waiting screen                                             |
+| `node dev/check-exit.mjs`                         | Stay, Exit, refused or unsupported close, saved state and bounded graphics retries                              |
+| `node dev/browser-check.mjs <out folder>`         | Both renderers, touch, look, auto-dive, pause, logbook, translation, Exit and retry after a GPU becomes available |
+| `node dev/browser-check.mjs <out folder> --light` | The same swimming controls without WebGPU or WebAssembly, six rendered viewpoints and saves after a reload        |
 
-`node dev/browser-check.mjs <out folder> [--shots]` needs Chrome (set `CHROME` to its path when it is not in the usual
-place); it saves a screenshot of each step and two filmstrips (the first seconds after Dive in, and swimming with the
-stick), and with `--shots` the listing's pictures at High detail, at a phone's landscape page (915 x 412) and pixel ratio (2.625). It closes the browser and removes its profile when it
-ends.
+The browser checks use headless Chrome. Set `CHROME` to its path if needed. Each run saves screenshots and two
+filmstrips before closing the temporary browser. Use `--shots` on a WebGPU run to capture listing pictures at High
+detail in a 915 × 412 landscape viewport with a pixel ratio of 2.625.
 
 ## Testing by hand
 
-Open `../index.html` from a local web server (`python3 -m http.server`) in a browser with WebGPU. `?agtest` in the
-address exposes `window.__ag` (the camera, auto-dive and the viewpoints) for tests; the key `H` shows a line of
-statistics.
+Open `../index.html` from a local web server (`python3 -m http.server`). Add `?agtest` to the address to expose
+`window.__ag` with the camera, auto-dive and viewpoints. Press `H` for statistics. In Zapli, tap **Menu → Exit**,
+then **Stay** to keep diving or **Exit** to leave. A browser without a host close action hides Exit.

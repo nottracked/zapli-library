@@ -4,7 +4,7 @@
     "id": "library/split-the-bill",
     "kind": "web",
     "name": "Split the bill",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "icon": "restaurant",
     "category": "finance",
     "ageRating": "everyone",
@@ -20,15 +20,18 @@
     "strings": {
       "sharePurpose": {
         "en": "Send a bill and who owes what as text to the people you shared it with",
-        "sk": "Poslať účet a kto koľko platí ako text ľuďom, s ktorými ste sa delili"
+        "sk": "Poslať účet a kto koľko platí ako text ľuďom, s ktorými ste sa delili",
+        "cs": "Poslat lidem u stolu účet a přehled, kdo kolik platí, jako text"
       },
       "vibrationPurpose": {
         "en": "Vibrate lightly when you tap the number pad's keys and when the bill tears",
-        "sk": "Jemne zavibrovať, keď ťuknete na kláves a keď sa účet roztrhne"
+        "sk": "Jemne zavibrovať, keď ťuknete na kláves a keď sa účet roztrhne",
+        "cs": "Jemně zavibrovat při klepnutí na číselnou klávesu a při roztržení účtu"
       },
       "shareFlow": {
         "en": "The bill you share, with its names and amounts, as text to the app you pick",
-        "sk": "Účet, ktorý zdieľate, s menami a sumami, ako text do aplikácie, ktorú vyberiete"
+        "sk": "Účet, ktorý zdieľate, s menami a sumami, ako text do aplikácie, ktorú vyberiete",
+        "cs": "Účet se jmény a částkami jako text do aplikace, kterou vyberete"
       }
     }
   },

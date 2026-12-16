@@ -138,7 +138,7 @@ button {
 .probe {
     position: absolute;
     visibility: hidden;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1;
 }
 
@@ -221,6 +221,39 @@ button {
 .app-title {
     color: var(--primary);
     letter-spacing: -0.01em;
+}
+
+/* Let the title take its own line before a narrow column breaks words in two. */
+.calc .topbar {
+    flex-wrap: wrap;
+}
+
+.calc .app-title {
+    flex-basis: max-content;
+}
+
+.calc .topbar-actions {
+    margin-inline-start: auto;
+}
+
+/* On a small screen the keypad and the four actions must both stay reachable at large text. */
+.big-text .calc.pad-on .app-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.big-text .calc.pad-on .topbar {
+    min-height: calc(var(--touch) + 16px);
+}
+
+@media (orientation: portrait) {
+    .big-text .calc .pad {
+        max-height: calc(100dvh - var(--touch) - 48px - env(safe-area-inset-top));
+        overflow-y: auto;
+    }
 }
 
 .topbar-actions {
@@ -2427,4 +2460,17 @@ dialog .snackbar {
         animation: none !important;
         transition: none !important;
     }
+}
+
+.earlier-bill summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding-block: 0.75rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.earlier-bill p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }

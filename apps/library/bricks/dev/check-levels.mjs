@@ -1,5 +1,5 @@
 // Checks every level without a browser (Node 22):
-//  - the hand-made levels: 48 of them in four worlds of twelve, ids in order, names in English and Slovak, rows of one
+//  - the hand-made levels: 48 of them in four worlds of twelve, ids in order, names in English, Slovak and Czech, rows of one
 //    length (11 to 15 columns), at most 15 rows, only known characters, sliding rows that stay inside the walls and
 //    never run into iron, and no tile walled in by iron;
 //  - every hand-made level loads and a simple bot clears it, with as many balls as it needs (the time and the balls it
@@ -59,7 +59,7 @@ WORLDS.forEach((w, i) => {
 });
 const names = new Set();
 for (const l of LEVELS) {
-  if (!l.name || !l.name.en || !l.name.sk) fail(`${l.id}: a name is missing`);
+  if (!l.name || !l.name.en || !l.name.sk || !l.name.cs) fail(`${l.id}: a name is missing`);
   if (names.has(l.name.en)) fail(`${l.id}: the name "${l.name.en}" is used twice`);
   names.add(l.name.en);
   checkPicture(`level ${l.id}`, l);

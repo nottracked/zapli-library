@@ -13,7 +13,7 @@ import { createSound } from "./ui/sound.mjs";
 import { createBoard, whenThree, canDraw3d } from "./ui/board.mjs";
 import { BOARD_IDS, PIECE_IDS } from "./ui/looks.mjs";
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -64,7 +64,7 @@ function pick(v, list, fallback) {
 function normSettings(raw) {
   const s = raw && typeof raw === "object" ? raw : {};
   return {
-    ui: pick(s.ui, ["auto", "en", "sk"], "auto"),
+    ui: pick(s.ui, ["auto", "en", "sk", "cs"], "auto"),
     theme: pick(s.theme, ["device", "light", "dark"], "device"),
     board: pick(s.board, BOARD_IDS, "walnut"),
     pieces: pick(s.pieces, PIECE_IDS, "ebony"),
@@ -503,7 +503,7 @@ function onRoute() {
     renderPlay(true);
     board.layout();
     const g = active();
-    clockStart = g && !g.result ? Date.now() : 0;
+    clockStart = g && !g.result && !exitPending && !document.hidden && !hostPaused ? Date.now() : 0;
     if (g && !replay && !g.result && M.actor(g) === "ai") think();
   }
 }
@@ -940,6 +940,7 @@ async function think() {
   const r = await ask("move", M.aiRequest(g, g.level, seed));
   const wait = MIN_THINK - (performance.now() - started);
   if (wait > 0) await new Promise((res) => window.setTimeout(res, wait));
+  await waitForPlay();
   if (token !== thinkToken || active() !== g) return;
   thinking = false;
   const m = findMove(g, r) || M.legal(g)[0];
@@ -961,6 +962,7 @@ async function showHint() {
   renderPlay();
   const token = ++thinkToken;
   const r = await ask("move", Object.assign(M.aiRequest(g, 3, 7), { ms: 800 }));
+  await waitForPlay();
   if (token !== thinkToken || active() !== g) return;
   thinking = false;
   const m = findMove(g, r);
@@ -1130,6 +1132,8 @@ async function doOfferDraw() {
   const pos = M.position(g);
   // The computer judges the position from its own side: it accepts when it sees no clear lead.
   const r = await ask("move", { b: Array.from(pos.b), side: -g.human, rules: g.rules, level: 2, seed: 3 });
+  await waitForPlay();
+  if (g !== active() || g.result) return;
   const score = r && typeof r.score === "number" ? r.score : 0;
   const tooEarly = g.moves.length < 16 || (g.offered >= 0 && g.moves.length - g.offered < 10);
   g.offered = g.moves.length;
@@ -1719,6 +1723,36 @@ window.addEventListener(
 
 // ---- the clock, the phone's pause and turning
 
+let exitPending = false;
+let hostPaused = false;
+const waitingTurns = new Set();
+
+function pauseForExit() {
+  if (exitPending) return false;
+  exitPending = true;
+  if (tickClock()) saveCurrent();
+  clockStart = 0;
+  return true;
+}
+
+function resumeAfterExit() {
+  exitPending = false;
+  resumeMatch();
+}
+
+function resumeMatch() {
+  if (exitPending || document.hidden || hostPaused) return;
+  const g = active();
+  if (!clockStart && g && !g.result) clockStart = Date.now();
+  for (const resume of waitingTurns) resume();
+  waitingTurns.clear();
+}
+
+// A reply can arrive while a player is deciding whether to leave.
+function waitForPlay() {
+  if (exitPending || document.hidden || hostPaused) return new Promise((resume) => waitingTurns.add(resume));
+}
+
 /** Adds the time since the clock last ran to the game on screen; true when it did (the game changed). */
 function tickClock() {
   const g = active();
@@ -1742,10 +1776,7 @@ function onBackground() {
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) onBackground();
-  else {
-    const g = active();
-    clockStart = g && !g.result ? Date.now() : 0;
-  }
+  else resumeMatch();
 });
 window.addEventListener("pagehide", onBackground);
 window.addEventListener("popstate", () => {
@@ -1766,6 +1797,27 @@ const onLookChange = () => {
 };
 if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", onLookChange);
 if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener("change", onLookChange);
+
+// Keep the game available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled || !pauseForExit()) return;
+      try {
+        if (!(await window.confirmToolExit())) return;
+        button.disabled = true;
+        onBackground();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      } finally {
+        if (!button.disabled) resumeAfterExit();
+      }
+    });
+  }
+}
 
 async function hostReady() {
   if (!host) return false;
@@ -1792,13 +1844,23 @@ async function start() {
     onRoute();
   }
   if (await hostReady()) {
+    offerExit();
     try {
       canBuzz = Boolean(host.haptics && typeof host.supports === "function" && host.supports("haptics.impact"));
     } catch (e) {
       canBuzz = false;
     }
     try {
-      if (host.app && typeof host.app.on === "function") host.app.on("pause", onBackground);
+      if (host.app && typeof host.app.on === "function") {
+        host.app.on("pause", () => {
+          hostPaused = true;
+          onBackground();
+        });
+        host.app.on("resume", () => {
+          hostPaused = false;
+          resumeMatch();
+        });
+      }
     } catch (e) {
       // An older host without the event: the page's own events above still save.
     }

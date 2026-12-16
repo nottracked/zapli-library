@@ -6,7 +6,7 @@
 // 2.5.3 worked it out, the number checks, cleaning a typed number), the wallet's order and search, the points field,
 // the manifest (every stored field of 2.5.3 kept with its type, every import column name kept, the export readable by
 // the import, the import samples' columns mapped, expiry reminders as 2.5.3's setting left them), the made-up sample
-// cards, and the texts (every key in both languages, the same values in each message).
+// cards, and the texts (every key in all languages, the same values in each message).
 
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -273,14 +273,14 @@ const labelOf = (field, lang) => {
 };
 for (const column of manifest.actions.exportCards.steps[0].args.columns) {
   check(fields[column], `exported column ${column} is a field`);
-  for (const lang of ["en", "sk"]) {
+  for (const lang of ["en", "sk", "cs"]) {
     const label = labelOf(column, lang);
     const from = (importStep[column] && importStep[column].from) || [];
     check(from.includes(label), `the ${lang} export's column "${label}" imports back into ${column}`);
   }
 }
 for (const option of fields.group.options) {
-  for (const lang of ["en", "sk"]) {
+  for (const lang of ["en", "sk", "cs"]) {
     const label = strings[option.label.slice(1)][lang];
     const values = importStep.group.values || {};
     check(
@@ -409,16 +409,31 @@ for (const card of sampleCards()) {
 
 // ---------------------------------------------------------------- texts
 const en = STRINGS.en;
-const sk = STRINGS.sk;
-for (const key of Object.keys(en)) {
-  check(key in sk, `Slovak has ${key}`);
-  const names = (m) => [...new Set([...JSON.stringify(m).matchAll(/\{(\w+)\}/g)].map((x) => x[1]))].sort().join();
-  if (key in sk) eq(names(sk[key]), names(en[key]), `${key} takes the same values in both languages`);
+const names = (m) => [...new Set([...JSON.stringify(m).matchAll(/\{(\w+)\}/g)].map((x) => x[1]))].sort().join();
+for (const lang of ["sk", "cs"]) {
+  const table = STRINGS[lang];
+  eq(Object.keys(table).sort(), Object.keys(en).sort(), `${lang} has every English key`);
+  for (const [key, value] of Object.entries(en)) {
+    check(Boolean(table[key]), `${lang} has ${key}`);
+    if (key in table) eq(names(table[key]), names(value), `${lang}.${key} takes the same values`);
+    if (typeof value === "object") {
+      for (const form of ["one", "few", "other"]) check(!!table[key]?.[form], `${lang}.${key} has ${form}`);
+    }
+  }
+  for (const [key, text] of Object.entries(strings)) {
+    check(Boolean(text[lang]), `${lang} has manifest text ${key}`);
+    if (text[lang]) eq(names(text[lang]), names(text.en), `${lang} manifest ${key} takes the same values`);
+  }
+  eq(table.appName, en.appName, `the app's name is unchanged in ${lang}`);
 }
-for (const key of Object.keys(sk)) check(key in en, `English has ${key}`);
-eq(sk.appName, en.appName, "the app's name is the same in both languages");
 eq(pickLanguage("auto", "sk-SK"), "sk", "a Slovak phone");
-eq(pickLanguage("auto", "cs-CZ"), "sk", "a Czech phone reads Slovak");
+eq(pickLanguage("auto", "cs-CZ"), "cs", "Czech on a Czech phone");
+eq(pickLanguage("auto", "CS_cz"), "cs", "Czech locale with underscore");
+eq(pickLanguage("cs", "en-US"), "cs", "Czech can be chosen on any phone");
+eq(pickLanguage("auto", "de-AT"), "en", "other locales fall back to English");
+eq(translator("cs")("queueDone", { n: 3 }), "Přidány 3 karty.", "a Czech plural message");
+eq(translator("cs")("points", { n: 1.5 }), "1,5 bodu", "Czech fractional points");
+eq(translator("cs")("points", { n: 5 }), "5 bodů", "Czech points over four");
 eq(pickLanguage("en", "sk-SK"), "en", "the user's choice wins");
 eq(
   [1, 2, 4, 5, 0].map((n) => pluralForm("sk", n)),

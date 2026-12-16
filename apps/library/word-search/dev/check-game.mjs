@@ -1,17 +1,19 @@
 // Checks the game's rules without a browser (Node 22):
-//  - the themes: both languages have the same themes in the same order, each with enough words, every word of 3 to
+//  - the themes: all languages have the same themes in the same order, each with enough words, every word of 3 to
 //    12 letters of its alphabet, written once; the hidden messages use only letters of the alphabet;
 //  - the generator, for every theme and grid size it fits, with and without a hidden message: each word is in the
 //    grid exactly once, runs in an allowed direction, is no part of another word, shares no square with a word on
 //    the same line, and the squares left over spell the message in reading order;
-//  - a year and more of daily puzzles in both languages: always made, always with a hidden message, the same every
+//  - a year and more of daily puzzles in all languages: always made, always with a hidden message, the same every
 //    time, and never the same theme two days running;
 //  - selections (forwards and backwards), hints, the snapping of a drag to the eight directions.
 // Run: node dev/check-game.mjs
-import { tiles, ALPHABETS } from "../package/js/core/letters.mjs";
+import { LANGS, tiles, ALPHABETS } from "../package/js/core/letters.mjs";
 import { FIRST_DAY, addDays } from "../package/js/core/dates.mjs";
 import { hashText } from "../package/js/core/rng.mjs";
 import * as EN from "../package/js/data/themes-en.mjs";
+import * as CS from "../package/js/data/themes-cs.mjs";
+import { fillerLetters } from "../package/js/search/filler.mjs";
 import * as SK from "../package/js/data/themes-sk.mjs";
 import { generate, cellsAt, occurrences, clashes, messageCells, STEP } from "../package/js/search/generator.mjs";
 import { library, themeAt, themeFits, wordsThatFit } from "../package/js/search/themes.mjs";
@@ -35,16 +37,32 @@ const eq = (a, b, what) => {
 };
 
 // ---- themes
-const SOURCES = { en: EN, sk: SK };
-eq(
-  EN.THEMES.map((x) => x.id),
-  SK.THEMES.map((x) => x.id),
-  "English and Slovak have the same themes in the same order",
-);
-let words = { en: 0, sk: 0 };
-for (const lang of ["en", "sk"]) {
+const SOURCES = { en: EN, sk: SK, cs: CS };
+eq(tiles("chřest", "cs"), ["ch", "ř", "e", "s", "t"], "Czech CH occupies one square");
+const words = {};
+for (const lang of LANGS) {
   const alphabet = new Set(ALPHABETS[lang]);
-  if (SOURCES[lang].THEMES.length < 40) fail(`${lang}: only ${SOURCES[lang].THEMES.length} themes`);
+  if (fillerLetters(lang).some((t) => !alphabet.has(t))) fail(`${lang}: foreign filler tile`);
+  if (lang === "cs" && !["ě", "ů", "ř", "ch"].every((t) => fillerLetters(lang).includes(t)))
+    fail("Czech filler letters");
+  words[lang] = 0;
+  const ids = SOURCES[lang].THEMES.map((x) => x.id);
+  eq(
+    ids,
+    EN.THEMES.map((x) => x.id),
+    `${lang}: same themes in the same order`,
+  );
+  eq(new Set(ids).size, 46, `${lang}: 46 different themes`);
+  eq(
+    library(lang).themes.map((x) => x.name),
+    SOURCES[lang].THEMES.map((x) => x.name),
+    `${lang}: localized titles`,
+  );
+  eq(
+    library(lang).messages.map((x) => x.text),
+    SOURCES[lang].MESSAGES,
+    `${lang}: localized hidden messages`,
+  );
   for (const theme of SOURCES[lang].THEMES) {
     const list = theme.words.split(/\s+/).filter(Boolean);
     words[lang] += list.length;
@@ -62,6 +80,7 @@ for (const lang of ["en", "sk"]) {
     if (short < wordsNeeded(6)) fail(`${lang}/${theme.id}: only ${short} words fit a 6 × 6 grid`);
     if (!theme.name || theme.name.length > 28) fail(`${lang}/${theme.id}: name "${theme.name}"`);
   }
+  if (words[lang] < 1600) fail(`${lang}: only ${words[lang]} theme entries`);
   for (const m of SOURCES[lang].MESSAGES) {
     const letters = Array.from(m.toLowerCase()).filter((ch) => /\p{L}/u.test(ch));
     for (const ch of letters)
@@ -115,7 +134,7 @@ function checkPuzzle(p, label, dirs, withMessage) {
 }
 
 const stats = { made: 0, withMessage: 0, worstMs: 0 };
-for (const lang of ["en", "sk"]) {
+for (const lang of LANGS) {
   const { themes } = library(lang);
   for (const size of [6, 7, 8, 9, 10, 11, 12]) {
     const dirs = size === 6 ? "a" : size === 7 ? "b" : size === 8 ? "c" : size === 9 ? "d" : "e";
@@ -149,7 +168,7 @@ for (const lang of ["en", "sk"]) {
 }
 
 // The first puzzles mix their directions: on average no direction holds more than 60 % of a puzzle's words.
-for (const lang of ["en", "sk"]) {
+for (const lang of LANGS) {
   let share = 0;
   let count = 0;
   for (const theme of library(lang).themes) {
@@ -174,9 +193,9 @@ for (const lang of ["en", "sk"]) {
   if (used < 6) fail(`preferred words: only ${used} of 8 used (theme of ${theme.words.length})`);
 }
 
-// ---- daily puzzles: 400 days in both languages
+// ---- daily puzzles: 400 days in all languages
 let days = 0;
-for (const lang of ["en", "sk"]) {
+for (const lang of LANGS) {
   let prevTheme = null;
   for (let k = 0; k < 400; k++) {
     const day = addDays(FIRST_DAY, k);
@@ -254,7 +273,7 @@ eq(endlessSpec(0, "hard"), { size: 12, dirs: "e", hideList: true }, "hard puzzle
 }
 
 console.log(
-  `themes: ${EN.THEMES.length} (${words.en} English words, ${words.sk} Slovak words); ` +
+  `themes: ${EN.THEMES.length} (${words.en} English words, ${words.sk} Slovak words, ${words.cs} Czech words); ` +
     `${stats.made} puzzles checked (${stats.withMessage} with a hidden message), slowest ${stats.worstMs.toFixed(0)} ms; ` +
     `${days} daily puzzles`,
 );

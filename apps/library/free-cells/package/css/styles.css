@@ -237,6 +237,8 @@ button {
 }
 .top {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 0.25rem 0.75rem;
     min-height: 52px;
@@ -284,6 +286,9 @@ button {
     font-size: calc(1.2rem * min(1, 1.3 / var(--tz)));
     font-weight: 800;
     line-height: 1.15;
+}
+.top:has([data-zapli-exit]:not([hidden])) .status {
+    gap: 6px;
 }
 .tools {
     display: flex;

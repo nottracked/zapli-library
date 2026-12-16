@@ -1,5 +1,5 @@
 // Reads ../index.html once for the checks in this folder: the manifest, the listing, the markup of <body>, the main
-// script without its text table, the style sheet and the text table itself (English and Slovak).
+// script without its text table, the style sheet and the text table itself (English, Slovak and Czech).
 
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -20,7 +20,7 @@ export function page() {
   const bodyAt = html.indexOf("<body");
   const scriptAt = html.indexOf("<script>", bodyAt);
   const markup = html.slice(bodyAt, scriptAt);
-  const fullScript = html.slice(scriptAt + 8, html.lastIndexOf("</script>"));
+  const fullScript = html.slice(scriptAt + 8, html.indexOf("</script>", scriptAt));
   const txLine = fullScript.split("\n").find((l) => l.startsWith("const TX = "));
   if (!txLine) throw new Error("index.html: no text table (const TX = ...)");
   const TX = JSON.parse(txLine.slice("const TX = ".length).replace(/;\s*$/, ""));

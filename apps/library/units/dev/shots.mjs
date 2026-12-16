@@ -54,6 +54,16 @@ const keys = (list) => list.map((k) => click(`.key[data-key="${k}"]`)).join(";")
 const SHOTS = [
   { name: "home-light", look: "light", values: saved() },
   { name: "home-first-light", look: "light", values: saved({ empty: true }) },
+  { name: "home-light-cs", look: "light", size: [360, 740], values: saved({ lang: "cs" }) },
+  {
+    name: "cooking-large-cs",
+    look: "dark",
+    size: [360, 740],
+    text: 200,
+    hash: "#/c/cooking",
+    values: saved({ lang: "cs", cat: "cooking", pair: ["tbspus", "ml"], text: "2" }),
+    run: click(".side.from .unit-btn"),
+  },
   { name: "home-dark-sk", look: "dark", values: saved({ lang: "sk" }) },
   { name: "home-us-dark", look: "dark", values: saved({ system: "us" }) },
   {

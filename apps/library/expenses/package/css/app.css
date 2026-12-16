@@ -209,6 +209,22 @@ button {
     gap: 0.25rem;
 }
 
+.bar:has([data-zapli-exit]) {
+    flex-wrap: wrap;
+    padding-inline: 8px;
+    gap: 4px;
+}
+
+.bar:has([data-zapli-exit]) .bar-title {
+    margin-inline: 8px;
+    font-size: min(calc(0.875rem + 8px), 8.5vw);
+}
+
+.bar:has([data-zapli-exit]) .bar-actions {
+    margin-left: auto;
+    gap: 4px;
+}
+
 .icon-button {
     display: inline-grid;
     place-items: center;
@@ -340,13 +356,16 @@ details.card > summary {
     flex: 1 1 12rem;
 }
 
+/* Let a longer currency amount push the next total onto a new line at large text sizes. */
 .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(max(7.5rem, 7em), 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
 }
 
 .stat {
+    flex: 1 0 7.5rem;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -365,6 +384,7 @@ details.card > summary {
 }
 
 .stat-value {
+    max-width: 100%;
     font-size: 1.25rem;
     font-weight: 700;
     overflow-wrap: break-word;
@@ -737,7 +757,6 @@ button.row:active {
     white-space: nowrap;
 }
 
-.stat-value,
 .hero-amount,
 .day-total,
 .cal-amount,
@@ -1008,6 +1027,22 @@ button.row:active {
 
 body.with-tabs .fab {
     bottom: calc(var(--tabs-h, 5rem) + 0.75rem);
+}
+
+.fab.compact {
+    justify-content: center;
+    padding: 0;
+    right: calc(12px + env(safe-area-inset-right));
+    width: 56px;
+    min-height: 56px;
+}
+
+.fab.compact .fab-label {
+    display: none;
+}
+
+.screen:has(.fab.compact) .banner {
+    padding-right: 72px;
 }
 
 .fab-space {
@@ -1809,6 +1844,26 @@ dialog {
     color: var(--on-surface);
     background: var(--surface);
     max-height: 88vh;
+}
+
+.local-records {
+    list-style: none;
+    padding: 0;
+    overflow-wrap: anywhere;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.local-records li {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.local-records img {
+    display: block;
+    margin-top: 0.5rem;
+    max-width: 100%;
+    height: auto;
 }
 
 dialog::backdrop {

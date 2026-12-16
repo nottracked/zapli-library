@@ -1,10 +1,10 @@
 # Answer words, verbs: the infinitive, without the reflexive "sa" or "si".
-# Hand-written for this list (CC0 1.0).
+# Released under CC0 1.0.
 
 # short and everyday
 byť mať ísť dať brať jesť piť žiť šiť biť liať hrať spať báť stáť myť kryť ryť vyť siať
-viať smiať tkať žať tnúť pľuť česať hnať zvať orať kosiť sadiť hriať sať kuť duť obuť
-zuť variť loviť páliť mlieť drieť trieť piecť tiecť sekať kopať dupať hrabať pliesť
+viať smiať tkať žať pľuť česať hnať zvať orať kosiť sadiť hriať sať kuť duť obuť
+variť loviť páliť mlieť drieť trieť piecť tiecť sekať kopať dupať hrabať pliesť
 rásť klásť triasť hrýzť žuť dbať hniť bdieť chvieť lákať lapiť tárať kvasiť dojiť pásť
 liečiť mučiť vláčiť lúčiť šúchať pípať kvákať mňaukať štekať bučať mečať
 

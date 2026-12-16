@@ -4,7 +4,7 @@
     "id": "library/hidden-word",
     "kind": "web",
     "name": "Hidden Word",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "icon": "lock",
     "category": "game_word",
     "ageRating": "everyone",
@@ -17,14 +17,17 @@
     "strings": {
       "purposeHaptics": {
         "en": "A light tap on each key and a short buzz when you find the word",
+        "cs": "Při každém stisku klávesy telefon lehce zavibruje. Zavibruje i po uhodnutí slova.",
         "sk": "Jemné ťuknutie pri každom klávese a krátke zavibrovanie, keď slovo uhádnete"
       },
       "purposeShare": {
         "en": "Send your result in words, such as found in 4 of 6, when you tap Share",
+        "cs": "Po klepnutí na Sdílet odešle výsledek slovy, třeba „Uhodnuto na 4. pokus ze 6.“",
         "sk": "Poslať výsledok slovami, napríklad uhádnuté na 4. pokus zo 6, keď klepnete na Zdieľať"
       },
       "flowShare": {
         "en": "Sends your result in words to the app you pick, never the word or your guesses",
+        "cs": "Odešle výsledek slovy do vybrané aplikace. Hledané slovo i vaše tipy zůstanou skryté.",
         "sk": "Pošle váš výsledok slovami do aplikácie, ktorú vyberiete, nikdy nie slovo ani vaše pokusy"
       }
     }
@@ -39,26 +42,30 @@
     "orientation": "any",
     "files": {
       "css/app.css": { "sha256": "95abd5ac50b200822bdab22fe385eb3e0fdd4dc23ee510325e10dfe847aaee9a", "size": 43740 },
+      "data/words-cs.txt": {
+        "sha256": "904e0736ec32a251b5793a148f30dc4d8a156c9cc9ef1e1908aefb7dd7eab829",
+        "size": 27368
+      },
       "data/words-en.txt": {
-        "sha256": "492448639b7b5893c1b088a674c8fa16c32147c24a2c7fbb730ae64dc7755f80",
-        "size": 362549
+        "sha256": "92f4f1306a79415f9227526609dd09283137add6c8b2bcab3fe65881c8c26977",
+        "size": 362801
       },
       "data/words-sk.txt": {
-        "sha256": "034c5d053ea13ba216c57b4f421a07e12e71deef3cc32190add3e49aa6b55cad",
-        "size": 55784
+        "sha256": "0ef29affc010b9bcfd74569412cef36a4aee5f0139b64562509bfe31e585e5bc",
+        "size": 59069
       },
-      "index.html": { "sha256": "6914412003c6219745acd73880cfcd5b1932cf763593fe53f3951346a921150c", "size": 25546 },
+      "index.html": { "sha256": "08dcd9159c3d689d14c4ed86c495ab0b3a85fb5e68ef25d8e7aff43f22aebab6", "size": 30971 },
       "js/core/dates.mjs": {
         "sha256": "738fac189c229c43f61b84e331d289bdc3eb0bcce43ed34b16edeb7454061358",
         "size": 2516
       },
       "js/core/i18n.mjs": {
-        "sha256": "74062520d866aedd1e51353007644da5c27e890cb444a84ed6e5dd21acc5ce3d",
-        "size": 2401
+        "sha256": "390e4eb85ab9bf4c1f56037a68cc48a8db36428236c9c11e8d8a3fc0e15a603f",
+        "size": 2505
       },
       "js/core/letters.mjs": {
-        "sha256": "564ff02dc5f251f4e08939946486c36bc0b2eb7771601437ade814cfc0406145",
-        "size": 2859
+        "sha256": "2386c8f7153ad9807a3101417fbf9dacf60ac8a7ad851bcf0060a907cf049a28",
+        "size": 2918
       },
       "js/core/rng.mjs": { "sha256": "c631ef30c1bd84f2e1110a696d796a045c9ac3f17132a1590f543a3c69643f18", "size": 1446 },
       "js/core/store.mjs": {
@@ -70,30 +77,30 @@
         "size": 1673
       },
       "js/game/draft.mjs": {
-        "sha256": "dd8853e367b01a25c7553e1da3dbdd0dcfe3cda4c116df21a193383295056ec7",
-        "size": 6463
+        "sha256": "cac95be653b5b8ad3fc83dfdc4e17cec2811034075e3887ae86e26f46e6746c0",
+        "size": 7065
       },
       "js/game/rules.mjs": {
-        "sha256": "6bffb00f6b07135962780ab45ae8188a0f446c6ac4f64d8d2011c7b6754c8f5c",
-        "size": 4302
+        "sha256": "75df2953056d87311452cd9f296ee441458791f435719dc3052abb4a8f674c52",
+        "size": 4311
       },
       "js/game/strings.mjs": {
-        "sha256": "89b7c46e5176f891183360c5111c4f0282e027db73260650dcdef43d0116d776",
-        "size": 22783
+        "sha256": "3a1e77569f6ed25aba4d7b59cbf239ff62c7ee44cc4ab9a6f377aa5c8798dff9",
+        "size": 35631
       },
       "js/game/words.mjs": {
-        "sha256": "8384bdb494e3ab2f17360286ca126211f2106ab6a2e077c32eb00ca8139c82a7",
-        "size": 6814
+        "sha256": "8ce529ff4e6609d9563f43bf9e7df727a16723a166e3d6a363bbafb4a6783c56",
+        "size": 10588
       },
-      "js/main.mjs": { "sha256": "0e8ce98fe965f59db21ab91b05471869da7dcbb83251ff08cc4550876e1c1d1b", "size": 49436 },
+      "js/main.mjs": { "sha256": "8ed62382f92937dec524ec2d67458c32089fe4f2b61a0e0a0d1a29698d3acc88", "size": 51753 },
       "js/ui/board.mjs": { "sha256": "b058c67d247acafd60da380e547a1ea098d461da22989e1c082fbe948049f411", "size": 6272 },
       "js/ui/calendar-view.mjs": {
         "sha256": "160d5fa50bbbd731cbc6d7594cd89b801fe39c94c7da125885fd4b6eee5b7db9",
         "size": 2644
       },
       "js/ui/keyboard.mjs": {
-        "sha256": "755a419a3148abec4d9dc79380192705b817b7e0950de0b8a469a4673cb30d69",
-        "size": 6697
+        "sha256": "102fe61a4a76d341a4c0b9cb8d39e01539a3f32fce1a3107807a6fea7f08a0ed",
+        "size": 6759
       }
     }
   }

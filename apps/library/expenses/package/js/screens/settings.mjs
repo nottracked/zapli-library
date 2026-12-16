@@ -1,6 +1,7 @@
 // Settings: the main currency, the budget and warnings, the cards on Home, reminders, the usual account, exchange
 // rates, import and export, the app lock and the language.
 
+import { viewLocalCopy } from "./localcopy.mjs";
 import {
   ctx,
   h,
@@ -127,7 +128,9 @@ function settings() {
     ["", t("languagePhone")],
     ["en", "English"],
     ["sk", "Slovenčina"],
+    ["cs", "Čeština"],
   ].map(([v, label]) => chip(label, (store.ui.lang || "") === v, () => store.saveUi({ lang: v })));
+  const local = store.localCopy();
   const zapli = ctx.zapli;
   const lock = store.live && zapli && zapli.ui && zapli.ui.openSettings;
 
@@ -220,6 +223,14 @@ function settings() {
       h(
         "ul",
         { class: "list" },
+        local
+          ? row({
+              lead: h("span", { class: "disc hue-teal", "aria-hidden": "true" }, "📁"),
+              title: t("localCopy"),
+              sub: t("localCopyHint"),
+              onClick: () => viewLocalCopy(local),
+            })
+          : null,
         row({
           lead: h("span", { class: "disc hue-blue", "aria-hidden": "true" }, "📥"),
           title: t("importCsv"),
@@ -258,7 +269,12 @@ function settings() {
       h("p", { class: "help", text: t("privacyText") }),
     ),
     section(t("language"), h("div", { class: "chips" }, langChips)),
-    section(t("about"), h("p", { text: t("aboutText") }), h("p", { class: "help", text: t("formatsText") })),
+    section(
+      t("about"),
+      h("p", { text: t("aboutText") }),
+      h("p", { class: "help", text: t("formatsText") }),
+      h("p", { class: "help", text: t("version", { version: "4.3.0" }) }),
+    ),
   );
 }
 

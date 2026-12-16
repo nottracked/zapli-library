@@ -29,11 +29,17 @@
   const zapli = {
     ready: Promise.resolve({}),
     supports: (name) =>
-      ["data.entities", "scan.barcode", "media.pick", "camera.photo", "share", "haptics.impact"].includes(name),
+      ["app.close", "data.entities", "scan.barcode", "media.pick", "camera.photo", "share", "haptics.impact"].includes(
+        name,
+      ),
     app: {
       locale: () => window.__locale || "en-GB",
       on: () => () => {},
-      info: () => Promise.resolve({ version: "3.0.0" }),
+      info: () => Promise.resolve({ version: "3.3.0" }),
+      async close() {
+        calls.push(["close", navigator.userActivation.isActive]);
+        if (window.__refuseClose) return fail("CANCELLED");
+      },
     },
     data: {
       async query(entity, q = {}) {

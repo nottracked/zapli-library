@@ -7,8 +7,8 @@ on Node 22, from the app's folder (`apps/library/checkers/`):
 node dev/check-rules.mjs    # move counts from the start against the published ones, every rule in hand-built positions, refusals, every draw rule, notation
 node dev/check-game.mjs     # Undo and Redo, a capture made square by square, saving and reading back at every move (mid-capture too), damaged saves
 node dev/check-ai.mjs       # thousands of games for legal moves, each strength beating the one below, time per move, every practice position proved (--full: more)
-node dev/check-i18n.mjs     # English and Slovak texts complete, alike and all used, no-break spaces in number groups, the manifest's purpose in both
-node dev/check-page.mjs     # names and targets of every control, then the page itself on a stand-in for the browser (dev/fake-dom.mjs) in eight scenarios, two players across the table and passing the phone among them
+node dev/check-i18n.mjs     # English, Slovak and Czech texts complete, alike and all used, no-break spaces in number groups, the manifest's purpose in each language
+node dev/check-page.mjs     # names and targets of every control, then the page itself on a stand-in for the browser (dev/fake-dom.mjs) in nine scenarios, two players across the table and passing the phone among them
 node dev/check-motion.mjs   # every move's motion ends on the position after it, captured pieces in their tray slots, timings, a tap and less motion, the loop stopping, the board's turn to the next player, taps read on the board the finger saw and the nearest square that does something
 node dev/check-history.mjs  # history entries only from taps; one Back from the start screen leaves the app
 ```
@@ -38,7 +38,7 @@ After a change to any file of `package/`, run `zapli library inventory apps/libr
 - `package/js/ui/`: the board (`board.mjs`) with its lit 3D drawing (`board3d.mjs`, three.js from Zapli's shelf) and
   its flat drawing (`board2d.mjs`), the motion of a move as plain maths (`motion.mjs`), the boards' surfaces and
   colours (`looks.mjs`), the sounds (`sound.mjs`) and the texts (`strings.mjs`).
-- `package/js/core/`: shared with other library games: texts in two languages and saved values in Zapli's store with
+- `package/js/core/`: shared with other library games: texts in three languages and saved values in Zapli's store with
   a local copy.
 - `package/js/main.mjs`: the page: screens, games, the computer's turns, refusals and their reasons, replay,
   practice, statistics, settings and the app's life cycle.

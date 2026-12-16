@@ -1,4 +1,4 @@
-// The page's texts in English and Slovak. A text with a count is an object of plural forms (one, few, many, other,
+// The page's texts in English, Slovak and Czech. A text with a count is an object of plural forms (one, few, many, other,
 // and zero where "no …" reads better), chosen by the `n` value; {name} marks where a value goes. The app's name
 // stays "Notes" in every language.
 
@@ -21,6 +21,18 @@ const en = {
   delete: "Delete",
   undo: "Undo",
   menu: "Menu",
+  exit: "Exit",
+  exitAnyway: "Exit anyway",
+  exitFailed: "Notes is still open. Tap Exit to try again.",
+  stillSaving: "Saving changes. Tap Exit again in a moment.",
+  unsaved: "Some changes are only in memory. If you exit now, you may lose them.",
+  localCopy: "Earlier local copy",
+  localCopyHint: "View notes and drafts from this phone",
+  localCopyInfo:
+    "This read-only copy may include examples. Select text to copy it. Nothing here changes your current notes or starts reminders.",
+  draft: "Draft",
+  missingLocalPhoto: "This photo isn’t available in the local copy.",
+  unreadableCopy: "Part of the earlier copy couldn’t be read.",
   search: "Search",
   searchNotes: "Find a note",
   moreOptions: "More options",
@@ -329,6 +341,18 @@ const sk = {
   delete: "Odstrániť",
   undo: "Vrátiť",
   menu: "Ponuka",
+  exit: "Ukončiť",
+  exitAnyway: "Aj tak ukončiť",
+  exitFailed: "Notes je stále otvorená. Skúste znova ťuknúť na Ukončiť.",
+  stillSaving: "Zmeny sa ukladajú. O chvíľu znova ťuknite na Ukončiť.",
+  unsaved: "Niektoré zmeny sú iba v pamäti. Ak teraz skončíte, môžete o ne prísť.",
+  localCopy: "Staršia kópia",
+  localCopyHint: "Poznámky a koncepty z tohto telefónu",
+  localCopyInfo:
+    "Táto kópia je len na čítanie a môže obsahovať aj príklady. Označený text môžete skopírovať. Aktuálne poznámky sa nezmenia a pripomienky sa nespustia.",
+  draft: "Koncept",
+  missingLocalPhoto: "Táto fotka nie je v miestnej kópii k dispozícii.",
+  unreadableCopy: "Časť staršej kópie sa nepodarilo prečítať.",
   search: "Hľadať",
   searchNotes: "Nájsť poznámku",
   moreOptions: "Ďalšie možnosti",
@@ -706,19 +730,432 @@ const sk = {
   couldNotSave: "Nepodarilo sa to. Napísaný text sa nestratí, skúste to znova.",
 };
 
-export const STRINGS = { en, sk };
+const cs = {
+  appName: "Notes",
+  loading: "Otevírám poznámky…",
+  couldNotLoad: "Poznámky se nepodařilo otevřít",
+  couldNotLoadText: "Nic se neztratilo. Zavřete aplikaci a otevřete ji znovu.",
+  tryAgain: "Zkusit znovu",
+  somethingWrong: "Na této obrazovce se něco nepovedlo",
+  somethingWrongText: "Vaše poznámky jsou v bezpečí. Vraťte se zpět a zkuste to znovu.",
+  previewBanner: "Ukázka se smyšlenými poznámkami. V aplikaci zůstávají vaše poznámky v telefonu.",
+  previewReset: "Spustit ukázku znovu",
 
-/** The language to show: the one the user picked, else Slovak on a Slovak phone, else English. */
-export function pickLanguage(saved, phone) {
-  if (saved === "en" || saved === "sk") return saved;
-  return /^sk\b/i.test(String(phone || "")) ? "sk" : "en";
+  back: "Zpět",
+  close: "Zavřít",
+  exit: "Ukončit",
+  exitAnyway: "Přesto ukončit",
+  exitFailed: "Notes je stále otevřená. Zkuste znovu klepnout na Ukončit.",
+  stillSaving: "Ukládám změny. Za chvíli znovu klepněte na Ukončit.",
+  unsaved: "Některé změny jsou pouze v paměti. Pokud teď aplikaci ukončíte, můžete o ně přijít.",
+  localCopy: "Dřívější místní kopie",
+  localCopyHint: "Zobrazit poznámky a koncepty z tohoto telefonu",
+  localCopyInfo:
+    "Tato kopie je jen pro čtení a může obsahovat příklady. Text můžete označit a zkopírovat. Vaše aktuální poznámky se nezmění a připomenutí se nespustí.",
+  draft: "Koncept",
+  missingLocalPhoto: "Tato fotka není v místní kopii k dispozici.",
+  unreadableCopy: "Část dřívější kopie se nepodařilo přečíst.",
+  cancel: "Zrušit",
+  ok: "OK",
+  save: "Uložit",
+  delete: "Smazat",
+  undo: "Vrátit zpět",
+  menu: "Nabídka",
+  search: "Hledat",
+  searchNotes: "Najít poznámku",
+  moreOptions: "Další možnosti",
+  gridView: "Mřížka",
+  listView: "Seznam",
+  layout: "Rozložení",
+
+  navNotes: "Poznámky",
+  navReminders: "Připomínky",
+  navArchive: "Archiv",
+  navTrash: "Koš",
+  navSettings: "Nastavení",
+  labels: "Štítky",
+  editLabels: "Upravit štítky",
+  createFirstLabel: "Vytvořit štítek",
+  allNotes: "Vše",
+
+  noteCount: { one: "1 poznámka", few: "{n} poznámky", many: "{n} poznámky", other: "{n} poznámek" },
+  sortBy: "Řadit podle",
+  sortEdited: "Poslední úpravy",
+  sortCreated: "Data vytvoření",
+  sortTitle: "Názvu (A–Z)",
+  pinnedSection: "Připnuté",
+  othersSection: "Ostatní",
+  upcoming: "Nadcházející",
+  earlier: "Dřívější",
+  firstHint: "Podržením poznámku vyberete, přejetím do strany ji archivujete.",
+
+  emptyNotesTitle: "Tady najdete své poznámky",
+  emptyNotesText: "Dole klepněte na Nová poznámka a něco si zapište. Poznámky zůstanou v tomto telefonu.",
+  emptyLabelTitle: "Štítek „{name}“ zatím nemá žádná poznámka",
+  emptyLabelText: "Nové poznámky, které tu vytvoříte, dostanou tento štítek automaticky.",
+  emptyRemindersTitle: "Žádné připomínky",
+  emptyRemindersText: "Otevřete poznámku, klepněte na zvonek a vyberte, kdy ji chcete připomenout.",
+  emptyArchiveTitle: "Archiv je prázdný",
+  emptyArchiveText:
+    "Sem si můžete odložit poznámky, které chcete mít po ruce jen občas. Přejeďte po poznámce do strany nebo ji otevřete a klepněte na Archivovat.",
+  emptyTrashTitle2: "Koš je prázdný",
+  emptyTrashText2: "Smazané poznámky tu zůstanou 30 dní. Potom se trvale smažou.",
+  trashRule: "Poznámky v koši se po 30 dnech trvale smažou.",
+
+  newSomething: "Nová",
+  newNote: "Nová poznámka",
+  newList: "Nový seznam",
+  newPhotoNote: "Nová poznámka s fotkou",
+  takePhoto: "Pořídit fotku",
+  choosePhotos: "Vybrat fotky",
+
+  untitled: "Poznámka bez názvu",
+  emptyNote: "Prázdná poznámka",
+  itemsDone: "Zaškrtnuto {done} z {total}",
+  moreItems: { one: "+1 další", few: "+{n} další", many: "+{n} další", other: "+{n} dalších" },
+  tickedCount: { one: "1 zaškrtnutá", few: "{n} zaškrtnuté", many: "{n} zaškrtnuté", other: "{n} zaškrtnutých" },
+  pinnedState: "Připnuto",
+  archivedState: "Archivováno",
+  reminderState: "Připomínka {when}",
+  labelsState: "Štítky – {names}",
+  photoCount: { one: "1 fotka", few: "{n} fotky", many: "{n} fotky", other: "{n} fotek" },
+  goneInDays: {
+    one: "Trvale se smaže za 1 den",
+    few: "Trvale se smaže za {n} dny",
+    many: "Trvale se smaže za {n} dne",
+    other: "Trvale se smaže za {n} dní",
+  },
+  goneToday: "Dnes se trvale smaže",
+
+  yesterday: "Včera",
+  todayAt: "Dnes v {time}",
+  tomorrowAt: "Zítra v {time}",
+  yesterdayAt: "Včera v {time}",
+
+  selectedCount: { one: "1 vybraná", few: "{n} vybrané", many: "{n} vybrané", other: "{n} vybraných" },
+  endSelection: "Zrušit výběr",
+  selectAll: "Vybrat vše",
+  pin: "Připnout",
+  unpin: "Odepnout",
+  colour: "Barva",
+  colours: "Barvy",
+  archive: "Archivovat",
+  unarchive: "Vrátit z archivu",
+  restore: "Obnovit",
+  deleteForever: "Trvale smazat",
+  makeCopy: "Vytvořit kopii",
+  share: "Sdílet",
+
+  movedToTrash: {
+    one: "Poznámka je v koši",
+    few: "{n} poznámky jsou v koši",
+    many: "{n} poznámky je v koši",
+    other: "{n} poznámek je v koši",
+  },
+  archivedNotes: {
+    one: "Poznámka archivována",
+    few: "Archivovány {n} poznámky",
+    many: "Archivováno {n} poznámky",
+    other: "Archivováno {n} poznámek",
+  },
+  unarchivedNotes: {
+    one: "Poznámka vrácena z archivu",
+    few: "Z archivu vráceny {n} poznámky",
+    many: "Z archivu vráceno {n} poznámky",
+    other: "Z archivu vráceno {n} poznámek",
+  },
+  pinnedNotes: {
+    one: "Poznámka připnuta",
+    few: "Připnuty {n} poznámky",
+    many: "Připnuto {n} poznámky",
+    other: "Připnuto {n} poznámek",
+  },
+  unpinnedNotes: {
+    one: "Poznámka odepnuta",
+    few: "Odepnuty {n} poznámky",
+    many: "Odepnuto {n} poznámky",
+    other: "Odepnuto {n} poznámek",
+  },
+  restoredNotes: {
+    one: "Poznámka obnovena",
+    few: "Obnoveny {n} poznámky",
+    many: "Obnoveno {n} poznámky",
+    other: "Obnoveno {n} poznámek",
+  },
+  deleteForeverTitle: {
+    one: "Trvale smazat tuto poznámku?",
+    few: "Trvale smazat {n} poznámky?",
+    many: "Trvale smazat {n} poznámky?",
+    other: "Trvale smazat {n} poznámek?",
+  },
+  deleteForeverText: "Tuto akci nelze vrátit zpět.",
+  deletedNotes: {
+    one: "Poznámka trvale smazána",
+    few: "Trvale smazány {n} poznámky",
+    many: "Trvale smazáno {n} poznámky",
+    other: "Trvale smazáno {n} poznámek",
+  },
+  emptyTrash: "Vysypat koš",
+  emptyTrashTitle: "Vysypat koš?",
+  emptyTrashText: {
+    one: "Trvale se smaže 1 poznámka. Tuto akci nelze vrátit zpět.",
+    few: "Trvale se smažou {n} poznámky. Tuto akci nelze vrátit zpět.",
+    many: "Trvale se smaže {n} poznámky. Tuto akci nelze vrátit zpět.",
+    other: "Trvale se smaže {n} poznámek. Tuto akci nelze vrátit zpět.",
+  },
+  trashEmptied: "Koš je prázdný",
+  emptyDiscarded: "Prázdná poznámka zahozena",
+  copied: "Kopie vytvořena",
+  copyByHand: "Vyberte text a zkopírujte ho.",
+
+  color_none: "Bez barvy",
+  color_red: "Červená",
+  color_orange: "Oranžová",
+  color_yellow: "Žlutá",
+  color_green: "Zelená",
+  color_teal: "Tyrkysová",
+  color_blue: "Modrá",
+  color_purple: "Fialová",
+  color_pink: "Růžová",
+  color_brown: "Hnědá",
+  color_grey: "Šedá",
+
+  findOrCreateLabel: "Najít nebo vytvořit štítek",
+  createLabel: "Vytvořit „{name}“",
+  noLabelsYet: "Zatím žádné štítky. Nahoře zadejte název nového štítku.",
+  labelNamed: "Štítek {name}",
+  renameLabel: "Přejmenovat štítek",
+  deleteLabel: "Smazat štítek",
+  labelName: "Název štítku",
+  typeSomething: "Nejdřív zadejte název.",
+  labelRenamed: "Štítek přejmenován",
+  deleteLabelTitle: "Smazat štítek „{name}“?",
+  deleteLabelText: "Štítek zmizí ze všech poznámek. Poznámky zůstanou zachovány.",
+  labelDeleted: "Štítek smazán",
+  createLabelPlaceholder: "Nový štítek",
+  createLabelButton: "Vytvořit štítek",
+  labelExists: "Štítek s tímto názvem už existuje.",
+  labelCreated: "Štítek „{name}“ vytvořen",
+  renameLabelNamed: "Přejmenovat štítek {name}",
+  deleteLabelNamed: "Smazat štítek {name}",
+  noLabelsTitle: "Zatím žádné štítky",
+  noLabelsText:
+    "Štítky jako Domov, Práce nebo Recepty vám pomohou roztřídit poznámky. Vytvořte štítek nahoře nebo přímo v poznámce.",
+
+  remindMe: "Připomenout",
+  preset_laterToday: "Ještě dnes",
+  preset_tonight: "Dnes večer",
+  preset_tomorrow: "Zítra ráno",
+  preset_nextWeek: "Příští týden",
+  date: "Datum",
+  time: "Čas",
+  repeat: "Opakování",
+  repeatNone: "Neopakovat",
+  repeatDaily: "Každý den",
+  repeatWeekdays: "V pracovní dny",
+  repeatWeekly: "Každý týden",
+  repeatMonthly: "Každý měsíc",
+  repeatYearly: "Každý rok",
+  repeatCustom: "Opakuje se",
+  currentReminder: "Příště {when}",
+  pastReminder: "Připomenuto {when}",
+  pickDateAndTime: "Vyberte datum a čas.",
+  pickFutureTime: "Vyberte čas v budoucnu.",
+  reminderSet: "Připomínka {when}",
+  removeReminder: "Odebrat připomínku",
+  reminderRemoved: "Připomínka odebrána",
+  notificationsOff: "Oznámení této aplikace jsou vypnutá, takže se připomínky nezobrazí.",
+  permissions: "Oprávnění",
+
+  title: "Název",
+  titlePlaceholder: "Název",
+  bodyPlaceholder: "Poznámka",
+  noteText: "Text poznámky",
+  listItem: "Položka seznamu",
+  listItems: "Položky",
+  emptyItem: "Prázdná položka",
+  addItem: "Přidat položku",
+  tickedItems: {
+    one: "1 zaškrtnutá položka",
+    few: "{n} zaškrtnuté položky",
+    many: "{n} zaškrtnuté položky",
+    other: "{n} zaškrtnutých položek",
+  },
+  tickedItemsList: "Zaškrtnuté položky",
+  moveItem: "Přesunout položku",
+  removeItem: "Odebrat položku",
+  moveUp: "Přesunout nahoru",
+  moveDown: "Přesunout dolů",
+  moveTop: "Přesunout na začátek",
+  moveBottom: "Přesunout na konec",
+  pastedItems: {
+    one: "Vloženo jako 1 položka",
+    few: "Vloženo jako {n} položky",
+    many: "Vloženo jako {n} položky",
+    other: "Vloženo jako {n} položek",
+  },
+  showCheckboxes: "Převést na seznam",
+  hideCheckboxes: "Převést na prostý text",
+  untickAll: "Zrušit zaškrtnutí všech položek",
+  untickedAll: "Zaškrtnutí všech položek zrušeno",
+  deleteTicked: "Smazat zaškrtnuté položky",
+  deletedTicked: {
+    one: "Smazána 1 zaškrtnutá položka",
+    few: "Smazány {n} zaškrtnuté položky",
+    many: "Smazáno {n} zaškrtnuté položky",
+    other: "Smazáno {n} zaškrtnutých položek",
+  },
+  undoEdit: "Vrátit poslední změnu",
+  redoEdit: "Zopakovat změnu",
+  noteTools: "Nástroje poznámky",
+  addToNote: "Přidat do poznámky",
+  editedAt: "Upraveno {when}",
+  wordCount: { one: "1 slovo", few: "{n} slova", many: "{n} slova", other: "{n} slov" },
+  details: "Podrobnosti",
+  words: "Slova",
+  characters: "Znaky",
+  items: "Položky",
+  photos: "Fotky",
+  createdLabel: "Vytvořeno",
+  editedLabel: "Upraveno",
+  inTrashBanner: {
+    zero: "V koši. Dnes se trvale smaže.",
+    one: "V koši. Trvale se smaže za 1 den.",
+    few: "V koši. Trvale se smaže za {n} dny.",
+    many: "V koši. Trvale se smaže za {n} dne.",
+    other: "V koši. Trvale se smaže za {n} dní.",
+  },
+  noteGone: "Tato poznámka už tu není",
+  noteGoneText: "Možná byla trvale smazána.",
+
+  photo: "Fotka",
+  openPhoto: "Otevřít fotku {n}",
+  photoOf: "Fotka {n} z {total}",
+  previousPhoto: "Předchozí fotka",
+  nextPhoto: "Další fotka",
+  savePhoto: "Uložit fotku",
+  photoSaved: "Fotka uložena",
+  removePhoto: "Odebrat fotku",
+  photoRemoved: "Fotka odebrána",
+
+  searchTypes: "Typy",
+  typeLists: "Seznamy",
+  typeReminders: "Připomínky",
+  typePhotos: "Fotky",
+  typePinned: "Připnuté",
+  removeFilter: "Odebrat filtr {name}",
+  resultCount: {
+    zero: "Nic se nenašlo",
+    one: "Nalezena 1 poznámka",
+    few: "Nalezeny {n} poznámky",
+    many: "Nalezeno {n} poznámky",
+    other: "Nalezeno {n} poznámek",
+  },
+  noMatchFor: "Výrazu „{q}“ neodpovídá žádná poznámka",
+  noMatch: "Žádné odpovídající poznámky",
+  noMatchText: "Zkuste méně slov nebo kratší slova. Hledá se i v archivu. Koš se vynechává.",
+  clearSearch: "Vymazat hledání",
+
+  settingsNotes: "Poznámky",
+  textSize: "Velikost textu v poznámkách",
+  textSmall: "Menší",
+  textNormal: "Normální",
+  textLarge: "Větší",
+  startWithNew: "Začít novou poznámkou",
+  startWithNewHelp: "Po otevření aplikace můžete rovnou psát do prázdné poznámky.",
+  settingsLists: "Seznamy",
+  tickedToBottom: "Přesouvat zaškrtnuté položky dolů",
+  tickedToBottomHelp: "Najdete je ve sbalené části pod seznamem.",
+  newItemsAtTop: "Přidávat nové položky nahoru",
+  settingsReminders: "Připomínky",
+  privateReminders: "Skrýt text poznámek v připomínkách",
+  privateRemindersHelp: "Oznámení vám jen připomene, že na vás čeká poznámka.",
+  notificationSettings: "Oznámení této aplikace",
+  notificationSettingsHelp: "Zapněte je, aby se mohly zobrazovat připomínky.",
+  settingsPrivacy: "Soukromí",
+  appLock: "Zámek aplikace",
+  appLockHelp:
+    "V oprávněních aplikace zapněte zámek. Pak Notes otevřete otiskem prstu, rozpoznáním obličeje nebo zámkem obrazovky.",
+  vibration: "Vibrace",
+  vibrationHelp: "Krátká vibrace při zaškrtnutí položky nebo výběru poznámek.",
+  language: "Jazyk",
+  languageAuto: "Podle telefonu",
+  settingsData: "Vaše poznámky",
+  exportJson: "Uložit všechny poznámky do souboru",
+  exportJsonHelp: "Ve vlastním formátu aplikace (JSON), který lze znovu načíst.",
+  exportCsv: "Uložit jako tabulku",
+  exportCsvHelp: "Soubor CSV s názvy, textem, štítky a daty pro tabulkové procesory a další aplikace.",
+  importNotes: "Importovat poznámky",
+  importNotesHelp: "Ze souboru této aplikace nebo ze souboru CSV se sloupci pro název a text.",
+  exported: {
+    one: "Uložena 1 poznámka",
+    few: "Uloženy {n} poznámky",
+    many: "Uloženo {n} poznámky",
+    other: "Uloženo {n} poznámek",
+  },
+  nothingToExport: "Zatím nejsou žádné poznámky k uložení.",
+  onlyInApp: "Tato funkce je dostupná v aplikaci v telefonu.",
+  importIntro: "Vyberte typ souboru, ze kterého chcete přidat poznámky. Stávající poznámky zůstanou beze změny.",
+  importJson: "Soubor poznámek z této aplikace",
+  importJsonHelp: "Soubor .json vytvořený volbou „Uložit všechny poznámky do souboru“.",
+  importCsv: "Tabulka (CSV)",
+  importCsvHelp:
+    "Soubor CSV se sloupci jako Název, Text, Štítky a Vytvořeno uložíte ve většině poznámkových aplikací a tabulkových procesorů. Z řádků začínajících na „- [ ]“ vznikne seznam.",
+  importLimits:
+    "Nejvýše 5 MB a 10 000 poznámek v jednom souboru. Archivy ZIP se samostatným souborem pro každou poznámku zatím nelze načíst.",
+  importedNotes: {
+    one: "Přidána 1 poznámka",
+    few: "Přidány {n} poznámky",
+    many: "Přidáno {n} poznámky",
+    other: "Přidáno {n} poznámek",
+  },
+  importedNone: "V souboru se nenašly žádné poznámky.",
+  importUndone: "Import vrácen zpět",
+  importResult: {
+    zero: "Při posledním importu se nic nepřidalo",
+    one: "Při posledním importu přidána 1 poznámka",
+    few: "Při posledním importu přidány {n} poznámky",
+    many: "Při posledním importu přidáno {n} poznámky",
+    other: "Při posledním importu přidáno {n} poznámek",
+  },
+  importSkipped: {
+    one: "Vynechán 1 řádek",
+    few: "Vynechány {n} řádky",
+    many: "Vynecháno {n} řádku",
+    other: "Vynecháno {n} řádků",
+  },
+  undoImport: "Vrátit tento import zpět",
+  dataHelp:
+    "Fotky zůstávají v aplikaci a v záloze Zapli. Do těchto souborů se neukládají. Poznámky z koše se vynechají.",
+  about: "O aplikaci",
+  aboutText:
+    "Bez účtu, reklam a sledování. Poznámky zůstávají v telefonu a v záloze Zapli. Odejít z telefonu mohou jen tehdy, když je sami sdílíte nebo uložíte.",
+
+  notOnThisPhone: "Tento telefon funkci nepodporuje.",
+  storageFull: "Úložiště aplikace je plné. Smažte pár fotek nebo poznámek.",
+  tapAgain: "Klepněte ještě jednou.",
+  notAllowed: "Tato akce není povolená. Změníte to v oprávněních aplikace.",
+  slowDown: "Chvilku počkejte a zkuste to znovu.",
+  couldNotSave: "Nepodařilo se uložit změny. Napsaný text zůstane zachován. Zkuste to znovu.",
+};
+
+export const STRINGS = { en, sk, cs };
+
+/** Use a saved choice first, then the phone language, then English. */
+export function pickLanguage(choice, phone) {
+  if (Object.hasOwn(STRINGS, choice)) return choice;
+  const lang = String(phone || "")
+    .toLowerCase()
+    .split(/[-_]/)[0];
+  return Object.hasOwn(STRINGS, lang) ? lang : "en";
 }
 
-/** The locale for dates and times: the phone's own when it is in that language. */
+/** Use the language's regional formats for dates and numbers. */
 export function localeFor(lang, phone) {
-  const p = String(phone || "");
-  if (lang === "sk") return /^sk\b/i.test(p) ? p : "sk-SK";
-  return /^en\b/i.test(p) ? p : "en-GB";
+  const tag = String(phone || "").replace("_", "-");
+  if (lang === "cs") return "cs-CZ";
+  if (lang === "sk") return /^sk\b/i.test(tag) ? tag : "sk-SK";
+  return /^en\b/i.test(tag) ? tag : "en-GB";
 }
 
 /** A function that gives a text in `lang`, with its plural form and values filled in. */
@@ -726,9 +1163,16 @@ export function translator(lang) {
   const table = STRINGS[lang] || en;
   let rules;
   try {
-    rules = new Intl.PluralRules(lang === "sk" ? "sk" : "en");
+    rules = new Intl.PluralRules(table === en ? "en" : lang);
   } catch {
-    rules = { select: (n) => (n === 1 ? "one" : "other") };
+    rules = {
+      select(n) {
+        if (n === 1) return "one";
+        if (table !== en && !Number.isInteger(n)) return "many";
+        if (table !== en && n >= 2 && n <= 4) return "few";
+        return "other";
+      },
+    };
   }
   return (key, params = {}) => {
     let message = table[key] !== undefined ? table[key] : en[key] !== undefined ? en[key] : key;

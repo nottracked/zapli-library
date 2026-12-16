@@ -1,10 +1,10 @@
 # Accepted words, nouns: young animals and diminutives, the home, food, the body and health, town, ideas,
-# language and art, weather and the land. Hand-written for this list (CC0 1.0).
+# language and art, weather and the land. Released under CC0 1.0.
 
 # young animals and diminutives
 zajko macko kozička kačička húska včielka mravček žabka rybička kríček hríbik jahôdka
 malinka čajík kávička vodička šálik prštek obláčik jamka dierka ihlička vrabček holúbok
-vlčiak medvieďa vĺča líšča zajača srnča húsa líčko
+vlčiak medvieďa vĺča srnča húsa líčko
 
 # the home, sewing, clothes
 zvonec stojan baterka knôt náradie puzdro nášivka výšivka volán šilt baretka turban
@@ -37,4 +37,4 @@ parochňa líčidlo rúž púder parfum voňavka
 
 # weather, sky and land
 úbočie úpätie končiar húština krovie porast čistina sejba žatva zber neúroda námraza závej
-vánica lejak páľava šero spln nov galaxia príboj žriedlo veľtok násyp
+lejak páľava šero spln nov galaxia príboj žriedlo veľtok násyp

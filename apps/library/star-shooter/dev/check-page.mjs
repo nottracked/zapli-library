@@ -4,7 +4,7 @@
 //  - saving: values go to Zapli's store (zapli.data.kv) and to localStorage and come back from either, the newer copy
 //    wins, a damaged value reads as nothing, a store that fails leaves the local copy working;
 //  - a finished run adds up: shards to the bank, best scores by mode and difficulty, the daily result, sectors reached;
-//  - every switch, radio and icon-only button has a name in English and Slovak, switches and choices are at least
+//  - every switch, radio and icon-only button has a name in English, Slovak and Czech, switches and choices are at least
 //    48 px, and the page names an icon so nothing asks for favicon.ico;
 //  - the real page script on a stand-in page: the start screen's scene moves for its window after a touch, then the
 //    loop stops; the sectors' screen holds still; a sector's card starts a run whose loop runs while it plays; a
@@ -179,7 +179,7 @@ const NAMES = ["settings", "progress", "stats", "saved"];
 
 // ---- names
 const { STRINGS } = await import("../package/js/ui/strings.mjs");
-const hasKey = (k) => Boolean(k && STRINGS.en[k] && STRINGS.sk[k]);
+const hasKey = (k) => Boolean(k && STRINGS.en[k] && STRINGS.sk[k] && STRINGS.cs[k]);
 const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1];
 const plain = (s) =>
   s
@@ -195,16 +195,16 @@ for (const m of html.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label\s*>/g)) {
   const key = (m[1].match(/\sdata-t="([^"]+)"/) || [])[1];
   if (key) {
     check(attr(input, "data-t-aria") === key, `input ${what}: its name is not its visible label "${key}"`);
-    check(hasKey(key), `input ${what}: "${key}" is missing in English or Slovak`);
+    check(hasKey(key), `input ${what}: "${key}" is missing in English, Slovak or Czech`);
   } else check(attr(input, "aria-label") === plain(m[1]), `input ${what}: its name is not "${plain(m[1])}"`);
 }
-check(named === 23, `${named} labelled switches and choices, expected 23`);
+check(named === 24, `${named} labelled switches and choices, expected 24`);
 for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button\s*>/g)) {
   const [, open, inner] = m;
   if (plain(inner) || /\sdata-t="/.test(m[0]) || /\sid="/.test(inner)) continue;
   const id = attr(open, "id");
   const key = attr(open, "data-t-label");
-  if (key) check(hasKey(key), `button ${id}: "${key}" is missing in English or Slovak`);
+  if (key) check(hasKey(key), `button ${id}: "${key}" is missing in English, Slovak or Czech`);
   else check(id && main.includes(`"${id}"`), `button ${id} has no text and no name`);
 }
 check(/<link rel="icon" href="data:,"/.test(html), "the page names no icon");

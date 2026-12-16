@@ -1,5 +1,5 @@
 # Answer words, nouns: animals, plants, landscape, weather, the sky, materials.
-# Hand-written for this list (CC0 1.0). Base forms: nominative singular; plural-only nouns in the plural.
+# Released under CC0 1.0. Base forms: nominative singular; plural-only nouns in the plural.
 
 # farm and pets
 pes psík šteňa mačka mačička kocúr mačiatko kôň koník žrebec kobyla žriebä krava kravička
@@ -7,16 +7,16 @@ býk teľa vôl prasa sviňa prasiatko ovca ovečka baran jahňa koza cap kozľa
 kuriatko hus gunár kačica káčer moriak morka holub zviera zvieratko dobytok stádo kŕdeľ
 
 # birds
-vták vtáčik vrabec sýkorka drozd kos slávik lastovička škovránok bocian orol sokol
+vták vtáčik vrabec sýkorka drozd slávik lastovička škovránok bocian orol sokol
 jastrab sova výr havran vrana straka ďateľ kukučka papagáj labuť čajka volavka
-plameniak tučniak pštros páv bažant jarabica prepelica kanárik pinka hýľ žluva
+plameniak tučniak pštros páv bažant jarabica prepelica kanárik pinka hýľ
 kormorán sup kondor kolibrík
 
 # wild animals
 zajac králik veverička jež krtko myš myška potkan škrečok morča svišť bobor vydra
 jazvec líška vlk medveď rys diviak jeleň srnka srnec laň los zubor kamzík kozorožec
 netopier slon žirafa zebra lev levica tiger leopard gepard hroch nosorožec ťava opica
-gorila šimpanz krokodíl klokan koala panda lama antilopa bizón byvol mýval tchor
+gorila šimpanz krokodíl koala panda lama antilopa bizón byvol tchor
 lasica hranostaj kuna
 
 # water, reptiles, small creatures
@@ -39,7 +39,7 @@ javor jaseň topoľ vŕba smrek jedľa borovica smrekovec tis jarabina baza lies
 snežienka konvalinka orgován slnečnica ďatelina žihľava mach papraď lišajník
 muchotrávka kaktus palma bambus obilie pšenica raž jačmeň ovos repa ľan chmeľ vinič
 bylina mäta levanduľa rozmarín bazalka kôpor pažítka šalvia harmanček klas zrno
- lístok kalich peľ nektár miazga živica
+lístok kalich peľ nektár miazga živica
 
 # landscape and water
 zem pôda piesok kameň kamienok skala balvan hora vrch kopec vrchol svah dolina údolie

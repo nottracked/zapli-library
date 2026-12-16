@@ -7,7 +7,7 @@
 // Run from the repository root: node apps/library/notes/dev/smoke-render.mjs [live|fresh|preview]
 
 import assert from "node:assert/strict";
-import { STRINGS } from "../package/js/i18n.mjs";
+import { STRINGS, translator } from "../package/js/i18n.mjs";
 import { sampleData } from "../package/js/sample.mjs";
 
 const MODE = process.argv[2] || "live";
@@ -333,9 +333,12 @@ async function systemBack() {
 }
 
 const memory = new Map();
-const storage = () => {
-  const map = new Map();
+const storage = (map = new Map()) => {
   return {
+    get length() {
+      return map.size;
+    },
+    key: (i) => [...map.keys()][i] ?? null,
     getItem: (k) => (map.has(k) ? map.get(k) : null),
     setItem: (k, v) => map.set(k, String(v)),
     removeItem: (k) => map.delete(k),
@@ -346,7 +349,7 @@ globalThis.addEventListener = (type, fn) => (windowListeners[type] ||= []).push(
 globalThis.scrollTo = () => {};
 globalThis.scrollY = 0;
 globalThis.innerWidth = 360;
-globalThis.localStorage = storage();
+globalThis.localStorage = storage(memory);
 globalThis.sessionStorage = storage();
 globalThis.getComputedStyle = () => ({ columnGap: "10px" });
 globalThis.matchMedia = () => ({ matches: false });
@@ -507,10 +510,93 @@ function fakeZapli(seed) {
   return zapli;
 }
 
-const lang = LANG.startsWith("sk") ? "sk" : "en";
+const lang = LANG.startsWith("sk") ? "sk" : LANG.startsWith("cs") ? "cs" : "en";
 const seed = MODE === "fresh" ? {} : sampleData(new Date(), lang);
-const zapli = MODE === "preview" ? null : fakeZapli(seed);
+const zapli = MODE === "preview" || MODE === "access-browser" ? null : fakeZapli(seed);
 if (zapli) globalThis.zapli = zapli;
+const access = MODE.startsWith("access-");
+const testCase = MODE.slice(7);
+const exitText = { en: "Exit", sk: "Ukončiť", cs: "Ukončit" }[lang];
+const copyText = { en: "Earlier local copy", sk: "Staršia kópia", cs: "Dřívější místní kopie" }[lang];
+const legacyKey = "notes-draft-v1";
+const previewKey = "notes-preview-v1";
+const local = JSON.stringify({
+  note: [
+    {
+      id: "same",
+      title: "Greenhouse",
+      body: "- [x] Till the soil",
+      kind: "list",
+      labels: "Work",
+      photos: "p,q,r",
+      remindAt: "2030-07-14T08:00:00",
+    },
+    { id: "p2", title: "Potting", body: "Mint", archived: true },
+    { id: "p3", title: "Pond", body: "Ferns", trashedAt: "2025-01-03T08:00:00" },
+  ],
+  label: [{ name: "Garden" }],
+  kv: {
+    "photo:p": { type: "image/jpeg", b64: "/9j/2Q==" },
+    "thumb:p": { type: "image/jpeg", b64: "/9jf" },
+    "thumb:q": { type: "image/jpeg", b64: "/9j5" },
+    "photo:r": { type: "text/html", b64: "PGgxPg==" },
+  },
+});
+const legacy = JSON.stringify({
+  id: testCase === "existing" ? "same" : "new",
+  kind: "text",
+  title: "Earlier draft",
+  body: "Keep seeds dry",
+  at: Date.now() + 1000,
+});
+let closes = 0,
+  ready = false,
+  early = false,
+  release;
+if (access && zapli) {
+  zapli.tables.note = [{ id: "same", title: "Shopping", body: "Tea", edited: "2026-01-01T13:00:00", kind: "text" }];
+  const supports = zapli.supports;
+  zapli.ready = sleep(25).then(() => {
+    ready = true;
+  });
+  zapli.supports = (name) => {
+    if (!ready) early = true;
+    if (name === "app.close" && testCase === "throws") throw new Error("Unsupported");
+    return ready && (name === "app.close" ? testCase !== "old" : testCase !== "only" && supports(name));
+  };
+  zapli.app.close = async () => {
+    closes++;
+    if (closes === 1) throw Object.assign(new Error("Busy"), { code: "CANCELLED" });
+  };
+  if (["only", "corrupt", "quota"].includes(testCase)) delete zapli.data;
+  if (testCase === "corrupt") localStorage.setItem(previewKey, '{"note":');
+  if (testCase === "quota") {
+    const set = localStorage.setItem;
+    localStorage.setItem = (key, value) => {
+      if (key === previewKey) throw new Error("Full");
+      set(key, value);
+    };
+  }
+  if (testCase === "load-error")
+    zapli.data.query = async () => {
+      throw new Error("Cannot load");
+    };
+  if (["copy", "new", "existing", "draft", "drafts", "broken"].includes(testCase)) {
+    localStorage.setItem(previewKey, testCase === "broken" ? '{"note":' : local);
+    localStorage.setItem(legacyKey, legacy);
+    localStorage.setItem("notes-draft-local-v2:note:same", JSON.stringify({ id: "same", body: "Bring a spade" }));
+    localStorage.setItem("notes-draft-live-v2:note:other", JSON.stringify({ id: "other", body: "Live draft" }));
+  }
+  if (testCase === "race" || testCase === "busy") {
+    const add = zapli.data.add;
+    zapli.data.add = async (...args) => {
+      await new Promise((resolve) => {
+        release = resolve;
+      });
+      return add(...args);
+    };
+  }
+}
 
 // ---------------------------------------------------------------- helpers
 
@@ -518,11 +604,8 @@ const main = () => document.getElementById("main");
 const all = (sel, root = documentElement) => root.querySelectorAll(sel);
 const text = (node = main()) => node.textContent;
 const T = STRINGS[lang];
-const tx = (key, n) => {
-  const v = T[key];
-  if (typeof v === "string") return v;
-  return (n === 1 ? v.one : v.other).replace("{n}", n);
-};
+const translate = translator(lang);
+const tx = (key, n) => translate(key, { n });
 function button(label, root = documentElement) {
   const found = all("button", root).find(
     (b) =>
@@ -572,9 +655,151 @@ await import("../package/js/app.mjs");
 await sleep(150);
 check("start");
 
+if (access) {
+  window.confirmToolExit = async () => true;
+  const hasExit = () => all("button").find((b) => b.getAttribute("aria-label") === exitText);
+  const settings = async () => {
+    await tap(T.menu);
+    await tap(T.navSettings, openDialog());
+    await sleep(175);
+  };
+  if (testCase === "corrupt") {
+    assert.equal(localStorage.getItem(previewKey), '{"note":', "never replace an unreadable copy with samples");
+    assert.ok(text().includes(T.couldNotLoad));
+    button(exitText).click();
+    await sleep(20);
+    assert.equal(closes, 1);
+  } else if (testCase === "quota") {
+    await tap(T.newNote);
+    typeInto(all(".body-input")[0], "Lost on disk");
+    await systemBack();
+    await sleep(70);
+    button(exitText).click();
+    assert.equal(closes, 0, "ask before losing local edits");
+    assert.ok(openDialog());
+    assert.ok(
+      [...memory.values()].some((s) => s.includes("Lost on disk")),
+      "a failed save cannot erase the draft",
+    );
+    await systemBack();
+    assert.ok(!openDialog());
+    button(exitText).click();
+    button(T.exitAnyway, openDialog()).click();
+    assert.equal(closes, 1, "close on the confirmation tap");
+  } else if (testCase === "old" || testCase === "throws" || testCase === "browser") {
+    assert.ok(!hasExit(), "no Exit without support");
+    if (testCase !== "browser") assert.ok(cardFor("Shopping"), "unknown exit must not disable live records");
+    await settings();
+    assert.ok(!text().includes(copyText), "no earlier local copy on a clean start");
+  } else if (["full", "only", "load-error"].includes(testCase)) {
+    assert.equal(early, false, "support queried before the bridge was ready");
+    assert.equal(closes, 0, "closed during load");
+    const exit = button(exitText);
+    assert.notEqual(exit.getAttribute("data-zapli-exit"), null);
+    window.confirmToolExit = async () => false;
+    exit.click();
+    await sleep(20);
+    assert.equal(closes, 0, "Stay keeps the notes open");
+    let prompts = 0;
+    window.confirmToolExit = async () => {
+      prompts++;
+      return true;
+    };
+    exit.click();
+    exit.click();
+    await sleep(60);
+    assert.equal(prompts, 1, "a second tap while busy");
+    assert.equal(closes, 1);
+    button(exitText).click();
+    await sleep(20);
+    assert.equal(prompts, 2);
+    assert.equal(closes, 2, "retry after refusal");
+    assert.equal(Boolean(cardFor("Shopping")), testCase === "full");
+  } else if (testCase === "copy" || testCase === "broken") {
+    assert.ok(cardFor("Shopping"));
+    assert.ok(!cardFor("Greenhouse"));
+    await settings();
+    assert.ok(!text().includes("Greenhouse"), "content stays behind the explicit choice");
+    await tap(copyText);
+    const dialog = openDialog();
+    assert.ok(dialog);
+    assert.ok(!text(dialog).includes("Shopping"));
+    assert.ok(text(dialog).includes("Keep seeds dry"));
+    assert.ok(text(dialog).includes("Bring a spade"));
+    assert.ok(!text(dialog).includes("Live draft"));
+    if (testCase === "copy") {
+      for (const row of ["Greenhouse", "- [x] Till the soil", "Garden", "Work", "Mint", "Ferns", "2030-07-14"])
+        assert.ok(text(dialog).includes(row), row);
+      const urls = all("img", dialog).map((img) => img.getAttribute("src"));
+      assert.deepEqual(urls, ["data:image/jpeg;base64,/9j/2Q==", "data:image/jpeg;base64,/9j5"]);
+      assert.ok(text(dialog).includes(T.missingLocalPhoto));
+    } else assert.ok(text(dialog).includes(T.unreadableCopy));
+    check("earlier copy");
+    await systemBack();
+    assert.ok(!openDialog());
+    await tap(T.exportJson);
+    const exportText = saved.at(-1).text;
+    assert.ok(exportText.includes("Shopping"));
+    assert.ok(!/Greenhouse|Mint|Ferns|Keep seeds dry|Bring a spade/.test(exportText));
+    assert.deepEqual(runs, []);
+    assert.equal(zapli.tables.note.length, 1);
+    assert.equal(localStorage.getItem(previewKey), testCase === "copy" ? local : '{"note":');
+    assert.equal(localStorage.getItem(legacyKey), legacy);
+  } else if (testCase === "existing") {
+    cardFor("Shopping").querySelector(".card-hit").click();
+    await sleep(60);
+    assert.equal(all(".body-input")[0].value, "Tea", "a legacy ID must not edit a live note");
+  } else {
+    await tap(T.newNote);
+    const input = all(".body-input")[0];
+    if (testCase === "new") assert.equal(input.value, "", "never import an earlier draft into a live note");
+    typeInto(input, "On the train");
+    if (testCase === "assigned") {
+      await sleep(900);
+      typeInto(input, "The next station");
+      const savedNote = zapli.tables.note.find((n) => n.body === "On the train");
+      assert.ok(savedNote);
+      const next = localStorage.getItem("notes-draft-live-v2:note:" + savedNote.id);
+      assert.ok(next?.includes("The next station"), "further edits must go to the assigned note");
+      assert.equal(localStorage.getItem("notes-draft-live-v2:new"), null);
+    }
+    if (testCase === "drafts") {
+      assert.equal(localStorage.getItem(legacyKey), legacy, "typing in a live note must leave a legacy draft intact");
+      assert.equal(localStorage.getItem(previewKey), local);
+    }
+    await systemBack();
+    await sleep(70);
+    if (testCase === "busy") {
+      button(exitText).click();
+      assert.equal(closes, 0, "save pending");
+      release();
+      await sleep(60);
+      button(exitText).click();
+      await sleep(20);
+      assert.equal(closes, 1, "fresh tap after save");
+      assert.ok(zapli.tables.note.some((n) => n.body === "On the train"));
+    } else if (testCase === "race") {
+      await tap(T.newNote);
+      assert.equal(all(".body-input")[0].value, "", "a pending save belongs to the previous note");
+      typeInto(all(".body-input")[0], "Keep the ticket");
+      release();
+      await sleep(65);
+      assert.ok(
+        [...memory.values()].some((s) => s.includes("Keep the ticket")),
+        "a late save erased the next draft",
+      );
+    } else if (testCase === "draft" || testCase === "drafts") {
+      assert.equal(localStorage.getItem(legacyKey), legacy, "a live save must not erase the local draft");
+      assert.equal(localStorage.getItem(previewKey), local);
+    }
+  }
+  console.log("access", testCase, lang, "ok");
+  process.exit(0);
+}
+
 if (MODE === "preview") {
   assert.ok(text().includes(T.previewBanner), "the preview says it is one");
-  assert.ok(cardFor(lang === "sk" ? "Nákup" : "Groceries"), "made-up notes show");
+  assert.ok(cardFor(lang === "en" ? "Groceries" : "Nákup"), "made-up notes show");
   await tap(tx("newNote"));
   await sleep(50);
   typeInto(all(".body-input")[0], "A preview note");
@@ -613,7 +838,7 @@ if (MODE === "fresh") {
 }
 
 // live: a phone with the made-up notes
-const groceries = lang === "sk" ? "Nákup" : "Groceries";
+const groceries = lang === "en" ? "Groceries" : "Nákup";
 assert.ok(cardFor(groceries), "notes show");
 assert.ok(text().includes(T.pinnedSection), "pinned notes have their section");
 assert.ok(all(".dock").length === 1, "the dock is there");
@@ -709,14 +934,10 @@ assert.ok(history.state && history.state.select, "the late contextmenu and the l
 assert.equal(all(".card.selected").length, 1, "one note is selected");
 // Another tap a moment later selects a second note, and a second tap takes it out again.
 await sleep(600);
-cardFor(lang === "sk" ? "Palacinky" : "Pancakes")
-  .querySelector(".card-hit")
-  .click();
+cardFor({ cs: "Palačinky", sk: "Palacinky", en: "Pancakes" }[lang]).querySelector(".card-hit").click();
 await sleep(40);
 assert.equal(all(".card.selected").length, 2, "a tap adds a note to the selection");
-cardFor(lang === "sk" ? "Palacinky" : "Pancakes")
-  .querySelector(".card-hit")
-  .click();
+cardFor({ cs: "Palačinky", sk: "Palacinky", en: "Pancakes" }[lang]).querySelector(".card-hit").click();
 await sleep(40);
 assert.equal(all(".card.selected").length, 1, "a second tap takes it out");
 await tap(T.delete);
@@ -747,7 +968,7 @@ assert.equal(location.hash, "#/");
 await tap(T.searchNotes);
 assert.equal(location.hash, "#/search");
 const input = all(".search-input")[0];
-typeInto(input, lang === "sk" ? "ovsene" : "oat");
+typeInto(input, { cs: "ovesne", sk: "ovsene", en: "oat" }[lang]);
 await sleep(200);
 assert.ok(cardFor(groceries), "search finds an item of a checklist");
 assert.ok(all("mark").length >= 1, "the words are marked");

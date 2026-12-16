@@ -38,7 +38,7 @@ import { countUp, countTime } from "./render/motion.mjs";
 import { createSound } from "./audio/sound.mjs";
 
 /** The app's version, as in manifest.json (dev/check-page.mjs holds them together). */
-export const VERSION = "1.1.0";
+export const VERSION = "1.2.0";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -114,7 +114,7 @@ function uiLang() {
   return pickLang(settings.ui === "auto" ? null : settings.ui, phone);
 }
 
-const locale = () => (i18n.lang === "sk" ? "sk-SK" : "en-GB");
+const locale = () => (i18n.lang === "en" ? "en-GB" : i18n.lang);
 const num = (n) => new Intl.NumberFormat(locale()).format(n);
 const sizeText = (n) => t("sizeLabel", { n });
 
@@ -373,7 +373,7 @@ function onRoute(hash) {
 
 function savedEntry(mode, n) {
   const e = saved[`${mode}${n}`];
-  const g = e && G.restoreGame(e.game);
+  const g = e && G.restoreGame(e.game, settings.turning);
   return g && !g.over && g.placed > 0 ? g : null;
 }
 
@@ -581,13 +581,13 @@ function openPlay(r, hash) {
   const entry = saved[key];
   if (r.mode === "daily") {
     info = makeDaily(r.day);
-    const old = entry && G.restoreGame(entry.game);
+    const old = entry && G.restoreGame(entry.game, settings.turning);
     if (old && old.day === r.day) {
       g = old;
       counted = Boolean(entry.counted);
     } else g = G.newGame({ mode: "daily", daily: info, seed: hashText(r.day) });
   } else {
-    const old = entry && G.restoreGame(entry.game);
+    const old = entry && G.restoreGame(entry.game, settings.turning);
     // A finished game is not resumed: Play starts the next one.
     if (old && old.mode === r.mode && old.n === r.n && !old.over) {
       g = old;
@@ -751,7 +751,7 @@ function updateHud() {
   if (g.mode === "daily") $("hud-sub").textContent = `${shortDate(g.day)} · ${sizeText(g.n)}`;
   else if (g.mode === "relaxed") $("hud-sub").textContent = `${sizeText(g.n)}${turning}`;
   else {
-    const b = best[P.bestKey(g.n, g.turning)];
+    const b = best[P.bestKey(g.n, g.usedTurning)];
     $("hud-sub").textContent = b
       ? `${sizeText(g.n)}${turning} · ${t("bestShort", { score: num(b) })}`
       : `${sizeText(g.n)}${turning}`;
@@ -1288,7 +1288,7 @@ function showResult() {
     figure(figs, "resultScore", num(g.score), g.score);
     figure(figs, "resultLines", num(g.lines));
     if (g.mode === "classic") {
-      figure(figs, "resultBest", num(best[P.bestKey(g.n, g.turning)]));
+      figure(figs, "resultBest", num(best[P.bestKey(g.n, g.usedTurning)]));
       $("result-best").hidden = !session.newBest;
       $("result-best").textContent = t("newBest");
     } else {
@@ -1711,6 +1711,25 @@ if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change"
 if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener("change", onLookChange);
 if (sidewaysQuery && sidewaysQuery.addEventListener) sidewaysQuery.addEventListener("change", onResize);
 
+// Keep the game available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled) return;
+      if (!(await window.confirmToolExit())) return;
+      button.disabled = true;
+      try {
+        onBackground();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      }
+    });
+  }
+}
+
 async function hostReady() {
   if (!host) return false;
   try {
@@ -1742,6 +1761,7 @@ async function start() {
     if (await store.loadKv(host)) loadValues();
   }
   if (await hostReady()) {
+    offerExit();
     try {
       canBuzz = Boolean(host.haptics && typeof host.supports === "function" && host.supports("haptics.impact"));
     } catch (e) {

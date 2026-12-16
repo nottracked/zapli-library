@@ -8,7 +8,7 @@ import { reducedMotion } from "./motion.mjs";
 import { pickLanguage, translator } from "./i18n.mjs";
 import { store } from "./store.mjs";
 import { detect } from "./feedback.mjs";
-import { ctx, h, hideSnack, t } from "./ui.mjs";
+import { ctx, exitButton, h, hideSnack, t } from "./ui.mjs";
 import * as home from "./screens/home.mjs";
 import * as convert from "./screens/convert.mjs";
 import * as settings from "./screens/settings.mjs";
@@ -165,21 +165,15 @@ function phoneTag() {
   } catch {
     // The browser's language is good enough.
   }
-  return String(phone);
+  return String(phone).replace(/_/g, "-");
 }
 
 function applyLanguage() {
   const phone = phoneTag();
   ctx.phone = phone;
   ctx.lang = pickLanguage(store.settings.lang, phone);
-  ctx.locale =
-    ctx.lang === "sk"
-      ? phone.toLowerCase().startsWith("sk")
-        ? phone
-        : "sk-SK"
-      : phone.startsWith("en")
-        ? phone
-        : "en-GB";
+  const defaults = { sk: "sk-SK", cs: "cs-CZ", en: "en-GB" };
+  ctx.locale = phone.split("-")[0].toLowerCase() === ctx.lang ? phone : defaults[ctx.lang];
   ctx.numberLocale = NUMBER_STYLES[store.settings.numberStyle] || phone;
   ctx.t = translator(ctx.lang);
   document.documentElement.lang = ctx.lang;
@@ -222,6 +216,7 @@ async function start() {
       h(
         "div",
         { class: "empty" },
+        exitButton(),
         h("h2", { text: t("couldNotLoad") }),
         h("p", { text: t("couldNotLoadHelp") }),
         h("button", { class: "btn filled", type: "button", text: t("tryAgain"), onClick: () => location.reload() }),

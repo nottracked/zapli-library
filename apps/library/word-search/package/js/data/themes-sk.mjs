@@ -19,7 +19,7 @@ export const THEMES = [
     id: "wild",
     name: "Divé zvieratá",
     words:
-      "lev tiger medveď vlk líška jeleň srna los zebra žirafa slon opica gorila nosorožec hroch ťava klokan koala " +
+      "lev tiger medveď vlk líška jeleň srna los zebra žirafa slon opica gorila nosorožec hroch ťava kengura koala " +
       "panda leopard gepard jaguár jazvec bobor vydra veverička jež zajac králik bizón byvol rys antilopa šimpanz " +
       "krokodíl had jašterica diviak kamzík svišť",
   },
@@ -28,14 +28,14 @@ export const THEMES = [
     name: "Vtáky",
     words:
       "sova vrana červienka orol jastrab labuť bocian volavka lastovička vrabec papagáj holub hrdlička sýkorka " +
-      "pinka straka sokol čajka tučniak pštros páv pelikán plameniak ďateľ slávik kukučka drozd kos rybárik " +
+      "pinka straka sokol čajka tučniak pštros páv pelikán plameniak ďateľ slávik kukučka drozd bažant rybárik " +
       "škovránok havran škorec sojka kavka výr sup hniezdo pierko zobák krídlo",
   },
   {
     id: "creatures",
     name: "Drobné živočíchy",
     words:
-      "mravec včela osa mucha mol chrobák lienka motýľ húsenica svrček kobylka vážka komár pavúk slimák dážďovka " +
+      "mravec včela osa mucha moľa chrobák lienka motýľ húsenica svrček kobylka vážka komár pavúk slimák dážďovka " +
       "blcha kliešť termit čmeliak sršeň kukla larva pavučina plást med tykadlo stonožka škorpión voška cikáda " +
       "chrúst roháč mravenisko pijavica",
   },
@@ -51,7 +51,7 @@ export const THEMES = [
     id: "fruit",
     name: "Ovocie",
     words:
-      "jablko hruška slivka čerešňa višňa broskyňa marhuľa hrozno banán pomaranč citrón limetka melón kiwi mango " +
+      "jablko hruška slivka čerešňa višňa broskyňa marhuľa hrozno banán pomaranč citrón limetka melón kivi mango " +
       "ananás jahoda malina čučoriedka ostružina ríbezľa egreš figa datľa kokos papája dula nektárinka brusnica " +
       "avokádo mandarínka oliva šípka hrozienko",
   },
@@ -59,8 +59,8 @@ export const THEMES = [
     id: "vegetables",
     name: "Zelenina",
     words:
-      "mrkva zemiak cibuľa cesnak pór kapusta šalát špenát hrach fazuľa kukurica paprika rajčina uhorka tekvica " +
-      "cuketa reďkovka cvikla repa zeler petržlen brokolica karfiol kel špargľa artičok baklažán šošovica cícer " +
+      "mrkva zemiak cibuľa cesnak pór kapusta šalát špenát hrach fazuľa kukurica paprika paradajka uhorka tekvica " +
+      "cuketa reďkovka cvikla repa zeler petržlen brokolica karfiol kel špargľa artičoka baklažán šošovica cícer " +
       "patizón huba pažítka kaleráb paštrnák chren",
   },
   {
@@ -69,7 +69,7 @@ export const THEMES = [
     words:
       "panvica hrniec pokrievka šálka hrnček misa tanier vidlička nôž lyžica naberačka metlička kanvica rúra " +
       "sporák chladnička mraznička drez kohútik hriankovač strúhadlo sitko džbán pohár tácka zástera obrúsok " +
-      "kredenc zásuvka polica recept váha mixér cedník valček dóza varecha príbor",
+      "kredenc zásuvka polica recept váha mixér cedidlo valček dóza varecha príbor",
   },
   {
     id: "food",
@@ -139,7 +139,7 @@ export const THEMES = [
     id: "winter",
     name: "Zima",
     words:
-      "sneh ľad mráz sánky lyže korčule snehuliak šál rukavica palčiaky čiapka kabát čižmy kozub kakao deka " +
+      "sneh ľad mráz sánky lyže korčule snehuliak šál rukavica palčiak čiapka kabát čižma kozub kakao deka " +
       "cencúľ guľovačka fujavica chlad hokej klzisko iglu sviečka december január február sob sane jedlička " +
       "imelo lopata čľapkanica odmäk vločka kachle",
   },
@@ -148,7 +148,7 @@ export const THEMES = [
     name: "Leto",
     words:
       "slnko pláž piesok more vlna prázdniny dovolenka piknik stan zmrzlina limonáda okuliare plavky uterák tieň " +
-      "horúčava melón jahoda gril tábor jazero bazén lehátko vedierko lopatka mušľa šarkan sandál klobúk vejár " +
+      "horúčava melón jahoda gril tábor jazero bazén ležadlo vedierko lopatka mušľa šarkan sandál klobúk vejár " +
       "vánok ostrov loďka festival letovisko kúpalisko opaľovanie čerešňa",
   },
   {
@@ -196,7 +196,7 @@ export const THEMES = [
     id: "body",
     name: "Ľudské telo",
     words:
-      "hlava vlasy tvár oko ucho nos ústa pera jazyk zub brada líce krk rameno ruka lakeť zápästie dlaň prst " +
+      "hlava vlas tvár oko ucho nos ústa pera jazyk zub brada líce krk rameno ruka lakeť zápästie dlaň prst " +
       "palec necht hruď chrbát brucho bok noha koleno členok chodidlo päta koža kosť srdce pľúca mozog sval " +
       "obočie čelo žalúdok mihalnica",
   },
@@ -357,7 +357,7 @@ export const THEMES = [
     name: "Pri rieke",
     words:
       "rieka potok breh most kompa loďka plť kanoe veslo pádlo ryba pstruh kapor šťuka žaba kačica labuť vydra " +
-      "bobor trstina vŕba mlyn hrádza jez ostrov prúd vlnka kamienok kameň piesok bahno prút udica sieť háčik " +
+      "bobor trstina vŕba mlyn hrádza hať ostrov prúd vlnka kamienok kameň piesok bahno prút udica sieť háčik " +
       "návnada rybár volavka vážka sumec",
   },
   {

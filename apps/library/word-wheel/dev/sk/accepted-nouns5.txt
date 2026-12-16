@@ -1,5 +1,5 @@
 # Accepted words: more nouns, adjectives and verbs, gathered letter by letter.
-# Hand-written for this list (CC0 1.0). The game accepts them as extra words.
+# Released under CC0 1.0. The game accepts them as extra words.
 
 almanach analýza aorta apetít archív atlét azúr azúrový ateliér
 bacil balada bankrot barel barok beseda biedny bieda bivak blond bludný blížiť bravo brnieť

@@ -303,6 +303,37 @@ for (let k = 0; k < 120; k++) {
 }
 check(undone > 500 && saves > 50, `undo ${undone} times, saves ${saves}`);
 
+// A resumed board keeps its pieces, progress and score class. The current switch decides how the tray works.
+for (const mode of ["classic", "relaxed"]) {
+  for (const n of [8, 10]) {
+    const g = G.newGame({ mode, n, turning: true, seed: 123456 });
+    g.hand[0] = { s: "bar5", o: 0 };
+    const saved = G.snapshot(g);
+    delete saved.usedTurning; // Previous versions only stored the rule that was active.
+    const empty = G.restoreGame(saved, false);
+    check(!empty.turning && !G.turnPiece(empty, 0), mode + ": Play before the first move must respect Off");
+    check(eq(empty.hand, saved.hand), "a tap with turning off leaves the piece alone");
+    const placed = G.place(g, 1, 0, 0);
+    const back = G.restoreGame(G.snapshot(g), false);
+    check(placed && eq(g.cells, back.cells) && eq(g.hand, back.hand) && back.score === g.score, "keep progress");
+    check(!back.turning && !G.turnPiece(back, 0), mode + ": Continue must respect Off");
+    check(back.usedTurning, "the current switch cannot erase a turning game's score class");
+    check(G.undo(back) && !back.turning && !G.turnPiece(back, 0), "undo cannot re-enable turning");
+    const again = G.restoreGame(G.snapshot(back), false);
+    check(again.usedTurning && !again.turning && !G.turnPiece(again, 0), "a second resume keeps turning off");
+    const fresh = G.newGame({ mode, n, turning: false, seed: 123456 });
+    fresh.hand[0] = { s: "bar5", o: 0 };
+    const enabled = G.restoreGame(G.snapshot(fresh), true);
+    check(enabled.turning && G.turnPiece(enabled, 0), "turning can be enabled on an existing board");
+    const invalid = G.restoreGame({ ...saved, turning: "false" });
+    check(!invalid.turning && !G.turnPiece(invalid, 0), "a malformed setting cannot enable turning");
+  }
+}
+{
+  const challenge = G.newGame({ mode: "daily", daily: makeDaily("2026-12-16"), seed: 4 });
+  check(!G.restoreGame(G.snapshot(challenge), true).turning, "the switch never enables daily turning");
+}
+
 // Turning: a bar of five fits a tall gap only once turned.
 {
   const g = G.newGame({ mode: "classic", n: 8, turning: true, seed: 3 });
@@ -312,6 +343,9 @@ check(undone > 500 && saves > 50, `undo ${undone} times, saves ${saves}`);
   g.hand = [{ s: "bar5", o: 0 }, null, null];
   check(!G.canDrop(g, 0, 0, 3), "a flat bar does not fit the tall gap");
   check(G.slotFits(g)[0], "with turning, the bar counts as fitting");
+  const resumed = G.restoreGame(G.snapshot(g), false);
+  check(!resumed.turning && G.canDrop(resumed, 0, 0, 3), "switching off must not strand the last piece");
+  check(!G.turnPiece(resumed, 0), "that last piece cannot turn on a tap");
   check(G.turnPiece(g, 0) && G.canDrop(g, 0, 0, 3), "turned, it fits");
   const plain = G.newGame({ mode: "classic", n: 8, turning: false, seed: 3 });
   plain.hand = [{ s: "bar5", o: 0 }, null, null];

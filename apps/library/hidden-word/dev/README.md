@@ -5,34 +5,34 @@ the game reads, and the checks that run without a browser.
 
 ## The word lists
 
-The game reads two files, `package/data/words-sk.txt` and `package/data/words-en.txt`, in the word games' list
-format (`package/js/core/wordlist.mjs`):
+The game reads `package/data/words-sk.txt`, `words-cs.txt` and `words-en.txt` in the shared word list format
+(`package/js/core/wordlist.mjs`). Rebuild these files with `dev/build-lists.mjs`.
 
-- **`[answers]`**: the hidden words, of 4 to 7 letters, common words a player can be asked to find;
-- **`[accepted]`**: further words. In English, every word of 4 to 7 letters a guess may be. In Slovak, further base
-  forms of any length: those of 4 to 7 letters are valid guesses, and the others let the game name the base form of a
-  word typed in another form (`stoly`: STÔL has 4 letters).
+- **`[answers]`** contains common words with 4 to 7 letters. Each can be the hidden word or a guess.
+- **`[accepted]`** contains further words. Words with 4 to 7 letters are valid guesses. Czech and Slovak can also
+  list shorter or longer base forms, so the game can suggest one and say how many letters it has.
 
-Letters are counted as the game counts them (`package/js/core/letters.mjs`): in Slovak the letters with accents are
-letters of their own, and CH is one letter, so `chlieb` has 5. `dev/build-lists.mjs` writes both files; never edit
-them by hand.
+In Czech and Slovak, letters with accents count separately and CH occupies one tile. For example, Czech `chléb`
+has 4 letters and Slovak `chlieb` has 5. The builder, game and checks all use `package/js/core/letters.mjs`.
 
-### Slovak: the library's own list, CC0 1.0
+### Czech and Slovak sources under CC0 1.0
 
-The Slovak words come from the hand-written sources of the library's Word Wheel (`apps/library/word-wheel/dev/sk/`),
-which were written word by word for the library's word games and dedicated to the public domain under
-[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) (Word Wheel's `dev/README.md` says how). The
-build script reads them as they are and never changes them: Word Wheel's answer words are Hidden Word's hidden words,
-and its accepted words are further valid guesses.
+The word lists come from Word Wheel's source lists in `apps/library/word-wheel/dev/cs/` and
+`apps/library/word-wheel/dev/sk/`. Its `answers-*.txt` files supply Hidden Word's hidden words, and its
+`accepted-*.txt` files supply other valid guesses.
 
-They are **base forms only**, as a dictionary lists them: nouns in the nominative singular (or plural for plural-only
-nouns), verbs in the infinitive, adjectives, pronouns and numerals in the masculine nominative, and words that do not
-change. The game says so when a player types another form, and that guess costs nothing.
+The lists use **base forms** as in a dictionary. These are nouns in the nominative singular (or plural for
+plural-only nouns), verbs in the infinitive, adjectives, pronouns and numerals in the masculine nominative, and
+words that do not change. If a guess is missing from the list, the player keeps the attempt. The game checks
+whether adding accents would give a word it knows and looks up possible base forms using each language's common
+endings. For example, `stoly` can suggest Czech `stůl` or Slovak `stôl`. The game also recognises common irregular
+forms such as Czech `děti` → `dítě` and Slovak `ľudia` → `človek`. Players choose whether to submit one. Only suggestions of the right length that preserve any hint can be tried.
 
-**Licence.** The Slovak list built from those sources, `package/data/words-sk.txt`, is dedicated to the public domain
-under CC0 1.0 as its sources are: to the extent possible under law, its authors have waived all copyright and related
-or neighbouring rights to it. The game's code and its other files are under the GNU General Public License, version 3
-or later (`LICENSES/GPL-3.0-or-later.txt`); the English list keeps the public-domain status of its sources.
+The Czech and Slovak sources and their generated lists are dedicated to the public domain under
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). To the extent possible under law, their
+authors have waived all copyright and related or neighbouring rights to them. Word Wheel's `dev/README.md` gives
+the source details. The game's code is under the GNU General Public License, version 3 or later
+(`LICENSES/GPL-3.0-or-later.txt`). The English list keeps the public-domain status of its sources.
 
 ### English: public-domain sources
 
@@ -52,6 +52,8 @@ The same downloads as Word Wheel's, checked by their SHA-256:
   <https://sources.debian.org/src/scowl/6-2/r/enable/README>. The file used was downloaded from
   <https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt>, SHA-256
   `3f16130220645692ed49c7134e24a18504c2ca55b3c012f7290e3e77c63b1a89`.
+- **More valid guesses** come from Word Wheel's CC0 list in `dev/en/supplement.txt`. These include newer
+  words missing from ENABLE, such as `email` and `website`. They can only be guesses.
 - **Left out:** the build reads Word Wheel's `dev/en/blocked-sha256.txt` (slurs and swear words, left out of both
   tiers) and `dev/en/not-answers-sha256.txt` (words that may be guessed but are never the hidden word: crude, sexual
   and grim words, abbreviations, odd, archaic and rare words, and forms of another word such as past tenses, so the
@@ -66,7 +68,7 @@ Each language and length has two fixed orders of its hidden words, shuffled with
 a date is the word at the date's number in the daily order (`package/js/game/words.mjs`), so within a year no daily
 word comes twice at a length, and everyone who plays the same language and length gets the same word. Practice goes
 through the other order and passes over today's daily word. A new word list changes the words of days not yet
-opened; a day already started keeps its word.
+opened. An active game keeps its answer and will still accept it if the list changes.
 
 ## Building and checking
 
@@ -74,11 +76,13 @@ From the app's folder (`apps/library/hidden-word/`), with Node 22:
 
 ```sh
 node dev/build-lists.mjs sk                     # writes package/data/words-sk.txt from Word Wheel's dev/sk/
+node dev/build-lists.mjs cs                     # writes package/data/words-cs.txt from Word Wheel's dev/cs/
 node dev/build-lists.mjs en --enable <enable1.txt> --esl <3esl.txt> --core <2of5core.txt>
 node dev/build-lists.mjs sk --check             # fails when the shipped file is not what the sources build
+node dev/build-lists.mjs cs --check
 node dev/check-game.mjs                         # marks, hard mode, hints, typing, the lists, a year of daily words
-node dev/check-i18n.mjs                         # English and Slovak texts complete and alike
-node dev/check-page.mjs                         # the page on a stand-in DOM: a whole game in both languages,
+node dev/check-i18n.mjs                         # English, Czech and Slovak texts complete and alike
+node dev/check-page.mjs                         # play, keyboard and accent suggestions across all three languages,
                                                 # the word-language picker and the vibration
 ```
 
@@ -90,9 +94,9 @@ After a change to any file of `package/`, run `zapli library inventory apps/libr
 ## The code
 
 - `package/js/core/`: shared by the library's word games: letters and alphabets, the word list format, repeatable
-  randomness, days and streaks, saved values in Zapli's store with a local copy, and texts in two languages.
+  randomness, days and streaks, saved values in Zapli's store with a local copy, and texts in three languages.
 - `package/js/game/`: this game: its rules and marks (`rules.mjs`), its words (`words.mjs`: the lists, the daily and
-  practice words, Slovak base forms), the guess being typed (`draft.mjs`) and its texts (`strings.mjs`).
+  practice words, Czech and Slovak spelling and base forms), the guess being typed (`draft.mjs`) and its texts (`strings.mjs`).
 - `package/js/ui/`: views: the lock and its log of guesses (`board.mjs`), the keyboard (`keyboard.mjs`) and a month
   calendar of daily words (`calendar-view.mjs`).
 - `package/js/main.mjs`: the page, which wires them together.

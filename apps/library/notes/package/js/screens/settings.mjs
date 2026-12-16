@@ -4,6 +4,7 @@
 import { ctx, h, t, iconButton, button, toggle, snack, failed, sheet, confirm } from "../ui.mjs";
 import { icon } from "../icons.mjs";
 import { exportJson, exportCsv, fileName, labelsOf } from "../model.mjs";
+import { viewLocalCopy } from "./localcopy.mjs";
 
 /** The last file made for saving, kept so a second tap can send the same file at once (see the bridge's rules). */
 let lastFile = null;
@@ -224,6 +225,7 @@ export function render() {
   const ui = store.ui;
   const zapli = ctx.zapli;
   const live = store.live;
+  const local = store.localCopy();
   const set = (patch) => store.saveUi(patch);
   const canOpenSettings = live && zapli && zapli.ui && typeof zapli.ui.openSettings === "function";
 
@@ -324,6 +326,7 @@ export function render() {
           ["", t("languageAuto")],
           ["en", "English"],
           ["sk", "Slovenčina"],
+          ["cs", "Čeština"],
         ],
         ui.lang || "",
         (v) => set({ lang: v }),
@@ -335,6 +338,7 @@ export function render() {
   content.appendChild(
     group(
       t("settingsData"),
+      local ? actionRow("restore", t("localCopy"), t("localCopyHint"), () => viewLocalCopy(local)) : null,
       importResult(),
       actionRow("exportFile", t("exportJson"), t("exportJsonHelp"), () => exportNotes("json")),
       actionRow("exportFile", t("exportCsv"), t("exportCsvHelp"), () => exportNotes("csv")),

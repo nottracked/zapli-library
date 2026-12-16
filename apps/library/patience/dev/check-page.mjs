@@ -1,5 +1,5 @@
 // Development only (not shipped): starts the real page (index.html with js/ui.js) on the stand-in document of
-// fake-dom.mjs and plays it with clicks, in English and Slovak, to catch mistakes in the page's code paths that the
+// fake-dom.mjs and plays it with clicks, in English, Slovak and Czech, to catch mistakes in the page's code paths that the
 // rules checks cannot reach. It checks behaviour, not looks: nothing is laid out or drawn.
 //
 //   node apps/library/patience/dev/check-page.mjs
@@ -155,7 +155,8 @@ const s0 = fromSave("pyramid");
 click(cardEl(s0.pyr[0]));
 check($("notice").hidden, "a covered card cannot be clicked (it is no button)");
 // A tap on a free card picks it up; a tap again puts it back.
-const free0 = s0.pyr[21];
+// A king clears on the first tap. Pick one of the other bottom cards for the selection check.
+const free0 = s0.pyr.slice(21, 28).find((card) => Rules.rankOf(card) !== 13);
 click(cardEl(free0));
 check(cardEl(free0).classList.contains("sel"), "a tap picks a Pyramid card up");
 click(cardEl(free0));
@@ -167,7 +168,10 @@ await playToWin("pyramid", async (n) => {
   if (n === 2) {
     const moves = $("moves").textContent;
     $("btn-new").click();
-    check($("dlg-new").open && $("new-progress").textContent.includes("2 moves"), "the warning names the moves at risk");
+    check(
+      $("dlg-new").open && $("new-progress").textContent.includes("2 moves"),
+      "the warning names the moves at risk",
+    );
     $("new-keep").click();
     check(!$("dlg-new").open && $("moves").textContent === moves, "keeping the deal preserves progress");
   }
@@ -354,6 +358,7 @@ for (const id of [
   "kings-none",
   "deals-any",
   "deals-winnable",
+  "lang-cs",
   "lang-sk",
   "lang-en",
 ])
@@ -435,7 +440,7 @@ for (const g of Rules.GAMES) {
 }
 $("help-done").click();
 
-// ---- 10. Slovak
+// ---- 10. Slovak and Czech
 const store = new Map(env.store);
 const st = JSON.parse(store.get("patience/settings"));
 st.lang = "sk";
@@ -449,6 +454,18 @@ check(document.title === "Patience", "the app's name stays");
 click($("open-pyramid"));
 await settle();
 check($("btn-undo").textContent.includes("Späť"), "the buttons speak Slovak");
+
+st.lang = "cs";
+store.set("patience/settings", JSON.stringify(st));
+await boot(store);
+await settle();
+hist.back();
+await env.advance(10);
+check(document.documentElement.lang === "cs", "Czech setting survives restart");
+check($("name-pyramid").textContent === "Pyramida", "Czech names the games");
+click($("open-pyramid"));
+await settle();
+check($("btn-undo").textContent.includes("Zpět"), "the buttons speak Czech");
 
 // ---- 11. a first start, the first move: one line says what the green light means, until the next move
 await boot();
@@ -475,6 +492,6 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `page ok (${checks} checks): picker, three games won by clicks, hints, the light and the way back, daily deals, Slovak`,
+  `page ok (${checks} checks): picker, three games won by clicks, hints, the light and the way back, daily deals, Slovak and Czech`,
 );
 process.exit(0);

@@ -5,13 +5,14 @@
 // A plain string may hold {name} placeholders. A plural is an object with the forms of Intl.PluralRules ("one",
 // "few", "many", "other"); "#" stands for the number. Keys a language lacks fall back to English.
 
-export const SUPPORTED = ["en", "sk"];
+export const SUPPORTED = ["en", "sk", "cs"];
 
 /** The language to show: the player's choice, else the phone's (Zapli tells the page; a browser has its own). */
 export function pickLang(choice, phoneLocale) {
   if (SUPPORTED.includes(choice)) return choice;
   const loc = String(phoneLocale || (typeof navigator !== "undefined" && navigator.language) || "en");
-  return /^sk([-_]|$)/i.test(loc) ? "sk" : "en";
+  const code = loc.split(/[-_]/, 1)[0].toLowerCase();
+  return SUPPORTED.includes(code) ? code : "en";
 }
 
 export function createI18n(strings) {
@@ -27,7 +28,7 @@ export function createI18n(strings) {
     try {
       cat = new Intl.PluralRules(lang).select(n);
     } catch (e) {
-      cat = n === 1 ? "one" : "other";
+      cat = n === 1 ? "one" : lang !== "en" && n >= 2 && n <= 4 ? "few" : "other";
     }
     return forms[cat] || forms.other;
   }

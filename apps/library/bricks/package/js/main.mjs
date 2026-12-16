@@ -101,13 +101,14 @@ function uiLang() {
   return pickLang(settings.ui === "auto" ? null : settings.ui, phone);
 }
 
-const nf = () => new Intl.NumberFormat(i18n.lang === "sk" ? "sk-SK" : "en-GB");
+const locale = () => (i18n.lang === "en" ? "en-GB" : i18n.lang);
+const nf = () => new Intl.NumberFormat(locale());
 const num = (n) => nf().format(n);
 
 function longDate(day) {
   const [y, m, d] = day.split("-").map(Number);
   try {
-    return new Intl.DateTimeFormat(i18n.lang === "sk" ? "sk-SK" : "en-GB", {
+    return new Intl.DateTimeFormat(locale(), {
       weekday: "long",
       day: "numeric",
       month: "long",
@@ -120,7 +121,7 @@ function longDate(day) {
 function shortDay(day) {
   const [y, m, d] = day.split("-").map(Number);
   try {
-    return new Intl.DateTimeFormat(i18n.lang === "sk" ? "sk-SK" : "en-GB", { weekday: "short" }).format(
+    return new Intl.DateTimeFormat(locale(), { weekday: "short" }).format(
       new Date(y, m - 1, d),
     );
   } catch (e) {
@@ -1755,6 +1756,25 @@ if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change"
 if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener("change", onLookChange);
 if (sidewaysQuery && sidewaysQuery.addEventListener) sidewaysQuery.addEventListener("change", onResize);
 
+// Keep the game available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled) return;
+      if (!(await window.confirmToolExit())) return;
+      button.disabled = true;
+      try {
+        onBackground();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      }
+    });
+  }
+}
+
 async function hostReady() {
   if (!host) return false;
   try {
@@ -1785,6 +1805,7 @@ async function start() {
     if (await store.loadKv(host)) loadValues();
   }
   if (await hostReady()) {
+    offerExit();
     try {
       canBuzz = Boolean(host.haptics && typeof host.supports === "function" && host.supports("haptics.impact"));
     } catch (e) {

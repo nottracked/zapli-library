@@ -1,4 +1,4 @@
-// The themes of both languages, read once into words with their tiles, and the order themes come in.
+// The themes of all languages, read once into words with their tiles, and the order themes come in.
 //
 // A theme's words are the common nouns of js/data/themes-<lang>.mjs. A word is kept as written (lower case) and as
 // tiles (js/core/letters.mjs), so Slovak "chlieb" has 5 tiles. Words shorter than 3 tiles are never used.
@@ -6,13 +6,14 @@
 import { tiles as tilesOf, normalise } from "../core/letters.mjs";
 import { rngFor, shuffled } from "../core/rng.mjs";
 import * as EN from "../data/themes-en.mjs";
+import * as CS from "../data/themes-cs.mjs";
 import * as SK from "../data/themes-sk.mjs";
 
-const SOURCES = { en: EN, sk: SK };
+const SOURCES = { en: EN, sk: SK, cs: CS };
 const cache = {};
 
 function read(lang) {
-  const src = SOURCES[lang] || SOURCES.en;
+  const src = SOURCES[lang];
   const themes = src.THEMES.map((theme) => {
     const seen = new Set();
     const words = [];
@@ -37,7 +38,8 @@ function read(lang) {
 
 /** The themes and hidden messages of a language. */
 export function library(lang) {
-  if (!cache[lang]) cache[lang] = read(lang === "sk" ? "sk" : "en");
+  if (!Object.hasOwn(SOURCES, lang)) lang = "en";
+  if (!cache[lang]) cache[lang] = read(lang);
   return cache[lang];
 }
 

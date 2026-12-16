@@ -32,7 +32,7 @@ export function newId(fair) {
 export function normSettings(raw) {
   const r = obj(raw);
   return {
-    ui: oneOf(r.ui, ["auto", "en", "sk"], "auto"),
+    ui: oneOf(r.ui, ["auto", "en", "sk", "cs"], "auto"),
     theme: oneOf(r.theme, ["device", "light", "dark"], "device"),
     spin: oneOf(r.spin, ["short", "normal", "long"], "normal"),
     sound: bool(r.sound, true),

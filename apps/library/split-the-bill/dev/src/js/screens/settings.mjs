@@ -1,12 +1,14 @@
 // Settings: the tip buttons and what the tip is worked out on, the currency and how numbers are written, the
 // remembered names, the sounds, the language, deleting the history, and the version line at the bottom.
 
-import { currencyName, formatMoney, formatPercent, NUMBER_STYLES } from "../format.mjs";
+import { currencyDigits, currencyName, formatMoney, formatPercent, NUMBER_STYLES } from "../format.mjs";
 import { regionOf, tipDefaults } from "../regions.mjs";
 import { icon } from "../icons.mjs";
-import { button, chip, confirmDialog, ctx, h, snack, switchRow, t, topBar } from "../ui.mjs";
+import { button, chip, confirmDialog, ctx, dialog, h, snack, switchRow, t, topBar } from "../ui.mjs";
 import { canVibrate } from "../haptics.mjs";
-import { pickCurrency } from "./actions.mjs";
+import { formatters, pickCurrency } from "./actions.mjs";
+import { compute } from "../draft.mjs";
+import { summaryText } from "../summary.mjs";
 
 /**
  * Tip buttons typed as "0, 5, 10, 12.5" or "0; 5; 10; 12,5" (with semicolons a comma is the decimal mark) →
@@ -76,6 +78,7 @@ export function render() {
     ["auto", t("phoneLanguage")],
     ["en", "English"],
     ["sk", "Slovenčina"],
+    ["cs", "Čeština"],
   ];
   return h(
     "div",
@@ -226,6 +229,7 @@ export function render() {
         ? button(t("deleteAll"), deleteAll, "outlined", { iconName: "trash", extraClass: "danger-text" })
         : null,
     ),
+    ctx.store.earlier ? button(t("earlierCopy"), () => earlierCopy(ctx.store.earlier), "outlined") : null,
     h(
       "section",
       { class: "about" },
@@ -261,4 +265,31 @@ async function deleteAll() {
       for (const values of removed) await store.addBill(values);
     },
   });
+}
+
+function earlierCopy(copy) {
+  function receipt({ draft, name, date }) {
+    const title = name || t("earlierDraft");
+    const result = compute(draft, currencyDigits(draft.currency));
+    const text = summaryText({ draft, result, name: title, date }, formatters(draft.currency));
+    return h(
+      "details",
+      { class: "earlier-bill" },
+      h("summary", {}, date ? title + " · " + date : title),
+      h("p", { text }),
+    );
+  }
+  return dialog(
+    (close) => [
+      h("h2", { text: t("earlierCopy") }),
+      h("p", { class: "help", text: t("earlierHelp") }),
+      copy.draft ? receipt({ draft: copy.draft }) : null,
+      copy.bills.map(receipt),
+      copy.people.length
+        ? h("p", { class: "help", text: t("people") + " · " + copy.people.map((p) => p.name).join(", ") })
+        : null,
+      button(t("close"), () => close()),
+    ],
+    { sheet: true, label: t("earlierCopy") },
+  );
 }

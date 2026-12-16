@@ -5,11 +5,11 @@
 // whole word), and typing another letter writes it into the next empty place (for one who types around it). No DOM:
 // the page and the checks in dev/ share it.
 //
-// Slovak CH is one letter: a C followed by an H typed next to it becomes CH, as the spelling always means.
+// Czech and Slovak count CH as one letter. Typing C and then H makes a single CH tile.
 
 import { ALPHABETS, normalise } from "../core/letters.mjs";
 
-/** The accented letters each key holds (Slovak), in the order they are offered. */
+/** The accented letters each key holds (Czech and Slovak), in the order they are offered. */
 export const VARIANTS = {
   sk: {
     a: ["á", "ä"],
@@ -25,6 +25,22 @@ export const VARIANTS = {
     s: ["š"],
     t: ["ť"],
     u: ["ú"],
+    y: ["ý"],
+    z: ["ž"],
+  },
+  cs: {
+    a: ["á"],
+    c: ["č", "ch"],
+    d: ["ď"],
+    e: ["ě", "é"],
+    h: ["ch"],
+    i: ["í"],
+    n: ["ň"],
+    o: ["ó"],
+    r: ["ř"],
+    s: ["š"],
+    t: ["ť"],
+    u: ["ů", "ú"],
     y: ["ý"],
     z: ["ž"],
   },
@@ -47,6 +63,7 @@ export function tileOf(lang, char) {
 export function createDraft(length, lang) {
   let places = new Array(length).fill(null);
   let caret = 0;
+  const hasCh = ALPHABETS[lang].includes("ch");
   // The place of the letter typed last, while it is the latest change (the accent strip offers its accents).
   let last = -1;
   // Places whose letter was given (the hint's), with that letter: they stay as they are.
@@ -95,8 +112,13 @@ export function createDraft(length, lang) {
     },
     /** Puts a letter at the caret; returns false when every place is full and the caret is past the end. */
     type(tile) {
-      if (lang === "sk" && tile === "h" && last >= 0 && places[last] === "c") {
-        places[last] = "ch";
+      if (hasCh && tile === "h" && last >= 0 && places[last] === "c") {
+        // If the player retyped a hinted CH, the C temporarily occupied the next space.
+        if (given.get(last - 1) === "ch") {
+          places[last] = null;
+          caret = last;
+          last = -1;
+        } else places[last] = "ch";
         return true;
       }
       if (caret < length && given.has(caret)) {
@@ -175,7 +197,7 @@ export function createDraft(length, lang) {
     },
     /** What the page saves: the places, with "" for an empty one. */
     save() {
-      return { p: places.map((p) => p || ""), c: caret };
+      return { p: places.map((p) => p || ""), c: caret, last };
     },
     load(saved) {
       if (!saved || !Array.isArray(saved.p) || saved.p.length !== length) return;
@@ -183,6 +205,7 @@ export function createDraft(length, lang) {
         if (given.has(i)) return places[i];
         return typeof p === "string" && ALPHABETS[lang].includes(p) ? p : null;
       });
+      last = Number.isInteger(saved.last) && places[saved.last] && !given.has(saved.last) ? saved.last : -1;
       caret = Number.isInteger(saved.c) && saved.c >= 0 && saved.c <= length ? saved.c : nextSpot(0);
     },
   };

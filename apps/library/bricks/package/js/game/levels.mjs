@@ -40,17 +40,17 @@ export const LEVELS = [
   // ---- World 1: Terracotta
   {
     id: "1-1",
-    name: { en: "First light", sk: "Prvé svetlo" },
+    name: { en: "First light", sk: "Prvé svetlo", cs: "První světlo" },
     rows: [".............", ".ooooooooooo.", ".aaaaa?aaaaa.", ".yyyyyyyyyyy.", ".ggggggggggg."],
   },
   {
     id: "1-2",
-    name: { en: "Valley", sk: "Údolie" },
+    name: { en: "Valley", sk: "Údolie", cs: "Údolí" },
     rows: ["c...........c", "cc.........cc", "oco.......oco", "aoco.....ocoa", "yaoco...ocoay", "gyaoco?ocoayg"],
   },
   {
     id: "1-3",
-    name: { en: "Arch", sk: "Oblúk" },
+    name: { en: "Arch", sk: "Oblúk", cs: "Oblouk" },
     rows: [
       "...ccccccc...",
       "..coooooooc..",
@@ -63,7 +63,7 @@ export const LEVELS = [
   },
   {
     id: "1-4",
-    name: { en: "Ribbons", sk: "Stužky" },
+    name: { en: "Ribbons", sk: "Stužky", cs: "Stuhy" },
     rows: [
       "ccccc...ccccc",
       ".............",
@@ -76,12 +76,12 @@ export const LEVELS = [
   },
   {
     id: "1-5",
-    name: { en: "Fired twice", sk: "Dvakrát vypálené" },
+    name: { en: "Fired twice", sk: "Dvakrát vypálené", cs: "Dvakrát vypáleno" },
     rows: [".............", ".aaaaaaaaaaa.", ".aOOOOOOOOOa.", ".aOyyyyyyyOa.", ".aOOOOOOOOOa.", ".aaaaaaaaaaa."],
   },
   {
     id: "1-6",
-    name: { en: "Diamond", sk: "Kosoštvorec" },
+    name: { en: "Diamond", sk: "Kosoštvorec", cs: "Kosočtverec" },
     rows: [
       "......c......",
       ".....cyc.....",
@@ -96,7 +96,7 @@ export const LEVELS = [
   },
   {
     id: "1-7",
-    name: { en: "Gifts", sk: "Darčeky" },
+    name: { en: "Gifts", sk: "Darčeky", cs: "Dárky" },
     rows: [
       ".............",
       ".nnn.....nnn.",
@@ -110,12 +110,12 @@ export const LEVELS = [
   },
   {
     id: "1-8",
-    name: { en: "Checkers", sk: "Šachovnica" },
+    name: { en: "Checkers", sk: "Šachovnica", cs: "Šachovnice" },
     rows: ["a.a.a.a.a.a.a", ".o.o.o.o.o.o.", "c.c.c.c.c.c.c", ".y.y.y.y.y.y.", "G.G.G.G.G.G.G", ".w.w.w.w.w.w."],
   },
   {
     id: "1-9",
-    name: { en: "Sun", sk: "Slnko" },
+    name: { en: "Sun", sk: "Slnko", cs: "Slunce" },
     rows: [
       "...y..y..y...",
       "....y.y.y....",
@@ -130,7 +130,7 @@ export const LEVELS = [
   },
   {
     id: "1-10",
-    name: { en: "Spark", sk: "Iskra" },
+    name: { en: "Spark", sk: "Iskra", cs: "Jiskra" },
     rows: [
       ".............",
       ".aaaaaaaaaaa.",
@@ -143,7 +143,7 @@ export const LEVELS = [
   },
   {
     id: "1-11",
-    name: { en: "Mug", sk: "Hrnček" },
+    name: { en: "Mug", sk: "Hrnček", cs: "Hrnek" },
     rows: [
       ".............",
       "..nnnnnnn....",
@@ -157,7 +157,7 @@ export const LEVELS = [
   },
   {
     id: "1-12",
-    name: { en: "Teapot", sk: "Čajník" },
+    name: { en: "Teapot", sk: "Čajník", cs: "Čajník" },
     rows: [
       "......y......",
       "....ooooo....",
@@ -174,12 +174,12 @@ export const LEVELS = [
   // ---- World 2: Cobalt
   {
     id: "2-1",
-    name: { en: "Tide", sk: "Príliv" },
+    name: { en: "Tide", sk: "Príliv", cs: "Příliv" },
     rows: ["s.....s.....s", "ss...sss...ss", "bss.sbsbs.ssb", "bbsssbbbsssbb", "tbbbbbtbbbbbt", "ttttttttttttt"],
   },
   {
     id: "2-2",
-    name: { en: "Iron gate", sk: "Železná brána" },
+    name: { en: "Iron gate", sk: "Železná brána", cs: "Železná brána" },
     rows: [
       ".............",
       ".wwwwwwwwwww.",
@@ -192,7 +192,7 @@ export const LEVELS = [
   },
   {
     id: "2-3",
-    name: { en: "Fish", sk: "Ryba" },
+    name: { en: "Fish", sk: "Ryba", cs: "Ryba" },
     rows: [
       ".............",
       "....sss......",
@@ -206,7 +206,7 @@ export const LEVELS = [
   },
   {
     id: "2-4",
-    name: { en: "Windows", sk: "Okná" },
+    name: { en: "Windows", sk: "Okná", cs: "Okna" },
     rows: [
       ".............",
       ".bbb.bbb.bbb.",
@@ -221,12 +221,12 @@ export const LEVELS = [
   },
   {
     id: "2-5",
-    name: { en: "Pillars", sk: "Stĺpy" },
+    name: { en: "Pillars", sk: "Stĺpy", cs: "Sloupy" },
     rows: ["b.s.t.w.t.s.b", "B.S.T.W.T.S.B", "b.s.t.w.t.s.b", "#.#.#.#.#.#.#", "b.s.t.w.t.s.b", "B.S.T.W.T.S.B"],
   },
   {
     id: "2-6",
-    name: { en: "Lustre", sk: "Lesk" },
+    name: { en: "Lustre", sk: "Lesk", cs: "Lesk" },
     rows: [
       ".............",
       "..$$$$$$$$$..",
@@ -239,7 +239,7 @@ export const LEVELS = [
   },
   {
     id: "2-7",
-    name: { en: "Anchor", sk: "Kotva" },
+    name: { en: "Anchor", sk: "Kotva", cs: "Kotva" },
     rows: [
       "......w......",
       ".....wbw.....",
@@ -255,7 +255,7 @@ export const LEVELS = [
   },
   {
     id: "2-8",
-    name: { en: "Snowflake", sk: "Vločka" },
+    name: { en: "Snowflake", sk: "Vločka", cs: "Vločka" },
     rows: [
       "......s......",
       "..s...s...s..",
@@ -272,7 +272,7 @@ export const LEVELS = [
   },
   {
     id: "2-9",
-    name: { en: "Rails", sk: "Koľajnice" },
+    name: { en: "Rails", sk: "Koľajnice", cs: "Koleje" },
     rows: [
       ".............",
       "..bbbbbbbbb..",
@@ -290,7 +290,7 @@ export const LEVELS = [
   },
   {
     id: "2-10",
-    name: { en: "Lighthouse", sk: "Maják" },
+    name: { en: "Lighthouse", sk: "Maják", cs: "Maják" },
     rows: [
       "......y......",
       ".....rrr.....",
@@ -305,7 +305,7 @@ export const LEVELS = [
   },
   {
     id: "2-11",
-    name: { en: "Whale", sk: "Veľryba" },
+    name: { en: "Whale", sk: "Veľryba", cs: "Velryba" },
     rows: [
       ".........s.s.",
       "..........s..",
@@ -319,7 +319,7 @@ export const LEVELS = [
   },
   {
     id: "2-12",
-    name: { en: "The deep", sk: "Hlbina" },
+    name: { en: "The deep", sk: "Hlbina", cs: "Hlubina" },
     rows: [
       ".............",
       ".$$$.....$$$.",
@@ -338,12 +338,12 @@ export const LEVELS = [
   // ---- World 3: Copper
   {
     id: "3-1",
-    name: { en: "Verdigris", sk: "Medenka" },
+    name: { en: "Verdigris", sk: "Medenka", cs: "Měděnka" },
     rows: [".............", "ggggggggggggg", "gTTTTTTTTTTTg", "gTrrrrrrrrrTg", "gTTTTTTTTTTTg", "ggggggggggggg"],
   },
   {
     id: "3-2",
-    name: { en: "Forge", sk: "Vyhňa" },
+    name: { en: "Forge", sk: "Vyhňa", cs: "Výheň" },
     rows: [
       ".............",
       ".rrrrrrrrrrr.",
@@ -356,7 +356,7 @@ export const LEVELS = [
   },
   {
     id: "3-3",
-    name: { en: "Cage", sk: "Klietka" },
+    name: { en: "Cage", sk: "Klietka", cs: "Klec" },
     rows: [
       ".............",
       ".####...####.",
@@ -370,7 +370,7 @@ export const LEVELS = [
   },
   {
     id: "3-4",
-    name: { en: "Leaf", sk: "List" },
+    name: { en: "Leaf", sk: "List", cs: "List" },
     rows: [
       "......g......",
       ".....gGg.....",
@@ -388,7 +388,7 @@ export const LEVELS = [
   },
   {
     id: "3-5",
-    name: { en: "Pendulum", sk: "Kyvadlo" },
+    name: { en: "Pendulum", sk: "Kyvadlo", cs: "Kyvadlo" },
     rows: [
       "......#......",
       "......#......",
@@ -407,7 +407,7 @@ export const LEVELS = [
   },
   {
     id: "3-6",
-    name: { en: "Gears", sk: "Ozubené kolesá" },
+    name: { en: "Gears", sk: "Ozubené kolesá", cs: "Ozubená kola" },
     rows: [
       ".............",
       "..t.t...r.r..",
@@ -422,7 +422,7 @@ export const LEVELS = [
   },
   {
     id: "3-7",
-    name: { en: "Mushroom", sk: "Hríb" },
+    name: { en: "Mushroom", sk: "Hríb", cs: "Hřib" },
     rows: [
       "....rrrrr....",
       "..rrwrrrwrr..",
@@ -437,7 +437,7 @@ export const LEVELS = [
   },
   {
     id: "3-8",
-    name: { en: "Fuse", sk: "Zápalnica" },
+    name: { en: "Fuse", sk: "Zápalnica", cs: "Zápalná šňůra" },
     rows: [
       ".............",
       ".ooooooooooo.",
@@ -451,7 +451,7 @@ export const LEVELS = [
   },
   {
     id: "3-9",
-    name: { en: "Maze", sk: "Bludisko" },
+    name: { en: "Maze", sk: "Bludisko", cs: "Bludiště" },
     rows: [
       ".............",
       ".tttt...tttt.",
@@ -466,7 +466,7 @@ export const LEVELS = [
   },
   {
     id: "3-10",
-    name: { en: "Cat", sk: "Mačka" },
+    name: { en: "Cat", sk: "Mačka", cs: "Kočka" },
     rows: [
       ".a.........a.",
       ".aa.......aa.",
@@ -481,7 +481,7 @@ export const LEVELS = [
   },
   {
     id: "3-11",
-    name: { en: "Bridges", sk: "Mosty" },
+    name: { en: "Bridges", sk: "Mosty", cs: "Mosty" },
     rows: [
       ".............",
       ".tttt...tttt.",
@@ -499,7 +499,7 @@ export const LEVELS = [
   },
   {
     id: "3-12",
-    name: { en: "Crucible", sk: "Téglik" },
+    name: { en: "Crucible", sk: "Téglik", cs: "Kelímek" },
     rows: [
       ".$$.......$$.",
       ".$r$.....$r$.",
@@ -520,7 +520,7 @@ export const LEVELS = [
   // ---- World 4: Lustre
   {
     id: "4-1",
-    name: { en: "Crown", sk: "Koruna" },
+    name: { en: "Crown", sk: "Koruna", cs: "Koruna" },
     rows: [
       "y.....y.....y",
       "yy...yYy...yy",
@@ -533,12 +533,12 @@ export const LEVELS = [
   },
   {
     id: "4-2",
-    name: { en: "Mosaic", sk: "Mozaika" },
+    name: { en: "Mosaic", sk: "Mozaika", cs: "Mozaika" },
     rows: ["pnpnpnpnpnpnpnp", "nwnwnwnwnwnwnwn", "pnPnPnPnPnPnPnp", "nwnwnwnwnwnwnwn", "pnpnpnpnpnpnpnp"],
   },
   {
     id: "4-3",
-    name: { en: "Butterfly", sk: "Motýľ" },
+    name: { en: "Butterfly", sk: "Motýľ", cs: "Motýl" },
     rows: [
       ".pp.......pp.",
       "pPPp.....pPPp",
@@ -552,7 +552,7 @@ export const LEVELS = [
   },
   {
     id: "4-4",
-    name: { en: "Carousel", sk: "Kolotoč" },
+    name: { en: "Carousel", sk: "Kolotoč", cs: "Kolotoč" },
     rows: [
       ".....yyy.....",
       ".............",
@@ -572,7 +572,7 @@ export const LEVELS = [
   },
   {
     id: "4-5",
-    name: { en: "Vault", sk: "Trezor" },
+    name: { en: "Vault", sk: "Trezor", cs: "Trezor" },
     rows: [
       ".............",
       ".###########.",
@@ -588,7 +588,7 @@ export const LEVELS = [
   },
   {
     id: "4-6",
-    name: { en: "Rocket", sk: "Raketa" },
+    name: { en: "Rocket", sk: "Raketa", cs: "Raketa" },
     rows: [
       "......w......",
       ".....wWw.....",
@@ -604,7 +604,7 @@ export const LEVELS = [
   },
   {
     id: "4-7",
-    name: { en: "Fireworks", sk: "Ohňostroj" },
+    name: { en: "Fireworks", sk: "Ohňostroj", cs: "Ohňostroj" },
     rows: [
       "..y...l...n..",
       ".y*y.l*l.n*n.",
@@ -619,7 +619,7 @@ export const LEVELS = [
   },
   {
     id: "4-8",
-    name: { en: "Owl", sk: "Sova" },
+    name: { en: "Owl", sk: "Sova", cs: "Sova" },
     rows: [
       ".a.........a.",
       ".aaaaaaaaaaa.",
@@ -635,7 +635,7 @@ export const LEVELS = [
   },
   {
     id: "4-9",
-    name: { en: "Tiers", sk: "Poschodia" },
+    name: { en: "Tiers", sk: "Poschodia", cs: "Patra" },
     rows: [
       ".....$$$.....",
       ".............",
@@ -655,7 +655,7 @@ export const LEVELS = [
   },
   {
     id: "4-10",
-    name: { en: "Heart", sk: "Srdce" },
+    name: { en: "Heart", sk: "Srdce", cs: "Srdce" },
     rows: [
       "..nnn...nnn..",
       ".nNNNn.nNNNn.",
@@ -671,7 +671,7 @@ export const LEVELS = [
   },
   {
     id: "4-11",
-    name: { en: "Labyrinth", sk: "Labyrint" },
+    name: { en: "Labyrinth", sk: "Labyrint", cs: "Labyrint" },
     rows: [
       "$$$$.....$$$$",
       "p..#.###.#..p",
@@ -685,7 +685,7 @@ export const LEVELS = [
   },
   {
     id: "4-12",
-    name: { en: "Great kiln", sk: "Veľká pec" },
+    name: { en: "Great kiln", sk: "Veľká pec", cs: "Velká pec" },
     rows: [
       "..y$y...y$y..",
       ".yYYYy.yYYYy.",

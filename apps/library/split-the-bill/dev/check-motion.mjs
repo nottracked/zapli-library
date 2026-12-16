@@ -7,7 +7,7 @@
 // their entrance; a tap ends every running animation but the endless caret; nothing draws frame by frame; the strips
 // are as long as their shares and the extra cents' coins fall on exactly those who pay them, one after another;
 // sound is silent without Web Audio or when switched off; and every control of every screen has a name, in English
-// and in Slovak.
+// Czech and Slovak.
 
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -51,7 +51,7 @@ const rnd = (n) => {
 // ---------------------------------------------------------------- rolling digits
 
 await check("a rolling number always reads as its final text, rolling the way the number went", () => {
-  const locales = ["en-US", "sk-SK", "de-CH", "en-IN"];
+  const locales = ["en-US", "sk-SK", "cs-CZ", "de-CH", "en-IN"];
   for (let k = 0; k < 600; k++) {
     const locale = locales[k % locales.length];
     const a = formatMoney(rnd(2000000), "EUR", locale, 2);
@@ -380,7 +380,7 @@ await check("sound is silent without Web Audio and when switched off, and stops 
   }
 });
 
-// ---------------------------------------------------------------- names, in both languages
+// ---------------------------------------------------------------- names, in three languages
 
 // ---------------------------------------------------------------- vibration and the scraps
 
@@ -450,7 +450,7 @@ function unnamed(root) {
   return bad;
 }
 
-await check("every control of every screen has a name, in English and in Slovak", async () => {
+await check("every control of every screen has a name, in English Czech and Slovak", async () => {
   const memory = new Map();
   const storage = {
     getItem: (k) => (memory.has(k) ? memory.get(k) : null),
@@ -466,11 +466,11 @@ await check("every control of every screen has a name, in English and in Slovak"
     history: await import("./src/js/screens/history.mjs"),
     settings: await import("./src/js/screens/settings.mjs"),
   };
-  for (const lang of ["en", "sk"]) {
+  for (const [lang, locale] of Object.entries({ en: "en-US", sk: "sk-SK", cs: "cs-CZ" })) {
     Object.assign(ctx, {
       lang,
-      locale: lang === "sk" ? "sk-SK" : "en-US",
-      numberLocale: lang === "sk" ? "sk-SK" : "en-US",
+      locale,
+      numberLocale: locale,
       t: translator(lang),
       store,
       go() {},

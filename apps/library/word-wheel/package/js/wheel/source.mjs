@@ -1,6 +1,7 @@
 // Where the page gets its puzzles: the puzzle worker (workers/puzzles.mjs), or, where a worker cannot start or does
 // not answer, the same generator on the page itself. Both read the word lists from the app's own files.
 
+import { LANGS } from "../core/letters.mjs";
 import { parseWordList } from "../core/wordlist.mjs";
 import { buildIndex, dailyPuzzle, endlessPuzzle } from "./generator.mjs";
 
@@ -8,6 +9,7 @@ const ANSWER_MS = 20000;
 
 function pageList(lang) {
   // Relative to the page (index.html), named in full like the worker's.
+  if (lang === "cs") return fetch("data/words-cs.txt");
   if (lang === "sk") return fetch("data/words-sk.txt");
   return fetch("data/words-en.txt");
 }
@@ -52,7 +54,7 @@ export function createSource() {
   }
 
   async function onPage(request) {
-    const lang = request.lang === "en" ? "en" : "sk";
+    const lang = LANGS.includes(request.lang) ? request.lang : "sk";
     if (!local[lang]) {
       local[lang] = pageList(lang)
         .then((r) => {

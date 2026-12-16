@@ -4,7 +4,7 @@
     "id": "library/star-shooter",
     "kind": "web",
     "name": "Star Shooter",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "icon": "star",
     "category": "game_arcade",
     "ageRating": "everyone",
@@ -17,7 +17,8 @@
     "strings": {
       "vibratePurpose": {
         "en": "A short vibration when you are hit, catch a find or a great creature breaks apart",
-        "sk": "Krátke zavibrovanie pri zásahu, náleze a keď sa veľký tvor rozpadá"
+        "sk": "Krátke zavibrovanie pri zásahu, náleze a keď sa veľký tvor rozpadá",
+        "cs": "Krátká vibrace při zásahu, získání nálezu nebo rozpadu velkého tvora"
       }
     }
   },
@@ -38,7 +39,7 @@
     },
     "files": {
       "css/app.css": { "sha256": "515f9924c2aa37973b340b98c68864ac0fb829450e220a2db5743c03308d07cc", "size": 27812 },
-      "index.html": { "sha256": "d7be1160d83bd6a2cbccd143a71764368cd5583d697e65e75e25f9f5ebbf6f85", "size": 29253 },
+      "index.html": { "sha256": "9688e561d12079b9abdb6c544012b377e5548be7b99f028b7097925a42fccd89", "size": 33989 },
       "js/audio/sound.mjs": {
         "sha256": "1112940de84efa520a17d08b4c949a3e29df8701a9f734ba8cedb14f9680e138",
         "size": 7026
@@ -48,8 +49,8 @@
         "size": 2141
       },
       "js/core/i18n.mjs": {
-        "sha256": "74062520d866aedd1e51353007644da5c27e890cb444a84ed6e5dd21acc5ce3d",
-        "size": 2401
+        "sha256": "390e4eb85ab9bf4c1f56037a68cc48a8db36428236c9c11e8d8a3fc0e15a603f",
+        "size": 2505
       },
       "js/core/rng.mjs": { "sha256": "b0f5ddfbc0e213d14c7e0634e197cc5a6964a4a0f1c3ef28cb5de0a136af4200", "size": 1446 },
       "js/core/store.mjs": {
@@ -85,7 +86,7 @@
         "sha256": "d8561e85365da505e4f3bb5b61df584775cfc5e78111224468df5b61ac733754",
         "size": 2018
       },
-      "js/main.mjs": { "sha256": "40ece450f7d7d20112a36a20aab2433ae6d35396bb8ee94048ba8b6a49b72aef", "size": 48164 },
+      "js/main.mjs": { "sha256": "22adff2ca239aedc5edafe7bb62ea80277121d70fb0513de0f89a30d532c558f", "size": 48792 },
       "js/render/backdrop.mjs": {
         "sha256": "38a49d6df5bd98ab6c3130da3871053a401217c2ec4cdd7ccd4f64895efd83cb",
         "size": 10696
@@ -112,12 +113,12 @@
       },
       "js/ui/nav.mjs": { "sha256": "69a784031efbd5c07d847d46a9440ba99ad7f56bcf701b26c3ebd7816044690b", "size": 3917 },
       "js/ui/progress.mjs": {
-        "sha256": "89c9691bb2da15ddc28b65671ceba36142e0d928251afd75343a11726cbc19a7",
-        "size": 6637
+        "sha256": "942177419882c23565cdeb420a7a97b1183fd5f122b15b92e54a9f6dfc5b213b",
+        "size": 6643
       },
       "js/ui/strings.mjs": {
-        "sha256": "92512bb758ea6342bcea0bd1cbe31800d843ed64a7e3dec2f058b3497c228adb",
-        "size": 29982
+        "sha256": "bd1aa061e031ebbe92f9ae7201f6209672fcf9a65b3e9f09fc9e34e8e330ce4d",
+        "size": 45800
       }
     }
   }

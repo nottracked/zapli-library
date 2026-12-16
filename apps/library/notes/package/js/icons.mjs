@@ -6,6 +6,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 // Each icon is a list of path commands; a "fill:" prefix draws that path filled instead of stroked.
 const PATHS = {
   menu: ["M4 7h16", "M4 12h16", "M4 17h10"],
+  exit: ["M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5", "M10 12h10m-4-4 4 4-4 4"],
   search: ["M10.5 4.5a6 6 0 1 1 0 12a6 6 0 0 1 0-12z", "M15 15l4.5 4.5"],
   back: ["M19 12H5.5", "M11 6l-6 6 6 6"],
   close: ["M6.5 6.5l11 11", "M17.5 6.5l-11 11"],

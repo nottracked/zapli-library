@@ -28,7 +28,7 @@ import * as M from "./game/match.mjs";
 import { answer, solveFours } from "./game/ai.mjs";
 import { PUZZLES, PUZZLE_SIZE } from "./game/puzzles.mjs";
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -88,7 +88,7 @@ function normSettings(raw) {
   const su = r.setup && typeof r.setup === "object" ? r.setup : {};
   const du = r.duo && typeof r.duo === "object" ? r.duo : {};
   return {
-    ui: pickOne(r.ui, ["auto", "en", "sk"], "auto"),
+    ui: pickOne(r.ui, ["auto", "en", "sk", "cs"], "auto"),
     theme: pickOne(r.theme, ["device", "light", "dark"], "device"),
     style: pickOne(r.style, ["stones", "paper"], "stones"),
     confirm: bool(r.confirm, true), // two taps: the first only shows the point (earlier builds saved the same key)
@@ -274,7 +274,7 @@ function duration(seconds) {
 
 function shortDate(ms) {
   try {
-    return new Intl.DateTimeFormat(i18n.lang === "sk" ? "sk-SK" : "en-GB", { day: "numeric", month: "short" }).format(
+    return new Intl.DateTimeFormat(i18n.lang === "en" ? "en-GB" : i18n.lang, { day: "numeric", month: "short" }).format(
       new Date(ms),
     );
   } catch (e) {
@@ -1716,6 +1716,25 @@ const onLookChange = () => {
 if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", onLookChange);
 if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener("change", onLookChange);
 
+// Keep the game available if the host is busy or the tap no longer belongs to this page.
+function offerExit() {
+  if (!host?.supports?.("app.close") || typeof host.app?.close !== "function") return;
+  for (const button of document.querySelectorAll("[data-zapli-exit]")) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (button.disabled) return;
+      if (!(await window.confirmToolExit())) return;
+      button.disabled = true;
+      try {
+        onBackground();
+        await host.app.close();
+      } catch {
+        button.disabled = false;
+      }
+    });
+  }
+}
+
 async function hostReady() {
   if (!host) return false;
   try {
@@ -1731,6 +1750,7 @@ async function start() {
   loadValues();
   if (host && (await store.loadKv(host))) loadValues();
   if (await hostReady()) {
+    offerExit();
     try {
       canBuzz = Boolean(host.haptics && typeof host.supports === "function" && host.supports("haptics.impact"));
     } catch (e) {

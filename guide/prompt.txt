@@ -200,6 +200,16 @@ One HTML file that works unchanged in a browser or chat preview **and** in Zapli
   false). Catch errors (`NOT_DECLARED`, `PERMISSION_DENIED`, `NEEDS_GESTURE`, `UNSUPPORTED`, `NETWORK`) and keep the
   app usable. `data.watch(entity, {where}, cb)` calls back on every change; `data.transaction(async (tx) => ...)` takes
   only `tx` record calls and lasts at most 2 s.
+- **Give every game and full-screen tool an Exit button.** Put it on the main screen or in an easy-to-find
+  menu. After `await zapli.ready`, show it only if `zapli.supports("app.close")`. Save as the person works.
+  Every tap on Exit opens a confirmation dialog. Ask “Exit Block Fit?” using the actual app’s name in
+  place of Block Fit. Translate the question and both buttons, Stay and Exit. Focus Stay first.
+  Stay or dismissing the dialog keeps the current screen and progress. Finish pending saves before
+  offering the final Exit. Warn about any unsaved changes.
+  Call `zapli.app.close()` directly in the final Exit tap handler, before any asynchronous work.
+  If closing fails, keep the screen usable and let the person try again.
+  Never close on a timer, on load or on a game result. On iPhone an imported tool can have Exit alone.
+  Check `window.zapli?.data?.kv` separately and keep local saves available when it is absent.
 - `fetch` only to declared https hosts, with an offline state when it fails.
 - **Data in Zapli's store:** inside Zapli keep the data in `zapli.data.kv` (found as `window.zapli?.data?.kv`) or
   declared `entities` (`zapli.data`), so the app's export and Zapli's backups hold it. Outside Zapli use

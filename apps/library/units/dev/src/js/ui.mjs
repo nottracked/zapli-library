@@ -20,6 +20,29 @@ export const ctx = {
   lastKind: null,
 };
 
+export function exitButton() {
+  const z = ctx.zapli;
+  if (!z?.supports?.("app.close") || typeof z.app?.close !== "function") return null;
+  const leave = button(
+    t("exit"),
+    async () => {
+      if (leave.disabled) return;
+      if (!(await window.confirmToolExit()) || leave.disabled) return;
+      leave.disabled = true;
+      try {
+        await z.app.close();
+      } catch {
+        leave.disabled = false;
+        snack(t("exitFailed"));
+      }
+    },
+    "icon",
+    { iconName: "exit" },
+  );
+  leave.setAttribute("data-zapli-exit", "");
+  return leave;
+}
+
 export const t = (key, values) => ctx.t(key, values);
 
 /**

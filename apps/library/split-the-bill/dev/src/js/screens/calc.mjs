@@ -10,7 +10,7 @@ import { compute, fitStep, fitText, MAX_ITEMS, MAX_PEOPLE, newPerson, nextId, pe
 import { currencyDigits, currencySymbol, decimalMark, formatMoney, formatPercent } from "../format.mjs";
 import { icon } from "../icons.mjs";
 import { display, fromUnits, hasPlus, press, toUnits } from "../pad.mjs";
-import { button, chip, ctx, h, hideSnack, snack, t, topBar } from "../ui.mjs";
+import { button, chip, ctx, exitButton, h, hideSnack, snack, t, topBar } from "../ui.mjs";
 import { fitAmounts } from "../fit.mjs";
 import { changedFrom, nudge, rolling, settle, snapshot } from "../motion.mjs";
 import { badge, hueFor, MAX_STRIPS, receiptLine, stripRow, token } from "../receipt.mjs";
@@ -25,6 +25,7 @@ let pad = null; // the field the number pad types into: {kind, id}
 let regions = {};
 let screenEl = null;
 let persistTimer = 0;
+let edits = 0;
 let extrasOpen = false;
 let namesOpen = false;
 let started = false;
@@ -199,16 +200,18 @@ function typed() {
 }
 
 function persistSoon() {
+  edits++;
   clearTimeout(persistTimer);
   persistTimer = setTimeout(persist, 250);
 }
 
 /** Keeps the bill and remembers the last tip, rounding, currency and number of people for the next bill. */
-function persist() {
+async function persist(final = false) {
   clearTimeout(persistTimer);
-  if (!draft) return;
+  if (!draft) return true;
   const store = ctx.store;
-  store.saveDraft(draft);
+  const revision = edits;
+  const writing = store.saveDraft(draft);
   const s = store.settings;
   const patch = {};
   const tipNow = !draft.tipCustom ? draft.tipRate : draft.tipKind === "percent" ? toUnits(draft.tipText, 3) : null;
@@ -218,7 +221,13 @@ function persist() {
   if (draft.tipOn !== s.tipOn) patch.tipOn = draft.tipOn;
   if (draft.currency !== s.currency) patch.currency = draft.currency;
   if (draft.people.length !== s.people && draft.people.length <= 12) patch.people = draft.people.length;
-  if (Object.keys(patch).length) store.saveSettings(patch);
+  try {
+    if (Object.keys(patch).length) await store.saveSettings(patch);
+    else if (final && store.live) await store.writeSettings();
+    return (await writing) && revision === edits;
+  } catch {
+    return false;
+  }
 }
 
 export function paused() {
@@ -255,6 +264,7 @@ export function render() {
         button(t("newBill"), () => fresh(), "icon", { iconName: "fresh" }),
         button(t("history"), () => ctx.go("#/history"), "icon", { iconName: "history" }),
         button(t("settings"), () => ctx.go("#/settings"), "icon", { iconName: "settings" }),
+        exitButton(() => persist(true)),
       ],
     }),
     region("hero", "section"),
