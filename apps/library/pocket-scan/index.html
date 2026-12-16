@@ -11,7 +11,7 @@
                     "id": "library/pocket-scan",
                     "kind": "web",
                     "name": "Pocket Scan",
-                    "version": "1.1.5",
+                    "version": "1.2.0",
                     "icon": "description",
                     "category": "productivity",
                     "license": "GPL-3.0-or-later",
@@ -22,27 +22,33 @@
                     "strings": {
                         "purposeCamera": {
                             "en": "Take photos of documents and receipts to turn them into PDF pages",
-                            "sk": "Fotiť dokumenty a bločky a premeniť ich na strany PDF"
+                            "sk": "Fotiť dokumenty a bločky a premeniť ich na strany PDF",
+                            "cs": "Vyfotit dokumenty a účtenky a převést je na stránky PDF"
                         },
                         "purposePhotos": {
                             "en": "Add pages from photos you already took",
-                            "sk": "Pridávať strany z fotiek, ktoré už máte"
+                            "sk": "Pridávať strany z fotiek, ktoré už máte",
+                            "cs": "Přidávat stránky z fotek, které už máte"
                         },
                         "purposeSave": {
                             "en": "Save finished scans as PDF files",
-                            "sk": "Ukladať hotové skeny ako súbory PDF"
+                            "sk": "Ukladať hotové skeny ako súbory PDF",
+                            "cs": "Ukládat hotové skeny jako soubory PDF"
                         },
                         "purposeShare": {
                             "en": "Send a finished PDF to email, chat or another app when you tap Share",
-                            "sk": "Poslať hotové PDF e-mailom, do četu alebo do inej aplikácie, keď klepnete na Zdieľať"
+                            "sk": "Poslať hotové PDF e-mailom, do četu alebo do inej aplikácie, keď klepnete na Zdieľať",
+                            "cs": "Po klepnutí na Sdílet poslat hotové PDF e-mailem, do chatu nebo do jiné aplikace"
                         },
                         "flowSave": {
                             "en": "Saves the PDF you made to your phone when you tap Save PDF",
-                            "sk": "Keď klepnete na Uložiť PDF, uloží vytvorené PDF do telefónu"
+                            "sk": "Keď klepnete na Uložiť PDF, uloží vytvorené PDF do telefónu",
+                            "cs": "Po klepnutí na Uložit PDF uloží vytvořené PDF do telefonu"
                         },
                         "flowShare": {
                             "en": "Sends the PDF you made to the app you pick when you tap Share",
-                            "sk": "Keď klepnete na Zdieľať, pošle vytvorené PDF do aplikácie, ktorú vyberiete"
+                            "sk": "Keď klepnete na Zdieľať, pošle vytvorené PDF do aplikácie, ktorú vyberiete",
+                            "cs": "Po klepnutí na Sdílet odešle vytvořené PDF do vybrané aplikace"
                         }
                     }
                 },
@@ -845,7 +851,7 @@
                 if (DEBUG) console.info(`[Pocket Scan] ${what}: ${Math.round(performance.now() - t0)} ms`);
             };
 
-            /* ---------- words: English and Slovak, after the phone's language ---------- */
+            /* ---------- words: English, Slovak and Czech, after the phone's language ---------- */
             const STRINGS = {
                 en: {
                     tagline: "Paper in, PDF out.",
@@ -1082,8 +1088,126 @@
                     askDelDoc: "Odstrániť tento sken aj so všetkými stranami?",
                     askDelPage: (a) => `Odstrániť stranu ${a.n}?`,
                 },
+                cs: {
+                    exit: "Ukončit",
+                    exitFailed: "Pocket Scan je stále otevřený. Zkuste znovu klepnout na Ukončit.",
+                    tagline: "Z papíru rovnou do PDF.",
+                    camNote:
+                        "Na tomto telefonu zatím nejde otevřít fotoaparát přímo odsud. Vyfoťte stránky v aplikaci Fotoaparát a pak je vyberte žlutým tlačítkem.",
+                    tipTitle: "Jak pořídit čistý sken",
+                    tipBody:
+                        "Položte papír na tmavý podklad, dobře ho osvětlete a zaberte všechny čtyři rohy.",
+                    gotIt: "Rozumím",
+                    seeTips: "Všechny tipy",
+                    noScans: "Zatím žádné skeny",
+                    emptyCam: "Klepněte na žluté tlačítko a vyfoťte stránku.",
+                    emptyPick: "Klepněte na žluté tlačítko a vyberte fotky stránek.",
+                    emptyMore: "Přidejte další stránky a uložte je jako jedno PDF.",
+                    startScan: "Začít skenovat",
+                    photos: "Fotky",
+                    scanCam: "Skenovat fotoaparátem",
+                    scanPick: "Vybrat fotky ke skenování",
+                    tips: "Tipy",
+                    back: "Zpět",
+                    cancel: "Zrušit",
+                    docName: "Název dokumentu",
+                    delDoc: "Smazat dokument",
+                    docHint: "Klepnutím na stránku změníte její vzhled, otočíte ji nebo upravíte rohy.",
+                    pageN: (a) => `Stránka ${a.n}`,
+                    pageOf: (a) => `Stránka ${a.n} z ${a.of}`,
+                    nPages: { one: "# stránka", few: "# stránky", other: "# stránek" },
+                    scanPage: "Skenovat stránku",
+                    fromPhotos: "Z fotek",
+                    pageSize: "Velikost stránky",
+                    sizeAuto: "Podle skenu",
+                    sizeA4: "A4",
+                    sizeLetter: "Letter",
+                    share: "Sdílet",
+                    savePdf: "Uložit PDF",
+                    saveNote: "K ukládání PDF potřebujete novější verzi aplikace Zapli. Do té doby tu skeny zůstanou.",
+                    delPage: "Smazat stránku",
+                    look: "Vzhled",
+                    fOriginal: "Originál",
+                    fEnhance: "Vylepšená",
+                    fGray: "Stupně šedi",
+                    fBw: "Černobílá",
+                    corners: "Rohy",
+                    turn: "Otočit",
+                    earlier: "Doleva",
+                    later: "Doprava",
+                    fitCorners: "Nastavte rohy",
+                    cropHint: "Přetáhněte každý kroužek na roh stránky.",
+                    cropAlt: "Fotka stránky",
+                    findPage: "Najít stránku",
+                    wholePhoto: "Celá fotka",
+                    retake: "Vyfotit znovu",
+                    savePage: "Uložit stránku",
+                    tipsTitle: "Tipy pro skenování",
+                    lightH: "Dobře papír osvětlete",
+                    lightP: "Nejlépe poslouží denní světlo nebo lampa. Dávejte pozor, aby na papír nepadal váš stín.",
+                    contrastH: "Použijte tmavý podklad",
+                    contrastP: "Na tmavém stole najde aplikace okraje bílého papíru sama.",
+                    flatH: "Držte telefon přímo nad papírem",
+                    flatP: "Držte telefon rovnoběžně s papírem, aby byly řádky rovné a text ostrý.",
+                    cornersH: "Zaberte všechny rohy",
+                    cornersP: "Kolem papíru nechte trochu místa. Rohy můžete upravit i později.",
+                    howItWorks: "Jak to funguje",
+                    step1H: "Naskenujte stránku",
+                    step1P: "Vyfoťte stránku nebo vyberte fotky, které už máte.",
+                    step2H: "Nastavte rohy",
+                    step2P: "Aplikace najde stránku sama. Pokud některý roh nesedí, přetáhněte ho.",
+                    step3H: "Vyberte vzhled",
+                    step3P: "Vylepšená stránka je bez stínů, černobílá se hodí na běžný text.",
+                    step4H: "Uložte PDF",
+                    step4P: "Všechny stránky se spojí do jednoho souboru, který můžete uložit nebo sdílet.",
+                    startScanning: "Začít skenovat",
+                    ilLight: "Papír rovnoměrně osvětlený lampou",
+                    ilContrast: "Bílý papír na tmavém stole",
+                    ilFlat: "Telefon držený přímo nad papírem",
+                    ilCorners: "Všechny čtyři rohy papíru v záběru fotoaparátu",
+                    scanName: "Sken",
+                    making: "Vytváří se PDF…",
+                    finding: "Hledá se stránka…",
+                    gettingPhoto: "Načítá se fotka…",
+                    gettingPhotos: "Načítají se fotky…",
+                    straightening: "Stránka se vyrovnává…",
+                    updating: "Stránka se upravuje…",
+                    adding: "Přidává se stránka…",
+                    addingN: (a) => `Přidává se stránka ${a.i} z ${a.n}…`,
+                    pdfFailed: "PDF se nepodařilo vytvořit. Zkuste to znovu.",
+                    pdfSaved: "PDF je uložené",
+                    pdfDownloading: "PDF se stahuje.",
+                    saveNewer: "K ukládání PDF potřebujete novější verzi aplikace Zapli.",
+                    saveFailed: "PDF se nepodařilo uložit. Zkuste to znovu.",
+                    saveDenied: "Pocket Scan nemá oprávnění ukládat soubory. Zapněte ho v aplikaci Zapli.",
+                    shareFailed: "Sdílení se nezdařilo. Zkuste volbu „Uložit PDF“.",
+                    shareRetry: "Sdílení se nezdařilo. Zkuste to znovu.",
+                    shareNone: "Sdílení tady není k dispozici, proto se PDF stahuje.",
+                    shareDenied: "Pocket Scan nemá oprávnění sdílet soubory. Zapněte ho v aplikaci Zapli.",
+                    tapAgain: (a) => `PDF je připravené. Klepněte znovu na „${a.button}“.`,
+                    slowPdf: (a) =>
+                        `Toto PDF je velké a jeho vytvoření trvalo příliš dlouho. Klepněte znovu na „${a.button}“ nebo zkuste dokument s méně stránkami.`,
+                    tooBig: (a) =>
+                        `Toto PDF je na ${a.share ? "sdílení" : "uložení"} příliš velké. Zkuste dokument s méně stránkami.`,
+                    camDenied: "Pocket Scan nemá přístup k fotoaparátu. Zapněte ho v aplikaci Zapli.",
+                    camOff: "V nastavení telefonu má aplikace Zapli vypnutý přístup k fotoaparátu.",
+                    picDenied: "Pocket Scan nemá přístup k fotkám. Zapněte ho v aplikaci Zapli.",
+                    camFailed: "Fotoaparát se neotevřel. Zkuste to znovu.",
+                    picFailed: "Fotky se neotevřely. Zkuste to znovu.",
+                    noPhoto: "Fotoaparát neposlal žádnou fotku. Klepněte znovu na žluté tlačítko.",
+                    noPhotoDoc: "Fotoaparát neposlal žádnou fotku. Klepněte znovu na „Skenovat stránku“.",
+                    photoFailed: "Tuto fotku se nepodařilo otevřít. Zkuste to znovu.",
+                    notPhotos: "Tyto soubory nelze otevřít jako fotky.",
+                    someAdded: (a) => `Přidáno ${a.added} z ${a.n}. Některé soubory nebyly fotky.`,
+                    added: "Přidáno. Klepnutím na stránku upravíte její rohy nebo vzhled.",
+                    crossed: "Okraje se kříží. Přetáhněte každý kroužek na jiný roh stránky.",
+                    processFailed: "Tuto fotku se nepodařilo zpracovat. Zkuste jinou.",
+                    changeFailed: "Změna se nezdařila. Zkuste to znovu.",
+                    askDelDoc: "Smazat tento sken i se všemi stránkami?",
+                    askDelPage: (a) => `Smazat stránku ${a.n}?`,
+                },
             };
-            // The phone's language: Zapli tells the page, a browser has its own. Slovak for Slovak, else English.
+            // The phone's language: Zapli tells the page, a browser has its own. English is the fallback.
             const locale = (() => {
                 let loc = "";
                 try {
@@ -1096,7 +1220,8 @@
                     "-",
                 );
             })();
-            const lang = /^sk(-|$)/i.test(locale) ? "sk" : "en";
+            const code = locale.split("-", 1)[0].toLowerCase();
+            const lang = code === "sk" || code === "cs" ? code : "en";
             const words = STRINGS[lang];
             // Dates as the phone writes them (en-GB, en-US) when it speaks the page's language, else in the language's own way.
             const dateLoc = locale.toLowerCase().startsWith(lang) ? locale : lang;
@@ -1105,12 +1230,12 @@
                 return typeof v === "function" ? v(args || {}) : v;
             }
             function tn(key, n) {
-                // a count with its noun; Slovak has one, few and other
+                // a count with its noun; Czech and Slovak have one, few and other
                 let cat = "other";
                 try {
                     cat = new Intl.PluralRules(lang).select(n);
                 } catch {
-                    cat = n === 1 ? "one" : lang === "sk" && n >= 2 && n <= 4 ? "few" : "other";
+                    cat = n === 1 ? "one" : lang !== "en" && n >= 2 && n <= 4 ? "few" : "other";
                 }
                 const f = t(key);
                 return (f[cat] || f.other).replace("#", String(n));
@@ -2191,6 +2316,7 @@
                 switch (b.dataset.act) {
                     case "exit":
                         if (!inApp.exit) return;
+                        if (!(await window.confirmToolExit())) return;
                         b.disabled = true;
                         try {
                             await anyapp.app.close();
@@ -2357,5 +2483,98 @@
                 if (lost) toast(t(doc ? "noPhotoDoc" : "noPhoto"));
             })();
         </script>
+<script data-exit-dialog>
+// The page stays open unless the person presses Exit in this dialog.
+(() => {
+  let asking = false;
+  window.confirmToolExit = async (locale) => {
+    if (asking || document.hidden) return false;
+    const lang = (locale || document.documentElement.lang || "en").toLowerCase().split("-")[0];
+    const [question, stay, leave] = lang === "cs"
+      ? ["Ukončit nástroj?", "Zůstat", "Ukončit"]
+      : lang === "sk"
+        ? ["Ukončiť nástroj?", "Zostať", "Ukončiť"]
+        : ["Exit this tool?", "Stay", "Exit"];
+    const box = document.createElement("dialog");
+    box.id = "zapli-exit-confirm";
+    box.lang = lang;
+    box.setAttribute("aria-labelledby", "zapli-exit-title");
+    const style = document.createElement("style");
+    style.textContent = `
+        #zapli-exit-confirm[open] {
+          all: revert; position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+          display: block; width: min(22rem, 92vw); max-height: 90vh; overflow: auto;
+          padding: 22px; background: #fff; color: #17213a; border: 0; border-radius: 22px;
+          box-shadow: 0 16px 54px #07102844; font: 1rem/1.35 system-ui, sans-serif;
+        }
+        #zapli-exit-confirm::backdrop { background: rgba(8, 15, 32, .55); }
+        #zapli-exit-confirm h2 {
+          all: unset; display: block; font-size: 1.24em; font-weight: 700;
+          text-align: center; overflow-wrap: anywhere; margin-bottom: 20px;
+        }
+        #zapli-exit-confirm div { all: unset; display: flex; flex-wrap: wrap; gap: 10px; }
+        #zapli-exit-confirm button {
+          all: unset; display: block; flex: 1 1 5em; padding: 4px 12px; min-height: 44px;
+          text-align: center; overflow-wrap: anywhere; border-radius: 14px; cursor: pointer;
+          font-weight: 650; color: #203458; background: #e9eef8;
+        }
+        #zapli-exit-confirm button[data-leave] { background: #3156bc; color: white; }
+        #zapli-exit-confirm button:focus-visible { outline: 3px solid #7998ef; outline-offset: 2px; }
+        #zapli-exit-confirm button:active { opacity: .8; }
+        @media (prefers-color-scheme: dark) {
+          #zapli-exit-confirm[open] { background: #20283a; color: #f7f9ff; }
+          #zapli-exit-confirm button { background: #36435b; color: #fff; }
+          #zapli-exit-confirm button[data-leave] { background: #b7caff; color: #132854; }
+        }
+    `;
+    const heading = document.createElement("h2");
+    heading.id = "zapli-exit-title";
+    heading.textContent = question;
+    const actions = document.createElement("div");
+    const cancel = document.createElement("button");
+    const confirm = document.createElement("button");
+    cancel.type = confirm.type = "button";
+    cancel.setAttribute("data-stay", "");
+    cancel.setAttribute("autofocus", "");
+    confirm.setAttribute("data-leave", "");
+    cancel.textContent = stay;
+    confirm.textContent = leave;
+    actions.append(cancel, confirm);
+    box.append(style, heading, actions);
+    if (typeof box.showModal !== "function") return window.confirm(question);
+    asking = true;
+    return new Promise((resolve) => {
+      let done = false;
+      function finish(leave) {
+        if (done) return;
+        done = true;
+        window.removeEventListener("pagehide", dismiss);
+        document.removeEventListener("visibilitychange", dismiss);
+        if (box.open) box.close();
+        box.remove();
+        asking = false;
+        resolve(leave);
+      }
+      const dismiss = () => finish(false);
+      cancel.addEventListener("click", dismiss);
+      confirm.addEventListener("click", () => finish(!document.hidden));
+      box.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        dismiss();
+      });
+      box.addEventListener("close", dismiss);
+      box.addEventListener("keydown", (event) => event.stopPropagation());
+      window.addEventListener("pagehide", dismiss);
+      document.addEventListener("visibilitychange", dismiss);
+      document.body.append(box);
+      try {
+        box.showModal();
+      } catch {
+        dismiss();
+      }
+    });
+  };
+})();
+</script>
     </body>
 </html>

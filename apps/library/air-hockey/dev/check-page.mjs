@@ -6,7 +6,7 @@
 //  - saving: values go to Zapli's store (zapli.data.kv) and to localStorage, come back from either, the newer copy
 //    wins, damaged values read as nothing, a store that fails leaves the local copy working, and a match saved
 //    through the store comes back and goes on exactly as before;
-//  - names: every switch, choice and icon-only button has a name in English and Slovak, on the control itself, and
+//  - names: every switch, choice and icon-only button has a name in English, Slovak and Czech, on the control itself, and
 //    no name comes from text inside aria-hidden (Android's tree then has no name for the control); switches and
 //    choices cover their whole row or chip; buttons and chips are at least 48 px; a heading in Settings has the
 //    fieldset's space above it; the page names an icon;
@@ -190,7 +190,7 @@ const NAMES = ["settings", "stats", "saved"];
 
 // ---- names and targets
 const { STRINGS } = await import("../package/js/ui/strings.mjs");
-const hasKey = (k) => Boolean(k && STRINGS.en[k] && STRINGS.sk[k]);
+const hasKey = (k) => Boolean(k && STRINGS.en[k] && STRINGS.sk[k] && STRINGS.cs[k]);
 const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1];
 const keyOfId = new Map(
   Array.from(html.matchAll(/<[a-z0-9]+\b[^>]*\sid="([^"]+)"[^>]*>/g), (m) => [m[1], attr(m[0], "data-t")]),
@@ -202,14 +202,14 @@ for (const input of html.match(/<input\b[^>]*>/g) || []) {
   const aria = attr(input, "data-t-aria");
   const by = attr(input, "aria-labelledby");
   const label = attr(input, "aria-label");
-  if (aria) check(hasKey(aria) && label, `input ${what}: its name "${aria}" is missing in English or Slovak`);
+  if (aria) check(hasKey(aria) && label, `input ${what}: its name "${aria}" is missing in English, Slovak or Czech`);
   else if (by)
     check(hasKey(keyOfId.get(by)), `input ${what}: the text it is named by (#${by}) is missing in a language`);
   else check(Boolean(label) && attr(input, "lang"), `input ${what} has no accessible name`);
   const desc = attr(input, "aria-describedby");
   if (desc) check(idSet.has(desc), `input ${what} is described by a missing #${desc}`);
 }
-check(named === 30, `${named} switches and choices named, expected 30`);
+check(named === 31, `${named} switches and choices named, expected 31`);
 // Text inside aria-hidden="true" (the element or a parent) never names a control: Android's tree then shows the
 // control with no name at all, so a screen reader says only "radio button" or "switch".
 const hiddenIds = new Set();
@@ -241,7 +241,7 @@ for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button\s*>/g)) {
   if (plain || /\sdata-t="/.test(m[0]) || /\sid="/.test(inner)) continue;
   const id = attr(open, "id");
   const key = attr(open, "data-t-label");
-  if (key) check(hasKey(key), `button ${id}: "${key}" is missing in English or Slovak`);
+  if (key) check(hasKey(key), `button ${id}: "${key}" is missing in English, Slovak or Czech`);
   else if (/<svg\b/.test(inner)) problems.push(`icon-only button ${id} has no name`);
   else check(id && main.includes(`"${id}"`), `button ${id} has no text and no name`);
 }

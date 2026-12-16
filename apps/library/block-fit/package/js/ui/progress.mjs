@@ -17,7 +17,7 @@ export function normSettings(s) {
     patterns: bool(o.patterns, false),
     effects: oneOf(o.effects, ["auto", "full", "calm"], "auto"),
     theme: oneOf(o.theme, ["device", "light", "dark"], "device"),
-    ui: oneOf(o.ui, ["auto", "en", "sk"], "auto"),
+    ui: oneOf(o.ui, ["auto", "en", "sk", "cs"], "auto"),
     size: oneOf(o.size, SIZES, 10),
     seenHelp: bool(o.seenHelp, false),
   };

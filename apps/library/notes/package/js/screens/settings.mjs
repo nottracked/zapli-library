@@ -326,6 +326,7 @@ export function render() {
           ["", t("languageAuto")],
           ["en", "English"],
           ["sk", "Slovenčina"],
+          ["cs", "Čeština"],
         ],
         ui.lang || "",
         (v) => set({ lang: v }),

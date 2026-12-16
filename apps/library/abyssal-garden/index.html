@@ -27,8 +27,8 @@ Changes for Zapli
 - Touch controls a phone can use: a thumb stick on the left (swim and turn), drag on the right to look, hold buttons
   to rise, sink and go faster, all in sight while in the water and usable with two thumbs at once; a first-run card
   that shows them; arrow keys; a gamepad (left stick, right stick, A/B or shoulders, a trigger, Y, Start).
-- Settings (language, look speed, inverted look, back to auto-dive), a logbook of nine of the scene's places, English
-  and Slovak. The loop stops while the page is hidden and the GPU is released when it closes.
+- Settings (language, look speed, inverted look, back to auto-dive), a logbook of nine of the scene's places, English,
+  Slovak and Czech. The loop stops while the page is hidden and the GPU is released when it closes.
 - A second reef built for Canvas with perspective projection, its own scenery and animals, and the same camera,
   tour, controls, logbook and sound. It runs where WebGPU, a suitable adapter or WebAssembly is missing.
 - Exit on the loading and menu screens. A late GPU gets another chance over a quiet sea and in Settings.
@@ -237,6 +237,9 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
 .pn h2 { font-size: 1em; letter-spacing: .12em; text-transform: uppercase; color: #7ff3ff; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 1.2em; font-weight: 600; }
 .seg { display: flex; align-items: center; gap: .3em; min-width: 12em; }
+.langs { flex-wrap: wrap; row-gap: .3em; }
+.langs .seg, #fb .seg { flex-wrap: wrap; }
+.seg button[data-l] { flex: 1 0 auto; padding-inline: .5em; }
 .seg b { flex: 1; text-align: center; }
 .tg { min-width: 7.5em; padding: .5em 1em; background: none; box-shadow: inset 0 0 0 2px #7ff3ff59; color: #e8fbff; font-size: .8em; }
 .tg[aria-pressed=true] { background: linear-gradient(#9ff6ff, #19c3d6); color: #03222d; box-shadow: inset 0 -.2em #0003; }
@@ -422,7 +425,7 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
     </div>
     <div id=ps class=pn>
       <h2 data-t=settings>Settings</h2>
-      <div class=row><span data-t=language>Language</span><span class=seg><button data-l=en lang=en>English</button><button data-l=sk lang=sk>Slovenčina</button></span></div>
+      <div class="row langs"><span data-t=language>Language</span><span class=seg><button data-l=en lang=en>English</button><button data-l=sk lang=sk>Slovenčina</button><button data-l=cs lang=cs>Čeština</button></span></div>
       <div class=row><span data-t=sens>Look speed</span><span class=seg><button id=sm data-a=slower>−</button><b id=sv>1×</b><button id=sp data-a=faster>+</button></span></div>
       <div class=row><span id=ivl data-t=invert>Invert up and down</span><button id=iv class=tg aria-labelledby="ivl iv"></button></div>
       <div class=row><span id=bkl data-t=back>Back to auto-dive after 20 s</span><button id=bk class=tg aria-labelledby="bkl bk"></button></div>
@@ -438,7 +441,7 @@ svg { width: 1.5em; height: 1.5em; fill: currentColor; }
     <div id=fb role=status>
       <p data-t=fbLead id=fb1></p>
       <button id=fr data-t=retry>Try again</button>
-      <span class=seg><button data-l=en lang=en>English</button><button data-l=sk lang=sk>Slovenčina</button></span>
+      <span class=seg><button data-l=en lang=en>English</button><button data-l=sk lang=sk>Slovenčina</button><button data-l=cs lang=cs>Čeština</button></span>
     </div>
   </div>
   <p id=f>Abyssal Garden by Maksymilian Dendura · MIT licence · github.com/Noniv/abyssal-garden</p>
@@ -478,8 +481,8 @@ const rot = matchMedia('(orientation:portrait) and (pointer:coarse)');
 // a promise that gives up: null after ms, so a web view that never answers cannot freeze the start
 const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise((r) => setTimeout(r, ms, null))]);
 
-// ---------------------------------------------------------------- texts (English, Slovak)
-const TX = {"en":{"exit":"Exit","exitBusy":"Still here. Tap Exit to try again.","diving":"Diving…","dive":"Dive in","resume":"Resume","retry":"Try again","starting":"Starting…","detail":"Detail","auto":"Auto","low":"Low","medium":"Medium","high":"High","settings":"Settings","logbook":"Logbook","touchHint":"The camera glides by itself · the stick on the left swims and turns · drag on the right to look · ▲ ▼ rise and sink · » faster","kSwim":"Swim","kUpDown":"Down / up","kFaster":"Faster","kViews":"Viewpoints","kAuto":"Auto-dive","kMenu":"Menu","kMute":"Mute","kStats":"Stats","language":"Language","sens":"Look speed","slower":"Slower","faster":"Faster","invert":"Invert up and down","back":"Back to auto-dive after 20 s","on":"On","off":"Off","done":"Done","logHint":"Swim close to each one to tick it off.","soundOff":"Sound off","soundOn":"Sound on","menu":"Menu","autoBtn":"Auto-dive","up":"Swim up","down":"Swim down","badge":"Auto-dive","hAuto":"Auto-dive · use the stick on the left to swim yourself","hAutoK":"Auto-dive · move the mouse or press W A S D to steer yourself","steer":"Steer","look":"Look","tipStick":"Push up to swim, left or right to turn","tipLook":"Drag anywhere on this side to look around","tipHold":"Hold","tipBtns":"▲ rise · ▼ sink · » faster","tipGo":"Touch anywhere to start","found":"Logbook: ","fail":"Failed to start: ","lost":"The graphics device was lost. Reload the page to try again.","empty":"The graphics device returned an empty seabed. Reload the page to try again.","fbLead":"This browser couldn’t start WebGPU or Canvas. Try opening the reef again.","Compiling shaders…":"Compiling shaders…","Sculpting the seabed…":"Sculpting the seabed…","Carving canyons…":"Carving canyons…","Growing kelp…":"Growing kelp…","Building set pieces…":"Building set pieces…","Letting the light in…":"Letting the light in…","lg_fluke":"Stone whale tail","lg_arch":"Great stone arch","lg_window":"Rock window","lg_ship":"Sunken ship","lg_manta":"Manta by the wreck","lg_kelp":"Kelp forest","lg_pillar":"Pillar to the surface","lg_sponge":"Sponge canyon","lg_grotto":"Purple grotto","light":"Light 3D","lightHint":"The reef is using simpler graphics.","upgrade":"Try WebGPU","offlineGpu":"WebGPU is still unavailable. You can keep diving.","noSound":"Sound is unavailable"},"sk":{"exit":"Ukončiť","exitBusy":"Skúste znova klepnúť na Ukončiť.","diving":"Ponáram sa…","dive":"Ponoriť sa","resume":"Pokračovať","retry":"Skúsiť znova","starting":"Spúšťam…","detail":"Detaily","auto":"Auto","low":"Nízke","medium":"Stredné","high":"Vysoké","settings":"Nastavenia","logbook":"Denník","touchHint":"Kamera pláva sama · ovládačom vľavo plávate a zatáčate · ťahaním vpravo sa rozhliadate · ▲ ▼ hore a dole · » rýchlejšie","kSwim":"Plávanie","kUpDown":"Dole / hore","kFaster":"Rýchlejšie","kViews":"Vyhliadky","kAuto":"Automatický ponor","kMenu":"Menu","kMute":"Zvuk","kStats":"Štatistiky","language":"Jazyk","sens":"Rýchlosť rozhliadania","slower":"Pomalšie","faster":"Rýchlejšie","invert":"Obrátiť pohľad hore a dole","back":"Po 20 s späť na automatický ponor","on":"Zapnuté","off":"Vypnuté","done":"Hotovo","logHint":"Priplávajte ku každému bližšie a odškrtne sa.","soundOff":"Vypnúť zvuk","soundOn":"Zapnúť zvuk","menu":"Menu","autoBtn":"Automatický ponor","up":"Plávať hore","down":"Plávať dole","badge":"Automatický ponor","hAuto":"Automatický ponor · ovládačom vľavo plávate sami","hAutoK":"Automatický ponor · pohnite myšou alebo stlačte W A S D a riadite sami","steer":"Riadenie","look":"Pohľad","tipStick":"Potlačte hore a plávate, doľava alebo doprava a zatáčate","tipLook":"Ťahaním kdekoľvek na tejto strane sa rozhliadate","tipHold":"Podržte","tipBtns":"▲ hore · ▼ dole · » rýchlejšie","tipGo":"Dotknite sa kdekoľvek a začnite","found":"Denník: ","fail":"Nepodarilo sa spustiť: ","lost":"Grafické zariadenie prestalo odpovedať. Načítajte stránku znova.","empty":"Grafické zariadenie vrátilo prázdne morské dno. Načítajte stránku znova.","fbLead":"Prehliadaču sa nepodarilo spustiť WebGPU ani Canvas. Skúste otvoriť útes znova.","Compiling shaders…":"Pripravujem shadery…","Sculpting the seabed…":"Tvarujem morské dno…","Carving canyons…":"Hĺbim kaňony…","Growing kelp…":"Pestujem chaluhy…","Building set pieces…":"Staviam kulisy…","Letting the light in…":"Púšťam dnu svetlo…","lg_fluke":"Kamenný chvost veľryby","lg_arch":"Veľký kamenný oblúk","lg_window":"Skalné okno","lg_ship":"Potopená loď","lg_manta":"Manta pri vraku","lg_kelp":"Les chalúh","lg_pillar":"Stĺp až k hladine","lg_sponge":"Kaňon morských húb","lg_grotto":"Fialová grota","light":"Ľahká 3D","lightHint":"Útes používa jednoduchšiu grafiku.","upgrade":"Skúsiť WebGPU","offlineGpu":"WebGPU stále nie je k dispozícii. V potápaní môžete pokračovať.","noSound":"Zvuk nie je k dispozícii"}};
+// ---------------------------------------------------------------- texts (English, Slovak, Czech)
+const TX = {"en":{"exit":"Exit","exitBusy":"Still here. Tap Exit to try again.","diving":"Diving…","dive":"Dive in","resume":"Resume","retry":"Try again","starting":"Starting…","detail":"Detail","auto":"Auto","low":"Low","medium":"Medium","high":"High","settings":"Settings","logbook":"Logbook","touchHint":"The camera glides by itself · the stick on the left swims and turns · drag on the right to look · ▲ ▼ rise and sink · » faster","kSwim":"Swim","kUpDown":"Down / up","kFaster":"Faster","kViews":"Viewpoints","kAuto":"Auto-dive","kMenu":"Menu","kMute":"Mute","kStats":"Stats","language":"Language","sens":"Look speed","slower":"Slower","faster":"Faster","invert":"Invert up and down","back":"Back to auto-dive after 20 s","on":"On","off":"Off","done":"Done","logHint":"Swim close to each one to tick it off.","soundOff":"Sound off","soundOn":"Sound on","menu":"Menu","autoBtn":"Auto-dive","up":"Swim up","down":"Swim down","badge":"Auto-dive","hAuto":"Auto-dive · use the stick on the left to swim yourself","hAutoK":"Auto-dive · move the mouse or press W A S D to steer yourself","steer":"Steer","look":"Look","tipStick":"Push up to swim, left or right to turn","tipLook":"Drag anywhere on this side to look around","tipHold":"Hold","tipBtns":"▲ rise · ▼ sink · » faster","tipGo":"Touch anywhere to start","found":"Logbook: ","fail":"Failed to start: ","lost":"The graphics device was lost. Reload the page to try again.","empty":"The graphics device returned an empty seabed. Reload the page to try again.","fbLead":"This browser couldn’t start WebGPU or Canvas. Try opening the reef again.","Compiling shaders…":"Compiling shaders…","Sculpting the seabed…":"Sculpting the seabed…","Carving canyons…":"Carving canyons…","Growing kelp…":"Growing kelp…","Building set pieces…":"Building set pieces…","Letting the light in…":"Letting the light in…","lg_fluke":"Stone whale tail","lg_arch":"Great stone arch","lg_window":"Rock window","lg_ship":"Sunken ship","lg_manta":"Manta by the wreck","lg_kelp":"Kelp forest","lg_pillar":"Pillar to the surface","lg_sponge":"Sponge canyon","lg_grotto":"Purple grotto","light":"Light 3D","lightHint":"The reef is using simpler graphics.","upgrade":"Try WebGPU","offlineGpu":"WebGPU is still unavailable. You can keep diving.","noSound":"Sound is unavailable","worst":"worst frame","late":"late frames","total":"total","of":"of","distance":"distance"},"sk":{"exit":"Ukončiť","exitBusy":"Skúste znova klepnúť na Ukončiť.","diving":"Ponáram sa…","dive":"Ponoriť sa","resume":"Pokračovať","retry":"Skúsiť znova","starting":"Spúšťam…","detail":"Detaily","auto":"Auto","low":"Nízke","medium":"Stredné","high":"Vysoké","settings":"Nastavenia","logbook":"Denník","touchHint":"Kamera pláva sama · ovládačom vľavo plávate a zatáčate · ťahaním vpravo sa rozhliadate · ▲ ▼ hore a dole · » rýchlejšie","kSwim":"Plávanie","kUpDown":"Dole / hore","kFaster":"Rýchlejšie","kViews":"Vyhliadky","kAuto":"Automatický ponor","kMenu":"Menu","kMute":"Zvuk","kStats":"Štatistiky","language":"Jazyk","sens":"Rýchlosť rozhliadania","slower":"Pomalšie","faster":"Rýchlejšie","invert":"Obrátiť pohľad hore a dole","back":"Po 20 s späť na automatický ponor","on":"Zapnuté","off":"Vypnuté","done":"Hotovo","logHint":"Priplávajte ku každému bližšie a odškrtne sa.","soundOff":"Vypnúť zvuk","soundOn":"Zapnúť zvuk","menu":"Menu","autoBtn":"Automatický ponor","up":"Plávať hore","down":"Plávať dole","badge":"Automatický ponor","hAuto":"Automatický ponor · ovládačom vľavo plávate sami","hAutoK":"Automatický ponor · pohnite myšou alebo stlačte W A S D a riadite sami","steer":"Riadenie","look":"Pohľad","tipStick":"Potlačte hore a plávate, doľava alebo doprava a zatáčate","tipLook":"Ťahaním kdekoľvek na tejto strane sa rozhliadate","tipHold":"Podržte","tipBtns":"▲ hore · ▼ dole · » rýchlejšie","tipGo":"Dotknite sa kdekoľvek a začnite","found":"Denník: ","fail":"Nepodarilo sa spustiť: ","lost":"Grafické zariadenie prestalo odpovedať. Načítajte stránku znova.","empty":"Grafické zariadenie vrátilo prázdne morské dno. Načítajte stránku znova.","fbLead":"Prehliadaču sa nepodarilo spustiť WebGPU ani Canvas. Skúste otvoriť útes znova.","Compiling shaders…":"Pripravujem shadery…","Sculpting the seabed…":"Tvarujem morské dno…","Carving canyons…":"Hĺbim kaňony…","Growing kelp…":"Pestujem chaluhy…","Building set pieces…":"Staviam kulisy…","Letting the light in…":"Púšťam dnu svetlo…","lg_fluke":"Kamenný chvost veľryby","lg_arch":"Veľký kamenný oblúk","lg_window":"Skalné okno","lg_ship":"Potopená loď","lg_manta":"Manta pri vraku","lg_kelp":"Les chalúh","lg_pillar":"Stĺp až k hladine","lg_sponge":"Kaňon morských húb","lg_grotto":"Fialová grota","light":"Ľahká 3D","lightHint":"Útes používa jednoduchšiu grafiku.","upgrade":"Skúsiť WebGPU","offlineGpu":"WebGPU stále nie je k dispozícii. V potápaní môžete pokračovať.","noSound":"Zvuk nie je k dispozícii","worst":"najpomalší snímok","late":"oneskorené snímky","total":"spolu","of":"z","distance":"vzdialenosť"},"cs":{"diving":"Potápím se…","dive":"Ponořit se","resume":"Pokračovat","retry":"Zkusit znovu","starting":"Spouštím…","detail":"Detaily","auto":"Auto","low":"Nízké","medium":"Střední","high":"Vysoké","settings":"Nastavení","logbook":"Deník","touchHint":"Kamera pluje sama · páčkou vlevo plavete a zatáčíte · tažením vpravo se rozhlížíte · ▲ nahoru · ▼ dolů · » rychleji","kSwim":"Plavat","kUpDown":"Dolů / nahoru","kFaster":"Rychleji","kViews":"Vyhlídky","kAuto":"Automatický ponor","kMenu":"Nabídka","kMute":"Ztlumit","kStats":"Statistiky","language":"Jazyk","sens":"Rychlost rozhlížení","slower":"Pomaleji","faster":"Rychleji","invert":"Obrátit směr nahoru a dolů","back":"Za 20 s zpět k automatickému ponoru","on":"Zapnuto","off":"Vypnuto","done":"Hotovo","logHint":"Připlujte ke každému místu a v deníku se označí jako navštívené.","soundOff":"Vypnout zvuk","soundOn":"Zapnout zvuk","menu":"Nabídka","autoBtn":"Automatický ponor","up":"Plavat nahoru","down":"Plavat dolů","badge":"Automatický ponor","hAuto":"Automatický ponor · páčkou vlevo převezmete řízení","hAutoK":"Automatický ponor · pohybem myši nebo klávesami W A S D převezmete řízení","steer":"Pohyb","look":"Rozhlížení","tipStick":"Pohybem nahoru plavete, doleva a doprava zatáčíte","tipLook":"Tažením kdekoli na této straně se rozhlédnete","tipHold":"Podržte","tipBtns":"▲ nahoru · ▼ dolů · » rychleji","tipGo":"Začněte dotykem kdekoli na obrazovce","found":"Deník: ","fail":"Spuštění se nezdařilo: ","lost":"Spojení s grafickým čipem se přerušilo. Načtěte stránku znovu.","empty":"Grafický čip nevykreslil mořské dno. Načtěte stránku znovu.","fbLead":"V tomto prohlížeči se nepodařilo spustit WebGPU ani Canvas. Zkuste útes znovu otevřít.","Compiling shaders…":"Překládám shadery…","Sculpting the seabed…":"Tvaruji mořské dno…","Carving canyons…":"Hloubím kaňony…","Growing kelp…":"Pěstuji chaluhy…","Building set pieces…":"Vytvářím zákoutí útesu…","Letting the light in…":"Pouštím dovnitř světlo…","lg_fluke":"Kamenný velrybí ocas","lg_arch":"Velký kamenný oblouk","lg_window":"Skalní okno","lg_ship":"Potopená loď","lg_manta":"Manta u vraku","lg_kelp":"Les chaluh","lg_pillar":"Sloup až k hladině","lg_sponge":"Kaňon mořských hub","lg_grotto":"Fialová jeskyně","worst":"nejpomalejší snímek","late":"opožděné snímky","total":"celkem","of":"z","distance":"vzdálenost","exit":"Ukončit","exitBusy":"Stále jste tady. Zkuste znovu klepnout na Ukončit.","light":"Lehké 3D","lightHint":"Útes se zobrazuje s jednodušší grafikou.","upgrade":"Vyzkoušet WebGPU","offlineGpu":"WebGPU je stále nedostupné. Můžete se dál potápět.","noSound":"Zvuk není k dispozici"}};
 // settings and the logbook: Zapli's store when it is there (its backups keep them), localStorage as the fallback;
 // the newer copy wins
 const ST = { t: 0, lang: '', q: 'auto', sens: 1, inv: false, back: true, log: {}, hint: 0 };
@@ -490,7 +493,13 @@ const zapli = window.zapli, connected = zapli?.ready;
 if (connected) { await within(connected, 1500); adopt(await within(kv()?.get('settings'), 1500)); }
 ST.sens = Math.min(2, Math.max(0.5, +ST.sens || 1));
 const save = () => { ST.t = Date.now(); keep(SKEY, JSON.stringify(ST)); return within(kv()?.set('settings', ST), 1500); };
-let lang = /^(en|sk)$/.test(ST.lang) ? ST.lang : /^sk\b/i.test((navigator.languages || [])[0] || navigator.language || '') ? 'sk' : 'en';
+let locale;
+try { locale = window.zapli?.app?.locale?.(); } catch {}
+function phoneLang(locale) {
+  const code = String(locale || navigator.languages?.[0] || navigator.language || 'en').split(/[-_]/, 1)[0].toLowerCase();
+  return /^(sk|cs)$/.test(code) ? code : 'en';
+}
+let lang = /^(en|sk|cs)$/.test(ST.lang) ? ST.lang : phoneLang(locale);
 const txt = (k) => TX[lang][k] ?? TX.en[k] ?? k;
 const onLang = []; // what redraws its words when the language changes
 function texts() {
@@ -508,12 +517,13 @@ texts();
 // Every setting and logbook entry is saved as it changes, so Exit need not await a write or replace a newer save.
 if (connected) connected.then(() => {
   const locale = zapli.app?.locale?.();
-  if (!ST.lang && locale) { lang = /^sk\b/i.test(locale) ? 'sk' : 'en'; texts(); }
+  if (!ST.lang && locale) { lang = phoneLang(locale); texts(); }
   if (!zapli.supports?.('app.close') || typeof zapli.app?.close !== 'function') return;
   const exit = $('exit'), note = $('exit-note');
   let timer;
   exit.onclick = async (e) => {
     if (!e.isTrusted || exit.disabled) return;
+    if (!(await window.confirmToolExit())) return;
     exit.disabled = true; clearTimeout(timer); note.textContent = '';
     try { await zapli.app.close(); }
     catch {
@@ -2319,7 +2329,7 @@ function meshFish() {
 // thread is busy
 let loaded = 0;
 let gpu = '', at = 'Start';
-const note = (m) => { $('n').textContent =[m, (navigator.userAgent.match(/Chrome\/[\d.]+/) || [])[0], /; wv\)/.test(navigator.userAgent) && 'WebView', gpu, ['High', 'Medium', 'Low'][LV]].filter(Boolean).join(' · '); };
+const note = (m) => { $('n').textContent =[m, (navigator.userAgent.match(/Chrome\/[\d.]+/) || [])[0], /; wv\)/.test(navigator.userAgent) && 'WebView', gpu, txt(['high', 'medium', 'low'][LV])].filter(Boolean).join(' · '); };
 note(at);
 const say = (m, to, ms) => {
   if (!dead) { $('s').textContent = m; note(at = m); }
@@ -2805,7 +2815,7 @@ lookAt(...POSES[0]);
 await say(txt('Letting the light in…'), 1, 400);
 render(); await Q.onSubmittedWorkDone();
 setTimeout(keep, 15e3, 'abyssalLoad', '');
-return { render, collide, adjust, stats: () => `GPU ${F[GPU].toFixed(2)} ms  ·  ${W}x${H} of ${OW}x${OH} (${W * 100 / OW | 0}%) · distance ${det.toFixed(2)}` };
+return { render, collide, adjust, stats: () => `GPU ${F[GPU].toFixed(2)} ms  ·  ${W}x${H} ${txt('of')} ${OW}x${OH} (${W * 100 / OW | 0}%) · ${txt('distance')} ${det.toFixed(2)}` };
 }
 
 // A small second scene. Coordinates and distances are in the same metres as the camera and logbook.
@@ -3181,7 +3191,7 @@ function frame(now) {
   if (hud) {
     hN++; if (dtr > hMax) hMax = dtr; if (dtr < hMin) hMin = dtr; if (dtr > hPer * 1.5) { hLate++; hTot++; }
     F[HUDT] += dtr / 1000;
-    if (F[HUDT] > 0.5) { info.textContent = `${(hN / F[HUDT]).toFixed(0)} fps  ·  worst frame ${hMax.toFixed(1)} ms  ·  late frames ${hLate} (total ${hTot})  ·  ${scene.stats()} · ${F[CX].toFixed(0)} ${F[CY].toFixed(0)} ${F[CZ].toFixed(0)}${auto ? ' auto' : ''}`; F[HUDT] = 0; hPer = hMin; hN = 0; hMax = 0; hMin = 1e9; hLate = 0; }
+    if (F[HUDT] > 0.5) { info.textContent = `${(hN / F[HUDT]).toFixed(0)} fps  ·  ${txt('worst')} ${hMax.toFixed(1)} ms  ·  ${txt('late')} ${hLate} (${txt('total')} ${hTot})  ·  ${scene.stats()} · ${F[CX].toFixed(0)} ${F[CY].toFixed(0)} ${F[CZ].toFixed(0)}${auto ? ' auto' : ''}`; F[HUDT] = 0; hPer = hMin; hN = 0; hMax = 0; hMin = 1e9; hLate = 0; }
   }
 }
 
@@ -3420,7 +3430,7 @@ const panel = (p) => { if (p) { body.dataset.p = p; $('m').scrollTop = 0; histor
 addEventListener('popstate', () => { const p = Object.keys(PANEL).find((k) => PANEL[k] === location.hash); if (p) body.dataset.p = p; else delete body.dataset.p; });
 $('bs').onclick = () => panel('s'); $('bl').onclick = () => panel('l'); $('x1').onclick = $('x2').onclick = () => panel();
 const setUI = () => {
-  $('sv').textContent = ST.sens.toFixed(2).replace(/0$/, '') + '×';
+  $('sv').textContent = ST.sens.toFixed(2).replace(/0$/, '').replace('.', lang === 'en' ? '.' : ',') + '×';
   for (const [id, on] of [['iv', ST.inv], ['bk', ST.back]]) { $(id).setAttribute('aria-pressed', on); $(id).textContent = txt(on ? 'on' : 'off'); }
 };
 $('sm').onclick = () => { ST.sens = max(0.5, ST.sens - 0.25); save(); setUI(); };
@@ -3608,6 +3618,99 @@ reveal();
 if (/[?&]agtest\b/.test(location.search)) window.__ag = { F, ST, get cam() { return [F[CX], F[CY], F[CZ], F[YAW], F[PIT]]; }, get stick() { return [stx, sty]; }, get auto() { return auto; }, get autoA() { return autoA; }, get flyLen() { return flyLen; }, seek(a) { autoA = a; }, startAuto, takeover, lookAt, POSES }; // headless tests only
 
 })().catch(e=>{console.error(e);document.body.className='l e';const s=document.getElementById('s');s.textContent=(e.cause?'':s.dataset.f||'Failed to start: ')+e.message});
+</script>
+<script data-exit-dialog>
+// The page stays open unless the person presses Exit in this dialog.
+(() => {
+  let asking = false;
+  window.confirmToolExit = async (locale) => {
+    if (asking || document.hidden) return false;
+    const lang = (locale || document.documentElement.lang || "en").toLowerCase().split("-")[0];
+    const [question, stay, leave] = lang === "cs"
+      ? ["Ukončit nástroj?", "Zůstat", "Ukončit"]
+      : lang === "sk"
+        ? ["Ukončiť nástroj?", "Zostať", "Ukončiť"]
+        : ["Exit this tool?", "Stay", "Exit"];
+    const box = document.createElement("dialog");
+    box.id = "zapli-exit-confirm";
+    box.lang = lang;
+    box.setAttribute("aria-labelledby", "zapli-exit-title");
+    const style = document.createElement("style");
+    style.textContent = `
+        #zapli-exit-confirm[open] {
+          all: revert; position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+          display: block; width: min(22rem, 92vw); max-height: 90vh; overflow: auto;
+          padding: 22px; background: #fff; color: #17213a; border: 0; border-radius: 22px;
+          box-shadow: 0 16px 54px #07102844; font: 1rem/1.35 system-ui, sans-serif;
+        }
+        #zapli-exit-confirm::backdrop { background: rgba(8, 15, 32, .55); }
+        #zapli-exit-confirm h2 {
+          all: unset; display: block; font-size: 1.24em; font-weight: 700;
+          text-align: center; overflow-wrap: anywhere; margin-bottom: 20px;
+        }
+        #zapli-exit-confirm div { all: unset; display: flex; flex-wrap: wrap; gap: 10px; }
+        #zapli-exit-confirm button {
+          all: unset; display: block; flex: 1 1 5em; padding: 4px 12px; min-height: 44px;
+          text-align: center; overflow-wrap: anywhere; border-radius: 14px; cursor: pointer;
+          font-weight: 650; color: #203458; background: #e9eef8;
+        }
+        #zapli-exit-confirm button[data-leave] { background: #3156bc; color: white; }
+        #zapli-exit-confirm button:focus-visible { outline: 3px solid #7998ef; outline-offset: 2px; }
+        #zapli-exit-confirm button:active { opacity: .8; }
+        @media (prefers-color-scheme: dark) {
+          #zapli-exit-confirm[open] { background: #20283a; color: #f7f9ff; }
+          #zapli-exit-confirm button { background: #36435b; color: #fff; }
+          #zapli-exit-confirm button[data-leave] { background: #b7caff; color: #132854; }
+        }
+    `;
+    const heading = document.createElement("h2");
+    heading.id = "zapli-exit-title";
+    heading.textContent = question;
+    const actions = document.createElement("div");
+    const cancel = document.createElement("button");
+    const confirm = document.createElement("button");
+    cancel.type = confirm.type = "button";
+    cancel.setAttribute("data-stay", "");
+    cancel.setAttribute("autofocus", "");
+    confirm.setAttribute("data-leave", "");
+    cancel.textContent = stay;
+    confirm.textContent = leave;
+    actions.append(cancel, confirm);
+    box.append(style, heading, actions);
+    if (typeof box.showModal !== "function") return window.confirm(question);
+    asking = true;
+    return new Promise((resolve) => {
+      let done = false;
+      function finish(leave) {
+        if (done) return;
+        done = true;
+        window.removeEventListener("pagehide", dismiss);
+        document.removeEventListener("visibilitychange", dismiss);
+        if (box.open) box.close();
+        box.remove();
+        asking = false;
+        resolve(leave);
+      }
+      const dismiss = () => finish(false);
+      cancel.addEventListener("click", dismiss);
+      confirm.addEventListener("click", () => finish(!document.hidden));
+      box.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        dismiss();
+      });
+      box.addEventListener("close", dismiss);
+      box.addEventListener("keydown", (event) => event.stopPropagation());
+      window.addEventListener("pagehide", dismiss);
+      document.addEventListener("visibilitychange", dismiss);
+      document.body.append(box);
+      try {
+        box.showModal();
+      } catch {
+        dismiss();
+      }
+    });
+  };
+})();
 </script>
 </body>
 </html>

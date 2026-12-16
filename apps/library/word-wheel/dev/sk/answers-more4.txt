@@ -1,5 +1,5 @@
 # Answer words: more everyday nouns, verbs and adjectives.
-# Hand-written for this list (CC0 1.0). Base forms as in the other answer files.
+# Released under CC0 1.0. Base forms as in the other answer files.
 
 # nouns
 nájom nábytok kúrenie smeti suvenír príbor kredenc chlebník fľaška servítka korenička

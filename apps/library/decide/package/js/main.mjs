@@ -22,7 +22,7 @@ import { createWheelScreen } from "./screens/wheel.mjs";
 import { createDiceScreen, createCoinScreen, createNumberScreen } from "./screens/tools.mjs";
 import { createNamesScreen } from "./screens/names.mjs";
 
-const VERSION = "1.0.2";
+const VERSION = "1.1.0";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -221,7 +221,7 @@ function isDark() {
 
 function formatNumber(n, opts) {
   try {
-    return new Intl.NumberFormat(i18n.lang === "sk" ? "sk-SK" : "en-GB", opts).format(n);
+    return new Intl.NumberFormat(i18n.lang === "en" ? "en-GB" : i18n.lang, opts).format(n);
   } catch (e) {
     return String(n);
   }
@@ -397,7 +397,7 @@ function dayName(at) {
   if (diff === 0) return t("today");
   if (diff === 1) return t("yesterday");
   try {
-    return new Intl.DateTimeFormat(i18n.lang === "sk" ? "sk-SK" : "en-GB", {
+    return new Intl.DateTimeFormat(i18n.lang === "en" ? "en-GB" : i18n.lang, {
       weekday: "long",
       day: "numeric",
       month: "long",
@@ -409,7 +409,7 @@ function dayName(at) {
 
 function timeOf(at) {
   try {
-    return new Intl.DateTimeFormat(i18n.lang === "sk" ? "sk-SK" : "en-GB", {
+    return new Intl.DateTimeFormat(i18n.lang === "en" ? "en-GB" : i18n.lang, {
       hour: "2-digit",
       minute: "2-digit",
     }).format(new Date(at));
@@ -657,6 +657,7 @@ function offerExit() {
     button.hidden = false;
     button.addEventListener("click", async () => {
       if (button.disabled) return;
+      if (!(await window.confirmToolExit())) return;
       button.disabled = true;
       try {
         onBackground();

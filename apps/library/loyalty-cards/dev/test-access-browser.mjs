@@ -9,8 +9,8 @@ try {
   await page.open();
   const exit = "button[data-zapli-exit]";
   const closes = () => page.eval('window.__calls.filter(([name]) => name === "close")');
-  const tap = async () => {
-    const { x, y } = await page.center(exit);
+  const tap = async (target = exit) => {
+    const { x, y } = await page.center(target);
     await page.mouse("mousePressed", x, y);
     await page.mouse("mouseReleased", x, y);
     await sleep(100);
@@ -51,12 +51,18 @@ try {
     ),
   );
   assert.deepEqual(await closes(), []);
+  await tap();
+  assert.deepEqual(await closes(), []);
+  await tap("#zapli-exit-confirm [data-stay]");
+  assert.deepEqual(await closes(), []);
   await page.eval("window.__refuseClose = true");
   await tap();
+  await tap("#zapli-exit-confirm [data-leave]");
   assert.match(await page.eval('document.querySelector("#snackbar").textContent'), /Ukončiť/);
   assert.deepEqual(await closes(), [["close", true]]);
   await page.eval("window.__refuseClose = false");
   await tap();
+  await tap("#zapli-exit-confirm [data-leave]");
   assert.deepEqual(await closes(), [
     ["close", true],
     ["close", true],

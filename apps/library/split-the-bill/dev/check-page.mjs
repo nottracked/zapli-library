@@ -2,7 +2,7 @@
 //
 //   node dev/check-page.mjs
 //
-// Every text in English and Slovak (the same keys, the same placeholders, the plural forms each language needs),
+// Every text in English, Czech and Slovak (the same keys, the same placeholders, the plural forms each language needs),
 // every text the code asks for exists and none is left unused, every id the code looks up or points at exists in
 // the page, index.html is what dev/src builds and carries the same manifest, the manifest's purposes fit, the
 // listing agrees with the app and carries the sample bills, every input, switch and icon-only button has a name a
@@ -50,7 +50,7 @@ const code = sources.map((s) => s.text).join("\n");
 const built = readFileSync(join(APP, "index.html"), "utf8");
 const manifest = JSON.parse(readFileSync(join(SRC, "manifest.json"), "utf8"));
 const listing = JSON.parse(readFileSync(join(APP, "listing.json"), "utf8"));
-const { en, sk } = STRINGS;
+const { en } = STRINGS;
 
 // Texts the code builds from a prefix and a value.
 const NOTE_KINDS = ["itemsOver", "amountsOver", "itemsRest", "amountsRest", "amountsShort", "noShares"];
@@ -61,12 +61,10 @@ const placeholders = (message) => {
   return [...new Set([...String(all).matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort();
 };
 
-check("English and Slovak have the same keys, none empty", () => {
-  const missing = Object.keys(en).filter((k) => !(k in sk));
-  const extra = Object.keys(sk).filter((k) => !(k in en));
-  assert.deepEqual(missing, [], "missing in Slovak");
-  assert.deepEqual(extra, [], "only in Slovak");
+check("English, Czech and Slovak have the same keys, none empty", () => {
+  assert.deepEqual(Object.keys(STRINGS).sort(), ["cs", "en", "sk"]);
   for (const [lang, table] of Object.entries(STRINGS)) {
+    assert.deepEqual(Object.keys(table).sort(), Object.keys(en).sort(), lang);
     for (const [key, message] of Object.entries(table)) {
       const texts = typeof message === "object" ? Object.values(message) : [message];
       assert.ok(
@@ -77,23 +75,27 @@ check("English and Slovak have the same keys, none empty", () => {
   }
 });
 
-check("the same placeholders in both languages, and the plural forms each needs", () => {
-  for (const key of Object.keys(en)) {
-    assert.deepEqual(placeholders(sk[key]), placeholders(en[key]), `placeholders of ${key}`);
-    if (typeof en[key] === "object") {
-      assert.ok(en[key].one && en[key].other, `en.${key} needs one and other`);
-      assert.ok(
-        typeof sk[key] === "object" && sk[key].one && sk[key].few && sk[key].other,
-        `sk.${key} needs one, few and other`,
-      );
+check("the same placeholders in all three languages, and the plural forms each needs", () => {
+  for (const lang of ["cs", "sk"]) {
+    for (const key of Object.keys(en)) {
+      const msg = STRINGS[lang][key];
+      assert.deepEqual(placeholders(msg), placeholders(en[key]), `placeholders of ${lang}.${key}`);
+      if (typeof en[key] === "object") {
+        assert.ok(en[key].one && en[key].other, `en.${key} needs one and other`);
+        assert.ok(
+          typeof msg === "object" && msg.one && msg.few && msg.many && msg.other,
+          `${lang}.${key} needs all forms`,
+        );
+      }
     }
   }
 });
 
 check("the app's name is never translated", () => {
-  assert.equal(en.appName, "Split the bill");
-  assert.equal(sk.appName, "Split the bill");
-  assert.ok(sk.versionLine.startsWith("Split the bill"));
+  for (const t of Object.values(STRINGS)) {
+    assert.equal(t.appName, "Split the bill");
+    assert.ok(t.versionLine.startsWith("Split the bill"));
+  }
 });
 
 check("every text the code asks for exists", () => {
@@ -137,7 +139,7 @@ check("the page carries the manifest of dev/src", () => {
   assert.equal((built.match(/id="zapli-manifest"/g) || []).length, 1);
 });
 
-check("purposes and flows fit in English and Slovak", () => {
+check("purposes and flows fit in English, Czech and Slovak", () => {
   const strings = manifest.i18n.strings;
   const texts = [
     ...Object.values(manifest.permissions).map((p) => p.purpose),
@@ -146,7 +148,7 @@ check("purposes and flows fit in English and Slovak", () => {
   for (const text of texts) {
     assert.ok(text.startsWith("@"), text + " should be a text key");
     const entry = strings[text.slice(1)];
-    for (const lang of ["en", "sk"]) {
+    for (const lang of Object.keys(STRINGS)) {
       assert.ok(entry && entry[lang], `${text} has no ${lang}`);
       assert.ok(entry[lang].length >= 10 && entry[lang].length <= 140, `${text} (${lang}) is not 10 to 140 characters`);
     }
@@ -354,4 +356,4 @@ if (failures.length) {
   console.error(`check-page: ${failures.length} of ${checks + failures.length} checks failed`);
   process.exit(1);
 }
-console.log(`check-page: ${checks} checks passed (${Object.keys(en).length} texts in English and Slovak)`);
+console.log(`check-page: ${checks} checks passed (${Object.keys(en).length} texts in English, Czech and Slovak)`);

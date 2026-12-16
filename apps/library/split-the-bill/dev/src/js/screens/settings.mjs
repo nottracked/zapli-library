@@ -78,6 +78,7 @@ export function render() {
     ["auto", t("phoneLanguage")],
     ["en", "English"],
     ["sk", "Slovenčina"],
+    ["cs", "Čeština"],
   ];
   return h(
     "div",

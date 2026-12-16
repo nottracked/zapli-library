@@ -115,7 +115,7 @@ function previewBanner() {
             danger: true,
           })
         )
-          ctx.store.resetPreview();
+          ctx.store.resetPreview(ctx.lang);
       },
       text: t("previewReset"),
     }),

@@ -40,6 +40,7 @@ function open({
   lang = "en",
   status = "notAsked",
   close = true,
+  confirmToolExit = async () => true,
   music = true,
   tracks = [],
   ready = Promise.resolve(),
@@ -53,6 +54,7 @@ function open({
     return nodes.get(id);
   };
   const exit = byId(exitTag?.match(/id="([^"]+)"/)?.[1]);
+  exit.disabled = false;
   exit.hidden = /\bhidden\b/.test(exitTag);
   const api = {
     ready,
@@ -94,7 +96,7 @@ function open({
   const context = {
     Image: node,
     document,
-    window: { zapli: api, addEventListener() {} },
+    window: { zapli: api, confirmToolExit, addEventListener() {} },
     history: { state: { d: 0 } },
     navigator: { language: lang },
     location: { hash: "#/" },
@@ -128,13 +130,13 @@ function open({
   };
 }
 
-for (const lang of ["en", "sk"]) {
+for (const lang of ["en", "sk", "cs"]) {
   test(lang + " · an empty library explains local, playable songs on either phone", async () => {
     const page = open({ lang, status: "granted" });
     await setImmediate();
     assert.match(page.body(), /data-act="retry"/);
-    assert.doesNotMatch(page.body(), /Music folder|priečinka Music|cable|káblom/);
-    assert.match(page.body(), lang === "en" ? /protected/i : /chránen/i);
+    assert.doesNotMatch(page.body(), /Music folder|priečinka Music|cable|káblom|kabelem/);
+    assert.match(page.body(), lang === "en" ? /protected/i : /chrán[eě]n/i);
   });
 
   test(lang + " · denied access leads to the correct settings without a platform-specific path", async () => {
@@ -142,7 +144,7 @@ for (const lang of ["en", "sk"]) {
       const page = open({ lang, status });
       await setImmediate();
       assert.match(page.body(), /data-act="settings"/);
-      assert.doesNotMatch(page.body(), /Music and audio|Hudba a zvuk|Permissions|Povolenia/);
+      assert.doesNotMatch(page.body(), /Music and audio|Hudba a zvuk|Permissions|Povolenia|Oprávnění/);
       page.tap("settings");
       assert.ok(page.calls.includes("settings"));
       page.resume("granted");
@@ -154,17 +156,26 @@ for (const lang of ["en", "sk"]) {
   test(lang + " · Exit needs a tap and stays usable after a refusal", async () => {
     assert.ok(exitTag && /\bdata-act="exit"/.test(exitTag));
     assert.match(exitTag, /\bhidden\b/);
-    const page = open({ lang, music: false });
+    let questions = 0;
+    const page = open({ lang, music: false, confirmToolExit: async () => ++questions > 1 });
     await setImmediate();
     assert.equal(page.exit.hidden, false);
-    assert.equal(page.exit.textContent, lang === "en" ? "Exit" : "Ukončiť");
+    assert.equal(page.exit.textContent, ({ en: "Exit", sk: "Ukončiť", cs: "Ukončit" })[lang]);
     assert.equal(page.exit["aria-label"], page.exit.textContent);
     page.tap("exit", false);
     assert.ok(!page.calls.includes("close"));
+    assert.equal(questions, 0);
     page.tap("exit");
+    await setImmediate();
+    assert.equal(questions, 1);
+    assert.ok(!page.calls.includes("close"));
+    assert.equal(page.exit.disabled, false);
+    page.tap("exit");
+    await setImmediate();
     assert.equal(page.calls.at(-1), "close");
     await setImmediate();
     page.tap("exit");
+    await setImmediate();
     assert.equal(page.calls.filter((v) => v === "close").length, 2);
     assert.equal(page.exit.hidden, false);
   });

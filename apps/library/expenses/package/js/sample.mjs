@@ -59,8 +59,52 @@ const ONE_OFF = [
   [62, "cat-going-out", "19.50", "Bowling", "acc-cash", ""],
 ];
 
+// These are the names of the fictional records in a new Czech preview.
+// Existing entries and account names stay as written when the language changes.
+const CZECH_PREVIEW = {
+  Groceries: "Potraviny",
+  "Eating out": "Jídlo venku",
+  Coffee: "Káva",
+  Transport: "Doprava",
+  "Home and rent": "Bydlení a nájem",
+  Bills: "Účty za služby",
+  Subscriptions: "Předplatné",
+  Health: "Zdraví",
+  Shopping: "Nákupy",
+  "Going out": "Zábava",
+  Other: "Ostatní",
+  Salary: "Výplata",
+  "Gifts and refunds": "Dárky a vrácené peníze",
+  "Bank account": "Bankovní účet",
+  Cash: "Hotovost",
+  Savings: "Úspory",
+  Rent: "Nájem",
+  Streaming: "Streamování",
+  "Phone and internet": "Telefon a internet",
+  Gym: "Posilovna",
+  "Cloud storage": "Cloudové úložiště",
+  "Weekly shop": "Týdenní nákup",
+  Fuel: "Palivo",
+  "Lunch with the team": "Oběd s kolegy",
+  "New shoes": "Nové boty",
+  Cinema: "Kino",
+  "Dinner with friends": "Večeře s přáteli",
+  Pharmacy: "Lékárna",
+  Haircut: "Kadeřnictví",
+  "Concert tickets": "Vstupenky na koncert",
+  "Birthday present from Gran": "Dárek k narozeninám od babičky",
+  "Winter jacket": "Zimní bunda",
+  "Pizza night": "Večer s pizzou",
+  "Library fine and copies": "Pokuta v knihovně a kopírování",
+  Bowling: "Bowling",
+  "To savings": "Na spoření",
+  Souvenirs: "Suvenýry",
+  trip: "výlet",
+  work: "práce",
+};
+
 /** The example records by entity, made on `now` and covering about `days` days before it. */
-export function sampleData(now, { days = 92, maxEntries = 400 } = {}) {
+export function sampleData(now, { days = 92, maxEntries = 400, lang = "en" } = {}) {
   const today = typeof now === "string" ? now : todayOf(now);
   const since = addDays(today, -days);
   const stamp = today + "T08:00:00.000Z";
@@ -189,6 +233,13 @@ export function sampleData(now, { days = 92, maxEntries = 400 } = {}) {
       isSubscription: false,
     },
   ];
+  if (lang === "cs") {
+    for (const item of [...category, ...account, ...recurring]) item.name = CZECH_PREVIEW[item.name];
+    for (const item of expense) {
+      item.note = CZECH_PREVIEW[item.note];
+      if (item.tags) item.tags = CZECH_PREVIEW[item.tags];
+    }
+  }
   return {
     prefs: [
       {

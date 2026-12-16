@@ -20,17 +20,25 @@ export const ctx = {
 export function exitButton(save) {
   const z = ctx.zapli;
   if (!z?.supports?.("app.close") || typeof z.app?.close !== "function") return null;
+  let waiting = false;
   const leave = button(
     t("exit"),
     async () => {
-      if (leave.disabled) return;
-      leave.disabled = true;
+      if (waiting || leave.disabled) return;
+      waiting = true;
       try {
-        save?.();
+        // Finish the final save before the question so Exit always uses a fresh tap.
+        const saved = await save?.();
+        if (document.hidden || leave.isConnected === false) return;
+        if (saved === false) return snack(t("saveFailed"));
+        if (!(await window.confirmToolExit()) || leave.isConnected === false) return;
+        leave.disabled = true;
         await z.app.close();
       } catch {
         leave.disabled = false;
         snack(t("exitFailed"));
+      } finally {
+        waiting = false;
       }
     },
     "icon",

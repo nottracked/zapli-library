@@ -1,0 +1,18 @@
+# Extra Czech words, including conjunctions and less familiar terms.
+# Written for the library’s word games (CC0 1.0).
+
+aby agent aha akorát akt ale ani aspoň avšak bez beze bezpečí bezva blog blázen bojovat boží brzo buď
+bádání během chabý chat chemický chlápek chytit cokoli cokoliv copak což cože daný desky dle dneska
+dokonce doktor dokud doslova dočkat dále dílčí dřív fajn fér hej hele hlášení hmotný hnutí honem hypnóza
+ion jednak jehož jejichž jejíž jenom jenž jenže jestli již kafe kapitán karty kdyby když kolem kromě
+kroupy kurs kuželky kvůli kát kéž leč lze madam mezi milión mimo mluvený myslit mzdový málem míň nad
+navždy nazdar naživu nebo neboť nehoda nejen nejspíš nerad než nicméně nikoliv nositel náhodou nýbrž
+nějak obdobný obklad obličej odbory ode ohledně okolo okresní online opustit opět ovšem pan pardon
+paráda patizon perioda piliny pití plnění pod podle podél pojetí pokaždé pokud policie pomocí poměrně
+ponětí poté pořád pražský pro prospěch prostě proti proto protože prsten prý punčochy párty péro přece
+přeci před přede přes při přijatý přitom přičemž rovněž rozkaz samý sbohem sice skrz soudobý soudruh
+splněný spojený spousta spíše sranda stop subjekt super takhle taky takže tamhle tedy tenhle termit
+totiž trošku tušení tvrdě též ublížit ujistit určený uvedený uvěřit užívání vedle vně volby vybraný
+vzadu vzhůru víc více výchovný výše včetně vědní vězení však vždyť web zas zač zbytný zda zdivo zem
+znamení zničit znova zranění zrovna zvláště získaný ústavní úžasný čau čep činitel řečený říci řídící
+šance šílený žně

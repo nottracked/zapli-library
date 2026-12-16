@@ -7,7 +7,7 @@
 // browser is driven over the DevTools protocol with Node's own WebSocket.
 //
 // For every screen (360 × 640 portrait, also 320 × 568, 412 × 915 and 640 × 360), text size (100, 130 and 200 %,
-// emulated with text-size-adjust, as the app does on iPhone), language (English, Slovak) and card size (Normal,
+// emulated with text-size-adjust, as the app does on iPhone), language (English, Slovak, Czech) and card size (Normal,
 // Largest), it opens Settings as a new player (4. below), unlocks everything, selects in turn every tile in the first
 // column of each tile grid (card style, shape, back, table), focuses it, and checks that
 //   1. the tile with its selection border and focus ring lies inside the sheet's visible area,
@@ -46,7 +46,7 @@ const SCREENS = [
   [640, 360],
 ];
 const TEXT = [100, 130, 200];
-const LANGS = ["en", "sk"];
+const LANGS = ["en", "sk", "cs"];
 const SIZES = ["normal", "largest"];
 const GRIDS = ["deck-tiles", "shape-tiles", "back-tiles", "table-tiles"];
 

@@ -7,7 +7,7 @@
 // Run from the repository root: node apps/library/notes/dev/smoke-render.mjs [live|fresh|preview]
 
 import assert from "node:assert/strict";
-import { STRINGS } from "../package/js/i18n.mjs";
+import { STRINGS, translator } from "../package/js/i18n.mjs";
 import { sampleData } from "../package/js/sample.mjs";
 
 const MODE = process.argv[2] || "live";
@@ -510,14 +510,14 @@ function fakeZapli(seed) {
   return zapli;
 }
 
-const lang = LANG.startsWith("sk") ? "sk" : "en";
+const lang = LANG.startsWith("sk") ? "sk" : LANG.startsWith("cs") ? "cs" : "en";
 const seed = MODE === "fresh" ? {} : sampleData(new Date(), lang);
 const zapli = MODE === "preview" || MODE === "access-browser" ? null : fakeZapli(seed);
 if (zapli) globalThis.zapli = zapli;
 const access = MODE.startsWith("access-");
 const testCase = MODE.slice(7);
-const exitText = lang === "en" ? "Exit" : "Ukončiť";
-const copyText = lang === "en" ? "Earlier local copy" : "Staršia kópia";
+const exitText = { en: "Exit", sk: "Ukončiť", cs: "Ukončit" }[lang];
+const copyText = { en: "Earlier local copy", sk: "Staršia kópia", cs: "Dřívější místní kopie" }[lang];
 const legacyKey = "notes-draft-v1";
 const previewKey = "notes-preview-v1";
 const local = JSON.stringify({
@@ -604,11 +604,8 @@ const main = () => document.getElementById("main");
 const all = (sel, root = documentElement) => root.querySelectorAll(sel);
 const text = (node = main()) => node.textContent;
 const T = STRINGS[lang];
-const tx = (key, n) => {
-  const v = T[key];
-  if (typeof v === "string") return v;
-  return (n === 1 ? v.one : v.other).replace("{n}", n);
-};
+const translate = translator(lang);
+const tx = (key, n) => translate(key, { n });
 function button(label, root = documentElement) {
   const found = all("button", root).find(
     (b) =>
@@ -659,6 +656,7 @@ await sleep(150);
 check("start");
 
 if (access) {
+  window.confirmToolExit = async () => true;
   const hasExit = () => all("button").find((b) => b.getAttribute("aria-label") === exitText);
   const settings = async () => {
     await tap(T.menu);
@@ -669,6 +667,7 @@ if (access) {
     assert.equal(localStorage.getItem(previewKey), '{"note":', "never replace an unreadable copy with samples");
     assert.ok(text().includes(T.couldNotLoad));
     button(exitText).click();
+    await sleep(20);
     assert.equal(closes, 1);
   } else if (testCase === "quota") {
     await tap(T.newNote);
@@ -697,12 +696,23 @@ if (access) {
     assert.equal(closes, 0, "closed during load");
     const exit = button(exitText);
     assert.notEqual(exit.getAttribute("data-zapli-exit"), null);
+    window.confirmToolExit = async () => false;
     exit.click();
-    assert.equal(closes, 1, "close must be called within the handler");
+    await sleep(20);
+    assert.equal(closes, 0, "Stay keeps the notes open");
+    let prompts = 0;
+    window.confirmToolExit = async () => {
+      prompts++;
+      return true;
+    };
     exit.click();
-    assert.equal(closes, 1, "a second tap while busy");
+    exit.click();
     await sleep(60);
+    assert.equal(prompts, 1, "a second tap while busy");
+    assert.equal(closes, 1);
     button(exitText).click();
+    await sleep(20);
+    assert.equal(prompts, 2);
     assert.equal(closes, 2, "retry after refusal");
     assert.equal(Boolean(cardFor("Shopping")), testCase === "full");
   } else if (testCase === "copy" || testCase === "broken") {
@@ -765,6 +775,7 @@ if (access) {
       release();
       await sleep(60);
       button(exitText).click();
+      await sleep(20);
       assert.equal(closes, 1, "fresh tap after save");
       assert.ok(zapli.tables.note.some((n) => n.body === "On the train"));
     } else if (testCase === "race") {
@@ -788,7 +799,7 @@ if (access) {
 
 if (MODE === "preview") {
   assert.ok(text().includes(T.previewBanner), "the preview says it is one");
-  assert.ok(cardFor(lang === "sk" ? "Nákup" : "Groceries"), "made-up notes show");
+  assert.ok(cardFor(lang === "en" ? "Groceries" : "Nákup"), "made-up notes show");
   await tap(tx("newNote"));
   await sleep(50);
   typeInto(all(".body-input")[0], "A preview note");
@@ -827,7 +838,7 @@ if (MODE === "fresh") {
 }
 
 // live: a phone with the made-up notes
-const groceries = lang === "sk" ? "Nákup" : "Groceries";
+const groceries = lang === "en" ? "Groceries" : "Nákup";
 assert.ok(cardFor(groceries), "notes show");
 assert.ok(text().includes(T.pinnedSection), "pinned notes have their section");
 assert.ok(all(".dock").length === 1, "the dock is there");
@@ -923,14 +934,10 @@ assert.ok(history.state && history.state.select, "the late contextmenu and the l
 assert.equal(all(".card.selected").length, 1, "one note is selected");
 // Another tap a moment later selects a second note, and a second tap takes it out again.
 await sleep(600);
-cardFor(lang === "sk" ? "Palacinky" : "Pancakes")
-  .querySelector(".card-hit")
-  .click();
+cardFor({ cs: "Palačinky", sk: "Palacinky", en: "Pancakes" }[lang]).querySelector(".card-hit").click();
 await sleep(40);
 assert.equal(all(".card.selected").length, 2, "a tap adds a note to the selection");
-cardFor(lang === "sk" ? "Palacinky" : "Pancakes")
-  .querySelector(".card-hit")
-  .click();
+cardFor({ cs: "Palačinky", sk: "Palacinky", en: "Pancakes" }[lang]).querySelector(".card-hit").click();
 await sleep(40);
 assert.equal(all(".card.selected").length, 1, "a second tap takes it out");
 await tap(T.delete);
@@ -961,7 +968,7 @@ assert.equal(location.hash, "#/");
 await tap(T.searchNotes);
 assert.equal(location.hash, "#/search");
 const input = all(".search-input")[0];
-typeInto(input, lang === "sk" ? "ovsene" : "oat");
+typeInto(input, { cs: "ovesne", sk: "ovsene", en: "oat" }[lang]);
 await sleep(200);
 assert.ok(cardFor(groceries), "search finds an item of a checklist");
 assert.ok(all("mark").length >= 1, "the words are marked");

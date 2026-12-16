@@ -190,7 +190,11 @@ function applyLanguage() {
     // The browser's language is good enough.
   }
   ctx.lang = pickLanguage(store.ui.lang, phone);
-  ctx.locale = ctx.lang === "sk" ? "sk-SK" : String(phone).startsWith("en") ? phone : "en-GB";
+  ctx.locale = {
+    sk: "sk-SK",
+    cs: "cs-CZ",
+    en: String(phone).startsWith("en") ? String(phone).replace("_", "-") : "en-GB",
+  }[ctx.lang];
   ctx.t = translator(ctx.lang);
   ctx.country = store.ui.country && store.ui.country !== "auto" ? store.ui.country : countryFor(phone);
   document.documentElement.lang = ctx.lang;

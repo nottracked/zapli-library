@@ -29,15 +29,18 @@
     "strings": {
       "sharePurpose": {
         "en": "Send a bill and who owes what as text to the people you shared it with",
-        "sk": "Poslať účet a kto koľko platí ako text ľuďom, s ktorými ste sa delili"
+        "sk": "Poslať účet a kto koľko platí ako text ľuďom, s ktorými ste sa delili",
+        "cs": "Poslat lidem u stolu účet a přehled, kdo kolik platí, jako text"
       },
       "vibrationPurpose": {
         "en": "Vibrate lightly when you tap the number pad's keys and when the bill tears",
-        "sk": "Jemne zavibrovať, keď ťuknete na kláves a keď sa účet roztrhne"
+        "sk": "Jemne zavibrovať, keď ťuknete na kláves a keď sa účet roztrhne",
+        "cs": "Jemně zavibrovat při klepnutí na číselnou klávesu a při roztržení účtu"
       },
       "shareFlow": {
         "en": "The bill you share, with its names and amounts, as text to the app you pick",
-        "sk": "Účet, ktorý zdieľate, s menami a sumami, ako text do aplikácie, ktorú vyberiete"
+        "sk": "Účet, ktorý zdieľate, s menami a sumami, ako text do aplikácie, ktorú vyberiete",
+        "cs": "Účet se jmény a částkami jako text do aplikace, kterou vyberete"
       }
     }
   },
@@ -2915,8 +2918,8 @@ function buzz(kind = "light", now = Date.now()) {
 
 // ---------------------------------------------------------------- js/i18n.mjs
 modules["js/i18n.mjs"] = (() => {
-// Every text of the app in English and Slovak. A text with a count is an object of plural forms, picked by the
-// language's own rules ({one, few, many, other} in Slovak). The app's name is a name and stays as it is.
+// Every text of the app in English, Czech and Slovak. A text with a count is an object of plural forms, picked by the
+// language's own rules ({one, few, many, other} in Czech and Slovak). The app's name is a name and stays as it is.
 
 const en = {
   appName: "Split the bill",
@@ -3400,12 +3403,274 @@ const sk = {
   versionLine: "Split the bill {version}",
 };
 
-const STRINGS = { en, sk };
+const cs = {
+  appName: "Split the bill",
+  loading: "Načítám…",
+  somethingWrong: "Na této obrazovce se něco nepovedlo.",
+  couldNotLoad: "Účty se nepodařilo načíst.",
+  couldNotLoadHelp: "Zavřete aplikaci a otevřete ji znovu. Uložené účty v ní zůstanou.",
+  tryAgain: "Zkusit znovu",
+  back: "Zpět",
+  cancel: "Zrušit",
+  close: "Zavřít",
+  exit: "Ukončit",
+  exitFailed: "Účet je stále otevřený. Zkuste znovu klepnout na Ukončit.",
+  earlierCopy: "Dřívější místní kopie",
+  earlierHelp: "Účty a jména uložená v tomto telefonu včetně ukázkových účtů. Jsou oddělené od aktuálního seznamu.",
+  earlierDraft: "Rozpracovaný účet",
+  closeMessage: "Zavřít zprávu",
+  undo: "Vrátit zpět",
+  newBill: "Nový účet",
+  history: "Historie",
+  settings: "Nastavení",
+  bill: "Účet",
+  billWord: "Účet",
+  billAmount: "Částka na účtu",
+  billAmountIs: "Částka na účtu: {amount}. Klepnutím ji zadáte.",
+  nothingYet: "zatím nic",
+  currencyIs: "Měna: {currency}. Klepnutím ji změníte.",
+  showTable: "Ukázat u stolu",
+  share: "Sdílet",
+  save: "Uložit",
+  startHint: "Zadejte částku z účtu, vyberte spropitné a počet lidí.",
+  eachPays: "Každý zaplatí",
+  perPerson: "Na osobu",
+  someMore: {
+    one: "1 osoba zaplatí {amount}, aby součet seděl",
+    few: "{count} osoby zaplatí {amount}, aby součet seděl",
+    many: "{count} osoby zaplatí {amount}, aby součet seděl",
+    other: "{count} osob zaplatí {amount}, aby součet seděl",
+  },
+  totalIs: "Celkem {amount}",
+  tipIs: "Spropitné {amount}",
+  tipWithRate: "Spropitné {amount} ({rate})",
+  roundingAdds: "z toho {amount} za zaokrouhlení",
+  tip: "Spropitné",
+  custom: "Vlastní",
+  customTip: "Vlastní spropitné",
+  customTipIs: "Vlastní spropitné: {value}. Klepnutím ho změníte.",
+  typeIt: "Zadejte",
+  tipAs: "Spropitné jako",
+  tipAsPercent: "Spropitné v procentech",
+  tipAsAmount: "Spropitné jako částka",
+  tipPercent: "Spropitné v procentech",
+  tipAmount: "Výše spropitného",
+  people: "Lidé",
+  fewerPeople: "O osobu méně",
+  morePeople: "O osobu více",
+  peopleCount: { one: "{count} osoba", few: "{count} osoby", many: "{count} osoby", other: "{count} osob" },
+  personRemoved: "Odebráno: {name}",
+  rounding: "Zaokrouhlit nahoru",
+  roundNone: "Přesně",
+  roundEach: "Každý díl",
+  roundTotal: "Celkem",
+  roundTo: "Na",
+  roundToStep: "Zaokrouhlit nahoru na {step}",
+  split: "Rozdělit",
+  splitEven: "Rovným dílem",
+  splitShares: "Podle dílů",
+  splitAmounts: "Podle částek",
+  splitItems: "Podle položek",
+  help_even: "Každý platí stejně.",
+  help_shares: "Platí někdo za dva? Přidělte mu 2 díly.",
+  help_amounts: "Zadejte, kolik kdo utratil. Kdo nemá částku, podělí se o zbytek.",
+  help_items:
+    "Přidejte, co jste si objednali, a klepnutím označte, kdo co měl. Když u položky nikoho neoznačíte, rozdělí se mezi všechny.",
+  addNames: "Jména (nepovinné)",
+  addPerson: "Přidat osobu",
+  tapToAdd: "Klepnutím přidáte jméno",
+  addName: "Přidat {name}",
+  personN: "Osoba {n}",
+  nameOfPerson: "Jméno osoby {n}",
+  fewerShares: "O díl méně pro {name}",
+  moreShares: "O díl více pro {name}",
+  sharesOf: {
+    one: "{name}: {count} díl",
+    few: "{name}: {count} díly",
+    many: "{name}: {count} dílu",
+    other: "{name}: {count} dílů",
+  },
+  sharesRest: "Podíl na zbytku",
+  amountOf: "{name} – částka",
+  amountOfIs: "{name} – částka: {amount}. Klepnutím ji zadáte.",
+  paysAmount: "platí {amount}",
+  removePersonNamed: "Odebrat {name}",
+  items: "Položky",
+  addItem: "Přidat položku",
+  itemN: "Položka {n}",
+  nameOfItem: "Název položky {n}",
+  price: "Cena",
+  priceOf: "{name} – cena",
+  priceOfIs: "{name} – cena: {amount}. Klepnutím ji zadáte.",
+  removeItemNamed: "Odstranit {name}",
+  hadIt: "{item} – {name}",
+  whoHad: "Kdo si objednal: {item}",
+  eachOfThem: {
+    one: "{amount}",
+    few: "Dělí se {count} osoby, každá platí {amount}",
+    many: "Dělí se {count} osoby, každá platí {amount}",
+    other: "Dělí se {count} osob, každá platí {amount}",
+  },
+  everyoneShares: "Nikdo není označený. Dělí se všichni.",
+  itemRemoved: "Odstraněno: {name}",
+  itemsAddUp: "Položky celkem: {amount}.",
+  note_itemsOver: "Položky převyšují účet o {amount}. Počítá se jejich součet.",
+  note_amountsOver: "Zadané částky převyšují účet o {amount}. Počítá se jejich součet.",
+  note_itemsRest: "V položkách chybí {amount} z účtu. O tuto částku se podělí všichni.",
+  note_amountsRest: "Zbývá {amount}. O zbytek se podělí lidé bez zadané částky.",
+  note_amountsShort: "Do celkové částky na účtu chybí {amount}. O zbytek se podělí všichni.",
+  note_noShares: "Nikdo nemá přidělený díl, proto všichni platí stejně.",
+  whoOwes: "Kdo kolik platí",
+  paidAll: "Celý účet {amount} platí {name}",
+  ownShare: "{name} – vlastní díl",
+  pennyMore: "Platí o nejmenší jednotku měny víc, aby součet seděl",
+  penniesNote: {
+    one: "1 osoba platí o {unit} víc, aby součet přesně odpovídal účtu.",
+    few: "{count} osoby platí o {unit} víc, aby součet přesně odpovídal účtu.",
+    many: "{count} osoby platí o {unit} víc, aby součet přesně odpovídal účtu.",
+    other: "{count} osob platí o {unit} víc, aby součet přesně odpovídal účtu.",
+  },
+  owedBack: "{name} dostane zpět celkem {amount}.",
+  whoPaid: "Kdo platí?",
+  nobodyYet: "Zatím nikdo",
+  paidBy: "Platí {name}",
+  taxService: "Daň a obsluha",
+  taxLabel: "Daň",
+  serviceLabel: "Poplatek za obsluhu",
+  none: "Bez",
+  percent: "Procenta",
+  fixedAmount: "Částka",
+  taxIs: "Daň: {value}. Klepnutím ji zadáte.",
+  serviceIs: "Poplatek za obsluhu: {value}. Klepnutím ho zadáte.",
+  taxWhere: "Započítání daně",
+  taxIncluded: "V částce účtu",
+  taxOnTop: "Přičíst",
+  serviceHelp: "Poplatek se přičte k účtu a počítá se z částky bez daně.",
+  tipOn: "Spropitné z částky",
+  tipBeforeTax: "Bez daně",
+  tipAfterTax: "S daní",
+  sumTaxIn: "daň {amount} v ceně",
+  sumTaxAdded: "daň {amount} navíc",
+  sumService: "obsluha {amount}",
+  sumTipBefore: "spropitné z částky bez daně",
+  sumTipAfter: "spropitné z částky s daní",
+  lineBill: "Účet",
+  lineTaxIn: "Z toho daň",
+  lineTaxAdded: "Daň",
+  lineService: "Obsluha",
+  lineTip: "Spropitné",
+  lineTipRate: "Spropitné ({rate})",
+  lineRounding: "Zaokrouhlení nahoru",
+  lineTotal: "Celkem",
+  numberPadFor: "Klávesnice: {field}",
+  deleteDigit: "Smazat poslední číslici",
+  clearField: "Vymazat",
+  addAnother: "Přičíst další částku",
+  doubleZero: "Dvě nuly",
+  decimalMark: "Desetinná čárka",
+  done: "Hotovo",
+  newBillStarted: "Nový účet je připravený.",
+  shareDenied: "Aplikace nemá oprávnění ke sdílení. Můžete ho zapnout v oprávněních aplikace.",
+  shareFailed: "Účet se nepodařilo sdílet. Zkuste to znovu.",
+  shareTitle: "Účet jako text",
+  shareCopyHelp: "Sdílení funguje v telefonu. Tady můžete text označit a zkopírovat.",
+  billNameHint: "Například páteční pizza",
+  saveTitle: "Uložit do historie",
+  billName: "Název",
+  date: "Datum",
+  savedToHistory: "Uloženo do historie: {name}",
+  openHistory: "Otevřít",
+  saveFailed: "Účet se nepodařilo uložit. Zkuste to znovu.",
+  findCurrency: "Hledat měnu",
+  noCurrency: "Takovou měnu jsme nenašli.",
+  currency: "Měna",
+  sharePaid: "Celý účet {amount} platí {name}. Ostatní vrátí tyto částky:",
+  sharePaysBack: "{from} → {to}: {amount}",
+  shareEach: {
+    one: "1 osoba, {amount}",
+    few: "{count} osoby, každá {amount}",
+    many: "{count} osoby, každá {amount}",
+    other: "{count} osob, každá {amount}",
+  },
+  everyone: "všichni",
+  tableEmpty: "Zatím není co ukázat",
+  tableEmptyHelp: "Nejdřív zadejte částku z účtu.",
+  backToBill: "Zpět na účet",
+  payBack: "{name} dostane zpět:",
+  noBills: "Zatím žádné uložené účty",
+  noBillsHelp: "Pod výsledkem klepněte na Uložit. Účet se tu zobrazí s názvem a datem.",
+  billGone: "Tento účet už tu není",
+  billGoneHelp: "Účet byl smazán.",
+  useAgain: "Použít znovu",
+  delete: "Smazat",
+  whoPaidWhat: "Kdo kolik platil",
+  usedAgain: "Nový účet má stejné lidi a spropitné jako účet {name}.",
+  billDeleted: "Smazáno: {name}",
+  tipping: "Spropitné",
+  tipButtons: "Tlačítka spropitného (%)",
+  tipButtonsHelp: "Zadejte až šest hodnot v procentech. Jednotlivé hodnoty oddělte středníkem.",
+  presetsInvalid: "Zadejte nejvýše šest hodnot od 0 do 100 procent.",
+  presetsSaved: "Tlačítka spropitného jsou uložená.",
+  lastTipHelp: "Nový účet použije poslední nastavení spropitného a zaokrouhlení.",
+  usualTips: "Obvyklé spropitné u nás",
+  usualTipsDone: "Tlačítka, spropitné a zaokrouhlení se nastavily podle zvyklostí ve vaší zemi.",
+  money: "Peníze",
+  currencySet: "Nové účty budou v měně {currency}.",
+  currencyHelp: "Počet desetinných míst závisí na měně. Pro každý účet můžete zvolit jinou měnu klepnutím nad částkou.",
+  numberStyle: "Zápis čísel",
+  phoneStyle: "Podle telefonu ({example})",
+  rememberNames: "Pamatovat si jména",
+  rememberNamesHelp: "Jména zadaná na účtu se nabídnou i u dalšího účtu. Zůstanou v tomto telefonu.",
+  forgetName: "Zapomenout jméno {name}",
+  noNames: "Zatím žádná jména.",
+  forgetAll: "Zapomenout všechna jména",
+  forgetAllQ: "Zapomenout všechna jména?",
+  forgetAllBody: "V uložených účtech jména zůstanou.",
+  nameForgotten: "Zapomenuto: {name}",
+  language: "Jazyk",
+  phoneLanguage: "Podle telefonu",
+  savedBills: "Uložené účty",
+  savedBillsHelp: {
+    one: "V historii je 1 účet.",
+    few: "V historii jsou {count} účty.",
+    many: "V historii je {count} účtu.",
+    other: "V historii je {count} účtů.",
+  },
+  deleteAll: "Smazat všechny uložené účty",
+  deleteAllQ: {
+    one: "Smazat 1 uložený účet?",
+    few: "Smazat {count} uložené účty?",
+    many: "Smazat {count} uloženého účtu?",
+    other: "Smazat {count} uložených účtů?",
+  },
+  deleteAllBody: "Hned po smazání můžete tuto akci vrátit.",
+  allDeleted: {
+    one: "Smazán 1 účet.",
+    few: "Smazány {count} účty.",
+    many: "Smazáno {count} účtu.",
+    other: "Smazáno {count} účtů.",
+  },
+  aboutText: "Funguje bez internetu, reklam a registrace. Dokud účet sami nenasdílíte, nic neopustí váš telefon.",
+  eachPart: "Díl každého z vás",
+  savedStamp: "Uloženo",
+  sound: "Zvuk a vibrace",
+  sounds: "Zvuky",
+  vibration: "Vibrace",
+  vibrationHelp: "Telefon lehce zavibruje při každém stisku klávesy i při roztržení účtu.",
+  soundsHelp:
+    "Tiché cvakání kláves, zvuk trhání papíru při dělení účtu a cinknutí mince za každou drobnou částku navíc.",
+  versionLine: "Split the bill {version}",
+};
 
-/** The app's language: the user's choice, else Slovak on a Slovak phone, else English. */
+const STRINGS = { en, sk, cs };
+
+/** The app's language: the user's choice, then the phone's language, then English. */
 function pickLanguage(choice, phone) {
-  if (choice === "en" || choice === "sk") return choice;
-  return /^sk\b/i.test(String(phone || "")) ? "sk" : "en";
+  if (Object.hasOwn(STRINGS, choice)) return choice;
+  const code = String(phone || "")
+    .toLowerCase()
+    .split(/[-_]/, 1)[0];
+  return Object.hasOwn(STRINGS, code) ? code : "en";
 }
 
 /** t(key, values) for a language: plural forms by `count` (or `n`), {name} placeholders filled in. */
@@ -3689,17 +3954,25 @@ const ctx = {
 function exitButton(save) {
   const z = ctx.zapli;
   if (!z?.supports?.("app.close") || typeof z.app?.close !== "function") return null;
+  let waiting = false;
   const leave = button(
     t("exit"),
     async () => {
-      if (leave.disabled) return;
-      leave.disabled = true;
+      if (waiting || leave.disabled) return;
+      waiting = true;
       try {
-        save?.();
+        // Finish the final save before the question so Exit always uses a fresh tap.
+        const saved = await save?.();
+        if (document.hidden || leave.isConnected === false) return;
+        if (saved === false) return snack(t("saveFailed"));
+        if (!(await window.confirmToolExit()) || leave.isConnected === false) return;
+        leave.disabled = true;
         await z.app.close();
       } catch {
         leave.disabled = false;
         snack(t("exitFailed"));
+      } finally {
+        waiting = false;
       }
     },
     "icon",
@@ -5276,6 +5549,7 @@ class Store {
     this.storage = null;
     this.settings = { ...DEFAULT_SETTINGS };
     this.draft = null;
+    this.pendingWrite = Promise.resolve();
     this.billRecords = [];
     this.people = [];
     this.listeners = new Set();
@@ -5413,6 +5687,7 @@ class Store {
   }
 
   syncPreview() {
+    let saved = false;
     const p = this.preview;
     this.billRecords = [...p.bills].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
     this.people = [...p.people].sort((a, b) => (b.uses || 0) - (a.uses || 0));
@@ -5428,11 +5703,13 @@ class Store {
             next: p.next,
           }),
         );
+        saved = true;
       } catch {
         // A full or blocked storage: the preview keeps working from memory.
       }
     }
     this.changed();
+    return saved;
   }
 
   previewId(prefix) {
@@ -5442,8 +5719,15 @@ class Store {
 
   // ---------------------------------------------------------------- settings and the bill on the screen
 
+  // Finish older writes first so a slow autosave cannot overwrite a more recent bill.
+  write(key, value) {
+    const next = this.pendingWrite.then(() => this.zapli.data.kv.set(key, value));
+    this.pendingWrite = next.catch(() => {});
+    return next;
+  }
+
   async writeSettings() {
-    if (this.live) await this.zapli.data.kv.set("settings", this.settings);
+    if (this.live) await this.write("settings", this.settings);
     else if (this.preview) this.syncPreview();
   }
 
@@ -5458,11 +5742,13 @@ class Store {
     this.draft = draft;
     if (this.live) {
       try {
-        await this.zapli.data.kv.set("draft", draft);
+        await this.write("draft", draft);
+        return true;
       } catch {
-        // The next change tries again.
+        return false;
       }
-    } else if (this.preview) this.syncPreview();
+    }
+    return this.preview ? this.syncPreview() : false;
   }
 
   /** A new, empty bill with the remembered settings; returns the old one for Undo. */
@@ -6040,6 +6326,7 @@ let pad = null; // the field the number pad types into: {kind, id}
 let regions = {};
 let screenEl = null;
 let persistTimer = 0;
+let edits = 0;
 let extrasOpen = false;
 let namesOpen = false;
 let started = false;
@@ -6214,16 +6501,18 @@ function typed() {
 }
 
 function persistSoon() {
+  edits++;
   clearTimeout(persistTimer);
   persistTimer = setTimeout(persist, 250);
 }
 
 /** Keeps the bill and remembers the last tip, rounding, currency and number of people for the next bill. */
-function persist() {
+async function persist(final = false) {
   clearTimeout(persistTimer);
-  if (!draft) return;
+  if (!draft) return true;
   const store = ctx.store;
-  store.saveDraft(draft);
+  const revision = edits;
+  const writing = store.saveDraft(draft);
   const s = store.settings;
   const patch = {};
   const tipNow = !draft.tipCustom ? draft.tipRate : draft.tipKind === "percent" ? toUnits(draft.tipText, 3) : null;
@@ -6233,7 +6522,13 @@ function persist() {
   if (draft.tipOn !== s.tipOn) patch.tipOn = draft.tipOn;
   if (draft.currency !== s.currency) patch.currency = draft.currency;
   if (draft.people.length !== s.people && draft.people.length <= 12) patch.people = draft.people.length;
-  if (Object.keys(patch).length) store.saveSettings(patch);
+  try {
+    if (Object.keys(patch).length) await store.saveSettings(patch);
+    else if (final && store.live) await store.writeSettings();
+    return (await writing) && revision === edits;
+  } catch {
+    return false;
+  }
 }
 
 function paused() {
@@ -6270,7 +6565,7 @@ function render() {
         button(t("newBill"), () => fresh(), "icon", { iconName: "fresh" }),
         button(t("history"), () => ctx.go("#/history"), "icon", { iconName: "history" }),
         button(t("settings"), () => ctx.go("#/settings"), "icon", { iconName: "settings" }),
-        exitButton(persist),
+        exitButton(() => persist(true)),
       ],
     }),
     region("hero", "section"),
@@ -8157,6 +8452,7 @@ function render() {
     ["auto", t("phoneLanguage")],
     ["en", "English"],
     ["sk", "Slovenčina"],
+    ["cs", "Čeština"],
   ];
   return h(
     "div",
@@ -8557,21 +8853,15 @@ function phoneTag() {
   } catch {
     // The browser's language is good enough.
   }
-  return String(phone);
+  return String(phone).replace(/_/g, "-");
 }
 
 function applyLanguage() {
   const phone = phoneTag();
   ctx.phone = phone;
   ctx.lang = pickLanguage(store.settings.lang, phone);
-  ctx.locale =
-    ctx.lang === "sk"
-      ? phone.toLowerCase().startsWith("sk")
-        ? phone
-        : "sk-SK"
-      : phone.startsWith("en")
-        ? phone
-        : "en-GB";
+  const defaultLocale = { sk: "sk-SK", cs: "cs-CZ", en: "en-GB" };
+  ctx.locale = phone.toLowerCase().split("-")[0] === ctx.lang ? phone : defaultLocale[ctx.lang];
   const style = NUMBER_STYLES[store.settings.numberStyle] || null;
   ctx.numberLocale = style || phone;
   ctx.t = translator(ctx.lang);
@@ -8728,5 +9018,98 @@ start();
   return { parseRoute };
 })();
     </script>
+<script data-exit-dialog>
+// The page stays open unless the person presses Exit in this dialog.
+(() => {
+  let asking = false;
+  window.confirmToolExit = async (locale) => {
+    if (asking || document.hidden) return false;
+    const lang = (locale || document.documentElement.lang || "en").toLowerCase().split("-")[0];
+    const [question, stay, leave] = lang === "cs"
+      ? ["Ukončit nástroj?", "Zůstat", "Ukončit"]
+      : lang === "sk"
+        ? ["Ukončiť nástroj?", "Zostať", "Ukončiť"]
+        : ["Exit this tool?", "Stay", "Exit"];
+    const box = document.createElement("dialog");
+    box.id = "zapli-exit-confirm";
+    box.lang = lang;
+    box.setAttribute("aria-labelledby", "zapli-exit-title");
+    const style = document.createElement("style");
+    style.textContent = `
+        #zapli-exit-confirm[open] {
+          all: revert; position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+          display: block; width: min(22rem, 92vw); max-height: 90vh; overflow: auto;
+          padding: 22px; background: #fff; color: #17213a; border: 0; border-radius: 22px;
+          box-shadow: 0 16px 54px #07102844; font: 1rem/1.35 system-ui, sans-serif;
+        }
+        #zapli-exit-confirm::backdrop { background: rgba(8, 15, 32, .55); }
+        #zapli-exit-confirm h2 {
+          all: unset; display: block; font-size: 1.24em; font-weight: 700;
+          text-align: center; overflow-wrap: anywhere; margin-bottom: 20px;
+        }
+        #zapli-exit-confirm div { all: unset; display: flex; flex-wrap: wrap; gap: 10px; }
+        #zapli-exit-confirm button {
+          all: unset; display: block; flex: 1 1 5em; padding: 4px 12px; min-height: 44px;
+          text-align: center; overflow-wrap: anywhere; border-radius: 14px; cursor: pointer;
+          font-weight: 650; color: #203458; background: #e9eef8;
+        }
+        #zapli-exit-confirm button[data-leave] { background: #3156bc; color: white; }
+        #zapli-exit-confirm button:focus-visible { outline: 3px solid #7998ef; outline-offset: 2px; }
+        #zapli-exit-confirm button:active { opacity: .8; }
+        @media (prefers-color-scheme: dark) {
+          #zapli-exit-confirm[open] { background: #20283a; color: #f7f9ff; }
+          #zapli-exit-confirm button { background: #36435b; color: #fff; }
+          #zapli-exit-confirm button[data-leave] { background: #b7caff; color: #132854; }
+        }
+    `;
+    const heading = document.createElement("h2");
+    heading.id = "zapli-exit-title";
+    heading.textContent = question;
+    const actions = document.createElement("div");
+    const cancel = document.createElement("button");
+    const confirm = document.createElement("button");
+    cancel.type = confirm.type = "button";
+    cancel.setAttribute("data-stay", "");
+    cancel.setAttribute("autofocus", "");
+    confirm.setAttribute("data-leave", "");
+    cancel.textContent = stay;
+    confirm.textContent = leave;
+    actions.append(cancel, confirm);
+    box.append(style, heading, actions);
+    if (typeof box.showModal !== "function") return window.confirm(question);
+    asking = true;
+    return new Promise((resolve) => {
+      let done = false;
+      function finish(leave) {
+        if (done) return;
+        done = true;
+        window.removeEventListener("pagehide", dismiss);
+        document.removeEventListener("visibilitychange", dismiss);
+        if (box.open) box.close();
+        box.remove();
+        asking = false;
+        resolve(leave);
+      }
+      const dismiss = () => finish(false);
+      cancel.addEventListener("click", dismiss);
+      confirm.addEventListener("click", () => finish(!document.hidden));
+      box.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        dismiss();
+      });
+      box.addEventListener("close", dismiss);
+      box.addEventListener("keydown", (event) => event.stopPropagation());
+      window.addEventListener("pagehide", dismiss);
+      document.addEventListener("visibilitychange", dismiss);
+      document.body.append(box);
+      try {
+        box.showModal();
+      } catch {
+        dismiss();
+      }
+    });
+  };
+})();
+</script>
     </body>
 </html>

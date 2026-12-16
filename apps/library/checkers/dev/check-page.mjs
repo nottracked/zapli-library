@@ -1,10 +1,10 @@
 // Checks the page without a browser (Node 22):
-//  - every id the code looks up is in index.html, every control has its name in both languages (the words of its
+//  - every id the code looks up is in index.html, every control has its name in all languages (the words of its
 //    own button, data-t-label on icon-only buttons, a name of its own on every radio and switch), the stylesheet
 //    gives every control at least 48 px, and the version line names the game and its version;
 //  - then the page itself (js/main.mjs) runs on a stand-in for the browser (dev/fake-dom.mjs) in scenarios, each in a
 //    process of its own: a first start in English and a game against the computer move by move (its answer, Undo,
-//    Redo, a hint, the moves, the menu, every sheet), the page in Slovak, a refused move and its explanation, a
+//    Redo, a hint, the moves, the menu, every sheet), the page in Slovak and Czech, a refused move and its explanation, a
 //    practice position solved, a capture begun and saved, settings kept, two players across the table or passing
 //    the phone, and leaving the app without writing an unchanged game over a newer one.
 // Run: node dev/check-page.mjs
@@ -48,7 +48,10 @@ if (!scenario) {
     const filled = ["btn-continue", "btn-play", "btn-duo", "btn-practice", "confirm-yes"].includes(id);
     check(label || t || filled, `the button #${id} has no name`);
     for (const key of [label, t].filter(Boolean))
-      check(STRINGS.en[key] && STRINGS.sk[key], `the name of #${id} (${key}) is missing in a language`);
+      check(
+        STRINGS.en[key] && STRINGS.sk[key] && STRINGS.cs[key],
+        `the name of #${id} (${key}) is missing in a language`,
+      );
     if (!t && !filled) check(Boolean(label), `the icon-only button #${id} has no data-t-label`);
   }
   for (const m of html.matchAll(/<input\b([^>]*)\/?>/g)) {
@@ -58,7 +61,11 @@ if (!scenario) {
     const aria = (/data-t-(?:aria|label)="([^"]+)"/.exec(attrs) || [])[1];
     check(Boolean(aria), `an input has no name of its own (data-t-aria or data-t-label): ${attrs.trim().slice(0, 60)}`);
     check(!/aria-labelledby=/.test(attrs), `an input takes its name from other text: ${attrs.trim().slice(0, 60)}`);
-    if (aria) check(STRINGS.en[aria] && STRINGS.sk[aria], `the input's name (${aria}) is missing in a language`);
+    if (aria)
+      check(
+        STRINGS.en[aria] && STRINGS.sk[aria] && STRINGS.cs[aria],
+        `the input's name (${aria}) is missing in a language`,
+      );
   }
   // Targets: every control's rule gives it at least 48 px.
   const css = readFileSync(join(pkg, "css", "app.css"), "utf8");
@@ -92,7 +99,8 @@ if (!scenario) {
   // The phone's text zoom does not grow rem lengths: no width or height around text is capped in rem.
   check(!/(?:max-)?(?:width|height):[^;]*\d+(?:\.\d+)?rem/.test(css), "a width or height is capped in rem");
   let failed = 0;
-  for (const s of ["en", "sk", "refuse", "drill", "pending", "settings", "seat", "leave"]) {
+  const scenarios = ["en", "sk", "cs", "refuse", "drill", "pending", "settings", "seat", "leave"];
+  for (const s of scenarios) {
     const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), s], {
       encoding: "utf8",
       cwd: join(here, ".."),
@@ -109,7 +117,7 @@ if (!scenario) {
     console.error(problems.join("\n"));
     process.exit(1);
   }
-  console.log(`page: ok (${checks} checks, 8 scenarios)`);
+  console.log(`page: ok (${checks} checks, ${scenarios.length} scenarios)`);
   process.exit(0);
 }
 
@@ -138,7 +146,7 @@ const cell = (sq) => $("cells").children.find((c) => c.dataset.sq === String(sq)
 const shownGame = () => M.normGame(load("game").snap);
 const { STRINGS } = await import("../package/js/ui/strings.mjs");
 
-if (scenario === "sk") save("settings", { ui: "sk", seen: true });
+if (scenario === "sk" || scenario === "cs") save("settings", { ui: scenario, seen: true });
 if (scenario === "settings") save("settings", { board: "marble", pieces: "jade", marks: false, sound: false });
 if (scenario === "refuse") {
   const b = Array.from(
@@ -239,7 +247,10 @@ if (scenario === "en") {
   $("btn-play-back").click();
   await dom.advance(300);
   check(
-    $("btn-play").hidden && $("btn-options").textContent === "New game" && !$("btn-continue").hidden && /English · Strong|English · Casual/.test($("continue-sub").textContent),
+    $("btn-play").hidden &&
+      $("btn-options").textContent === "New game" &&
+      !$("btn-continue").hidden &&
+      /English · Strong|English · Casual/.test($("continue-sub").textContent),
     `Continue names the game (${$("continue-sub").textContent})`,
   );
   $("btn-stats").click();
@@ -286,18 +297,21 @@ if (scenario === "en") {
   );
 }
 
-if (scenario === "sk") {
+if (scenario === "sk" || scenario === "cs") {
   check(
-    document.documentElement.lang === "sk" && $("home-title").textContent === "Checkers",
-    "the name stays in Slovak",
+    document.documentElement.lang === scenario && $("home-title").textContent === "Checkers",
+    "the page language or game name is wrong",
   );
   for (const el of document.querySelectorAll("[data-t]"))
-    check(el.textContent === STRINGS.sk[el.dataset.t], `#${el.id || el.dataset.t} is not in Slovak`);
+    check(el.textContent === STRINGS[scenario][el.dataset.t], `#${el.id || el.dataset.t} is not in ${scenario}`);
   for (const el of document.querySelectorAll("[data-t-label]"))
-    check(el.getAttribute("aria-label") === STRINGS.sk[el.dataset.tLabel], `the label of #${el.id} is not in Slovak`);
+    check(
+      el.getAttribute("aria-label") === STRINGS[scenario][el.dataset.tLabel],
+      `the label of #${el.id} is not in ${scenario}`,
+    );
   check(
-    $("practice-sub").textContent === "Vyriešené 0 z 18",
-    `the practice line in Slovak (${$("practice-sub").textContent})`,
+    $("practice-sub").textContent === (scenario === "cs" ? "Vyřešeno 0 z 18" : "Vyriešené 0 z 18"),
+    `the practice line in ${scenario} (${$("practice-sub").textContent})`,
   );
 }
 

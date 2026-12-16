@@ -172,3 +172,41 @@ test("a slow app write cannot land last, even when saves share a millisecond", a
   assert.deepEqual(values.local, JSON.parse(JSON.stringify(values.remote)));
   assert.ok(values.remote.savedAt > 1000);
 });
+
+test("every language distinguishes returning to sectors from closing Litadlo and explains both saves", () => {
+  const section = html.slice(html.indexOf("const STRINGS ="), html.indexOf("const lang = (() =>"));
+  const text = runInNewContext(section + "\nSTRINGS");
+  for (const [lang, exit] of Object.entries({ en: "Exit", sk: "Ukončiť", cs: "Ukončit" })) {
+    const t = text[lang];
+    assert.equal(t.exit, exit);
+    assert.match(t.saveExit, /sector|sektor/i);
+    assert.ok(t.exitWarning && t.switchDetail && t.saveHint && t.eraseBoth);
+    assert.match(t.otherSave({ sectors: 2, total: 8, xp: 123 }), /2.*8.*123/);
+  }
+});
+
+test("the pause screen stays open until a successful save and an explicit Exit", async () => {
+  const section = html.slice(html.indexOf("let leaving = false;"), html.indexOf("function wirePlatform()"));
+  const events = [];
+  const pause = { open: true, close() { events.push("dismiss pause"); } };
+  let leave = false;
+  const exit = runInNewContext(section + "\nexitGame", {
+    document: { hidden: false },
+    $: () => pause,
+    Store: { save: async () => events.push("save") },
+    withTimeout: (promise) => promise,
+    window: {
+      confirmToolExit: async () => {
+        events.push("ask");
+        return leave;
+      },
+      zapli: { app: { close: async () => events.push("close") } },
+    },
+  });
+  const button = { currentTarget: { getClientRects: () => [{}] } };
+  await exit(button);
+  assert.deepEqual(events, ["save", "ask"]);
+  leave = true;
+  await exit(button);
+  assert.deepEqual(events.slice(2), ["save", "ask", "dismiss pause", "close"]);
+});

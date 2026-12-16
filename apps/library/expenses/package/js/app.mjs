@@ -357,7 +357,7 @@ async function start() {
   applyLanguage();
   main.appendChild(h("p", { class: "loading", role: "status", text: t("loading") }));
   try {
-    await store.open();
+    await store.open(ctx.lang);
   } catch (error) {
     applyLanguage();
     main.textContent = "";

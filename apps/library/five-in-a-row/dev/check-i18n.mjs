@@ -1,36 +1,45 @@
-// Checks the English and Slovak texts without a browser (Node 22):
-//  - both languages have exactly the same keys, none empty;
-//  - plurals have the forms each language needs (English one and other; Slovak one, few, many and other), each with
+// Checks the English, Slovak and Czech texts without a browser (Node 22):
+//  - all languages have exactly the same keys, none empty;
+//  - plurals have the forms each language needs (English one and other; Slovak and Czech one, few, many and other), each with
 //    its "#";
-//  - every {placeholder} of an English text is in the Slovak one, and the other way round;
+//  - every {placeholder} of an English text appears in every translation and vice versa;
 //  - every key the page and the code use exists: data-t and data-t-label in index.html, t("…") and tn("…") in the
 //    modules, keys picked in a condition or set as a message ({ key: "…" }), and the keys made from names (level0
 //    to level3, rule_…, opening_…, forbidden_…);
 //  - every key is used;
 //  - the game's name is never translated, and no text uses a word reserved for Zapli's own screens;
-//  - every capability's purpose in the manifest has an English and a Slovak text.
+//  - every capability's purpose in the manifest has a text in every language.
 // Run: node dev/check-i18n.mjs
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { pickLang, SUPPORTED } from "../package/js/core/i18n.mjs";
 import { STRINGS } from "../package/js/ui/strings.mjs";
 import { RULES, OPENINGS } from "../package/js/game/rules.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = join(here, "..", "package");
 const problems = [];
-const { en, sk } = STRINGS;
+const { en } = STRINGS;
+if (
+  pickLang("auto", "cs-CZ") !== "cs" ||
+  pickLang("auto", "CS_cz") !== "cs" ||
+  pickLang("cs", "en-US") !== "cs" ||
+  pickLang("sk", "cs-CZ") !== "sk" ||
+  pickLang("auto", "de-AT") !== "en"
+)
+  problems.push("phone and chosen languages");
+if (SUPPORTED.some((code) => !STRINGS[code])) problems.push("missing language table");
 
-const FORMS = { en: ["one", "other"], sk: ["one", "few", "many", "other"] };
+const FORMS = { en: ["one", "other"], sk: ["one", "few", "many", "other"], cs: ["one", "few", "many", "other"] };
 const holes = (text) =>
   Array.from(String(text).matchAll(/\{(\w+)\}/g), (m) => m[1])
     .sort()
     .join(",");
 
-for (const [lang, table] of Object.entries({ en, sk })) {
-  const other = lang === "en" ? sk : en;
+for (const [lang, table] of Object.entries(STRINGS)) {
   for (const [key, value] of Object.entries(table)) {
-    if (!(key in other)) problems.push(`${lang} has "${key}", the other language does not`);
+    if (!(key in en)) problems.push(`${lang} has "${key}", missing in English`);
     if (typeof value === "object") {
       const forms = Object.keys(value).sort().join(",");
       if (forms !== FORMS[lang].slice().sort().join(",")) problems.push(`${lang}.${key}: plural forms ${forms}`);
@@ -44,14 +53,19 @@ for (const [lang, table] of Object.entries({ en, sk })) {
     }
   }
 }
-for (const key of Object.keys(en)) {
-  if (!(key in sk)) continue;
-  const a = typeof en[key] === "object" ? en[key].other : en[key];
-  const b = typeof sk[key] === "object" ? sk[key].other : sk[key];
-  if (holes(a) !== holes(b)) problems.push(`"${key}": placeholders {${holes(a)}} in English, {${holes(b)}} in Slovak`);
+for (const [lang, table] of Object.entries(STRINGS)) {
+  for (const [key, source] of Object.entries(en)) {
+    if (!(key in table) || typeof source !== typeof table[key]) {
+      problems.push(`${lang} has a missing or mismatched "${key}"`);
+      continue;
+    }
+    const forms = (value) => (typeof value === "object" ? Object.values(value) : [value]);
+    if (new Set([...forms(source), ...forms(table[key])].map(holes)).size > 1)
+      problems.push(`${lang}.${key}: placeholders differ between forms or languages`);
+  }
+  if (table.appName !== "Five in a Row" || !table.version?.startsWith("Five in a Row "))
+    problems.push(`${lang}: name or version line is translated`);
 }
-if (en.appName !== "Five in a Row" || sk.appName !== "Five in a Row") problems.push("the game's name is translated");
-if (!/Five in a Row/.test(sk.version)) problems.push("the version line translates the game's name");
 
 // Keys the page and the code use.
 const used = new Set();
@@ -79,7 +93,7 @@ for (const k of used) if (!(k in en)) problems.push(`the code uses "${k}", which
 for (const k of Object.keys(en)) if (!used.has(k)) problems.push(`"${k}" is in the texts, but nothing uses it`);
 
 // The manifest's own texts: every capability's purpose is a key of the manifest's strings, so Zapli's install screen
-// shows it in the phone's language, with an English and a Slovak text of 10 to 140 characters.
+// shows it in the phone's language, with a text in every language of 10 to 140 characters.
 const manifest = JSON.parse(readFileSync(join(pkg, "manifest.json"), "utf8"));
 const manifestStrings = (manifest.i18n && manifest.i18n.strings) || {};
 for (const [id, perm] of Object.entries(manifest.permissions || {})) {
@@ -89,15 +103,15 @@ for (const [id, perm] of Object.entries(manifest.permissions || {})) {
     problems.push(`the purpose of ${id} is not a key of the manifest's strings, so it shows in one language only`);
     continue;
   }
-  for (const lang of ["en", "sk"]) {
+  for (const lang of SUPPORTED) {
     const text = String(entry[lang] || "").trim();
     if (text.length < 10 || text.length > 140)
       problems.push(`the ${lang} purpose of ${id} is ${text.length} characters long`);
   }
-  if (entry.en === entry.sk) problems.push(`the purpose of ${id} is not translated`);
+  if (entry.en === entry.sk || entry.en === entry.cs) problems.push(`the purpose of ${id} is not translated`);
 }
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log(`texts: ok (${Object.keys(en).length} keys in English and Slovak, ${used.size} used)`);
+console.log(`texts: ok (${Object.keys(en).length} keys in English, Slovak and Czech, ${used.size} used)`);

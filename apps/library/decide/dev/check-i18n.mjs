@@ -1,35 +1,44 @@
-// Checks the English and Slovak texts without a browser (Node 22):
-//  - both languages have exactly the same keys, none empty;
-//  - plurals have the forms each language needs (English one and other; Slovak one, few, many and other), each with
+// Checks the English, Slovak and Czech texts without a browser (Node 22):
+//  - all languages have exactly the same keys, none empty;
+//  - plurals have the forms each language needs (English one and other; Slovak and Czech one, few, many and other), each with
 //    its "#";
-//  - every {placeholder} of an English text is in the Slovak one, and the other way round;
+//  - every {placeholder} of an English text appears in every translation and vice versa;
 //  - every key the page and the code use exists (data-t and data-t-label in index.html; t("…"), tn("…") and keys
 //    written as text in the modules; the colour sets' names), and every key is used;
 //  - the app's name is never translated, and no text uses a word reserved for Zapli's own screens;
-//  - the manifest's own texts (purposes) exist in both languages and fit their length.
+//  - the manifest's own texts (purposes) exist in all languages and fit their length.
 // Run: node dev/check-i18n.mjs
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { pickLang, SUPPORTED } from "../package/js/core/i18n.mjs";
 import { STRINGS } from "../package/js/ui/strings.mjs";
 import { PALETTES } from "../package/js/tools/wheel.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = join(here, "..", "package");
 const problems = [];
-const { en, sk } = STRINGS;
+const { en } = STRINGS;
+if (
+  pickLang("auto", "cs-CZ") !== "cs" ||
+  pickLang("auto", "CS_cz") !== "cs" ||
+  pickLang("cs", "en-US") !== "cs" ||
+  pickLang("sk", "cs-CZ") !== "sk" ||
+  pickLang("auto", "de-AT") !== "en"
+)
+  problems.push("phone and chosen languages");
+if (SUPPORTED.some((code) => !STRINGS[code])) problems.push("missing language table");
 
-const FORMS = { en: ["one", "other"], sk: ["one", "few", "many", "other"] };
+const FORMS = { en: ["one", "other"], sk: ["one", "few", "many", "other"], cs: ["one", "few", "many", "other"] };
 const holes = (text) =>
   Array.from(String(text).matchAll(/\{(\w+)\}/g), (m) => m[1])
     .sort()
     .join(",");
 const RESERVED = /\b(Zapli|anyApp|Allow|Don't allow|Android|iPhone)\b/;
 
-for (const [lang, table] of Object.entries({ en, sk })) {
-  const other = lang === "en" ? sk : en;
+for (const [lang, table] of Object.entries(STRINGS)) {
   for (const [key, value] of Object.entries(table)) {
-    if (!(key in other)) problems.push(`${lang} has "${key}", the other language does not`);
+    if (!(key in en)) problems.push(`${lang} has "${key}", missing in English`);
     if (typeof value === "object") {
       const forms = Object.keys(value).sort().join(",");
       if (forms !== FORMS[lang].slice().sort().join(",")) problems.push(`${lang}.${key}: plural forms ${forms}`);
@@ -41,14 +50,19 @@ for (const [lang, table] of Object.entries({ en, sk })) {
     for (const text of texts) if (RESERVED.test(text)) problems.push(`${lang}.${key} uses a reserved word`);
   }
 }
-for (const key of Object.keys(en)) {
-  if (!(key in sk)) continue;
-  const a = typeof en[key] === "object" ? Object.values(en[key]).map(holes) : [holes(en[key])];
-  const b = typeof sk[key] === "object" ? Object.values(sk[key]).map(holes) : [holes(sk[key])];
-  if (new Set([...a, ...b]).size > 1) problems.push(`"${key}": placeholders differ between the forms or languages`);
+for (const [lang, table] of Object.entries(STRINGS)) {
+  for (const [key, source] of Object.entries(en)) {
+    if (!(key in table) || typeof source !== typeof table[key]) {
+      problems.push(`${lang} has a missing or mismatched "${key}"`);
+      continue;
+    }
+    const forms = (value) => (typeof value === "object" ? Object.values(value) : [value]);
+    if (new Set([...forms(source), ...forms(table[key])].map(holes)).size > 1)
+      problems.push(`${lang}.${key}: placeholders differ between forms or languages`);
+  }
+  if (table.appName !== "Decide" || !table.version?.startsWith("Decide "))
+    problems.push(`${lang}: name or version line is translated`);
 }
-if (en.appName !== "Decide" || sk.appName !== "Decide") problems.push("the app's name is translated");
-if (!/Decide/.test(sk.version)) problems.push("the version line translates the app's name");
 
 // Keys the page and the code use.
 const used = new Set();
@@ -81,7 +95,7 @@ for (const [id, perm] of Object.entries(manifest.permissions)) {
   const entry = manifest.i18n.strings[key];
   if (!entry) problems.push(`the purpose of ${id} has no text`);
   else
-    for (const lang of ["en", "sk"]) {
+    for (const lang of SUPPORTED) {
       const text = entry[lang] || "";
       if (text.length < 10 || text.length > 140)
         problems.push(`the ${lang} purpose of ${id} is ${text.length} characters long`);

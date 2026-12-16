@@ -31,7 +31,13 @@ test("the top bar offers Exit only after the host advertises it", async () => {
   const btn = ui.exitButton();
   assert.equal(btn.getAttribute("aria-label"), "Exit");
   assert.equal(count, 0);
+  window.confirmToolExit = async () => false;
   btn.click();
+  await settle();
+  assert.equal(count, 0, "Stay keeps the tool open");
+  window.confirmToolExit = async () => true;
+  btn.click();
+  await settle();
   assert.equal(count, 1);
   await settle();
   btn.click();
@@ -39,6 +45,8 @@ test("the top bar offers Exit only after the host advertises it", async () => {
   assert.equal(count, 2);
   ui.ctx.t = translator("sk");
   assert.equal(ui.exitButton().getAttribute("aria-label"), "Ukončiť");
+  ui.ctx.t = translator("cs");
+  assert.equal(ui.exitButton().getAttribute("aria-label"), "Ukončit");
   z.supports = () => false;
   assert.equal(ui.exitButton(), null);
 });

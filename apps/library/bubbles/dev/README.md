@@ -8,7 +8,7 @@ node dev/check-hex.mjs     # the grid's neighbours, finding a cell, a shot's pat
 node dev/check-rules.mjs   # matching, falling, pebbles, sparks, prisms, ripples, ceiling, endless rows, win, loss, saving
 node dev/check-aim.mjs     # a shot flies along the line the player saw: a finger rolling as it lifts never turns it
 node dev/check-levels.mjs  # every level and a year of daily levels cleared by the bot (--quick: 60 days, --verbose)
-node dev/check-i18n.mjs    # English and Slovak texts complete, alike and all used, the manifest's purposes in both
+node dev/check-i18n.mjs    # English, Slovak and Czech texts complete, alike and all used, the manifest's purposes in all three languages
 node dev/check-page.mjs    # ids, the version, saving to Zapli's store and back, every control's name, and the draw
                            # loop on a stand-in page: still scene, no frames; a touch or a key, frames again; ambient
                            # motion only for its window after a touch, never paused
@@ -19,7 +19,7 @@ node dev/check-motion.mjs  # the motion: every effect ends, on the outcome the g
 
 One more script needs a Chromium (Playwright's cached headless shell, or any Chrome named in `CHROME`), driven over
 the DevTools protocol with nothing but Node. It is not a check; it takes screenshots of every screen in light and dark,
-at 100 % and 200 % text, upright and sideways, in English and Slovak, reports script errors and anything wider than the
+at 100 % and 200 % text, upright and sideways, in English, Slovak and Czech, reports script errors and anything wider than the
 screen, switches and choices under 48 × 48 px and button labels on more than two lines, and always closes the browser:
 
 ```sh

@@ -1,6 +1,6 @@
 // Checks the game's rules and words without a browser (Node 22): the marks (letters guessed twice included), what
 // the guesses tell, hard mode, the hint's place, the guess counts, the guess being typed (CH, accents, the caret),
-// the word lists, a year of daily words in both languages and every length, practice words, and Slovak base forms.
+// the word lists, a year of daily words in all languages and every length, practice words, and Czech and Slovak base forms.
 // Run: node dev/check-game.mjs
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { score, knowledge, hardProblem, hintPlace, maxGuesses, isWin, LENGTHS } from "../package/js/game/rules.mjs";
 import { createWords, dailyWord, practiceWord, baseForms } from "../package/js/game/words.mjs";
 import { createDraft, tileOf, baseKey, VARIANTS } from "../package/js/game/draft.mjs";
-import { tiles } from "../package/js/core/letters.mjs";
+import { ALPHABETS, LANGS, tiles } from "../package/js/core/letters.mjs";
 import { addDays } from "../package/js/core/dates.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -147,40 +147,72 @@ eq(
   eq(en.tiles(), ["c", "h"], "English C and H stay two letters");
   eq([tileOf("sk", "Á"), tileOf("en", "á"), tileOf("sk", "ˇ")], ["á", null, null], "typed characters");
   eq([baseKey("sk", "ch"), baseKey("sk", "č"), baseKey("sk", "ľ"), baseKey("sk", "b")], ["c", "c", "l", "b"], "keys");
-  // Every Slovak letter can be typed from the keyboard: a key, or a key's accent.
-  const typeable = new Set(["qwertzuiopasdfghjklyxcvbnm"].flatMap((r) => Array.from(r)));
-  for (const list of Object.values(VARIANTS.sk)) list.forEach((v) => typeable.add(v));
-  const skLetters = "a á ä b c č d ď e é f g h ch i í j k l ĺ ľ m n ň o ó ô p q r ŕ s š t ť u ú v w x y ý z ž".split(
-    " ",
-  );
-  eq(
-    skLetters.filter((l) => !typeable.has(l)),
-    [],
-    "every Slovak letter can be typed",
-  );
+  for (const lang of LANGS) {
+    const keys = new Set("qwertzuiopasdfghjklyxcvbnm");
+    for (const list of Object.values(VARIANTS[lang])) list.forEach((v) => keys.add(v));
+    eq([...keys].sort(), [...ALPHABETS[lang]].sort(), `${lang}: all and only the letters in its alphabet`);
+  }
+  eq(T("CHLÉB", "cs"), ["ch", "l", "é", "b"], "CH is one tile in Czech");
+  eq(T("stůl", "sk"), null, "Czech ring is not Slovak");
+  eq(T("stôl", "cs"), null, "Slovak circumflex is not Czech");
+  eq([tileOf("cs", "Ů"), baseKey("cs", "ř"), baseKey("cs", "ě")], ["ů", "r", "e"], "Czech accents");
+  for (const [lang, word] of [
+    ["cs", "chléb"],
+    ["sk", "chlieb"],
+  ]) {
+    const t = T(word, lang);
+    const hinted = createDraft(t.length, lang);
+    hinted.give(0, "ch");
+    for (const c of word) hinted.type(c);
+    eq(hinted.tiles(), t, `${lang}: retyping a hinted CH`);
+    const first = createDraft(t.length, lang);
+    first.type("c");
+    const restored = createDraft(t.length, lang);
+    restored.load(first.save());
+    for (const c of word.slice(1)) restored.type(c);
+    eq(restored.tiles(), t, `${lang}: switching languages between C and H`);
+  }
 }
 
 // ---- the word lists
 const words = {};
-for (const lang of ["en", "sk"]) {
+for (const lang of LANGS) {
   words[lang] = createWords(lang, readFileSync(join(pkg, `data/words-${lang}.txt`), "utf8"));
   for (const n of LENGTHS) {
     const order = words[lang].orders[n];
-    check(order.daily.length > 300, `${lang} ${n}: enough hidden words (${order.daily.length})`);
+    check(order.daily.length >= 366, `${lang} ${n}: enough hidden words (${order.daily.length})`);
     eq(new Set(order.daily).size, order.daily.length, `${lang} ${n}: no word twice`);
     for (const w of order.daily) {
       const t = tiles(w, lang);
       if (!t || t.length !== n) problems.push(`${lang} ${n}: "${w}" has ${t ? t.length : "no"} letters`);
       if (!words[lang].isValid(w)) problems.push(`${lang} ${n}: hidden word "${w}" is no valid guess`);
+      // Every answer must be typeable character by character, with or without a hint in any position.
+      for (let hint = -1; hint < n; hint++) {
+        const d = createDraft(n, lang);
+        if (hint >= 0) d.give(hint, t[hint]);
+        for (const c of w) d.type(c);
+        eq(d.tiles(), t, `${lang} "${w}": typing with hint at ${hint}`);
+      }
     }
   }
 }
 check(words.en.isValid("zebra") && words.en.isValid("cats") && !words.en.isValid("qqqq"), "English guesses");
+for (const w of ["email", "website", "selfie", "emoji"]) {
+  check(words.en.isValid(w) && !words.en.isHidden(w), `English supplement: ${w} should count only as a guess`);
+}
+for (const w of ["kniha", "dělat", "pěkný", "modrý", "volat", "chléb", "město", "řeka", "strom", "stůl"]) {
+  check(words.cs.isValid(w.normalize("NFD").toUpperCase()), `Czech word ${w} recognised with decomposed accents`);
+}
+check(!words.cs.isValid("knihy") && !words.cs.isValid("stul"), "Czech guesses require the correct form and accents");
+check(words.cs.withAccents("stul").includes("stůl"), "suggest a missing Czech ring");
+check(words.cs.withAccents("reka").includes("řeka"), "suggest a missing Czech caron");
+check(!words.cs.withAccents("stúl").includes("stůl"), "respect accents already typed");
+check(words.sk.withAccents("stol").includes("stôl"), "suggest a missing Slovak circumflex");
 check(words.sk.isValid("kniha") && !words.sk.isValid("knihy"), "Slovak guesses are base forms");
 check(!words.sk.isValid("dom") && words.sk.isKnown("dom"), "Slovak words of other lengths name base forms only");
 
 // ---- a year of daily words: the same for everyone, no word again within a year at any length
-for (const lang of ["en", "sk"]) {
+for (const lang of LANGS) {
   for (const n of LENGTHS) {
     const seen = new Map();
     let day = "2026-11-01";
@@ -196,7 +228,7 @@ for (const lang of ["en", "sk"]) {
 check(dailyWord(words.en, 5, "2026-11-03") !== dailyWord(words.en, 5, "2026-11-04"), "each day its own word");
 
 // ---- practice words skip today's daily word
-for (const lang of ["en", "sk"]) {
+for (const lang of LANGS) {
   const order = words[lang].orders[5].practice;
   const day = "2026-11-03";
   const daily = dailyWord(words[lang], 5, day);
@@ -218,9 +250,35 @@ const forms = {
   volajú: "volať",
   kone: "kôň",
   chlapi: "chlap",
+  deti: "dieťa",
+  ľudia: "človek",
+  táto: "tento",
+  išiel: "ísť",
+  máme: "mať",
 };
 for (const [form, base] of Object.entries(forms)) {
   const got = baseForms(words.sk, form);
+  if (got[0] !== base) problems.push(`the base form of ${form}: got ${JSON.stringify(got)}, expected ${base} first`);
+}
+for (const [form, base] of Object.entries({
+  knihy: "kniha",
+  stoly: "stůl",
+  dělám: "dělat",
+  pěkná: "pěkný",
+  ženy: "žena",
+  modrého: "modrý",
+  volají: "volat",
+  koně: "kůň",
+  řekou: "řeka",
+  města: "město",
+  děti: "dítě",
+  lidé: "člověk",
+  ruce: "ruka",
+  tohle: "tenhle",
+  jsem: "být",
+  přijdu: "přijít",
+})) {
+  const got = baseForms(words.cs, form);
   if (got[0] !== base) problems.push(`the base form of ${form}: got ${JSON.stringify(got)}, expected ${base} first`);
 }
 eq(baseForms(words.en, "cats"), [], "English has no base-form rule");

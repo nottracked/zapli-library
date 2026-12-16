@@ -1,7 +1,7 @@
 // Drives the page in a headless Chrome with WebGPU, as a phone in landscape (915 × 412, touch), and checks what a
 // person does: the scene starts, auto-dive glides, the thumb stick takes over and swims, the look area turns the
 // view, a hold button rises, the logbook ticks a place, Back brings the menu, the panels open and close with Back,
-// Slovak from the start and from Settings, both renderers and a switch between them. --light runs the touch and
+// Slovak and Czech from the start and from Settings, both renderers and a switch between them. --light runs the touch and
 // persistence checks without WebGPU or WebAssembly. It saves a
 // screenshot of each step and two filmstrips into the folder it is given.
 //   node dev/browser-check.mjs <out folder> [--shots | --light]
@@ -248,6 +248,13 @@ async function tryExit(p, screen, expected) {
   check(name === expected, screen + " shows a named 48 px Exit target", name);
   if (!name) return;
   await p.tap("[data-zapli-exit]");
+  const dialog = `document.querySelector("#zapli-exit-confirm [data-stay]")?.getBoundingClientRect().width > 0`;
+  check(await p.waitFor(dialog, 2000), screen + " asks before leaving");
+  await p.tap("#zapli-exit-confirm [data-stay]");
+  check(await p.waitFor(`leaveTaps.length === ${before} && (${exitTarget})`, 2000), screen + " can stay");
+  await p.tap("[data-zapli-exit]");
+  await p.waitFor(dialog, 2000);
+  await p.tap("#zapli-exit-confirm [data-leave]");
   check(
     await p.waitFor(`leaveTaps.length === ${before + 1} && leaveTaps.every(Boolean) && (${exitTarget})`, 2000),
     screen + " calls close in the tap and leaves the button available when refused",
@@ -473,6 +480,9 @@ try {
   check(outSet.length === 0, "text size 2: nothing in Settings is cut at the sides", outSet.join(", "));
   const lostSet = await big.ev(layout);
   check(lostSet.length === 0, "text size 2: everything in Settings can be read", lostSet.join("; "));
+  await big.tap("#ps [data-l=cs]");
+  check((await big.ev(`document.getElementById('bs').textContent`)) === TX.cs.settings, "Settings switches to Czech");
+  check(await big.ev(`JSON.parse(localStorage['abyssal.settings']).lang === 'cs'`), "Czech is kept");
   await big.close();
   const lock = await open({ lang: "sk", inject: exitBridge + noGraphics + "delete window.AudioContext;" });
   const lightReady = `${state} === "m" && document.body.dataset.renderer === "light"`;
@@ -507,13 +517,14 @@ try {
   );
   await denied.close();
 
-  const none = await open({ inject: noGraphics + exitBridge + "HTMLCanvasElement.prototype.getContext = () => null;" });
+  const none = await open({ lang: "cs-CZ", inject: noGraphics + exitBridge + "HTMLCanvasElement.prototype.getContext = () => null;" });
   check(
     await none.waitFor(`${state} === 'f'`, 3000),
     "only a browser without Canvas and WebGPU gets a static explanation",
   );
   await sleep(900);
-  await tryExit(none, "No Canvas", "Exit");
+  check((await none.ev(`document.getElementById('fb1').textContent`)) === TX.cs.fbLead, "Czech from the phone");
+  await tryExit(none, "No Canvas", "Ukončit");
   await none.close();
 
   if (!LIGHT) {

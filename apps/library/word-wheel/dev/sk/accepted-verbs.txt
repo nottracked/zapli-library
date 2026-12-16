@@ -1,5 +1,5 @@
 # Accepted words, verbs: prefixed and less common verbs in the infinitive.
-# Hand-written for this list (CC0 1.0). The game accepts them as extra words.
+# Released under CC0 1.0. The game accepts them as extra words.
 
 dopiť napiť opiť zapiť prepiť popiť upiť pripiť
 dojesť najesť prejesť vyjesť zajesť

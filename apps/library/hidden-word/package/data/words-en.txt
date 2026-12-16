@@ -1,7 +1,7 @@
 # Hidden Word word list: English, from public-domain sources (dev/README.md).
 # [answers], the hidden words: words of both the 3esl and the 2of5core lists of 12dicts by Alan Beale
-# (public domain) that the ENABLE list has. [accepted], further valid guesses: the ENABLE word list (public
-# domain). Some offensive words are left out. Built by dev/build-lists.mjs; do not edit by hand.
+# (public domain) that the ENABLE list has. [accepted], further valid guesses: ENABLE (public
+# domain) and the library’s CC0 supplement. Some offensive words are left out. Built by dev/build-lists.mjs; do not edit by hand.
 [answers]
 abandon
 ability
@@ -145,7 +145,6 @@ athlete
 atom
 atomic
 attach
-attack
 attempt
 attend
 attract
@@ -299,7 +298,6 @@ brave
 bravery
 bread
 break
-breast
 breath
 breathe
 breed
@@ -311,7 +309,6 @@ bright
 bring
 broad
 broadly
-broken
 brother
 brow
 brown
@@ -322,7 +319,6 @@ budget
 build
 builder
 bull
-bullet
 bump
 bunch
 bundle
@@ -541,7 +537,6 @@ costume
 cottage
 cotton
 cough
-could
 council
 counsel
 count
@@ -697,7 +692,6 @@ doll
 dollar
 dolphin
 donate
-done
 donkey
 door
 double
@@ -721,7 +715,6 @@ drop
 drown
 drug
 drum
-drunk
 duck
 dull
 dumb
@@ -967,7 +960,6 @@ forth
 fortune
 forty
 forward
-found
 founder
 four
 fourth
@@ -987,7 +979,6 @@ frog
 from
 front
 frost
-frozen
 fruit
 fuel
 full
@@ -1027,7 +1018,6 @@ gift
 giraffe
 girl
 give
-given
 glad
 glance
 glass
@@ -1134,7 +1124,6 @@ here
 hero
 hers
 herself
-hidden
 hide
 high
 highly
@@ -1188,7 +1177,6 @@ idea
 ideal
 ideally
 idiom
-idiot
 ignore
 illegal
 illness
@@ -1271,8 +1259,6 @@ keen
 keep
 keeper
 kick
-kill
-killer
 killing
 kind
 kindly
@@ -1289,7 +1275,6 @@ knit
 knock
 knot
 know
-known
 label
 labor
 lack
@@ -1331,7 +1316,6 @@ least
 leather
 leave
 lecture
-left
 legal
 legally
 legend
@@ -1386,7 +1370,6 @@ loosely
 lord
 lose
 loss
-lost
 lottery
 loud
 love
@@ -1527,7 +1510,6 @@ movie
 moving
 much
 mumble
-murder
 muscle
 museum
 music
@@ -1539,7 +1521,6 @@ myself
 mystery
 myth
 nail
-naked
 name
 narrow
 nation
@@ -1644,7 +1625,6 @@ oxygen
 pace
 pack
 package
-packed
 packet
 pact
 page
@@ -2111,7 +2091,6 @@ seventy
 several
 severe
 sewing
-sexual
 shade
 shadow
 shake
@@ -2270,7 +2249,6 @@ spur
 squad
 square
 squeeze
-stab
 stable
 stadium
 staff
@@ -2351,7 +2329,6 @@ suffer
 suffix
 sugar
 suggest
-suicide
 suit
 summary
 summer
@@ -2458,7 +2435,6 @@ thirsty
 thirty
 this
 though
-thought
 thread
 threat
 three
@@ -2494,7 +2470,6 @@ tonight
 tool
 tooth
 topic
-torture
 total
 totally
 touch
@@ -2596,7 +2571,6 @@ upwards
 urban
 urge
 urgent
-used
 useful
 useless
 user
@@ -4526,6 +4500,7 @@ apposer
 apposes
 apprise
 apprize
+apps
 appulse
 apraxia
 apraxic
@@ -5062,6 +5037,7 @@ atrophy
 atropin
 attaboy
 attache
+attack
 attacks
 attain
 attains
@@ -6889,6 +6865,7 @@ biter
 biters
 bites
 biting
+bitmap
 bits
 bitsy
 bitt
@@ -7068,6 +7045,10 @@ blocker
 blocks
 blocky
 blocs
+blog
+blogged
+blogger
+blogs
 bloke
 blokes
 blonde
@@ -7882,6 +7863,7 @@ breakup
 bream
 breamed
 breams
+breast
 breasts
 breaths
 breathy
@@ -8036,6 +8018,7 @@ broiler
 broils
 brokage
 broke
+broken
 broker
 brokers
 broking
@@ -8298,6 +8281,7 @@ bullate
 bullbat
 bulldog
 bulled
+bullet
 bullets
 bullied
 bullier
@@ -11661,6 +11645,7 @@ cougars
 coughed
 cougher
 coughs
+could
 couldst
 coulee
 coulees
@@ -13001,6 +12986,7 @@ dawts
 daybed
 daybeds
 daybook
+daycare
 dayfly
 dayglow
 daylily
@@ -14407,11 +14393,13 @@ donas
 donated
 donates
 donator
+done
 donee
 donees
 dong
 donga
 dongas
+dongle
 dongola
 dongs
 donjon
@@ -14909,6 +14897,7 @@ drumly
 drummed
 drummer
 drums
+drunk
 drunken
 drunker
 drunks
@@ -15657,6 +15646,9 @@ elysian
 elytra
 elytron
 elytrum
+email
+emailed
+emails
 emanate
 embalm
 embalms
@@ -15751,6 +15743,8 @@ emmet
 emmets
 emodin
 emodins
+emoji
+emojis
 emote
 emoted
 emoter
@@ -18357,6 +18351,7 @@ foulest
 fouling
 foully
 fouls
+found
 founded
 foundry
 founds
@@ -18613,6 +18608,7 @@ frowsty
 frowsy
 frowzy
 froze
+frozen
 frug
 frugal
 frugged
@@ -19763,6 +19759,7 @@ gitanos
 gits
 gittern
 gittin
+given
 givens
 giver
 givers
@@ -21184,6 +21181,7 @@ halacha
 halakah
 halakha
 halakic
+halal
 halala
 halalah
 halalas
@@ -21448,6 +21446,7 @@ hashed
 hashes
 hashing
 hashish
+hashtag
 haslet
 haslets
 hasp
@@ -21972,6 +21971,7 @@ hickory
 hicks
 hidable
 hidalgo
+hidden
 hided
 hideous
 hideout
@@ -22929,6 +22929,7 @@ identic
 ides
 idiocy
 idioms
+idiot
 idiotic
 idiots
 idle
@@ -23168,6 +23169,7 @@ inbeing
 inboard
 inborn
 inbound
+inbox
 inbred
 inbreds
 inbreed
@@ -24925,8 +24927,10 @@ kiester
 kifs
 kilim
 kilims
+kill
 killdee
 killed
+killer
 killers
 killick
 killie
@@ -25173,6 +25177,7 @@ knouts
 knower
 knowers
 knowing
+known
 knowns
 knows
 knubby
@@ -26004,6 +26009,7 @@ leets
 leeward
 leeway
 leeways
+left
 lefter
 leftest
 lefties
@@ -26780,12 +26786,15 @@ logics
 logier
 logiest
 logily
+login
+logins
 logion
 logions
 logjam
 logjams
 logoi
 logos
+logout
 logroll
 logs
 logway
@@ -26931,6 +26940,7 @@ losing
 losings
 losses
 lossy
+lost
 lota
 lotah
 lotahs
@@ -29612,6 +29622,7 @@ mura
 mural
 murals
 muras
+murder
 murders
 mure
 mured
@@ -29900,6 +29911,7 @@ naives
 naivest
 naivete
 naivety
+naked
 nakeder
 nakedly
 naled
@@ -31074,6 +31086,7 @@ offing
 offings
 offish
 offkey
+offline
 offload
 offramp
 offs
@@ -31244,6 +31257,7 @@ ongoing
 onions
 oniony
 onium
+online
 onrush
 onset
 onsets
@@ -32033,6 +32047,7 @@ pachuco
 pacific
 pacify
 pacing
+packed
 packer
 packers
 packets
@@ -34047,6 +34062,7 @@ pocky
 poco
 pocosin
 podagra
+podcast
 podded
 podding
 podesta
@@ -35888,6 +35904,7 @@ rambles
 ramee
 ramees
 ramekin
+ramen
 ramenta
 ramet
 ramets
@@ -39063,6 +39080,7 @@ scalps
 scaly
 scam
 scammed
+scammer
 scamp
 scamped
 scamper
@@ -39640,6 +39658,8 @@ selects
 selenic
 selfdom
 selfed
+selfie
+selfies
 selfing
 selfs
 selle
@@ -39918,6 +39938,7 @@ sexton
 sextons
 sextos
 sexts
+sexual
 sexy
 sferics
 sfumato
@@ -40584,6 +40605,7 @@ signori
 signors
 signory
 signs
+signup
 sike
 siker
 sikes
@@ -42019,6 +42041,8 @@ spall
 spalled
 spaller
 spalls
+spam
+spammer
 span
 spancel
 spandex
@@ -42544,6 +42568,7 @@ sraddha
 sradha
 sradhas
 sris
+stab
 stabbed
 stabber
 stabile
@@ -43390,6 +43415,7 @@ sugh
 sughed
 sughing
 sughs
+suicide
 suing
 suint
 suints
@@ -44843,6 +44869,7 @@ tews
 texas
 texases
 textile
+texting
 texts
 textual
 thack
@@ -45006,6 +45033,7 @@ thorps
 those
 thou
 thoued
+thought
 thouing
 thous
 thrall
@@ -45757,6 +45785,7 @@ tortile
 tortoni
 tortrix
 torts
+torture
 torula
 torulae
 torulas
@@ -47731,6 +47760,7 @@ usances
 usaunce
 useable
 useably
+used
 users
 uses
 usher
@@ -49106,6 +49136,7 @@ webbed
 webbier
 webbing
 webby
+webcam
 weber
 webers
 webfed
@@ -49113,7 +49144,9 @@ webfeet
 webfoot
 webless
 weblike
+webpage
 webs
+website
 webster
 webwork
 webworm

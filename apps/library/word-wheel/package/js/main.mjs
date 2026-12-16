@@ -10,7 +10,7 @@
 import { createStore } from "./core/store.mjs";
 import { createI18n, pickLang } from "./core/i18n.mjs";
 import { isoDay, isDay, FIRST_DAY, daysBetween, streaks } from "./core/dates.mjs";
-import { collator, normalise, tiles as tilesOf } from "./core/letters.mjs";
+import { LANGS, collator, normalise, tiles as tilesOf } from "./core/letters.mjs";
 import { createMeanings } from "./core/meanings.mjs";
 import { STRINGS } from "./wheel/strings.mjs";
 import { createSource } from "./wheel/source.mjs";
@@ -38,8 +38,8 @@ import { createFx } from "./ui/fx.mjs";
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
-const LANGS = ["sk", "en"];
 const OPEN_DAYS_KEPT = 10;
+const LANGUAGE_PILL = { sk: "langPillSk", en: "langPillEn", cs: "langPillCs" };
 // How long "Wheel complete!" shows before the next wheel comes.
 const NEXT_AFTER_MS = 2600;
 const LETTER_SCALE = { normal: 1, large: 1.25, largest: 1.5 };
@@ -58,11 +58,12 @@ const store = createStore("word-wheel", [
 ]);
 const source = createSource();
 // The words' short meanings, from the app's own files (relative to the page, like the word lists).
-const meanings = createMeanings((lang) =>
-  fetch(lang === "sk" ? "data/meanings-sk.txt" : "data/meanings-en.txt").then((r) =>
-    r.ok ? r.text() : Promise.reject(new Error(`meanings: ${r.status}`)),
-  ),
-);
+const meaningFiles = { sk: "data/meanings-sk.txt", en: "data/meanings-en.txt", cs: "data/meanings-cs.txt" };
+const meanings = createMeanings(async (lang) => {
+  const response = await fetch(meaningFiles[lang]);
+  if (!response.ok) throw new Error(`meanings: ${response.status}`);
+  return response.text();
+});
 
 let settings = null;
 // { lang, kind: "endless" | "daily", day, puzzle, state, ms }; ms is the time played on the wheel, or null for a wheel
@@ -88,7 +89,7 @@ const today = () => {
 function normSettings(raw) {
   const s = raw || {};
   return {
-    ui: ["auto", "sk", "en"].includes(s.ui) ? s.ui : "auto",
+    ui: LANGS.includes(s.ui) ? s.ui : "auto",
     words: LANGS.includes(s.words) ? s.words : null,
     size: SIZES.includes(s.size) ? s.size : "grow",
     letters: s.letters in LETTER_SCALE ? s.letters : null,
@@ -163,7 +164,7 @@ function translatePage() {
   document.querySelectorAll("[data-t-label]").forEach((el) => {
     const text = t(el.dataset.tLabel);
     el.setAttribute("aria-label", text);
-    if (el.tagName === "BUTTON") el.title = text;
+    if (el.tagName === "BUTTON" || el.tagName === "TH") el.title = text;
   });
   $("wheel").setAttribute("aria-label", t("wheelLabel"));
   wheel.relabel();
@@ -445,7 +446,7 @@ function refresh() {
 function showLang() {
   const lang = game ? game.lang : wordsLang();
   $("lang-code").textContent = lang.toUpperCase();
-  $("btn-lang").setAttribute("aria-label", t(lang === "sk" ? "langPillSk" : "langPillEn"));
+  $("btn-lang").setAttribute("aria-label", t(LANGUAGE_PILL[lang]));
   $("btn-lang").title = $("btn-lang").getAttribute("aria-label");
   document.querySelectorAll(".lang-row").forEach((row) => {
     if (row.dataset.lang === lang) row.setAttribute("aria-current", "true");
@@ -638,7 +639,16 @@ async function nextWheel() {
 }
 
 function wordsLang() {
-  return settings.words || uiLang();
+  if (settings.words) return settings.words;
+  const lang = uiLang();
+  if (lang !== "cs" || settings.ui !== "auto") return lang;
+  // Before the Czech translation a Czech phone started with English words.
+  // Resume that puzzle until the player chooses another language.
+  function hasProgress(code) {
+    const saved = progressOf(code);
+    return saved.level > 0 || Boolean(saved.endless) || Object.keys(saved.open).length > 0;
+  }
+  return hasProgress("en") && !hasProgress("cs") ? "en" : "cs";
 }
 
 async function switchLang(lang) {
@@ -779,7 +789,7 @@ function submitWord(tiles, how) {
   } else if (r.result === "short") notice(t("short"), "bad");
   else {
     notice(
-      game.lang === "sk" ? `${t("unknown", { word: shown })} ${baseFormsHint()}`.trim() : t("unknown", { word: shown }),
+      game.lang !== "en" ? `${t("unknown", { word: shown })} ${baseFormsHint()}`.trim() : t("unknown", { word: shown }),
       "bad",
     );
     // The field shakes once, like a head saying no.
@@ -833,27 +843,35 @@ function flyToJar(letters, from, light, earnedHint) {
   });
 }
 
-// Slovak counts only base forms. The example is one the wheel's letters cannot make, so it never gives a word away.
-const BASE_FORMS = [
-  ["stôl", "stoly"],
-  ["ryba", "ryby"],
-  ["robiť", "robím"],
-  ["pekný", "pekná"],
-  ["kniha", "knihy"],
-];
+// Czech and Slovak count only base forms. The example is one the wheel's letters cannot make, so it never gives a word away.
+const BASE_FORMS = {
+  cs: [
+    ["stůl", "stoly"],
+    ["dělat", "dělám"],
+    ["pěkný", "pěkná"],
+    ["kniha", "knihy"],
+  ],
+  sk: [
+    ["stôl", "stoly"],
+    ["ryba", "ryby"],
+    ["robiť", "robím"],
+    ["pekný", "pekná"],
+    ["kniha", "knihy"],
+  ],
+};
 
 function baseFormsHint() {
   const have = game.puzzle.letters;
   const canMake = (word) => {
     const left = have.slice();
-    return (tilesOf(word, "sk") || []).every((x) => {
+    return (tilesOf(word, game.lang) || []).every((x) => {
       const i = left.indexOf(x);
       if (i < 0) return false;
       left.splice(i, 1);
       return true;
     });
   };
-  const pair = BASE_FORMS.find(([b]) => !canMake(b));
+  const pair = BASE_FORMS[game.lang].find(([b]) => !canMake(b));
   return pair ? t("baseForms", { base: pair[0], form: pair[1] }) : "";
 }
 
@@ -1240,6 +1258,8 @@ function onSetting(e) {
   else if (input.name === "letters") settings.letters = input.value;
   else if (input.name === "theme") settings.theme = input.value;
   else if (input.name === "ui") {
+    // A change of interface language must not switch the words on the next launch.
+    if (!settings.words) settings.words = wordsLang();
     settings.ui = input.value;
     i18n.setLang(uiLang());
     translatePage();
@@ -1401,6 +1421,11 @@ function offerExit() {
     button.hidden = false;
     button.addEventListener("click", async () => {
       if (button.disabled) return;
+      const answer = window.confirmToolExit();
+      syncClock();
+      const leave = await answer;
+      syncClock();
+      if (!leave) return;
       button.disabled = true;
       try {
         persist();
@@ -1456,7 +1481,6 @@ async function start() {
   const lang = wordsLang();
   source.preload(lang);
   await openActive(lang);
-  source.preload(lang === "sk" ? "en" : "sk");
 }
 
 start();

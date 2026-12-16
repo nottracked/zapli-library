@@ -1,22 +1,23 @@
 // Letters of the word games: which letters each language has and how a word splits into tiles.
 //
-// A tile is one letter of the language's alphabet. In Slovak the letters with diacritics (á, ä, č, ď, é, í, ĺ, ľ, ň,
-// ó, ô, ŕ, š, ť, ú, ý, ž) are letters of their own, and "ch" is one letter written with two characters, so it is one
-// tile, as Slovak crosswords write it in one square. "dz" and "dž" stay two tiles: across a prefix they are two
-// letters (pod-zemie, od-žiť), which a spelling alone cannot tell apart.
+// Accents distinguish tiles. Czech uses ě, ř and ů, Slovak uses ä, ĺ, ľ, ô and ŕ. Both languages
+// write CH as one tile, as in crosswords. Slovak DZ and DŽ stay two tiles because across a prefix
+// they are separate letters (pod-zemie, od-žiť), which the spelling alone cannot distinguish.
 //
 // The module is shared by the page, the puzzle worker and the build scripts in dev/, so it has no DOM and no state.
 
-export const LANGS = ["sk", "en"];
+export const LANGS = ["sk", "en", "cs"];
 
 export const ALPHABETS = {
   en: "a b c d e f g h i j k l m n o p q r s t u v w x y z".split(" "),
+  cs: "a á b c č d ď e é ě f g h ch i í j k l m n ň o ó p q r ř s š t ť u ú ů v w x y ý z ž".split(" "),
   sk: "a á ä b c č d ď e é f g h ch i í j k l ĺ ľ m n ň o ó ô p q r ŕ s š t ť u ú v w x y ý z ž".split(" "),
 };
 
 // The vowels of each alphabet, used to keep a wheel pronounceable when its letters are shuffled.
 export const VOWELS = {
   en: new Set("a e i o u y".split(" ")),
+  cs: new Set("a á e é ě i í o ó u ú ů y ý".split(" ")),
   sk: new Set("a á ä e é i í o ó ô u ú y ý".split(" ")),
 };
 
@@ -44,7 +45,7 @@ export function tiles(word, lang) {
   const chars = Array.from(w);
   for (let i = 0; i < chars.length; i++) {
     let tile = chars[i];
-    if (lang === "sk" && tile === "c" && chars[i + 1] === "h") {
+    if (INDEX[lang].has("ch") && tile === "c" && chars[i + 1] === "h") {
       tile = "ch";
       i++;
     }

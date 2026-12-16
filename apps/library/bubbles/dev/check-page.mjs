@@ -5,7 +5,7 @@
 //  - saving: values go to Zapli's store (zapli.data.kv) and to localStorage, come back from either, the newer copy
 //    wins, damaged or missing values read as nothing, and a store that fails leaves the local copy working;
 //  - a game in progress, saved through the store as the page saves it, restores and goes on exactly as before;
-//  - every switch, radio, input and icon-only button has a name (its visible label, in English and Slovak), switches
+//  - every switch, radio, input and icon-only button has a name (its visible label, in English, Slovak and Czech), switches
 //    and choices are at least 48 px tall, and the page names an icon so nothing asks for favicon.ico;
 //  - the draw loop, with the real page script on a stand-in for the browser's page: it keeps going while something
 //    moves (the start screen's picture, the start banner, a shot), asks for no frame once the scene holds still, and
@@ -208,7 +208,7 @@ const NAMES = ["settings", "progress", "saved"];
 
 // ---- names: what a screen reader (and the device check) reads for each control
 const { STRINGS } = await import("../package/js/ui/strings.mjs");
-const hasKey = (k) => Boolean(k && STRINGS.en[k] && STRINGS.sk[k]);
+const hasKey = (k) => Boolean(k && STRINGS.en[k] && STRINGS.sk[k] && STRINGS.cs[k]);
 const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1];
 const plain = (s) =>
   s
@@ -227,20 +227,20 @@ for (const m of html.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label\s*>/g)) {
   const key = (m[1].match(/\sdata-t="([^"]+)"/) || [])[1];
   if (key) {
     check(attr(input, "data-t-aria") === key, `input ${what}: its name is not its visible label "${key}"`);
-    check(hasKey(key), `input ${what}: "${key}" is missing in English or Slovak`);
+    check(hasKey(key), `input ${what}: "${key}" is missing in English, Slovak or Czech`);
   } else check(attr(input, "aria-label") === plain(m[1]), `input ${what}: its name is not "${plain(m[1])}"`);
 }
 for (const input of html.match(/<input\b[^>]*>/g) || []) {
   check(nameOf(input), `input ${attr(input, "id") || attr(input, "name")} has no accessible name`);
 }
-check(named === 16, `${named} labelled switches and choices, expected 16`);
+check(named === 17, `${named} labelled switches and choices, expected 17`);
 for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button\s*>/g)) {
   const [, open, inner] = m;
   const text = plain(inner) || /\sdata-t="/.test(m[0]) || /\sid="/.test(inner);
   if (text) continue;
   const id = attr(open, "id");
   const key = attr(open, "data-t-label");
-  if (key) check(hasKey(key), `button ${id}: "${key}" is missing in English or Slovak`);
+  if (key) check(hasKey(key), `button ${id}: "${key}" is missing in English, Slovak or Czech`);
   else if (/<svg\b/.test(inner)) check(attr(open, "aria-label"), `icon-only button ${id} has no accessible name`);
   // An empty button is filled by the code that looks it up.
   else check(id && main.includes(`"${id}"`), `button ${id} has no text and no name`);

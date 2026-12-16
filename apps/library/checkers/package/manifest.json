@@ -4,7 +4,7 @@
     "id": "library/checkers",
     "kind": "web",
     "name": "Checkers",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "icon": "grid_view",
     "category": "game_board",
     "ageRating": "everyone",
@@ -19,7 +19,8 @@
     "strings": {
       "vibratePurpose": {
         "en": "A short vibration when a piece lands, a piece is captured, a king is crowned or a move is refused",
-        "sk": "Krátke zavibrovanie pri dopade kameňa, pri braní, pri premene na dámu a pri nepovolenom ťahu"
+        "sk": "Krátke zavibrovanie pri dopade kameňa, pri braní, pri premene na dámu a pri nepovolenom ťahu",
+        "cs": "Krátké zavibrování při dopadu kamene, braní, proměně v dámu nebo nepovoleném tahu"
       }
     }
   },
@@ -38,10 +39,10 @@
     },
     "files": {
       "css/app.css": { "sha256": "5c53f4213aecad558538a28f8708acfb8c1394fb372a6ed52f3348e2af80084d", "size": 38020 },
-      "index.html": { "sha256": "acb8004148aa2c029ab1c71fde1fb49e98089b761dd5c7c4755ba4b799f448d0", "size": 42236 },
+      "index.html": { "sha256": "7444a840458af782e529cdf192ab9b334befde789e0d12d2e8a1db8337baa281", "size": 46663 },
       "js/core/i18n.mjs": {
-        "sha256": "74062520d866aedd1e51353007644da5c27e890cb444a84ed6e5dd21acc5ce3d",
-        "size": 2401
+        "sha256": "390e4eb85ab9bf4c1f56037a68cc48a8db36428236c9c11e8d8a3fc0e15a603f",
+        "size": 2505
       },
       "js/core/store.mjs": {
         "sha256": "1e20c6c858fb13268623f2183a4cf991f406a7253cd112ec9dd724b85b280b44",
@@ -64,7 +65,7 @@
         "sha256": "381dc99fc82b20ad31c1a295cbb83cc2f212e2b2f2bd318ae1a3567e19651745",
         "size": 16622
       },
-      "js/main.mjs": { "sha256": "aec268d24803059163797b2a709a873ba70fa92449159053843685422c414472", "size": 59405 },
+      "js/main.mjs": { "sha256": "6f3b63a3098494248fd18be13d14a6d1fc35a19b877760a90e2123c79bf4740a", "size": 60587 },
       "js/ui/board.mjs": {
         "sha256": "9883ba0695b0d0d45d7150d14bfcad02e6a9889068c356923a359905d89646ac",
         "size": 16178
@@ -85,8 +86,8 @@
       },
       "js/ui/sound.mjs": { "sha256": "2e0445dd29c3f3da28a277a0d3a6b13da4a2570f460449189f8459d0b970f058", "size": 4159 },
       "js/ui/strings.mjs": {
-        "sha256": "5f3012b109353549877a60033659643eaf3c73497e4f81e924ab9a26e814d967",
-        "size": 25363
+        "sha256": "73e399f3910c1e99d1a3b9f9658fa5f10b3a72127bcb34ac6c539fd71bcefa37",
+        "size": 39066
       }
     }
   }

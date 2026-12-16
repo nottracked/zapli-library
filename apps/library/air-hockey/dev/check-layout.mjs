@@ -1,6 +1,6 @@
 // Checks in a headless Chromium (dev/browser.mjs) that the words shown on the play screen fit the screen, at 100 %
 // and 200 % text (text-size-adjust, which scales every font as the phone's text size does, so a font size cannot be
-// capped), in English and Slovak, against the computer and for two players (whose far end is turned to face them):
+// capped), in English, Slovak and Czech, against the computer and for two players (whose far end is turned to face them):
 //  - sudden death: a timed match saved level a moment before time is up plays on into sudden death;
 //  - the serve: a puck saved on its way into a goal goes in; a tap skips the goal's moment, and the player who let
 //    the goal in is told the puck is theirs (against the computer the near player; for two, either end).
@@ -173,6 +173,7 @@ async function runScene(browser, scene, text, lang) {
       problems.push(`${label}: the saved match did not open paused`);
       return problems;
     }
+    if ((await p.evaluate("document.documentElement.lang")) !== lang) problems.push(`${label}: wrong language`);
     const before = await p.evaluate(MEASURE);
     await p.evaluate(`document.getElementById("pause-resume").click()`);
     if (scene.kind === "sudden") {
@@ -242,7 +243,7 @@ async function runScene(browser, scene, text, lang) {
 
 const jobs = [];
 for (const text of [100, 200])
-  for (const lang of ["en", "sk"]) for (const scene of SCENES) jobs.push([scene, text, lang]);
+  for (const lang of ["en", "sk", "cs"]) for (const scene of SCENES) jobs.push([scene, text, lang]);
 const browser = await launch();
 const problems = [];
 try {
@@ -261,5 +262,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `check-layout: ${n} moments (sudden death and the serve, both seatings, 100 and 200 % text, en and sk) fit`,
+  `check-layout: ${n} moments (sudden death and the serve, both seatings, 100 and 200 % text, en, sk and cs) fit`,
 );

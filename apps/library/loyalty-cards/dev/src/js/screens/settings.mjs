@@ -122,6 +122,7 @@ function settingsScreen() {
           ["auto", t("languageAuto")],
           ["en", "English"],
           ["sk", "Slovenčina"],
+          ["cs", "Čeština"],
         ],
         ui.lang || "auto",
         (v) => store.saveUi({ lang: v }),

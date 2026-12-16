@@ -54,6 +54,13 @@ eq(tiles("Ťava", "sk"), ["ť", "a", "v", "a"], "Ť is lowered to ť");
 eq(normalise(" Ľad "), "ľad", "normalise trims and lowers");
 eq(ALPHABETS.sk.length, 44, "the Slovak alphabet has 44 tiles here (ch one, dz and dž two)");
 
+eq(tiles("CHLÉB", "cs"), ["ch", "l", "é", "b"], "Czech CH is one tile");
+eq(tiles("ŘEKA", "cs"), ["ř", "e", "k", "a"], "Czech Ř is one letter");
+eq(tiles("Ku\u030An\u030C", "cs"), ["k", "ů", "ň"], "decomposed Czech letters");
+eq(tiles("děti", "cs"), ["d", "ě", "t", "i"], "Czech ě");
+eq(tiles("kôň", "cs"), null, "ô is Slovak only");
+eq(tiles("kůň", "sk"), null, "ů is Czech only");
+
 // ---- dates
 eq(addDays("2026-12-31", 1), "2027-01-01", "addDays crosses the year");
 eq(daysBetween("2027-03-27", "2027-03-29"), 2, "daysBetween ignores summer time");
@@ -192,12 +199,13 @@ function checkEasy(lists, p, level, what) {
 }
 
 const report = [];
-for (const lang of ["sk", "en"]) {
+for (const lang of ["sk", "en", "cs"]) {
   const lists = readList(lang);
   const t0 = Date.now();
   const index = buildIndex(lang, lists);
   const seeds = Object.fromEntries(SIZES.map((s) => [s, seedsOf(index, s).length]));
   const t1 = Date.now();
+  if (seeds[DAILY_SIZE] < 366) fail(`${lang}: too few letter sets for a year of daily wheels`);
   const grids = [];
   const extras = [];
   const hiddens = [];

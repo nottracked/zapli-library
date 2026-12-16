@@ -30,6 +30,10 @@ try {
     });
     assert.ok(visible && bounds.width >= 48 && bounds.height >= 48, "Keypad overlaps Exit at " + width);
     await exit.tap({ timeout: 2500 });
+    await page.locator("#zapli-exit-confirm [data-stay]").tap({ timeout: 2500 });
+    assert.ok(await page.evaluate(() => !window.exited));
+    await exit.tap({ timeout: 2500 });
+    await page.locator("#zapli-exit-confirm [data-leave]").tap({ timeout: 2500 });
     assert.ok(await page.evaluate(() => window.exited));
     await page.close();
   }

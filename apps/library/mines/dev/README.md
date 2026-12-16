@@ -6,8 +6,8 @@ second is checked on both sides of the pause.
 
 For a manual check, start a field, let the clock run, then tap **New field**. The clock should stay still while
 you choose. Tap **Keep playing** to continue, or start a fresh field and check that its clock waits for your first
-move. When Zapli offers **Exit**, the arrow at the right of the toolbar leaves the game. Open Mines again to continue
-the same field.
+move. When Zapli offers **Exit**, tap the arrow at the right of the toolbar. The clock pauses during the question.
+Choose **Stay** to return to the field, or **Exit** and reopen Mines to continue the same field.
 
 ## Provenance
 

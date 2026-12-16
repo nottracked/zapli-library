@@ -667,6 +667,11 @@ if (scenario === "settings") {
     entryWords() === "Yes or no: Yes | Čo na jedlo: Polievka",
     `in Slovak the history says ${entryWords()} (a starter's entry follows, the changed wheel's stays)`,
   );
+  radio("ui", "cs").click();
+  check(text("spin-label") === "Točit" && saved("settings").ui === "cs", "Czech was not applied and saved");
+  check(wheelNames() === "Yes or no | Co k jídlu | Kdo začíná | Domácí práce", "Czech starters");
+  check(saved("names").lists[0].name === "Můj seznam", "Czech first list");
+  check(entryWords() === "Yes or no: Yes | Co k jídlu: Polévka", "Czech starter history");
   radio("ui", "en").click();
   check(wheelNames() === "Yes or no | What to eat | Who goes first | Chores", `back in English: ${wheelNames()}`);
   check(entryWords() === "Yes or no: Yes | What to eat: Soup", `back in English the history says ${entryWords()}`);

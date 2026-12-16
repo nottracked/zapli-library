@@ -68,6 +68,7 @@ function page({ lang = "en", data = new Map(), zapli, hash = "" } = {}) {
   });
   const window = Object.assign(new Element(), {
     zapli,
+    confirmToolExit: async () => true,
     localStorage: {
       getItem: (key) => data.get(key),
       setItem: (key, value) => data.set(key, value),
@@ -233,6 +234,32 @@ test("Settings shows the current version and both language tables cover the page
   }
 });
 
+test("Stay keeps the field, skips the time spent deciding and resumes the clock", async () => {
+  let calls = 0;
+  const p = page({
+    zapli: {
+      supports: (name) => name === "app.close",
+      ready: Promise.resolve(),
+      app: { close: () => calls++ },
+    },
+  });
+  await new Promise(setImmediate);
+  p.move();
+  p.advance(1750);
+  const before = p.saved().cells;
+  const answer = Promise.withResolvers();
+  p.window.confirmToolExit = () => answer.promise;
+  const exit = exitButton(p);
+  const pending = exit.emit("click");
+  assert.equal(p.advance(8000), "0:01");
+  answer.resolve(false);
+  await pending;
+  assert.equal(calls, 0);
+  assert.equal(exit.disabled, false);
+  assert.equal(p.advance(250), "0:02");
+  assert.deepEqual(p.saved().cells, before);
+});
+
 test("a successful Exit leaves a resumable field and ignores extra taps during the request", async () => {
   const response = Promise.withResolvers();
   let calls = 0;
@@ -254,6 +281,7 @@ test("a successful Exit leaves a resumable field and ignores extra taps during t
   p.advance(3750);
   const exit = exitButton(p);
   const pending = exit.emit("click");
+  await new Promise(setImmediate);
   exit.emit("click");
   assert.equal(calls, 1);
   response.resolve();
@@ -281,6 +309,7 @@ test("Exit stays hidden without a supported, ready close method", async () => {
 for (const [lang, label] of [
   ["en", "Exit"],
   ["sk", "Ukončiť"],
+  ["cs", "Ukončit"],
 ]) {
   test(label + " saves the field immediately and allows another tap after a refusal", async () => {
     const saves = [];
@@ -306,7 +335,8 @@ for (const [lang, label] of [
     p.advance(2250);
     const board = p.saved().cells;
     const pending = exit.emit("click");
-    assert.equal(saves.length, 1, "the call is made inside the tap");
+    await new Promise(setImmediate);
+    assert.equal(saves.length, 1, "the call follows confirmation");
     assert.equal(saves[0].elapsed, 2250);
     assert.deepEqual(saves[0].cells, board);
     await pending;

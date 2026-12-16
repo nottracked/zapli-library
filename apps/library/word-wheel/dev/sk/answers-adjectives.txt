@@ -1,5 +1,5 @@
 # Answer words, adjectives: the masculine nominative singular.
-# Hand-written for this list (CC0 1.0).
+# Released under CC0 1.0.
 
 # everyday qualities
 dobrý zlý veľký malý nový starý mladý pekný škaredý krásny dlhý krátky vysoký nízky

@@ -1,4 +1,4 @@
-// The wheels a first start offers, written for this app in both of its languages. They are the person's own wheels
+// The wheels a first start offers, written for this app in all supported languages. They are the person's own wheels
 // at once (rename, change or delete them like any other); until the person changes a starter's words, it follows the
 // language the app is shown in.
 
@@ -53,9 +53,34 @@ export const STARTERS = {
       options: ["Riad", "Pranie", "Vysávanie", "Vyniesť smeti", "Poliať kvety", "Kúpeľňa"],
     },
   ],
+  cs: [
+    { name: "Ano, nebo ne", palette: 0, options: ["Ano", "Ne"] },
+    {
+      name: "Co k jídlu",
+      palette: 2,
+      options: ["Pizza", "Polévka", "Salát", "Knedlíky", "Rizoto", "Palačinky", "Těstoviny", "Něco nového"],
+    },
+    {
+      name: "Kdo začíná",
+      palette: 1,
+      options: [
+        "Nejmladší",
+        "Nejstarší",
+        "Kdo roztočil kolo",
+        "Nalevo od toho, kdo točil",
+        "Napravo od toho, kdo točil",
+        "Kdo přišel poslední",
+      ],
+    },
+    {
+      name: "Domácí práce",
+      palette: 3,
+      options: ["Umýt nádobí", "Vyprat prádlo", "Vyluxovat", "Vynést odpadky", "Zalít květiny", "Uklidit koupelnu"],
+    },
+  ],
 };
 
-/** The index of the starter a wheel still is word for word, in either language; -1 once its name or an option's text
+/** The index of the starter a wheel still is word for word, in any language; -1 once its name or an option's text
  *  was changed, or options were added or removed. */
 export function starterOf(wheel) {
   for (const set of Object.values(STARTERS)) {

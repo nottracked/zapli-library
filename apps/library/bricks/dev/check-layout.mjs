@@ -1,7 +1,7 @@
 // Development only (not shipped): checks in a headless Chromium that the board holds still during play.
 //
 //   CHROME=<chrome or chrome-headless-shell> node dev/check-layout.mjs [--shots <dir>] [--package <dir>]
-//     [--screens 360x800,412x915,800x360] [--text 100,200] [--level 1-1] [--lang en|sk]
+//     [--screens 360x800,412x915,800x360] [--text 100,200] [--level 1-1] [--lang en|sk|cs]
 //
 // Without CHROME it uses Playwright's cached headless shell, if there is one. Nothing but Node 22 is needed: the
 // page is served from a small local web server (modules load only from a web address) and the browser is driven over

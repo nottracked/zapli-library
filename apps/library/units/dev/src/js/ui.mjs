@@ -27,6 +27,7 @@ export function exitButton() {
     t("exit"),
     async () => {
       if (leave.disabled) return;
+      if (!(await window.confirmToolExit()) || leave.disabled) return;
       leave.disabled = true;
       try {
         await z.app.close();

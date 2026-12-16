@@ -3,6 +3,7 @@
 //   page -> worker  { id, type: "daily", lang, day } | { id, type: "endless", lang, size, level } | { id, type: "load", lang }
 //   worker -> page  { id, ok: true, puzzle } | { id, ok: false, error }
 
+import { LANGS } from "../js/core/letters.mjs";
 import { parseWordList } from "../js/core/wordlist.mjs";
 import { buildIndex, dailyPuzzle, endlessPuzzle } from "../js/wheel/generator.mjs";
 
@@ -10,6 +11,7 @@ const loading = {};
 
 function fetchList(lang) {
   // Each list is named in full, so the package's code shows exactly which of its own files it reads.
+  if (lang === "cs") return fetch("../data/words-cs.txt");
   if (lang === "sk") return fetch("../data/words-sk.txt");
   return fetch("../data/words-en.txt");
 }
@@ -32,7 +34,7 @@ function load(lang) {
 
 self.onmessage = async (event) => {
   const msg = event.data || {};
-  const lang = msg.lang === "en" ? "en" : "sk";
+  const lang = LANGS.includes(msg.lang) ? msg.lang : "sk";
   try {
     const index = await load(lang);
     let puzzle = null;

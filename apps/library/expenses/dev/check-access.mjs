@@ -19,7 +19,7 @@ for (const mode of [
   "writeFailure",
   "loadingError",
 ]) {
-  for (const language of ["en-GB", "sk-SK"]) {
+  for (const language of ["en-GB", "sk-SK", "cs-CZ"]) {
     test(mode + " " + language, () => {
       const result = spawnSync(process.execPath, [file, "access", mode], {
         env: { ...process.env, SMOKE_LANG: language },

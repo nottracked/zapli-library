@@ -28,7 +28,7 @@ import { createRenderer } from "./render/renderer.mjs";
 import { createHero, drawHangar, drawSector, drawPortrait, SCENES } from "./render/hero.mjs";
 import { createSound } from "./audio/sound.mjs";
 
-export const VERSION = "1.1.1";
+export const VERSION = "1.2.0";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -75,7 +75,7 @@ const hero = createHero($("hero"));
 
 const today = () => isoDay(new Date());
 const uiLang = () => pickLang(settings.ui === "auto" ? null : settings.ui, phoneLocale);
-const locale = () => (i18n.lang === "sk" ? "sk-SK" : "en-GB");
+const locale = () => (i18n.lang === "en" ? "en-GB" : i18n.lang);
 const num = (n) => new Intl.NumberFormat(locale()).format(Math.round(n));
 const clock = (sec) => {
   const s = Math.max(0, Math.floor(sec));
@@ -1459,6 +1459,7 @@ function offerExit() {
     button.hidden = false;
     button.addEventListener("click", async () => {
       if (button.disabled) return;
+      if (!(await window.confirmToolExit())) return;
       button.disabled = true;
       try {
         onBackground();

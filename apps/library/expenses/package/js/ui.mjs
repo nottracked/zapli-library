@@ -110,8 +110,17 @@ let closing = false;
 /** The host needs a fresh tap. A pending write must never close the tool when it finishes. */
 export function exitButton() {
   if (!ctx.store.canExit) return null;
+  let asking = false;
   const leave = async (discard) => {
-    if (closing) return;
+    if (closing || asking) return;
+    if (!discard && !ctx.store.pendingUi) {
+      asking = true;
+      try {
+        if (!(await window.confirmToolExit())) return;
+      } finally {
+        asking = false;
+      }
+    }
     if (ctx.store.pendingUi) {
       snack(t("stillSaving"));
       return;

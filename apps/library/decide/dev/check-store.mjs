@@ -4,7 +4,7 @@
 //  - the newer of the two copies wins, and a save reaches Zapli's store after a moment, or at once when asked;
 //  - damaged, older or hostile saves are read safely: wrong types, unknown tools, duplicate ids, too many entries,
 //    counts and drawn names of options that no longer exist, an option named "__proto__";
-//  - the starter wheels are complete in both languages.
+//  - the starter wheels are complete in all languages.
 // Run: node dev/check-store.mjs
 import { fair } from "../package/js/core/fair.mjs";
 import { STARTERS } from "../package/js/tools/starters.mjs";
@@ -243,7 +243,7 @@ for (const bad of [null, undefined, 5, "x", [], { list: "x" }, { list: [null, 3,
 }
 
 // ---- the starter wheels
-for (const lang of ["en", "sk"]) {
+for (const lang of ["en", "sk", "cs"]) {
   const set = STARTERS[lang];
   check(set.length === 4, `${lang}: four starter wheels`);
   for (const s of set) {
@@ -255,7 +255,9 @@ for (const lang of ["en", "sk"]) {
   }
 }
 check(
-  STARTERS.en.map((s) => s.options.length).join() === STARTERS.sk.map((s) => s.options.length).join(),
+  Object.values(STARTERS).every(
+    (set) => STARTERS.en.map((s) => s.options.length).join() === set.map((s) => s.options.length).join(),
+  ),
   "the starters differ between the languages",
 );
 

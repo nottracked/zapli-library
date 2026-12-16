@@ -9,7 +9,7 @@ const startup = script.slice(script.indexOf("const mob ="), script.indexOf("// Z
 const adapterCode = script.slice(script.indexOf("let adapter = null"), script.indexOf("let ambEnd ="));
 const untilIdle = () => new Promise((resolve) => setImmediate(resolve));
 
-async function open(zapli, state = "l") {
+async function open(zapli, state = "l", confirmToolExit = async () => true) {
   const elements = {};
   const button = markup.match(/<button [^>]*data-zapli-exit[^>]*>/)?.[0];
   const saved = JSON.stringify({ t: 4, log: { whale: 1 }, sens: 1.5 });
@@ -36,6 +36,7 @@ async function open(zapli, state = "l") {
   };
   const globals = {
     document,
+    confirmToolExit,
     navigator: { language: "en" },
     localStorage,
     zapli,
@@ -63,8 +64,29 @@ test("one initially hidden Exit in the shared menu covers startup, fallback, hom
   assert.equal(TX.sk.exit, "Ukončiť");
 });
 
+test("Stay leaves the Czech menu ready when the host connects late", async () => {
+  let connect;
+  let calls = 0;
+  let questions = 0;
+  const host = bridge(() => calls++, new Promise((resolve) => { connect = resolve; }));
+  host.app.locale = () => "cs-CZ";
+  const { exit } = await open(host, "m", async () => {
+    questions++;
+    return false;
+  });
+  connect();
+  await untilIdle();
+  assert.equal(exit["aria-label"], "Ukončit");
+  await exit.onclick({ isTrusted: false });
+  assert.equal(questions, 0);
+  await exit.onclick({ isTrusted: true });
+  assert.equal(questions, 1);
+  assert.equal(calls, 0);
+  assert.equal(exit.disabled, false);
+});
+
 for (const state of ["l", "l w", "f", "m", "l e"]) {
-  test("Exit in " + state + " uses its tap immediately, tolerates refusal and keeps the logbook", async () => {
+  test("Exit in " + state + " closes after confirmation, tolerates refusal and keeps the logbook", async () => {
     let calls = 0;
     let answer;
     const host = bridge(() => {
@@ -80,6 +102,7 @@ for (const state of ["l", "l w", "f", "m", "l e"]) {
     await exit.onclick({ isTrusted: false });
     assert.equal(calls, 0);
     const first = exit.onclick({ isTrusted: true });
+    await untilIdle();
     assert.equal(calls, 1);
     assert.equal(exit.disabled, true);
     exit.onclick({ isTrusted: true });
@@ -88,6 +111,7 @@ for (const state of ["l", "l w", "f", "m", "l e"]) {
     await first;
     assert.equal(exit.disabled, false);
     const next = exit.onclick({ isTrusted: true });
+    await untilIdle();
     assert.equal(calls, 2);
     answer();
     await next;

@@ -1,13 +1,13 @@
 # Answer words: short words and longer words whose letters make good wheels.
-# Hand-written for this list (CC0 1.0). Base forms as in the other answer files.
+# Released under CC0 1.0. Base forms as in the other answer files.
 
 # short nouns
-sob mach chov duch mor val vír ráj roj loj jak kat kôš lep niť pór rum tok úd voz pluh
+sob mach chov duch mor val vír roj loj kôš lep niť pór rum tok úd voz pluh
 bača dóza luna mena múza nota pena prak puma tuba vatra sólo salto osol oslík somár
 mat skalka kotlík kostol atlas sálať stopa vrah dych
 
 # longer nouns
-rastlina kvetina polička slepica kotlina krčmár kufrík minerál nádoba ochrana plavec
+rastlina kvetina polička kotlina krčmár kufrík minerál nádoba ochrana plavec
 poleno potrava prekážka rozhlas rýchlik siréna skladba sprcha strelec večierok
 vedierko vodník zástava sestrička školák trieska krajec pamiatka papierik potraviny
 oblečenie stretnutie snehuliak hniezdo

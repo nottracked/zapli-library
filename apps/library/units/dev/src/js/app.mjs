@@ -165,21 +165,15 @@ function phoneTag() {
   } catch {
     // The browser's language is good enough.
   }
-  return String(phone);
+  return String(phone).replace(/_/g, "-");
 }
 
 function applyLanguage() {
   const phone = phoneTag();
   ctx.phone = phone;
   ctx.lang = pickLanguage(store.settings.lang, phone);
-  ctx.locale =
-    ctx.lang === "sk"
-      ? phone.toLowerCase().startsWith("sk")
-        ? phone
-        : "sk-SK"
-      : phone.startsWith("en")
-        ? phone
-        : "en-GB";
+  const defaults = { sk: "sk-SK", cs: "cs-CZ", en: "en-GB" };
+  ctx.locale = phone.split("-")[0].toLowerCase() === ctx.lang ? phone : defaults[ctx.lang];
   ctx.numberLocale = NUMBER_STYLES[store.settings.numberStyle] || phone;
   ctx.t = translator(ctx.lang);
   document.documentElement.lang = ctx.lang;

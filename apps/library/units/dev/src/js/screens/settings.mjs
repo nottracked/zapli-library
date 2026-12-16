@@ -40,6 +40,7 @@ export function render() {
     ["auto", t("phoneLanguage")],
     ["en", "English"],
     ["sk", "Slovenčina"],
+    ["cs", "Čeština"],
   ];
   const recentCount = store.recents.length;
   return h(

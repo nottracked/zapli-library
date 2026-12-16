@@ -1,7 +1,7 @@
 // Screenshots of the page in a headless Chromium (Playwright's cached headless shell, or any Chrome named in CHROME),
 // driven over the DevTools protocol with nothing but Node: the start screen, each mode's screen, play in every mode,
-// a result, settings, looks, statistics and How to play, in light and dark, at 100 % and 200 % text, in English and
-// Slovak. It reports script errors, anything wider than the screen, controls under 48 × 48 px and button labels on
+// a result, settings, looks, statistics and How to play, in light and dark, at 100 % and 200 % text, in English, Slovak
+// and Czech. It reports script errors, anything wider than the screen, controls under 48 × 48 px and button labels on
 // more than two lines, and always closes the browser. Not a check: the device check is the real test.
 //
 // With --film it films the moments that move (a bite, a crash, a rival cut off in the arena, a level cleared) as
@@ -378,6 +378,7 @@ const swipeJs = (
 
 const PLAY_C = `#/play/classic/${classicKey}`;
 const SCENES = [
+  ["home-200-cs", { width: 360, height: 800, text: 200, lang: "cs" }, (p) => p.open("#/")],
   ["home-light", {}, (p) => p.open("#/")],
   ["home-dark", { look: "dark" }, (p) => p.open("#/")],
   ["home-sk", { lang: "sk" }, (p) => p.open("#/")],
@@ -424,6 +425,11 @@ const SCENES = [
   [
     "settings-text2-sk",
     { text: 200, lang: "sk" },
+    async (p) => (await p.open("#/"), await p.click("btn-settings"), sleep(400)),
+  ],
+  [
+    "settings-200-cs",
+    { text: 200, lang: "cs" },
     async (p) => (await p.open("#/"), await p.click("btn-settings"), sleep(400)),
   ],
   ["looks", {}, async (p) => (await p.open("#/"), await p.click("btn-collection"), sleep(400))],

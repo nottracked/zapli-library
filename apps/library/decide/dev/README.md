@@ -7,7 +7,7 @@ on Node 22, from the app's folder (`apps/library/decide/`):
 node dev/check-fair.mjs    # every draw is uniform over many trials (chi-square at p = 1e-6) and respects weights; dice, coin, numbers, names, teams
 node dev/check-wheel.mjs   # reading pasted lists, slices, every spin lands on the option drawn, ticks, colours, taking winners out
 node dev/check-store.mjs   # wheels, lists, tools, settings and history saved and read back; damaged saves; Zapli's store
-node dev/check-i18n.mjs    # English and Slovak texts complete, alike and all used
+node dev/check-i18n.mjs    # English, Slovak and Czech texts complete, alike and all used
 node dev/check-page.mjs    # the page itself, on a stand-in for the browser (dev/fake-dom.mjs), in twelve scenarios
 node dev/check-motion.mjs  # dice solids and their symmetries, throws (every die shows its drawn value, flat, inside the tray, in time), the coin's flight, the wheel's run-on, the pointer, the draw loop stopping, the calm versions
 ```
@@ -32,7 +32,7 @@ After a change to any file of `package/`, run `zapli library inventory apps/libr
     passed (ticks), the colour sets;
   - `draws.mjs`: dice, the coin, numbers in a range, names and teams;
   - `saved.mjs`: what the app keeps and how a damaged save is read;
-  - `starters.mjs`: the four wheels of a first start, in English and Slovak.
+  - `starters.mjs`: the four wheels of a first start, in English, Slovak and Czech.
   - `dice-geometry.mjs`: the six dice as solids (faces found from the corners, values with opposite faces adding up
     to sides + 1, the four-sided die read at its top corner), a rounded copy for the picture (flat faces, edges and
     corners as parts of spheres around a smaller solid) and the turns of each die onto itself;
@@ -83,7 +83,7 @@ phone, offline; a browser loads it from that address. Nothing else is loaded.
 
 ## Provenance
 
-- Texts in English and Slovak (`package/js/ui/strings.mjs`), the listing and the help: written for this app.
+- Texts in English, Slovak and Czech (`package/js/ui/strings.mjs`), the listing and the help: written for this app.
 - The four starter wheels (`package/js/tools/starters.mjs`): written for this app.
 - The four colour sets of the wheel and the dice colours: chosen for this app.
 - The wheel (bezel, studs, rim, pegs, hub, the light on it, the pointer flap, confetti), the 2D dice and coin, and

@@ -71,8 +71,17 @@ export function button(label, onClick, kind = "filled", { iconName, id, disabled
 export function exitButton() {
   const { store, zapli } = ctx;
   if (!store.canExit) return null;
+  let asking = false;
   const leave = async (discard) => {
-    if (store.closing) return;
+    if (store.closing || asking) return;
+    if (!discard && !store.pendingWrites) {
+      asking = true;
+      try {
+        if (!(await window.confirmToolExit())) return;
+      } finally {
+        asking = false;
+      }
+    }
     if (store.pendingWrites) return snack(t("stillSaving"));
     if (store.unsaved && !discard) return snack(t("unsaved"), { label: t("exitAnyway"), run: () => leave(true) });
     store.closing = true;

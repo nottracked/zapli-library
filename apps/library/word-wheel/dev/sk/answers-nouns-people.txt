@@ -1,5 +1,5 @@
 # Answer words, nouns: people, family, the body, health, clothing.
-# Hand-written for this list (CC0 1.0). Base forms: nominative singular; plural-only nouns in the plural.
+# Released under CC0 1.0. Base forms: nominative singular; plural-only nouns in the plural.
 
 # family and people
 muž žena dieťa chlapec dievča otec matka mama mamka tato ocko syn dcéra brat sestra

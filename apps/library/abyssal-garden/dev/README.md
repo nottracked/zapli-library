@@ -17,7 +17,7 @@ that option. Only a browser that can start neither renderer shows a static expla
   shaders, its plants and creatures, the light, the shared sound and the camera path come from this work.
   Its copyright line and licence notice stay at the top of `../index.html`, and the menu shows its credit line.
 - **The changes for Zapli** include the manifest, phone GPU fixes, auto-dive, controls, settings, logbook, Slovak
-  texts, Exit and the new light reef. Its projection, scenery, animals and animations are drawn from code written
+  and Czech texts, Exit and the new light reef. Its projection, scenery, animals and animations are drawn from code written
   for this page. The changes and combined page are under the GNU General Public License, version 3 or later.
   The original parts remain available under the MIT licence.
 - **No bundled data, pictures or sounds:** every picture and sound is computed on the device from code.
@@ -30,10 +30,10 @@ Run these checks with Node 22 from this app's folder. They use no third-party pa
 
 | Script                                            | Coverage                                                                                                          |
 | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `node dev/check-i18n.mjs`                         | English and Slovak strings, all nine places, controls and graphics status                                         |
+| `node dev/check-i18n.mjs`                         | English, Slovak and Czech strings, all nine places, controls and graphics status                                         |
 | `node dev/check-page.mjs`                         | Manifest, listing, credits, permissions, optional WebGPU, touch targets and layout                                |
 | `node dev/check-motion.mjs`                       | Reduced motion, background playback and cleanup of the waiting screen                                             |
-| `node dev/check-exit.mjs`                         | Trusted taps, refused or unsupported close, saved state and bounded graphics retries                              |
+| `node dev/check-exit.mjs`                         | Stay, Exit, refused or unsupported close, saved state and bounded graphics retries                              |
 | `node dev/browser-check.mjs <out folder>`         | Both renderers, touch, look, auto-dive, pause, logbook, translation, Exit and retry after a GPU becomes available |
 | `node dev/browser-check.mjs <out folder> --light` | The same swimming controls without WebGPU or WebAssembly, six rendered viewpoints and saves after a reload        |
 
@@ -44,5 +44,5 @@ detail in a 915 × 412 landscape viewport with a pixel ratio of 2.625.
 ## Testing by hand
 
 Open `../index.html` from a local web server (`python3 -m http.server`). Add `?agtest` to the address to expose
-`window.__ag` with the camera, auto-dive and viewpoints. Press `H` for statistics. In Zapli, tap **Menu → Exit**
-to leave a dive. A browser without a host close action hides Exit.
+`window.__ag` with the camera, auto-dive and viewpoints. Press `H` for statistics. In Zapli, tap **Menu → Exit**,
+then **Stay** to keep diving or **Exit** to leave. A browser without a host close action hides Exit.

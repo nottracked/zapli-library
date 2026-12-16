@@ -1,5 +1,5 @@
 // Development only (not shipped): starts the real page (index.html with js/ui.js) on the stand-in document of
-// fake-dom.mjs and plays it with clicks, in English and Slovak, to catch mistakes in the page's code paths that the
+// fake-dom.mjs and plays it with clicks, in English, Slovak and Czech, to catch mistakes in the page's code paths that the
 // rules checks cannot reach. It checks behaviour, not looks: nothing is laid out or drawn.
 //
 //   node apps/library/spider/dev/check-page.mjs
@@ -104,7 +104,10 @@ for (const m of path) {
   if (n === 2) {
     const moves = $("moves").textContent;
     $("btn-new").click();
-    check($("dlg-new").open && $("new-progress").textContent.includes("2 moves"), "the warning names the moves at risk");
+    check(
+      $("dlg-new").open && $("new-progress").textContent.includes("2 moves"),
+      "the warning names the moves at risk",
+    );
     $("new-keep").click();
     check(!$("dlg-new").open && $("moves").textContent === moves, "keeping the deal preserves progress");
   }
@@ -280,7 +283,7 @@ if (line) {
   } else console.log("note: no way back was found in time for this line");
 }
 
-// ---- 7. settings: two suits, Slovak, every look
+// ---- 7. settings: two suits, Czech, Slovak, every look
 $("btn-new").click();
 await env.advance(10);
 if ($("dlg-new").open) $("new-deal").click();
@@ -291,6 +294,9 @@ $("suits-2").click();
 await settle();
 check(saved().deal.suits === 2, "two suits deal a two-suit game at once");
 check($("table").querySelectorAll(".card.s1").length === 52, "half the cards are hearts");
+$("lang-cs").click();
+check(document.documentElement.lang === "cs", "Czech is chosen");
+check($("btn-undo").textContent.includes("Zpět"), "the toolbar speaks Czech");
 $("lang-sk").click();
 check(document.documentElement.lang === "sk", "Slovak is chosen");
 check($("btn-new").textContent.includes("Nová hra"), "the toolbar speaks Slovak");

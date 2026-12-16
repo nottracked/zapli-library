@@ -1576,12 +1576,13 @@ fieldset {
 .cal .wd {
     padding: 0.25rem 0;
     color: var(--paper-muted);
-    font-size: 0.85rem;
+    font-size: calc(0.85rem * var(--cap));
     font-weight: 700;
     text-decoration: none;
 }
 .cal .d {
     position: relative;
+    font-size: calc(1rem * var(--cap));
     min-width: 0;
     min-height: 44px;
     padding: 0;
@@ -1628,7 +1629,7 @@ fieldset {
 }
 .theme-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem * var(--tz)), 1fr));
     gap: 0.6rem;
     margin: 0.75rem 0 0.5rem;
     padding: 0;
@@ -1703,6 +1704,7 @@ fieldset {
 /* statistics */
 .stats {
     width: 100%;
+    font-size: calc(1rem * var(--cap));
     border-collapse: collapse;
     font-variant-numeric: tabular-nums;
 }
@@ -1714,10 +1716,12 @@ fieldset {
 }
 .stats tbody th {
     text-align: left;
+    hyphens: auto;
+    overflow-wrap: anywhere;
     font-weight: 600;
 }
 .stats thead th {
-    font-size: 0.9rem;
+    font-size: calc(0.9rem * var(--cap));
     color: var(--paper-muted);
 }
 

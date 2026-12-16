@@ -1,4 +1,4 @@
-// Finding units by name or symbol in English and Slovak: "ft", "stopa", "kwh", "lyzica" (accents and case do not
+// Finding units by name or symbol in English, Slovak and Czech: "ft", "lyzica", "lzice" (accents and case do not
 // matter). Every word typed must match a symbol, a name or one of the unit's search words; exact symbols and names
 // come first, then names that start with the words, then the rest.
 
@@ -42,6 +42,12 @@ const CURRENCY = new Set(
     "pound sterling",
     "koruna",
     "koruny",
+    "korun",
+    "Kč",
+    "peníze",
+    "dolary",
+    "dolarů",
+    "směna",
     "mena",
     "meny",
     "kurz",
@@ -63,7 +69,7 @@ export function asksForCurrency(query) {
   if (!raw) return false;
   if (CURRENCY_SIGNS.test(raw)) return true;
   const f = fold(raw);
-  return CURRENCY.has(f) || f.split(" ").some((w) => w.length > 2 && CURRENCY.has(w) && w !== "pound");
+  return CURRENCY.has(f) || f.split(" ").some((w) => (w.length > 2 || w === "kc") && CURRENCY.has(w) && w !== "pound");
 }
 
 let index = null;
@@ -72,9 +78,10 @@ function buildIndex() {
   const out = [];
   CATEGORIES.forEach((cat, ci) => {
     cat.units.forEach((u, ui) => {
-      const names = [fold(u.en), fold(u.sk)];
+      const names = [fold(u.en), fold(u.sk), fold(u.cs)];
       const words = new Set();
-      for (const text of [u.en, u.sk, u.a || ""]) for (const w of fold(text).split(/[\s,()+-]+/)) if (w) words.add(w);
+      for (const text of [u.en, u.sk, u.cs, u.a || ""])
+        for (const w of fold(text).split(/[\s,()+-]+/)) if (w) words.add(w);
       out.push({ cat, unit: u, sym: fold(u.sym), symRaw: u.sym, names, words: [...words], order: ci * 100 + ui });
     });
   });
@@ -126,7 +133,7 @@ export function searchCategories(query) {
   const q = fold(query);
   if (q.length < 2) return [];
   return CATEGORIES.filter((c) =>
-    [c.en, c.sk].some(
+    [c.en, c.sk, c.cs].some(
       (name) =>
         fold(name).startsWith(q) ||
         fold(name)

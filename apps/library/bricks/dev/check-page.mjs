@@ -533,6 +533,12 @@ if (scenario === "modes") {
 
 if (scenario === "settings") {
   $("btn-settings").click();
+  const cs = doc.querySelectorAll('input[name="ui"]').find((el) => el.value === "cs");
+  cs.click();
+  await advance(100);
+  check($("settings-title").textContent === "Nastavení", "Czech settings title did not appear");
+  check(env.win.document.documentElement.lang === "cs", "the page did not switch to Czech");
+  check(JSON.parse(env.storage.get("bricks/settings")).ui === "cs", "Czech choice was not saved");
   const sk = doc.querySelectorAll('input[name="ui"]').find((el) => el.value === "sk");
   sk.click();
   await advance(100);

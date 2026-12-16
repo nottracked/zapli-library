@@ -53,7 +53,7 @@ function stubElement() {
 async function setup(host, lang = "en") {
   const store = await fresh();
   local(null);
-  globalThis.window = { zapli: host };
+  globalThis.window = { zapli: host, confirmToolExit: async () => true };
   globalThis.document = { createElement: stubElement, createElementNS: stubElement, getElementById: () => null };
   await store.open();
   Object.assign(ui.ctx, { store, zapli: host, lang, t: translator(lang) });
@@ -112,8 +112,9 @@ test("a failed handshake offers no Exit", async () => {
 for (const [lang, label] of [
   ["en", "Exit"],
   ["sk", "Ukončiť"],
+  ["cs", "Ukončit"],
 ]) {
-  test(label + " uses its tap immediately, retries only on a fresh tap and ignores double taps", async () => {
+  test(label + " allows Stay, requires confirmation on retry and ignores double taps", async () => {
     let calls = 0;
     const store = await setup(
       bridge(async () => {
@@ -126,13 +127,23 @@ for (const [lang, label] of [
     assert.equal(exit.attributes["aria-label"], label);
     assert.equal(exit.attributes["data-zapli-exit"], "");
     assert.equal(calls, 0);
+    window.confirmToolExit = async () => false;
+    await exit.click();
+    assert.equal(calls, 0, "Stay keeps the wallet open");
+    let prompts = 0;
+    window.confirmToolExit = async () => {
+      prompts++;
+      return true;
+    };
     const first = exit.click();
-    assert.equal(calls, 1);
+    assert.equal(calls, 0);
     exit.click();
     await first;
+    assert.equal(prompts, 1);
     assert.equal(calls, 1);
     await exit.click();
     assert.equal(calls, 2);
+    assert.equal(prompts, 2);
     assert.equal(JSON.stringify(store.cards), before);
   });
 }
@@ -149,8 +160,14 @@ test("don't leave a local-only wallet while its last save failed", async () => {
   };
   await store.add({ store: card.store, number: card.number });
   const exit = ui.exitButton();
+  let prompts = 0;
+  window.confirmToolExit = async () => ++prompts > 1;
   await exit.click();
+  assert.equal(prompts, 1, "offer Stay even if the last save failed");
   assert.equal(calls, 0);
+  await exit.click();
+  assert.equal(prompts, 2, "ask again before offering to discard");
+  assert.equal(calls, 0, "a failed save still needs explicit permission to discard");
   localStorage.setItem = () => {};
   await store.update(store.cards.at(-1).id, { pinned: true });
   await exit.click();

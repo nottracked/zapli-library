@@ -400,9 +400,9 @@ check("Back there has nowhere to go in the page", how === "leave" && s.screen ==
 await q.close();
 
 // A tap goes through the real page controls and the bridge sees the persisted run before Exit.
-for (const locale of ["en", "sk"]) {
+for (const locale of ["en", "sk", "cs"]) {
   const x = await openPage("#/", seed, locale);
-  const label = locale === "sk" ? "Ukončiť" : "Exit";
+  const label = { en: "Exit", sk: "Ukončiť", cs: "Ukončit" }[locale];
   check("no automatic exit " + locale, (await x.evaluate("window.exits.length")) === 0);
   const button = "#screen-home [data-zapli-exit]";
   const hasExit = await x.evaluate(`!!document.querySelector("${button}")`);
@@ -420,15 +420,29 @@ for (const locale of ["en", "sk"]) {
       box.text === label && box.width >= 48 && box.height >= 48 && box.left >= 0 && box.right <= 360,
       box,
     );
+    const stay = "#zapli-exit-confirm [data-stay]";
+    const leave = "#zapli-exit-confirm [data-leave]";
     await x.tap(button);
+    check("Exit waits for confirmation " + locale, await x.evaluate("!window.exits.length"));
+    await x.tap(stay);
+    check("Stay keeps the game open " + locale, await x.evaluate("!window.exits.length"));
+    await x.tap(button);
+    await x.tap(leave);
     check(
-      "one tap leaves once after saving " + locale,
+      "confirmation leaves once after saving " + locale,
       await x.evaluate("window.exits.length === 1 && window.exits[0].saved && !window.exits[0].dialog"),
     );
     await x.evaluate("document.documentElement.style.fontSize = ''");
     await x.click("#btn-play");
     await x.click("#btn-pause");
     await x.tap("#dlg-pause [data-zapli-exit]");
+    await x.tap(stay);
+    check(
+      "Stay keeps the pause screen " + locale,
+      pausedOnPlay(await x.state()) && (await x.evaluate("window.exits.length === 1")),
+    );
+    await x.tap("#dlg-pause [data-zapli-exit]");
+    await x.tap(leave);
     check(
       "a refused Exit keeps the paused run " + locale,
       pausedOnPlay(await x.state()) &&

@@ -75,8 +75,20 @@ async function exitNotes() {
   }
 }
 
-function requestExit() {
-  if (!ctx.store.unsavedLocal) return exitNotes();
+let asking = false;
+
+async function requestExit() {
+  if (leaving || asking) return;
+  if (ctx.store.pendingWrites) return snack(t("stillSaving"));
+  if (!ctx.store.unsavedLocal) {
+    asking = true;
+    try {
+      if (!(await window.confirmToolExit())) return;
+    } finally {
+      asking = false;
+    }
+    if (!ctx.store.unsavedLocal) return exitNotes();
+  }
   dialog(
     (close) => [
       h("h2", { class: "dialog-title", text: t("exit") }),

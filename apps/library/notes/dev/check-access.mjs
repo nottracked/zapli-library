@@ -23,7 +23,7 @@ for (const name of [
   "quota",
   "corrupt",
 ]) {
-  for (const locale of ["only", "copy", "full"].includes(name) ? ["en", "sk"] : ["en"]) {
+  for (const locale of ["only", "copy", "full"].includes(name) ? ["en", "sk", "cs"] : ["en"]) {
     test(name + " " + locale, () => {
       execFileSync(process.execPath, [runner, "access-" + name], {
         env: { ...process.env, SMOKE_LANG: locale },

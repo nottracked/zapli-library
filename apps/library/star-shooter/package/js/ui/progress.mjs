@@ -22,7 +22,7 @@ export function normSettings(s) {
     marker: bool(o.marker, false),
     effects: pick(o.effects, ["auto", "full", "calm"], "auto"),
     theme: pick(o.theme, ["device", "light", "dark"], "device"),
-    ui: pick(o.ui, ["auto", "en", "sk"], "auto"),
+    ui: pick(o.ui, ["auto", "en", "sk", "cs"], "auto"),
     diff: pick(o.diff, DIFF_KEYS, "normal"),
     openAll: bool(o.openAll, false),
   };

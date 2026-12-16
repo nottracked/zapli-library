@@ -27,7 +27,7 @@ is minified.
 | `fit.mjs`              | Big amounts scaled down to fit their line at any text size, on every screen               |
 | `summary.mjs`          | The text a bill is shared as                                                              |
 | `store.mjs`            | Saved bills and names through `zapli.data`, settings and the bill in `zapli.data.kv`      |
-| `i18n.mjs`             | Every text in English and Slovak                                                          |
+| `i18n.mjs`             | Every text in English, Czech and Slovak                                                   |
 | `ui.mjs`, `icons.mjs`  | Shared pieces: elements, chips, the message bar with Undo, dialogs; the line icons        |
 | `receipt.mjs`          | The bill's picture: people's tokens, the strips a bill tears into, the receipt's lines    |
 | `motion.mjs`           | Rolling digits, pieces gliding to their new place, entrances, a tap that ends them all    |
@@ -46,9 +46,9 @@ From the app's folder, with Node.js 22:
 
 ```sh
 node dev/check-logic.mjs        # money maths (4000 random bills among the cases), pad, regions, formats, store, fitting
-node dev/check-page.mjs         # texts in both languages, ids, names of controls, the build, the manifest, the listing
+node dev/check-page.mjs         # texts in all three languages, ids, names of controls, the build, the manifest, the listing
 node dev/check-pad.mjs          # the bill screen on a stand-in page: the pad's line follows every key, in every field
-node dev/check-motion.mjs       # motion and sound on a stand-in page (fake-dom.mjs), names of every control in both languages
+node dev/check-motion.mjs       # motion and sound on a stand-in page (fake-dom.mjs), names of every control in all three languages
 node dev/make-sample-data.mjs   # prints the listing's sampleData
 CHROME=<chromium> node dev/shots.mjs --out <dir> [--films] [--only a,b]   # screenshots, or filmstrips of the motion
 ```

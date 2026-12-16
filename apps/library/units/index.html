@@ -28,15 +28,18 @@
     "strings": {
       "copyPurpose": {
         "en": "Copy a converted value when you tap Copy, to paste it in another app",
-        "sk": "Skopírovať prevedenú hodnotu, keď ťuknete na Kopírovať, aby ste ju vložili inde"
+        "sk": "Skopírovať prevedenú hodnotu, keď ťuknete na Kopírovať, aby ste ju vložili inde",
+        "cs": "Po klepnutí na Kopírovat zkopíruje převedenou hodnotu pro vložení do jiné aplikace"
       },
       "copyFlow": {
         "en": "The value you chose to copy, as text",
-        "sk": "Hodnota, ktorú ste sa rozhodli skopírovať, ako text"
+        "sk": "Hodnota, ktorú ste sa rozhodli skopírovať, ako text",
+        "cs": "Vybraná hodnota zkopírovaná jako text"
       },
       "vibrationPurpose": {
         "en": "A short vibration when you tap the keys of the keypad",
-        "sk": "Krátke zavibrovanie pri ťuknutí na klávesy klávesnice"
+        "sk": "Krátke zavibrovanie pri ťuknutí na klávesy klávesnice",
+        "cs": "Krátké zavibrování při klepnutí na klávesu"
       }
     }
   },
@@ -2480,8 +2483,8 @@ function pop(el) {
 
 // ---------------------------------------------------------------- js/i18n.mjs
 modules["js/i18n.mjs"] = (() => {
-// Every text of the screens in English and Slovak (the units' own names are in units.mjs). A text with a count is
-// an object of plural forms, picked by the language's own rules ({one, few, many, other} in Slovak). The app's name is
+// Every text of the screens in English, Slovak and Czech (the units' own names are in units.mjs). A text with a count is
+// an object of plural forms, picked by the language's own rules ({one, few, many, other} in Slovak and Czech). The app's name is
 // a name and stays as it is.
 
 const en = {
@@ -2506,7 +2509,7 @@ const en = {
   searchHint: "ft, stopa, kWh, °F…",
   clearSearch: "Clear the search",
   noResults: "No unit matches “{query}”.",
-  noResultsHelp: "Try a symbol such as ft or kWh, or a name in English or Slovak.",
+  noResultsHelp: "Try a symbol such as ft or kWh, or a name in English, Slovak or Czech.",
   unitCount: { one: "1 unit", other: "{count} units" },
   currencyTitle: "No currencies here",
   currencyNote:
@@ -2640,7 +2643,7 @@ const sk = {
   searchHint: "stopa, ft, kWh, °F…",
   clearSearch: "Vymazať hľadanie",
   noResults: "Žiadna jednotka nezodpovedá „{query}“.",
-  noResultsHelp: "Skúste značku, napríklad ft alebo kWh, alebo názov po slovensky či po anglicky.",
+  noResultsHelp: "Skúste značku, napríklad ft alebo kWh, alebo názov po slovensky, česky či anglicky.",
   unitCount: { one: "1 jednotka", few: "{count} jednotky", many: "{count} jednotky", other: "{count} jednotiek" },
   currencyTitle: "Meny tu nenájdete",
   currencyNote:
@@ -2765,12 +2768,160 @@ const sk = {
   versionLine: "Units {version}",
 };
 
-const STRINGS = { en, sk };
+const cs = {
+  appName: "Units",
+  loading: "Načítání…",
+  somethingWrong: "Na této obrazovce se něco pokazilo.",
+  couldNotLoad: "Oblíbené převody se nepodařilo načíst.",
+  couldNotLoadHelp: "Zavřete aplikaci a znovu ji otevřete. Oblíbené převody máte stále uložené.",
+  tryAgain: "Zkusit znovu",
+  back: "Zpět",
+  cancel: "Zrušit",
+  close: "Zavřít",
+  exit: "Ukončit",
+  exitFailed: "Aplikace je stále otevřená. Zkuste znovu klepnout na Ukončit.",
+  earlierCopy: "Dřívější místní kopie",
+  earlierHelp: "Údaje uložené v tomto telefonu včetně ukázkových převodů. Jsou oddělené od aktuálního seznamu.",
+  earlierInputs: "Poslední zadané hodnoty",
+  closeMessage: "Zavřít zprávu",
+  undo: "Vrátit zpět",
+  settings: "Nastavení",
+  searchUnits: "Hledat jednotky",
+  searchHint: "lžíce, ft, kWh, °F…",
+  clearSearch: "Vymazat hledání",
+  noResults: "Pro „{query}“ se nenašla žádná jednotka.",
+  noResultsHelp: "Zkuste značku, třeba ft nebo kWh, nebo název v češtině, slovenštině či angličtině.",
+  unitCount: { one: "1 jednotka", few: "{count} jednotky", many: "{count} jednotky", other: "{count} jednotek" },
+  currencyTitle: "Převody měn tu nenajdete",
+  currencyNote: "Kurzy se během dne mění a jejich aktualizace vyžaduje internet. Units funguje zcela bez připojení.",
+  pickKind: "Co chcete převést?",
+  moreKinds: "Další kategorie",
+  kindLabel: "{kind}, {from} → {to}",
+  favorites: "Oblíbené",
+  recent: "Nedávné",
+  pairTo: "{from} → {to}",
+  recentLabel: "{sentence}, {kind}",
+  system_us: "Americké a metrické jednotky",
+  system_uk: "Britské a metrické jednotky",
+  system_metric: "Metrické a americké jednotky",
+  fromTag: "Z",
+  toTag: "Na",
+  convertFrom: "Původní jednotka",
+  convertTo: "Cílová jednotka",
+  changeFrom: "Výchozí jednotka {unit}. Klepnutím ji změníte.",
+  changeTo: "Cílová jednotka {unit}. Klepnutím ji změníte.",
+  filterUnits: "Najít jednotku",
+  noUnitMatch: "V této kategorii se nenašla žádná odpovídající jednotka.",
+  commonUnits: "Běžné",
+  otherUnits: "Méně běžné",
+  swap: "Prohodit jednotky",
+  copy: "Kopírovat",
+  copyValue: "Kopírovat {value}",
+  copied: "Zkopírováno {value}",
+  copyFailed: "Hodnotu se nepodařilo zkopírovat.",
+  favoriteAdd: "Přidat tuto dvojici do oblíbených",
+  favoriteRemove: "Odebrat tuto dvojici z oblíbených",
+  favoriteAdded: "Přidáno do oblíbených",
+  favoriteRemoved: "Odebráno z oblíbených",
+  favoritesFull: "V oblíbených můžete mít nejvýše 40 dvojic. Nejdřív jednu odeberte.",
+  typeValue: "Zadejte hodnotu. Zatím je tu převod pro 1.",
+  typedValue: "Zadaná hodnota {value} {unit}",
+  resultValue: "Výsledek {value} {unit}",
+  aboutWord: "přibližně",
+  details: "Přesná hodnota, vzorec a zdroje",
+  allUnits: "Všechny jednotky",
+  allUnitsOf: "{value} ve všech jednotkách",
+  rowPick: "{unit}, {value}. Převést na tuto jednotku.",
+  factExact: "1 {from} = přesně {value} {to}",
+  factAbout: "1 {from} ≈ {value} {to}",
+  factInverse: "{to} = {value} ÷ {from}",
+  factInverseAbout: "{to} ≈ {value} ÷ {from}",
+  factOffset: "{to} = {from} × {a} {sign} {b}",
+  factScale: "{to} = {from} × {a}",
+  factShift: "{to} = {from} {sign} {b}",
+  factOffsetFirst: "{to} = ({from} {sign} {b}) × {a}",
+  belowZero: "Teplota nemůže klesnout pod absolutní nulu (−273,15 °C).",
+  endless: "Nula v této jednotce odpovídá nekonečnu v ostatních, proto se zobrazuje ∞.",
+  keypad: "Klávesnice",
+  deleteDigit: "Smazat poslední číslici",
+  clearValue: "Vymazat hodnotu",
+  plusMinus: "Plus nebo mínus",
+  expSign: "Záporné znaménko exponentu",
+  powerOfTen: "Krát deset na",
+  nextPart: "Další část v {sym}",
+  decimalMark: "Desetinný oddělovač",
+  exactValue: "Přesná hodnota",
+  exactSame: "Toto je přesná hodnota.",
+  repeats: "Číslice pod čarou se opakují donekonečna.",
+  noEnd: "Desetinný rozvoj je nekonečný. Zde vidíte prvních 60 desetinných míst.",
+  withPi: "Hodnota obsahuje π, a má tedy nekonečný desetinný rozvoj. Zde vidíte prvních 60 desetinných míst.",
+  asFraction: "Jako zlomek {fraction}",
+  inFirstPart: "V jednotkách {sym}",
+  shownRounded: {
+    one: "Zaokrouhleno na 1 platnou číslici.",
+    few: "Zaokrouhleno na {count} platné číslice.",
+    many: "Zaokrouhleno na {count} platné číslice.",
+    other: "Zaokrouhleno na {count} platných číslic.",
+  },
+  howWorked: "Jak se počítá převod",
+  sourcesTitle: "Zdroje",
+  copyExact: "Kopírovat přesnou hodnotu",
+  results: "Výsledky",
+  sigDigits: "Platné číslice",
+  sigExample: "1 míle = {value} km",
+  fewerDigits: "Méně číslic",
+  moreDigits: "Více číslic",
+  sci: "Mocniny deseti",
+  sciHelp: "Velmi velké i velmi malé hodnoty se zapíšou pomocí mocnin deseti, například 1,5 × 10⁹.",
+  numberStyle: "Zápis čísel",
+  phoneStyle: "Podle telefonu ({example})",
+  pairsFor: "Běžné jednotky",
+  pairsHelp: "Vyberte, které kategorie uvidíte jako první a s jakou dvojicí jednotek se každá otevře.",
+  pairsAuto: "Podle telefonu",
+  language: "Jazyk",
+  phoneLanguage: "Jazyk telefonu",
+  keys: "Klávesy",
+  vibration: "Při stisku klávesy zavibrovat",
+  sound: "Při stisku klávesy přehrát zvuk",
+  yourData: "Vaše data",
+  recentSaved: {
+    one: "Máte uložený 1 nedávný převod.",
+    few: "Máte uložené {count} nedávné převody.",
+    many: "Máte uloženo {count} nedávného převodu.",
+    other: "Máte uloženo {count} nedávných převodů.",
+  },
+  noRecent: "Zatím žádné nedávné převody.",
+  clearRecent: "Vymazat nedávné převody",
+  recentCleared: {
+    one: "Vymazán 1 nedávný převod.",
+    few: "Vymazány {count} nedávné převody.",
+    many: "Vymazáno {count} nedávného převodu.",
+    other: "Vymazáno {count} nedávných převodů.",
+  },
+  howItWorks: "Jak to funguje",
+  how1: "Klepněte na kategorii a zadejte hodnotu na klávesnici aplikace. Výsledek se přepočítává průběžně.",
+  how2: "Klepnutím na název jednotky vyberete jinou. Šipkami mezi jednotkami je prohodíte.",
+  how3: "Tlačítkem Všechny jednotky zobrazíte hodnotu ve všech jednotkách dané kategorie. Klepnutím vyberete cílovou jednotku.",
+  how4: "Tlačítko i u výsledku zobrazí přesnou hodnotu, vzorec a zdroj převodního koeficientu.",
+  how5: "Stopy a palce, libry a unce, stone a libry, hodiny a minuty i běžecké tempo se zadávají po částech. Zadejte první hodnotu, klepněte na klávesu se značkou druhé jednotky a zadejte druhou hodnotu.",
+  how6: "Hvězdičkou si dvojici uložíte na úvodní obrazovku k nedávným převodům.",
+  about: "O aplikaci",
+  aboutText:
+    "Units funguje bez internetu, reklam a účtu. Všechna data zůstanou v telefonu, dokud je sami nezkopírujete.",
+  sourcesText:
+    "Převodní koeficienty pocházejí z publikace NIST Special Publication 811 a z brožury SI. Binární předpony stanovuje norma IEC 80000-13. Zdroje najdete pod tlačítkem i u výsledku. Každý koeficient je uložený jako přesný zlomek, takže se při výpočtu nezaokrouhluje.",
+  versionLine: "Units {version}",
+};
 
-/** The app's language: the user's choice, else Slovak on a Slovak phone, else English. */
+const STRINGS = { en, sk, cs };
+
+/** A saved choice wins over the language tag supplied by Zapli or the browser. */
 function pickLanguage(choice, phone) {
-  if (choice === "en" || choice === "sk") return choice;
-  return /^sk\b/i.test(String(phone || "")) ? "sk" : "en";
+  if (Object.hasOwn(STRINGS, choice)) return choice;
+  const code = String(phone || "")
+    .split(/[-_]/, 1)[0]
+    .toLowerCase();
+  return Object.hasOwn(STRINGS, code) ? code : "en";
 }
 
 /** t(key, values) for a language: plural forms by `count`, {name} placeholders filled in. */
@@ -2830,7 +2981,7 @@ function sampleRecents() {
 
 // ---------------------------------------------------------------- js/units.mjs
 modules["js/units.mjs"] = (() => {
-// Every unit of the app: its symbol, its English and Slovak name, words people search for, and its factor to the
+// Every unit of the app: its symbol, its English, Slovak and Czech names, words people search for, and its factor to the
 // category's base unit, written exactly (decimals and fractions, π where it belongs). Each unit names where its
 // factor comes from (`src`, a key of SOURCES); where NIST Special Publication 811 prints the factor, `nist` holds the
 // printed value and the unit it converts to, and `x` says the publication marks it exact. dev/check-logic.mjs checks
@@ -2847,16 +2998,56 @@ const { evaluate } = modules["js/exact.mjs"];
 
 /** The publications and definitions the factors come from (named in the exact-value sheet and in dev/README.md). */
 const SOURCES = {
-  sp811: "NIST Special Publication 811 (2008), Appendix B.8",
-  si: "The International System of Units, SI Brochure (9th edition, 2019): units and prefixes",
-  iec: "Binary prefixes of IEC 80000-13, as listed by NIST (prefixes for binary multiples)",
-  hb44: "NIST Handbook 44, Appendix C: general tables of units of measurement",
-  uk: "UK Weights and Measures Act 1985, Schedule 1: imperial units",
-  fda: "US 21 CFR 101.9(b)(5)(viii): household measures on nutrition labels",
-  iau: "IAU resolutions: the Julian year, the light-year and the parsec",
-  greg: "The Gregorian calendar: 146 097 days in 400 years",
-  cook: "Kitchen measures in common use: the metric cup and spoons, the Australian tablespoon, the Japanese cup",
-  def: "Follows from the exact units it is made of",
+  sp811: {
+    en: "NIST Special Publication 811 (2008), Appendix B.8",
+    sk: "NIST Special Publication 811 (2008), príloha B.8",
+    cs: "NIST Special Publication 811 (2008), příloha B.8",
+  },
+  si: {
+    en: "The International System of Units, SI Brochure (9th edition, 2019): units and prefixes",
+    sk: "Medzinárodná sústava jednotiek, brožúra SI (9. vydanie, 2019), jednotky a predpony",
+    cs: "Mezinárodní soustava jednotek, brožura SI (9. vydání, 2019), jednotky a předpony",
+  },
+  iec: {
+    en: "Binary prefixes of IEC 80000-13, as listed by NIST (prefixes for binary multiples)",
+    sk: "Binárne predpony podľa IEC 80000-13 v prehľade NIST",
+    cs: "Binární předpony podle IEC 80000-13 v přehledu NIST",
+  },
+  hb44: {
+    en: "NIST Handbook 44, Appendix C: general tables of units of measurement",
+    sk: "NIST Handbook 44, príloha C, všeobecné tabuľky meracích jednotiek",
+    cs: "NIST Handbook 44, příloha C, obecné tabulky měřicích jednotek",
+  },
+  uk: {
+    en: "UK Weights and Measures Act 1985, Schedule 1: imperial units",
+    sk: "Britský zákon o mierach a váhach z roku 1985, príloha 1, britské jednotky",
+    cs: "Britský zákon o mírách a vahách z roku 1985, příloha 1, britské jednotky",
+  },
+  fda: {
+    en: "US 21 CFR 101.9(b)(5)(viii): household measures on nutrition labels",
+    sk: "Americký predpis 21 CFR 101.9(b)(5)(viii) o domácich mierach na etiketách potravín",
+    cs: "Americký předpis 21 CFR 101.9(b)(5)(viii) o domácích mírách na etiketách potravin",
+  },
+  iau: {
+    en: "IAU resolutions: the Julian year, the light-year and the parsec",
+    sk: "Uznesenia IAU o juliánskom roku, svetelnom roku a parseku",
+    cs: "Usnesení IAU o juliánském roce, světelném roce a parseku",
+  },
+  greg: {
+    en: "The Gregorian calendar: 146 097 days in 400 years",
+    sk: "Gregoriánsky kalendár má 146 097 dní za 400 rokov",
+    cs: "Gregoriánský kalendář má 146 097 dní za 400 let",
+  },
+  cook: {
+    en: "Kitchen measures in common use: the metric cup and spoons, the Australian tablespoon, the Japanese cup",
+    sk: "Bežné kuchynské miery vrátane metrických, austrálskej lyžice a japonského hrnčeka",
+    cs: "Běžné kuchyňské míry včetně metrických, australské lžíce a japonského hrnku",
+  },
+  def: {
+    en: "Follows from the exact units it is made of",
+    sk: "Odvodené z presných definícií zložiek tejto jednotky",
+    cs: "Odvozeno z přesných definic částí této jednotky",
+  },
 };
 
 /** Exact constants the factors are built from, in metres, kilograms, litres and joules. */
@@ -2878,46 +3069,63 @@ const CONSTANT_TEXT = [
 const CONSTANTS = {};
 for (const [name, text] of CONSTANT_TEXT) CONSTANTS[name] = evaluate(text, CONSTANTS);
 
-const unit = (id, sym, en, sk, f, more = {}) => ({ id, sym, en, sk, f, ...more });
+const unit = (id, sym, en, sk, cs, f, more = {}) => ({ id, sym, en, sk, cs, f, ...more });
 
 const RAW = [
   {
     id: "length",
     en: "Length",
     sk: "Dĺžka",
+    cs: "Délka",
     pair: ["cm", "in"],
     units: [
-      unit("km", "km", "Kilometre", "Kilometer", "1000", {
+      unit("km", "km", "Kilometre", "Kilometer", "Kilometr", "1000", {
         src: "si",
         c: 1,
-        a: "kilometer kilometers kilometres kilometrov",
+        a: "kilometer kilometers kilometres kilometrov kilometry kilometrů",
       }),
-      unit("m", "m", "Metre", "Meter", "1", { src: "si", c: 1, a: "meter meters metres metre metrov" }),
-      unit("dm", "dm", "Decimetre", "Decimeter", "0.1", { src: "si", a: "decimeter decimetrov" }),
-      unit("cm", "cm", "Centimetre", "Centimeter", "0.01", {
+      unit("m", "m", "Metre", "Meter", "Metr", "1", {
         src: "si",
         c: 1,
-        a: "centimeter centimeters centimetrov",
+        a: "meter meters metres metre metrov metry metrů",
       }),
-      unit("mm", "mm", "Millimetre", "Milimeter", "0.001", { src: "si", c: 1, a: "millimeter millimeters milimetrov" }),
-      unit("um", "µm", "Micrometre", "Mikrometer", "1e-6", { src: "si", a: "micrometer micron mikron um" }),
-      unit("nm", "nm", "Nanometre", "Nanometer", "1e-9", { src: "si", a: "nanometer nanometrov" }),
-      unit("ang", "Å", "Ångström", "Angström", "1e-10", { src: "sp811", nist: ["1.0 E-10", "m"], x: 1, a: "angstrom" }),
-      unit("in", "in", "Inch", "Palec", "IN", {
+      unit("dm", "dm", "Decimetre", "Decimeter", "Decimetr", "0.1", { src: "si", a: "decimeter decimetrov" }),
+      unit("cm", "cm", "Centimetre", "Centimeter", "Centimetr", "0.01", {
+        src: "si",
+        c: 1,
+        a: "centimeter centimeters centimetrov centimetry centimetrů",
+      }),
+      unit("mm", "mm", "Millimetre", "Milimeter", "Milimetr", "0.001", {
+        src: "si",
+        c: 1,
+        a: "millimeter millimeters milimetrov milimetry milimetrů",
+      }),
+      unit("um", "µm", "Micrometre", "Mikrometer", "Mikrometr", "1e-6", {
+        src: "si",
+        a: "micrometer micron mikron um",
+      }),
+      unit("nm", "nm", "Nanometre", "Nanometer", "Nanometr", "1e-9", { src: "si", a: "nanometer nanometrov" }),
+      unit("ang", "Å", "Ångström", "Angström", "Ångström", "1e-10", {
+        src: "sp811",
+        nist: ["1.0 E-10", "m"],
+        x: 1,
+        a: "angstrom",
+      }),
+      unit("in", "in", "Inch", "Palec", "Palec", "IN", {
         src: "sp811",
         nist: ["2.54 E-02", "m"],
         x: 1,
         c: 1,
-        a: 'inches inch palce palcov palca " ″',
+        a: 'inches inch palce palcov palca palců " ″',
       }),
-      unit("ft", "ft", "Foot", "Stopa", "FT", {
+      unit("ft", "ft", "Foot", "Stopa", "Stopa", "FT", {
         src: "sp811",
         nist: ["3.048 E-01", "m"],
         x: 1,
         c: 1,
         a: "feet stopy stop ′ '",
       }),
-      unit("ftin", "ft + in", "Feet and inches", "Stopy a palce", "FT", {
+      unit("ftin", "ft + in", "Feet and inches", "Stopy a palce", "Stopy a palce", "FT", {
         src: "def",
         c: 1,
         parts: [
@@ -2927,78 +3135,93 @@ const RAW = [
         dec: 2,
         a: "height feet inches vyska stopy palce",
       }),
-      unit("yd", "yd", "Yard", "Yard", "YD", {
+      unit("yd", "yd", "Yard", "Yard", "Yard", "YD", {
         src: "sp811",
         nist: ["9.144 E-01", "m"],
         x: 1,
         c: 1,
         a: "yards yardy yardov",
       }),
-      unit("mi", "mi", "Mile", "Míľa", "MI", {
+      unit("mi", "mi", "Mile", "Míľa", "Míle", "MI", {
         src: "sp811",
         nist: ["1.609 344 E+03", "m"],
         x: 1,
         c: 1,
         a: "miles mile mile mil",
       }),
-      unit("nmi", "nmi", "Nautical mile", "Námorná míľa", "1852", {
+      unit("nmi", "nmi", "Nautical mile", "Námorná míľa", "Námořní míle", "1852", {
         src: "sp811",
         nist: ["1.852 E+03", "m"],
         x: 1,
-        a: "sea mile namorne mile",
+        a: "sea mile namorne mile námořních mil",
       }),
-      unit("thou", "thou", "Thou (mil)", "Tisícina palca", "IN/1000", { src: "def", a: "mil mils thou" }),
-      unit("au", "au", "Astronomical unit", "Astronomická jednotka", "149597870700", {
+      unit("thou", "thou", "Thou (mil)", "Tisícina palca", "Tisícina palce", "IN/1000", {
+        src: "def",
+        a: "mil mils thou",
+      }),
+      unit("au", "au", "Astronomical unit", "Astronomická jednotka", "Astronomická jednotka", "149597870700", {
         src: "si",
         nist: ["1.495 979 E+11", "m"],
         a: "AU astronomicka jednotka",
       }),
-      unit("ly", "ly", "Light-year", "Svetelný rok", "C*31557600", {
+      unit("ly", "ly", "Light-year", "Svetelný rok", "Světelný rok", "C*31557600", {
         src: "iau",
         nist: ["9.460 73 E+15", "m"],
         a: "light year lightyear svetelne roky",
       }),
-      unit("pc", "pc", "Parsec", "Parsek", "149597870700*648000/PI", { src: "iau", a: "parsecs parseky" }),
+      unit("pc", "pc", "Parsec", "Parsek", "Parsek", "149597870700*648000/PI", { src: "iau", a: "parsecs parseky" }),
     ],
   },
   {
     id: "mass",
     en: "Weight",
     sk: "Hmotnosť",
+    cs: "Hmotnost",
     pair: ["kg", "lb"],
     units: [
-      unit("t", "t", "Tonne", "Tona", "1000", {
+      unit("t", "t", "Tonne", "Tona", "Tuna", "1000", {
         src: "sp811",
         nist: ["1.0 E+03", "kg"],
         x: 1,
         c: 1,
-        a: "metric ton tonnes tony ton",
+        a: "metric ton tonnes tony ton tuny tun",
       }),
-      unit("q", "q", "Quintal", "Metrický cent", "100", { src: "def", a: "quintal metricky cent centov" }),
-      unit("kg", "kg", "Kilogram", "Kilogram", "1", { src: "si", c: 1, a: "kilo kilos kilogramy kilogramov kila" }),
-      unit("dag", "dag", "Decagram", "Dekagram", "0.01", { src: "si", c: 1, a: "dekagram deka dkg dekagramy" }),
-      unit("g", "g", "Gram", "Gram", "0.001", { src: "si", c: 1, a: "grams gramy gramov" }),
-      unit("mg", "mg", "Milligram", "Miligram", "1e-6", { src: "si", c: 1, a: "milligram miligramy" }),
-      unit("ug", "µg", "Microgram", "Mikrogram", "1e-9", { src: "si", a: "microgram mcg ug mikrogramy" }),
-      unit("ct", "ct", "Carat", "Karát", "0.0002", {
+      unit("q", "q", "Quintal", "Metrický cent", "Metrický cent", "100", {
+        src: "def",
+        a: "quintal metricky cent centov metrák metráky",
+      }),
+      unit("kg", "kg", "Kilogram", "Kilogram", "Kilogram", "1", {
+        src: "si",
+        c: 1,
+        a: "kilo kilos kilogramy kilogramov kila kilogramů",
+      }),
+      unit("dag", "dag", "Decagram", "Dekagram", "Dekagram", "0.01", {
+        src: "si",
+        c: 1,
+        a: "dekagram deka dkg dekagramy",
+      }),
+      unit("g", "g", "Gram", "Gram", "Gram", "0.001", { src: "si", c: 1, a: "grams gramy gramov gramů" }),
+      unit("mg", "mg", "Milligram", "Miligram", "Miligram", "1e-6", { src: "si", c: 1, a: "milligram miligramy" }),
+      unit("ug", "µg", "Microgram", "Mikrogram", "Mikrogram", "1e-9", { src: "si", a: "microgram mcg ug mikrogramy" }),
+      unit("ct", "ct", "Carat", "Karát", "Karát", "0.0002", {
         src: "sp811",
         nist: ["2.0 E-01", "g"],
         x: 1,
         a: "carats karaty karat",
       }),
-      unit("lb", "lb", "Pound", "Libra", "LB", {
+      unit("lb", "lb", "Pound", "Libra", "Libra", "LB", {
         src: "sp811",
         nist: ["4.535 924 E-01", "kg"],
         c: 1,
-        a: "pounds lbs libry libier",
+        a: "pounds lbs libry libier liber",
       }),
-      unit("oz", "oz", "Ounce", "Unca", "LB/16", {
+      unit("oz", "oz", "Ounce", "Unca", "Unce", "LB/16", {
         src: "sp811",
         nist: ["2.834 952 E+01", "g"],
         c: 1,
         a: "ounces unce uncí",
       }),
-      unit("lboz", "lb + oz", "Pounds and ounces", "Libry a unce", "LB", {
+      unit("lboz", "lb + oz", "Pounds and ounces", "Libry a unce", "Libry a unce", "LB", {
         src: "def",
         c: 1,
         parts: [
@@ -3008,8 +3231,8 @@ const RAW = [
         dec: 1,
         a: "pounds ounces baby birth weight libry unce",
       }),
-      unit("st", "st", "Stone", "Stone", "LB*14", { src: "uk", c: 1, a: "stones stone kamen" }),
-      unit("stlb", "st + lb", "Stone and pounds", "Stone a libry", "LB*14", {
+      unit("st", "st", "Stone", "Stone", "Stone", "LB*14", { src: "uk", c: 1, a: "stones stone kamen" }),
+      unit("stlb", "st + lb", "Stone and pounds", "Stone a libry", "Stone a libry", "LB*14", {
         src: "def",
         c: 1,
         parts: [
@@ -3019,23 +3242,23 @@ const RAW = [
         dec: 1,
         a: "stone pounds body weight vaha",
       }),
-      unit("gr", "gr", "Grain", "Gran", "LB/7000", {
+      unit("gr", "gr", "Grain", "Gran", "Grán", "LB/7000", {
         src: "sp811",
         nist: ["6.479 891 E+01", "mg"],
         x: 1,
         a: "grains grany",
       }),
-      unit("ozt", "oz t", "Troy ounce", "Trójska unca", "LB/7000*480", {
+      unit("ozt", "oz t", "Troy ounce", "Trójska unca", "Trojská unce", "LB/7000*480", {
         src: "sp811",
         nist: ["3.110 348 E+01", "g"],
-        a: "troy ozt gold silver trojska zlato striebro",
+        a: "troy ozt gold silver trojska zlato striebro stříbro",
       }),
-      unit("tons", "ton US", "Short ton (US)", "Krátka tona (americká)", "LB*2000", {
+      unit("tons", "ton US", "Short ton (US)", "Krátka tona (americká)", "Krátká tuna (americká)", "LB*2000", {
         src: "sp811",
         nist: ["9.071 847 E+02", "kg"],
         a: "short ton us ton kratka tona",
       }),
-      unit("tonl", "ton UK", "Long ton (UK)", "Dlhá tona (britská)", "LB*2240", {
+      unit("tonl", "ton UK", "Long ton (UK)", "Dlhá tona (britská)", "Dlouhá tuna (britská)", "LB*2240", {
         src: "sp811",
         nist: ["1.016 047 E+03", "kg"],
         a: "long ton imperial ton dlha tona",
@@ -3046,107 +3269,115 @@ const RAW = [
     id: "temperature",
     en: "Temperature",
     sk: "Teplota",
+    cs: "Teplota",
     signed: true,
     pair: ["c", "f"],
     units: [
-      unit("c", "°C", "Degree Celsius", "Stupeň Celzia", "1", {
+      unit("c", "°C", "Degree Celsius", "Stupeň Celzia", "Stupeň Celsia", "1", {
         o: "273.15",
         src: "si",
         c: 1,
-        a: "celsius centigrade C stupne celzia",
+        a: "celsius centigrade C stupne celzia stupňů celsia",
       }),
-      unit("f", "°F", "Degree Fahrenheit", "Stupeň Fahrenheita", "5/9", {
+      unit("f", "°F", "Degree Fahrenheit", "Stupeň Fahrenheita", "Stupeň Fahrenheita", "5/9", {
         o: "45967/180",
         src: "sp811",
         c: 1,
-        a: "fahrenheit F stupne fahrenheita",
+        a: "fahrenheit F stupne fahrenheita stupňů",
       }),
-      unit("k", "K", "Kelvin", "Kelvin", "1", { src: "si", c: 1, a: "kelvins kelviny kelvinov" }),
-      unit("r", "°R", "Degree Rankine", "Stupeň Rankina", "5/9", { src: "sp811", a: "rankine R" }),
+      unit("k", "K", "Kelvin", "Kelvin", "Kelvin", "1", { src: "si", c: 1, a: "kelvins kelviny kelvinov" }),
+      unit("r", "°R", "Degree Rankine", "Stupeň Rankina", "Stupeň Rankina", "5/9", { src: "sp811", a: "rankine R" }),
     ],
   },
   {
     id: "volume",
     en: "Volume",
     sk: "Objem",
+    cs: "Objem",
     pair: ["l", "galus"],
     units: [
-      unit("m3", "m³", "Cubic metre", "Kubický meter", "1000", {
+      unit("m3", "m³", "Cubic metre", "Kubický meter", "Metr krychlový", "1000", {
         src: "si",
         c: 1,
-        a: "cubic meter kubik kubicky meter kubikov m3",
+        a: "cubic meter kubik kubicky meter kubikov m3 kubický metr kubíky kubíků metry krychlové",
       }),
-      unit("hl", "hl", "Hectolitre", "Hektoliter", "100", { src: "si", a: "hectoliter hektolitre" }),
-      unit("l", "l", "Litre", "Liter", "1", {
+      unit("hl", "hl", "Hectolitre", "Hektoliter", "Hektolitr", "100", { src: "si", a: "hectoliter hektolitre" }),
+      unit("l", "l", "Litre", "Liter", "Litr", "1", {
         src: "sp811",
         nist: ["1.0 E-03", "m3"],
         x: 1,
         c: 1,
-        a: "liter liters litres litre litre litrov L",
+        a: "liter liters litres litre litre litrov L litry litrů",
       }),
-      unit("dl", "dl", "Decilitre", "Deciliter", "0.1", { src: "si", c: 1, a: "deciliter decilitre deci" }),
-      unit("cl", "cl", "Centilitre", "Centiliter", "0.01", { src: "si", a: "centiliter" }),
-      unit("ml", "ml", "Millilitre", "Mililiter", "0.001", {
+      unit("dl", "dl", "Decilitre", "Deciliter", "Decilitr", "0.1", { src: "si", c: 1, a: "deciliter decilitre deci" }),
+      unit("cl", "cl", "Centilitre", "Centiliter", "Centilitr", "0.01", { src: "si", a: "centiliter" }),
+      unit("ml", "ml", "Millilitre", "Mililiter", "Mililitr", "0.001", {
         src: "si",
         c: 1,
-        a: "milliliter milliliters mililitre mL",
+        a: "milliliter milliliters mililitre mL mililitry mililitrů",
       }),
-      unit("cm3", "cm³", "Cubic centimetre", "Kubický centimeter", "0.001", {
+      unit("cm3", "cm³", "Cubic centimetre", "Kubický centimeter", "Centimetr krychlový", "0.001", {
         src: "si",
-        a: "cc ccm cubic centimeter cm3",
+        a: "cc ccm cubic centimeter cm3 kubický centimetr",
       }),
-      unit("in3", "in³", "Cubic inch", "Kubický palec", "IN*IN*IN*1000", {
+      unit("in3", "in³", "Cubic inch", "Kubický palec", "Palec krychlový", "IN*IN*IN*1000", {
         src: "def",
         a: "cubic inches kubicke palce in3",
       }),
-      unit("ft3", "ft³", "Cubic foot", "Kubická stopa", "FT*FT*FT*1000", {
+      unit("ft3", "ft³", "Cubic foot", "Kubická stopa", "Stopa krychlová", "FT*FT*FT*1000", {
         src: "def",
         c: 1,
         a: "cubic feet cu ft ft3",
       }),
-      unit("yd3", "yd³", "Cubic yard", "Kubický yard", "YD*YD*YD*1000", { src: "def", a: "cubic yards yd3" }),
-      unit("galus", "gal US", "Gallon, US", "Galón, americký", "GAL", {
+      unit("yd3", "yd³", "Cubic yard", "Kubický yard", "Yard krychlový", "YD*YD*YD*1000", {
+        src: "def",
+        a: "cubic yards yd3",
+      }),
+      unit("galus", "gal US", "Gallon, US", "Galón, americký", "Americký galon", "GAL", {
         src: "sp811",
         nist: ["3.785 412 E+00", "l"],
         c: 1,
         a: "gallon gallons us gal galony americky",
       }),
-      unit("qtus", "qt US", "Quart, US", "Kvart, americký", "GAL/4", {
+      unit("qtus", "qt US", "Quart, US", "Kvart, americký", "Americký kvart", "GAL/4", {
         src: "sp811",
         nist: ["9.463 529 E-01", "l"],
         a: "quart quarts kvarty",
       }),
-      unit("ptus", "pt US", "Pint, US", "Pinta, americká", "GAL/8", {
+      unit("ptus", "pt US", "Pint, US", "Pinta, americká", "Americká pinta", "GAL/8", {
         src: "sp811",
         nist: ["4.731 765 E-01", "l"],
         c: 1,
         a: "pint pints pinty",
       }),
-      unit("flozus", "fl oz US", "Fluid ounce, US", "Tekutá unca, americká", "GAL/128", {
+      unit("flozus", "fl oz US", "Fluid ounce, US", "Tekutá unca, americká", "Americká tekutá unce", "GAL/128", {
         src: "sp811",
         nist: ["2.957 353 E+01", "ml"],
         c: 1,
         a: "fluid ounce floz ounces tekuta unca",
       }),
-      unit("bbl", "bbl", "Barrel of oil", "Barel ropy", "GAL*42", {
+      unit("bbl", "bbl", "Barrel of oil", "Barel ropy", "Barel ropy", "GAL*42", {
         src: "sp811",
         nist: ["1.589 873 E+02", "l"],
         a: "barrel oil petroleum barel barely",
       }),
-      unit("galimp", "gal imp", "Gallon, imperial", "Galón, britský", "IGAL", {
+      unit("galimp", "gal imp", "Gallon, imperial", "Galón, britský", "Britský galon", "IGAL", {
         src: "sp811",
         nist: ["4.546 09 E+00", "l"],
         x: 1,
         c: 1,
         a: "gallon imperial uk gal galony britsky",
       }),
-      unit("qtimp", "qt imp", "Quart, imperial", "Kvart, britský", "IGAL/4", { src: "uk", a: "quart imperial uk" }),
-      unit("ptimp", "pt imp", "Pint, imperial", "Pinta, britská", "IGAL/8", {
+      unit("qtimp", "qt imp", "Quart, imperial", "Kvart, britský", "Britský kvart", "IGAL/4", {
+        src: "uk",
+        a: "quart imperial uk",
+      }),
+      unit("ptimp", "pt imp", "Pint, imperial", "Pinta, britská", "Britská pinta", "IGAL/8", {
         src: "uk",
         c: 1,
         a: "pint imperial uk beer pivo pinty",
       }),
-      unit("flozimp", "fl oz imp", "Fluid ounce, imperial", "Tekutá unca, britská", "IGAL/160", {
+      unit("flozimp", "fl oz imp", "Fluid ounce, imperial", "Tekutá unca, britská", "Britská tekutá unce", "IGAL/160", {
         src: "sp811",
         nist: ["2.841 306 E+01", "ml"],
         a: "fluid ounce imperial uk floz",
@@ -3157,169 +3388,224 @@ const RAW = [
     id: "cooking",
     en: "Cooking",
     sk: "Varenie",
+    cs: "Vaření",
     pair: ["cupus", "ml"],
     units: [
-      unit("ml", "ml", "Millilitre", "Mililiter", "0.001", { src: "si", c: 1, a: "milliliter mL" }),
-      unit("dl", "dl", "Decilitre", "Deciliter", "0.1", { src: "si", c: 1, a: "deciliter deci" }),
-      unit("l", "l", "Litre", "Liter", "1", { src: "si", c: 1, a: "liter litre litrov L" }),
-      unit("tsp", "tsp", "Teaspoon, metric", "Čajová lyžička, metrická", "0.005", {
+      unit("ml", "ml", "Millilitre", "Mililiter", "Mililitr", "0.001", { src: "si", c: 1, a: "milliliter mL" }),
+      unit("dl", "dl", "Decilitre", "Deciliter", "Decilitr", "0.1", { src: "si", c: 1, a: "deciliter deci" }),
+      unit("l", "l", "Litre", "Liter", "Litr", "1", { src: "si", c: 1, a: "liter litre litrov L" }),
+      unit("tsp", "tsp", "Teaspoon, metric", "Čajová lyžička, metrická", "Metrická čajová lžička", "0.005", {
         src: "cook",
         c: 1,
-        a: "teaspoon teaspoons cajova lyzicka lyzicky",
+        a: "teaspoon teaspoons cajova lyzicka lyzicky lžičky lžiček",
       }),
-      unit("dsp", "dsp", "Dessert spoon, metric", "Dezertná lyžica, metrická", "0.01", {
+      unit("dsp", "dsp", "Dessert spoon, metric", "Dezertná lyžica, metrická", "Metrická dezertní lžíce", "0.01", {
         src: "cook",
         a: "dessert spoon dessertspoon dezertna lyzica",
       }),
-      unit("tbsp", "tbsp", "Tablespoon, metric", "Polievková lyžica, metrická", "0.015", {
+      unit("tbsp", "tbsp", "Tablespoon, metric", "Polievková lyžica, metrická", "Metrická polévková lžíce", "0.015", {
         src: "cook",
         c: 1,
-        a: "tablespoon tablespoons polievkova lyzica lyzice",
+        a: "tablespoon tablespoons polievkova lyzica lyzice lžic",
       }),
-      unit("tbspau", "tbsp AU", "Tablespoon, Australian", "Polievková lyžica, austrálska", "0.02", {
-        src: "cook",
-        a: "tablespoon australia australian australska",
-      }),
-      unit("cup", "cup", "Cup, metric", "Hrnček, metrický", "0.25", {
+      unit(
+        "tbspau",
+        "tbsp AU",
+        "Tablespoon, Australian",
+        "Polievková lyžica, austrálska",
+        "Australská polévková lžíce",
+        "0.02",
+        {
+          src: "cook",
+          a: "tablespoon australia australian australska",
+        },
+      ),
+      unit("cup", "cup", "Cup, metric", "Hrnček, metrický", "Metrický hrnek", "0.25", {
         src: "cook",
         c: 1,
-        a: "cup cups metric hrncek hrnceky salka",
+        a: "cup cups metric hrncek hrnceky salka hrnky hrnků hrníček šálek",
       }),
-      unit("cupjp", "cup JP", "Cup, Japanese", "Hrnček, japonský", "0.2", {
+      unit("cupjp", "cup JP", "Cup, Japanese", "Hrnček, japonský", "Japonský hrnek", "0.2", {
         src: "cook",
         a: "japanese cup japan japonsky",
       }),
-      unit("tspus", "tsp US", "Teaspoon, US", "Čajová lyžička, americká", "GAL/768", {
+      unit("tspus", "tsp US", "Teaspoon, US", "Čajová lyžička, americká", "Americká čajová lžička", "GAL/768", {
         src: "sp811",
         nist: ["4.928 922 E+00", "ml"],
         c: 1,
         a: "teaspoon us american cajova lyzicka americka",
       }),
-      unit("tbspus", "tbsp US", "Tablespoon, US", "Polievková lyžica, americká", "GAL/256", {
-        src: "sp811",
-        nist: ["1.478 676 E+01", "ml"],
-        c: 1,
-        a: "tablespoon us american polievkova lyzica americka",
-      }),
-      unit("flozus", "fl oz US", "Fluid ounce, US", "Tekutá unca, americká", "GAL/128", {
+      unit(
+        "tbspus",
+        "tbsp US",
+        "Tablespoon, US",
+        "Polievková lyžica, americká",
+        "Americká polévková lžíce",
+        "GAL/256",
+        {
+          src: "sp811",
+          nist: ["1.478 676 E+01", "ml"],
+          c: 1,
+          a: "tablespoon us american polievkova lyzica americka",
+        },
+      ),
+      unit("flozus", "fl oz US", "Fluid ounce, US", "Tekutá unca, americká", "Americká tekutá unce", "GAL/128", {
         src: "sp811",
         nist: ["2.957 353 E+01", "ml"],
         c: 1,
         a: "fluid ounce us floz",
       }),
-      unit("cupus", "cup US", "Cup, US", "Hrnček, americký", "GAL/16", {
+      unit("cupus", "cup US", "Cup, US", "Hrnček, americký", "Americký hrnek", "GAL/16", {
         src: "sp811",
         nist: ["2.365 882 E+02", "ml"],
         c: 1,
-        a: "cup cups us american hrncek americky",
+        a: "cup cups us american hrncek americky hrnky hrnků hrníček šálek",
       }),
-      unit("cuplabel", "cup US label", "Cup, US nutrition label", "Hrnček, z amerických etikiet", "0.24", {
-        src: "fda",
-        a: "legal cup label nutrition etiketa",
-      }),
-      unit("ptus", "pt US", "Pint, US", "Pinta, americká", "GAL/8", {
+      unit(
+        "cuplabel",
+        "cup US label",
+        "Cup, US nutrition label",
+        "Hrnček, z amerických etikiet",
+        "Americký hrnek z etikety",
+        "0.24",
+        {
+          src: "fda",
+          a: "legal cup label nutrition etiketa",
+        },
+      ),
+      unit("ptus", "pt US", "Pint, US", "Pinta, americká", "Americká pinta", "GAL/8", {
         src: "sp811",
         nist: ["4.731 765 E-01", "l"],
         a: "pint us",
       }),
-      unit("qtus", "qt US", "Quart, US", "Kvart, americký", "GAL/4", {
+      unit("qtus", "qt US", "Quart, US", "Kvart, americký", "Americký kvart", "GAL/4", {
         src: "sp811",
         nist: ["9.463 529 E-01", "l"],
         a: "quart us",
       }),
-      unit("tspimp", "tsp imp", "Teaspoon, imperial", "Čajová lyžička, britská", "IGAL/768", {
+      unit("tspimp", "tsp imp", "Teaspoon, imperial", "Čajová lyžička, britská", "Britská čajová lžička", "IGAL/768", {
         src: "uk",
         a: "teaspoon imperial uk british britska",
       }),
-      unit("tbspimp", "tbsp imp", "Tablespoon, imperial", "Polievková lyžica, britská", "IGAL/256", {
-        src: "uk",
-        a: "tablespoon imperial uk british britska",
-      }),
-      unit("flozimp", "fl oz imp", "Fluid ounce, imperial", "Tekutá unca, britská", "IGAL/160", {
+      unit(
+        "tbspimp",
+        "tbsp imp",
+        "Tablespoon, imperial",
+        "Polievková lyžica, britská",
+        "Britská polévková lžíce",
+        "IGAL/256",
+        {
+          src: "uk",
+          a: "tablespoon imperial uk british britska",
+        },
+      ),
+      unit("flozimp", "fl oz imp", "Fluid ounce, imperial", "Tekutá unca, britská", "Britská tekutá unce", "IGAL/160", {
         src: "sp811",
         nist: ["2.841 306 E+01", "ml"],
         a: "fluid ounce imperial uk",
       }),
-      unit("cupimp", "cup imp", "Cup, imperial", "Hrnček, britský", "IGAL/16", {
+      unit("cupimp", "cup imp", "Cup, imperial", "Hrnček, britský", "Britský hrnek", "IGAL/16", {
         src: "uk",
-        a: "cup imperial uk british britsky",
+        a: "cup imperial uk british britsky hrnky hrnků hrníček šálek",
       }),
-      unit("ptimp", "pt imp", "Pint, imperial", "Pinta, britská", "IGAL/8", { src: "uk", a: "pint imperial uk" }),
+      unit("ptimp", "pt imp", "Pint, imperial", "Pinta, britská", "Britská pinta", "IGAL/8", {
+        src: "uk",
+        a: "pint imperial uk",
+      }),
     ],
   },
   {
     id: "area",
     en: "Area",
     sk: "Plocha",
+    cs: "Plocha",
     pair: ["m2", "ft2"],
     units: [
-      unit("km2", "km²", "Square kilometre", "Štvorcový kilometer", "1e6", {
+      unit("km2", "km²", "Square kilometre", "Štvorcový kilometer", "Kilometr čtvereční", "1e6", {
         src: "si",
         c: 1,
         a: "square kilometer km2 stvorcovy",
       }),
-      unit("ha", "ha", "Hectare", "Hektár", "1e4", {
+      unit("ha", "ha", "Hectare", "Hektár", "Hektar", "1e4", {
         src: "sp811",
         nist: ["1.0 E+04", "m2"],
         x: 1,
         c: 1,
-        a: "hectares hektare hektarov",
+        a: "hectares hektare hektarov hektary hektarů",
       }),
-      unit("a", "a", "Are", "Ár", "100", { src: "si", c: 1, a: "ares ar ary arov" }),
-      unit("m2", "m²", "Square metre", "Štvorcový meter", "1", {
+      unit("a", "a", "Are", "Ár", "Ar", "100", { src: "si", c: 1, a: "ares ar ary arov" }),
+      unit("m2", "m²", "Square metre", "Štvorcový meter", "Metr čtvereční", "1", {
         src: "si",
         c: 1,
-        a: "square meter m2 sqm stvorcovy meter",
+        a: "square meter m2 sqm stvorcovy meter metry čtvereční metrů čtverečních",
       }),
-      unit("cm2", "cm²", "Square centimetre", "Štvorcový centimeter", "1e-4", {
+      unit("cm2", "cm²", "Square centimetre", "Štvorcový centimeter", "Centimetr čtvereční", "1e-4", {
         src: "si",
         a: "square centimeter cm2",
       }),
-      unit("mm2", "mm²", "Square millimetre", "Štvorcový milimeter", "1e-6", { src: "si", a: "square millimeter mm2" }),
-      unit("in2", "in²", "Square inch", "Štvorcový palec", "IN*IN", { src: "def", a: "square inches sq in in2" }),
-      unit("ft2", "ft²", "Square foot", "Štvorcová stopa", "FT*FT", {
+      unit("mm2", "mm²", "Square millimetre", "Štvorcový milimeter", "Milimetr čtvereční", "1e-6", {
+        src: "si",
+        a: "square millimeter mm2",
+      }),
+      unit("in2", "in²", "Square inch", "Štvorcový palec", "Palec čtvereční", "IN*IN", {
+        src: "def",
+        a: "square inches sq in in2",
+      }),
+      unit("ft2", "ft²", "Square foot", "Štvorcová stopa", "Stopa čtvereční", "FT*FT", {
         src: "def",
         c: 1,
         a: "square feet sq ft sqft ft2",
       }),
-      unit("yd2", "yd²", "Square yard", "Štvorcový yard", "YD*YD", { src: "def", a: "square yards sq yd yd2" }),
-      unit("acre", "ac", "Acre", "Aker", "FT*FT*43560", { src: "hb44", c: 1, a: "acres akre akrov" }),
-      unit("mi2", "mi²", "Square mile", "Štvorcová míľa", "MI*MI", { src: "def", c: 1, a: "square miles sq mi mi2" }),
+      unit("yd2", "yd²", "Square yard", "Štvorcový yard", "Yard čtvereční", "YD*YD", {
+        src: "def",
+        a: "square yards sq yd yd2",
+      }),
+      unit("acre", "ac", "Acre", "Aker", "Akr", "FT*FT*43560", { src: "hb44", c: 1, a: "acres akre akrov" }),
+      unit("mi2", "mi²", "Square mile", "Štvorcová míľa", "Míle čtvereční", "MI*MI", {
+        src: "def",
+        c: 1,
+        a: "square miles sq mi mi2",
+      }),
     ],
   },
   {
     id: "speed",
     en: "Speed",
     sk: "Rýchlosť",
+    cs: "Rychlost",
     pair: ["kmh", "mph"],
     units: [
-      unit("ms", "m/s", "Metre per second", "Meter za sekundu", "1", { src: "si", c: 1, a: "meters per second mps" }),
-      unit("kmh", "km/h", "Kilometre per hour", "Kilometer za hodinu", "1000/3600", {
+      unit("ms", "m/s", "Metre per second", "Meter za sekundu", "Metr za sekundu", "1", {
+        src: "si",
+        c: 1,
+        a: "meters per second mps",
+      }),
+      unit("kmh", "km/h", "Kilometre per hour", "Kilometer za hodinu", "Kilometr za hodinu", "1000/3600", {
         src: "sp811",
         nist: ["2.777 778 E-01", "ms"],
         c: 1,
         a: "kph kmh kilometers per hour",
       }),
-      unit("mph", "mph", "Mile per hour", "Míľa za hodinu", "MI/3600", {
+      unit("mph", "mph", "Mile per hour", "Míľa za hodinu", "Míle za hodinu", "MI/3600", {
         src: "sp811",
         nist: ["4.4704 E-01", "ms"],
         x: 1,
         c: 1,
         a: "miles per hour mi/h",
       }),
-      unit("kn", "kn", "Knot", "Uzol", "1852/3600", {
+      unit("kn", "kn", "Knot", "Uzol", "Uzel", "1852/3600", {
         src: "sp811",
         nist: ["5.144 444 E-01", "ms"],
         c: 1,
         a: "knots kt uzly uzlov",
       }),
-      unit("fts", "ft/s", "Foot per second", "Stopa za sekundu", "FT", {
+      unit("fts", "ft/s", "Foot per second", "Stopa za sekundu", "Stopa za sekundu", "FT", {
         src: "sp811",
         nist: ["3.048 E-01", "ms"],
         x: 1,
         a: "feet per second fps",
       }),
-      unit("pacekm", "min/km", "Pace per kilometre", "Tempo na kilometer", "1000/60", {
+      unit("pacekm", "min/km", "Pace per kilometre", "Tempo na kilometer", "Tempo na kilometr", "1000/60", {
         src: "def",
         inv: 1,
         c: 1,
@@ -3329,9 +3615,9 @@ const RAW = [
         ],
         clock: 1,
         dec: 0,
-        a: "pace running min/km tempo beh",
+        a: "pace running min/km tempo beh běžecké",
       }),
-      unit("pacemi", "min/mi", "Pace per mile", "Tempo na míľu", "MI/60", {
+      unit("pacemi", "min/mi", "Pace per mile", "Tempo na míľu", "Tempo na míli", "MI/60", {
         src: "def",
         inv: 1,
         c: 1,
@@ -3341,30 +3627,45 @@ const RAW = [
         ],
         clock: 1,
         dec: 0,
-        a: "pace running min/mile tempo beh",
+        a: "pace running min/mile tempo beh běžecké",
       }),
-      unit("c", "c", "Speed of light", "Rýchlosť svetla", "C", { src: "si", a: "light speed rychlost svetla" }),
+      unit("c", "c", "Speed of light", "Rýchlosť svetla", "Rychlost světla", "C", {
+        src: "si",
+        a: "light speed rychlost svetla",
+      }),
     ],
   },
   {
     id: "time",
     en: "Time",
     sk: "Čas",
+    cs: "Čas",
     pair: ["h", "min"],
     units: [
-      unit("ns", "ns", "Nanosecond", "Nanosekunda", "1e-9", { src: "si", a: "nanoseconds nanosekundy" }),
-      unit("us", "µs", "Microsecond", "Mikrosekunda", "1e-6", { src: "si", a: "microseconds us mikrosekundy" }),
-      unit("ms", "ms", "Millisecond", "Milisekunda", "0.001", { src: "si", c: 1, a: "milliseconds milisekundy" }),
-      unit("s", "s", "Second", "Sekunda", "1", { src: "si", c: 1, a: "seconds sec sekundy sekund" }),
-      unit("min", "min", "Minute", "Minúta", "60", { src: "si", c: 1, a: "minutes minuty minut" }),
-      unit("h", "h", "Hour", "Hodina", "3600", {
+      unit("ns", "ns", "Nanosecond", "Nanosekunda", "Nanosekunda", "1e-9", { src: "si", a: "nanoseconds nanosekundy" }),
+      unit("us", "µs", "Microsecond", "Mikrosekunda", "Mikrosekunda", "1e-6", {
+        src: "si",
+        a: "microseconds us mikrosekundy",
+      }),
+      unit("ms", "ms", "Millisecond", "Milisekunda", "Milisekunda", "0.001", {
+        src: "si",
+        c: 1,
+        a: "milliseconds milisekundy",
+      }),
+      unit("s", "s", "Second", "Sekunda", "Sekunda", "1", {
+        src: "si",
+        c: 1,
+        a: "seconds sec sekundy sekund vteřina vteřiny vteřin",
+      }),
+      unit("min", "min", "Minute", "Minúta", "Minuta", "60", { src: "si", c: 1, a: "minutes minuty minut" }),
+      unit("h", "h", "Hour", "Hodina", "Hodina", "3600", {
         src: "sp811",
         nist: ["3.6 E+03", "s"],
         x: 1,
         c: 1,
         a: "hours hr hodiny hodin",
       }),
-      unit("hmin", "h + min", "Hours and minutes", "Hodiny a minúty", "3600", {
+      unit("hmin", "h + min", "Hours and minutes", "Hodiny a minúty", "Hodiny a minuty", "3600", {
         src: "def",
         c: 1,
         parts: [
@@ -3374,21 +3675,31 @@ const RAW = [
         dec: 1,
         a: "hours minutes hodiny minuty",
       }),
-      unit("d", "d", "Day", "Deň", "86400", { src: "sp811", nist: ["8.64 E+04", "s"], x: 1, c: 1, a: "days dni den" }),
-      unit("wk", "wk", "Week", "Týždeň", "604800", { src: "def", c: 1, a: "weeks tyzdne tyzdnov" }),
-      unit("mo", "mo", "Month, average", "Mesiac, priemerný", "2629746", {
+      unit("d", "d", "Day", "Deň", "Den", "86400", {
+        src: "sp811",
+        nist: ["8.64 E+04", "s"],
+        x: 1,
+        c: 1,
+        a: "days dni den dny dnů",
+      }),
+      unit("wk", "wk", "Week", "Týždeň", "Týden", "604800", {
+        src: "def",
+        c: 1,
+        a: "weeks tyzdne tyzdnov týdny týdnů",
+      }),
+      unit("mo", "mo", "Month, average", "Mesiac, priemerný", "Průměrný měsíc", "2629746", {
         src: "greg",
         c: 1,
-        a: "months mesiace mesiacov",
+        a: "months mesiace mesiacov měsíce měsíců",
       }),
-      unit("yr", "yr", "Year of 365 days", "Rok s 365 dňami", "31536000", {
+      unit("yr", "yr", "Year of 365 days", "Rok s 365 dňami", "Rok s 365 dny", "31536000", {
         src: "sp811",
         nist: ["3.1536 E+07", "s"],
         x: 1,
         c: 1,
-        a: "year years roky rokov",
+        a: "year years roky rokov let",
       }),
-      unit("yrg", "yr avg", "Year, average", "Rok, priemerný", "31556952", {
+      unit("yrg", "yr avg", "Year, average", "Rok, priemerný", "Průměrný rok", "31556952", {
         src: "greg",
         a: "gregorian year average rok",
       }),
@@ -3398,103 +3709,160 @@ const RAW = [
     id: "fuel",
     en: "Fuel use",
     sk: "Spotreba paliva",
+    cs: "Spotřeba paliva",
     pair: ["l100", "mpgus"],
     units: [
-      unit("l100", "l/100 km", "Litres per 100 km", "Litre na 100 km", "100", {
+      unit("l100", "l/100 km", "Litres per 100 km", "Litre na 100 km", "Litry na 100 km", "100", {
         src: "def",
         inv: 1,
         c: 1,
         a: "l/100km consumption spotreba litre na sto",
       }),
-      unit("kml", "km/l", "Kilometres per litre", "Kilometre na liter", "1", { src: "def", c: 1, a: "kmpl km/l" }),
-      unit("mpgus", "mpg US", "Miles per gallon, US", "Míle na galón, americký", "MI/1000/GAL", {
-        src: "sp811",
-        nist: ["4.251 437 E-01", "kml"],
-        c: 1,
-        a: "mpg miles per gallon us american",
-      }),
-      unit("mpgimp", "mpg imp", "Miles per gallon, imperial", "Míle na galón, britský", "MI/1000/IGAL", {
+      unit("kml", "km/l", "Kilometres per litre", "Kilometre na liter", "Kilometry na litr", "1", {
         src: "def",
         c: 1,
-        a: "mpg miles per gallon imperial uk british",
+        a: "kmpl km/l",
       }),
-      unit("g100us", "gal/100 mi", "US gallons per 100 miles", "Americké galóny na 100 míľ", "MI/10/GAL", {
-        src: "def",
-        inv: 1,
-        a: "gallons per 100 miles",
-      }),
+      unit(
+        "mpgus",
+        "mpg US",
+        "Miles per gallon, US",
+        "Míle na galón, americký",
+        "Míle na americký galon",
+        "MI/1000/GAL",
+        {
+          src: "sp811",
+          nist: ["4.251 437 E-01", "kml"],
+          c: 1,
+          a: "mpg miles per gallon us american",
+        },
+      ),
+      unit(
+        "mpgimp",
+        "mpg imp",
+        "Miles per gallon, imperial",
+        "Míle na galón, britský",
+        "Míle na britský galon",
+        "MI/1000/IGAL",
+        {
+          src: "def",
+          c: 1,
+          a: "mpg miles per gallon imperial uk british",
+        },
+      ),
+      unit(
+        "g100us",
+        "gal/100 mi",
+        "US gallons per 100 miles",
+        "Americké galóny na 100 míľ",
+        "Americké galony na 100 mil",
+        "MI/10/GAL",
+        {
+          src: "def",
+          inv: 1,
+          a: "gallons per 100 miles",
+        },
+      ),
     ],
   },
   {
     id: "data",
     en: "Data size",
     sk: "Veľkosť dát",
+    cs: "Velikost dat",
     pair: ["gb", "gib"],
     units: [
-      unit("bit", "bit", "Bit", "Bit", "1/8", { src: "iec", c: 1, a: "bits bity bitov" }),
-      unit("b", "B", "Byte", "Bajt", "1", { src: "iec", c: 1, a: "bytes bajty bajtov" }),
-      unit("kb", "kB", "Kilobyte", "Kilobajt", "1000", { src: "si", c: 1, a: "kilobytes kilobajty KB" }),
-      unit("mb", "MB", "Megabyte", "Megabajt", "1e6", { src: "si", c: 1, a: "megabytes megabajty mega" }),
-      unit("gb", "GB", "Gigabyte", "Gigabajt", "1e9", { src: "si", c: 1, a: "gigabytes gigabajty giga gigas" }),
-      unit("tb", "TB", "Terabyte", "Terabajt", "1e12", { src: "si", c: 1, a: "terabytes terabajty tera" }),
-      unit("pb", "PB", "Petabyte", "Petabajt", "1e15", { src: "si", a: "petabytes petabajty" }),
-      unit("kib", "KiB", "Kibibyte", "Kibibajt", "1024", { src: "iec", c: 1, a: "kibibytes binary kib" }),
-      unit("mib", "MiB", "Mebibyte", "Mebibajt", "1048576", { src: "iec", c: 1, a: "mebibytes binary mib" }),
-      unit("gib", "GiB", "Gibibyte", "Gibibajt", "1073741824", { src: "iec", c: 1, a: "gibibytes binary gib" }),
-      unit("tib", "TiB", "Tebibyte", "Tebibajt", "1099511627776", { src: "iec", c: 1, a: "tebibytes binary tib" }),
-      unit("pib", "PiB", "Pebibyte", "Pebibajt", "1125899906842624", { src: "iec", a: "pebibytes binary pib" }),
-      unit("kbit", "kbit", "Kilobit", "Kilobit", "125", { src: "si", a: "kilobits kb kilobity" }),
-      unit("mbit", "Mbit", "Megabit", "Megabit", "125000", { src: "si", a: "megabits mb megabity" }),
-      unit("gbit", "Gbit", "Gigabit", "Gigabit", "125000000", { src: "si", a: "gigabits gb gigabity" }),
+      unit("bit", "bit", "Bit", "Bit", "Bit", "1/8", { src: "iec", c: 1, a: "bits bity bitov" }),
+      unit("b", "B", "Byte", "Bajt", "Bajt", "1", { src: "iec", c: 1, a: "bytes bajty bajtov" }),
+      unit("kb", "kB", "Kilobyte", "Kilobajt", "Kilobajt", "1000", { src: "si", c: 1, a: "kilobytes kilobajty KB" }),
+      unit("mb", "MB", "Megabyte", "Megabajt", "Megabajt", "1e6", { src: "si", c: 1, a: "megabytes megabajty mega" }),
+      unit("gb", "GB", "Gigabyte", "Gigabajt", "Gigabajt", "1e9", {
+        src: "si",
+        c: 1,
+        a: "gigabytes gigabajty giga gigas",
+      }),
+      unit("tb", "TB", "Terabyte", "Terabajt", "Terabajt", "1e12", { src: "si", c: 1, a: "terabytes terabajty tera" }),
+      unit("pb", "PB", "Petabyte", "Petabajt", "Petabajt", "1e15", { src: "si", a: "petabytes petabajty" }),
+      unit("kib", "KiB", "Kibibyte", "Kibibajt", "Kibibajt", "1024", { src: "iec", c: 1, a: "kibibytes binary kib" }),
+      unit("mib", "MiB", "Mebibyte", "Mebibajt", "Mebibajt", "1048576", {
+        src: "iec",
+        c: 1,
+        a: "mebibytes binary mib",
+      }),
+      unit("gib", "GiB", "Gibibyte", "Gibibajt", "Gibibajt", "1073741824", {
+        src: "iec",
+        c: 1,
+        a: "gibibytes binary gib",
+      }),
+      unit("tib", "TiB", "Tebibyte", "Tebibajt", "Tebibajt", "1099511627776", {
+        src: "iec",
+        c: 1,
+        a: "tebibytes binary tib",
+      }),
+      unit("pib", "PiB", "Pebibyte", "Pebibajt", "Pebibajt", "1125899906842624", {
+        src: "iec",
+        a: "pebibytes binary pib",
+      }),
+      unit("kbit", "kbit", "Kilobit", "Kilobit", "Kilobit", "125", { src: "si", a: "kilobits kb kilobity" }),
+      unit("mbit", "Mbit", "Megabit", "Megabit", "Megabit", "125000", { src: "si", a: "megabits mb megabity" }),
+      unit("gbit", "Gbit", "Gigabit", "Gigabit", "Gigabit", "125000000", { src: "si", a: "gigabits gb gigabity" }),
     ],
   },
   {
     id: "datarate",
     en: "Data rate",
     sk: "Rýchlosť prenosu",
+    cs: "Rychlost přenosu",
     pair: ["mbps", "mbyps"],
     units: [
-      unit("bps", "bit/s", "Bit per second", "Bit za sekundu", "1", { src: "si", c: 1, a: "bps bits per second" }),
-      unit("kbps", "kbit/s", "Kilobit per second", "Kilobit za sekundu", "1000", {
+      unit("bps", "bit/s", "Bit per second", "Bit za sekundu", "Bit za sekundu", "1", {
+        src: "si",
+        c: 1,
+        a: "bps bits per second",
+      }),
+      unit("kbps", "kbit/s", "Kilobit per second", "Kilobit za sekundu", "Kilobit za sekundu", "1000", {
         src: "si",
         c: 1,
         a: "kbps kilobits",
       }),
-      unit("mbps", "Mbit/s", "Megabit per second", "Megabit za sekundu", "1e6", {
+      unit("mbps", "Mbit/s", "Megabit per second", "Megabit za sekundu", "Megabit za sekundu", "1e6", {
         src: "si",
         c: 1,
         a: "mbps megabits internet speed rychlost internetu",
       }),
-      unit("gbps", "Gbit/s", "Gigabit per second", "Gigabit za sekundu", "1e9", {
+      unit("gbps", "Gbit/s", "Gigabit per second", "Gigabit za sekundu", "Gigabit za sekundu", "1e9", {
         src: "si",
         c: 1,
         a: "gbps gigabits",
       }),
-      unit("byps", "B/s", "Byte per second", "Bajt za sekundu", "8", { src: "iec", a: "bytes per second" }),
-      unit("kbyps", "kB/s", "Kilobyte per second", "Kilobajt za sekundu", "8000", {
+      unit("byps", "B/s", "Byte per second", "Bajt za sekundu", "Bajt za sekundu", "8", {
+        src: "iec",
+        a: "bytes per second",
+      }),
+      unit("kbyps", "kB/s", "Kilobyte per second", "Kilobajt za sekundu", "Kilobajt za sekundu", "8000", {
         src: "si",
         c: 1,
         a: "kilobytes per second",
       }),
-      unit("mbyps", "MB/s", "Megabyte per second", "Megabajt za sekundu", "8e6", {
+      unit("mbyps", "MB/s", "Megabyte per second", "Megabajt za sekundu", "Megabajt za sekundu", "8e6", {
         src: "si",
         c: 1,
         a: "megabytes per second download",
       }),
-      unit("gbyps", "GB/s", "Gigabyte per second", "Gigabajt za sekundu", "8e9", {
+      unit("gbyps", "GB/s", "Gigabyte per second", "Gigabajt za sekundu", "Gigabajt za sekundu", "8e9", {
         src: "si",
         a: "gigabytes per second",
       }),
-      unit("kibyps", "KiB/s", "Kibibyte per second", "Kibibajt za sekundu", "8192", {
+      unit("kibyps", "KiB/s", "Kibibyte per second", "Kibibajt za sekundu", "Kibibajt za sekundu", "8192", {
         src: "iec",
         a: "kibibytes per second",
       }),
-      unit("mibyps", "MiB/s", "Mebibyte per second", "Mebibajt za sekundu", "8388608", {
+      unit("mibyps", "MiB/s", "Mebibyte per second", "Mebibajt za sekundu", "Mebibajt za sekundu", "8388608", {
         src: "iec",
         c: 1,
         a: "mebibytes per second",
       }),
-      unit("gibyps", "GiB/s", "Gibibyte per second", "Gibibajt za sekundu", "8589934592", {
+      unit("gibyps", "GiB/s", "Gibibyte per second", "Gibibajt za sekundu", "Gibibajt za sekundu", "8589934592", {
         src: "iec",
         a: "gibibytes per second",
       }),
@@ -3504,77 +3872,89 @@ const RAW = [
     id: "energy",
     en: "Energy",
     sk: "Energia",
+    cs: "Energie",
     pair: ["kcal", "kj"],
     units: [
-      unit("j", "J", "Joule", "Joule", "1", { src: "si", c: 1, a: "joules jouly" }),
-      unit("kj", "kJ", "Kilojoule", "Kilojoule", "1000", { src: "si", c: 1, a: "kilojoules kilojouly" }),
-      unit("mj", "MJ", "Megajoule", "Megajoule", "1e6", { src: "si", a: "megajoules" }),
-      unit("gj", "GJ", "Gigajoule", "Gigajoule", "1e9", { src: "si", a: "gigajoules" }),
-      unit("wh", "Wh", "Watt-hour", "Watthodina", "3600", {
+      unit("j", "J", "Joule", "Joule", "Joule", "1", { src: "si", c: 1, a: "joules jouly" }),
+      unit("kj", "kJ", "Kilojoule", "Kilojoule", "Kilojoule", "1000", { src: "si", c: 1, a: "kilojoules kilojouly" }),
+      unit("mj", "MJ", "Megajoule", "Megajoule", "Megajoule", "1e6", { src: "si", a: "megajoules" }),
+      unit("gj", "GJ", "Gigajoule", "Gigajoule", "Gigajoule", "1e9", { src: "si", a: "gigajoules" }),
+      unit("wh", "Wh", "Watt-hour", "Watthodina", "Watthodina", "3600", {
         src: "sp811",
         nist: ["3.6 E+03", "j"],
         x: 1,
         c: 1,
         a: "watt hour",
       }),
-      unit("kwh", "kWh", "Kilowatt-hour", "Kilowatthodina", "3.6e6", {
+      unit("kwh", "kWh", "Kilowatt-hour", "Kilowatthodina", "Kilowatthodina", "3.6e6", {
         src: "sp811",
         nist: ["3.6 E+06", "j"],
         x: 1,
         c: 1,
-        a: "kilowatt hour electricity elektrina",
+        a: "kilowatt hour electricity elektrina elektřina",
       }),
-      unit("mwh", "MWh", "Megawatt-hour", "Megawatthodina", "3.6e9", { src: "def", a: "megawatt hour" }),
-      unit("cal", "cal", "Calorie", "Kalória", "4.184", {
+      unit("mwh", "MWh", "Megawatt-hour", "Megawatthodina", "Megawatthodina", "3.6e9", {
+        src: "def",
+        a: "megawatt hour",
+      }),
+      unit("cal", "cal", "Calorie", "Kalória", "Kalorie", "4.184", {
         src: "sp811",
         nist: ["4.184 E+00", "j"],
         x: 1,
         c: 1,
         a: "calorie calories thermochemical kalorie",
       }),
-      unit("kcal", "kcal", "Kilocalorie (food)", "Kilokalória (v potravinách)", "4184", {
+      unit("kcal", "kcal", "Kilocalorie (food)", "Kilokalória (v potravinách)", "Kilokalorie (v potravinách)", "4184", {
         src: "sp811",
         nist: ["4.184 E+03", "j"],
         x: 1,
         c: 1,
         a: "kilocalorie food calories kalorie kilokalorie Cal",
       }),
-      unit("calit", "cal IT", "Calorie, IT", "Kalória, medzinárodná", "CALIT", {
+      unit("calit", "cal IT", "Calorie, IT", "Kalória, medzinárodná", "Mezinárodní kalorie", "CALIT", {
         src: "sp811",
         nist: ["4.1868 E+00", "j"],
         x: 1,
         a: "international table calorie",
       }),
-      unit("kcalit", "kcal IT", "Kilocalorie, IT", "Kilokalória, medzinárodná", "CALIT*1000", {
-        src: "sp811",
-        nist: ["4.1868 E+03", "j"],
-        x: 1,
-        a: "international table kilocalorie",
-      }),
-      unit("btu", "BTU", "British thermal unit", "Britská tepelná jednotka", "BTU", {
+      unit(
+        "kcalit",
+        "kcal IT",
+        "Kilocalorie, IT",
+        "Kilokalória, medzinárodná",
+        "Mezinárodní kilokalorie",
+        "CALIT*1000",
+        {
+          src: "sp811",
+          nist: ["4.1868 E+03", "j"],
+          x: 1,
+          a: "international table kilocalorie",
+        },
+      ),
+      unit("btu", "BTU", "British thermal unit", "Britská tepelná jednotka", "Britská tepelná jednotka", "BTU", {
         src: "sp811",
         nist: ["1.055 056 E+03", "j"],
         c: 1,
         a: "btu british thermal unit",
       }),
-      unit("thm", "thm", "Therm (US)", "Therm (americký)", "105480400", {
+      unit("thm", "thm", "Therm (US)", "Therm (americký)", "Americký therm", "105480400", {
         src: "sp811",
         nist: ["1.054 804 E+08", "j"],
         x: 1,
         a: "therm therms gas plyn",
       }),
-      unit("ev", "eV", "Electronvolt", "Elektrónvolt", "1.602176634e-19", {
+      unit("ev", "eV", "Electronvolt", "Elektrónvolt", "Elektronvolt", "1.602176634e-19", {
         src: "si",
         nist: ["1.602 177 E-19", "j"],
         a: "electron volt elektronvolt",
       }),
-      unit("erg", "erg", "Erg", "Erg", "1e-7", { src: "sp811", nist: ["1.0 E-07", "j"], x: 1, a: "ergs" }),
-      unit("ftlbf", "ft·lbf", "Foot-pound", "Stopa-libra", "FT*LBF", {
+      unit("erg", "erg", "Erg", "Erg", "Erg", "1e-7", { src: "sp811", nist: ["1.0 E-07", "j"], x: 1, a: "ergs" }),
+      unit("ftlbf", "ft·lbf", "Foot-pound", "Stopa-libra", "Stopa-libra", "FT*LBF", {
         src: "sp811",
         nist: ["1.355 818 E+00", "j"],
         a: "foot pound force ft lbf",
       }),
-      unit("tnt", "t TNT", "Ton of TNT", "Tona TNT", "4.184e9", {
+      unit("tnt", "t TNT", "Ton of TNT", "Tona TNT", "Tuna TNT", "4.184e9", {
         src: "sp811",
         nist: ["4.184 E+09", "j"],
         x: 1,
@@ -3586,101 +3966,151 @@ const RAW = [
     id: "power",
     en: "Power",
     sk: "Výkon",
+    cs: "Výkon",
     pair: ["kw", "hp"],
     units: [
-      unit("mw", "mW", "Milliwatt", "Miliwatt", "0.001", { src: "si", a: "milliwatts" }),
-      unit("w", "W", "Watt", "Watt", "1", { src: "si", c: 1, a: "watts watty wattov" }),
-      unit("kw", "kW", "Kilowatt", "Kilowatt", "1000", { src: "si", c: 1, a: "kilowatts kilowatty" }),
-      unit("mwatt", "MW", "Megawatt", "Megawatt", "1e6", { src: "si", a: "megawatts megawatty" }),
-      unit("hp", "hp", "Horsepower, mechanical", "Konská sila, mechanická", "FT*LBF*550", {
+      unit("mw", "mW", "Milliwatt", "Miliwatt", "Miliwatt", "0.001", { src: "si", a: "milliwatts" }),
+      unit("w", "W", "Watt", "Watt", "Watt", "1", { src: "si", c: 1, a: "watts watty wattov" }),
+      unit("kw", "kW", "Kilowatt", "Kilowatt", "Kilowatt", "1000", { src: "si", c: 1, a: "kilowatts kilowatty" }),
+      unit("mwatt", "MW", "Megawatt", "Megawatt", "Megawatt", "1e6", { src: "si", a: "megawatts megawatty" }),
+      unit("hp", "hp", "Horsepower, mechanical", "Konská sila, mechanická", "Mechanická koňská síla", "FT*LBF*550", {
         src: "sp811",
         nist: ["7.456 999 E+02", "w"],
         c: 1,
-        a: "horsepower bhp konska sila konske sily",
+        a: "horsepower bhp konska sila konske sily koně koní koňských sil",
       }),
-      unit("ps", "PS", "Horsepower, metric", "Konská sila, metrická", "G0*75", {
+      unit("ps", "PS", "Horsepower, metric", "Konská sila, metrická", "Metrická koňská síla", "G0*75", {
         src: "sp811",
         nist: ["7.354 988 E+02", "w"],
         c: 1,
-        a: "metric horsepower cv ch k konska sila konske sily",
+        a: "metric horsepower cv ch k konska sila konske sily koně koní koňských sil",
       }),
-      unit("hpe", "hp(E)", "Horsepower, electric", "Konská sila, elektrická", "746", {
+      unit("hpe", "hp(E)", "Horsepower, electric", "Konská sila, elektrická", "Elektrická koňská síla", "746", {
         src: "sp811",
         nist: ["7.46 E+02", "w"],
         x: 1,
         a: "electric horsepower",
       }),
-      unit("btuh", "BTU/h", "BTU per hour", "BTU za hodinu", "BTU/3600", {
+      unit("btuh", "BTU/h", "BTU per hour", "BTU za hodinu", "BTU za hodinu", "BTU/3600", {
         src: "def",
         c: 1,
-        a: "btu per hour air conditioning klimatizacia",
+        a: "btu per hour air conditioning klimatizacia klimatizace",
       }),
-      unit("tr", "TR", "Ton of refrigeration", "Chladiaca tona", "BTU*12000/3600", {
+      unit("tr", "TR", "Ton of refrigeration", "Chladiaca tona", "Chladicí tuna", "BTU*12000/3600", {
         src: "sp811",
         nist: ["3.516 853 E+03", "w"],
         a: "refrigeration ton cooling chladenie",
       }),
-      unit("kcalh", "kcal/h", "Kilocalorie per hour", "Kilokalória za hodinu", "CALIT*1000/3600", {
-        src: "def",
-        a: "kilocalories per hour heating kurenie",
-      }),
-      unit("ftlbfs", "ft·lbf/s", "Foot-pound per second", "Stopa-libra za sekundu", "FT*LBF", {
-        src: "sp811",
-        nist: ["1.355 818 E+00", "w"],
-        a: "foot pound per second",
-      }),
+      unit(
+        "kcalh",
+        "kcal/h",
+        "Kilocalorie per hour",
+        "Kilokalória za hodinu",
+        "Kilokalorie za hodinu",
+        "CALIT*1000/3600",
+        {
+          src: "def",
+          a: "kilocalories per hour heating kurenie topení",
+        },
+      ),
+      unit(
+        "ftlbfs",
+        "ft·lbf/s",
+        "Foot-pound per second",
+        "Stopa-libra za sekundu",
+        "Stopa-libra za sekundu",
+        "FT*LBF",
+        {
+          src: "sp811",
+          nist: ["1.355 818 E+00", "w"],
+          a: "foot pound per second",
+        },
+      ),
     ],
   },
   {
     id: "pressure",
     en: "Pressure",
     sk: "Tlak",
+    cs: "Tlak",
     pair: ["bar", "psi"],
     units: [
-      unit("pa", "Pa", "Pascal", "Pascal", "1", { src: "si", c: 1, a: "pascals pascaly" }),
-      unit("hpa", "hPa", "Hectopascal", "Hektopascal", "100", { src: "si", c: 1, a: "hectopascal weather pocasie" }),
-      unit("kpa", "kPa", "Kilopascal", "Kilopascal", "1000", { src: "si", c: 1, a: "kilopascal" }),
-      unit("mpa", "MPa", "Megapascal", "Megapascal", "1e6", { src: "si", a: "megapascal" }),
-      unit("bar", "bar", "Bar", "Bar", "1e5", { src: "si", c: 1, a: "bars bary tyres pneumatiky" }),
-      unit("mbar", "mbar", "Millibar", "Milibar", "100", { src: "si", a: "millibar milibary" }),
-      unit("atm", "atm", "Standard atmosphere", "Fyzikálna atmosféra", "101325", {
+      unit("pa", "Pa", "Pascal", "Pascal", "Pascal", "1", { src: "si", c: 1, a: "pascals pascaly" }),
+      unit("hpa", "hPa", "Hectopascal", "Hektopascal", "Hektopascal", "100", {
+        src: "si",
+        c: 1,
+        a: "hectopascal weather pocasie počasí",
+      }),
+      unit("kpa", "kPa", "Kilopascal", "Kilopascal", "Kilopascal", "1000", { src: "si", c: 1, a: "kilopascal" }),
+      unit("mpa", "MPa", "Megapascal", "Megapascal", "Megapascal", "1e6", { src: "si", a: "megapascal" }),
+      unit("bar", "bar", "Bar", "Bar", "Bar", "1e5", { src: "si", c: 1, a: "bars bary tyres pneumatiky" }),
+      unit("mbar", "mbar", "Millibar", "Milibar", "Milibar", "100", { src: "si", a: "millibar milibary" }),
+      unit("atm", "atm", "Standard atmosphere", "Fyzikálna atmosféra", "Fyzikální atmosféra", "101325", {
         src: "sp811",
         nist: ["1.013 25 E+05", "pa"],
         x: 1,
         c: 1,
         a: "atmosphere atmosfera",
       }),
-      unit("at", "at", "Technical atmosphere", "Technická atmosféra", "98066.5", {
+      unit("at", "at", "Technical atmosphere", "Technická atmosféra", "Technická atmosféra", "98066.5", {
         src: "sp811",
         nist: ["9.806 65 E+04", "pa"],
         x: 1,
         a: "technical atmosphere kgf/cm2",
       }),
-      unit("psi", "psi", "Pound per square inch", "Libra na štvorcový palec", "LBF/IN/IN", {
-        src: "sp811",
-        nist: ["6.894 757 E+03", "pa"],
-        c: 1,
-        a: "psi pounds per square inch tyres pneumatiky",
-      }),
-      unit("mmhg", "mmHg", "Millimetre of mercury", "Milimeter ortuťového stĺpca", "13595.1*G0/1000", {
-        src: "sp811",
-        nist: ["1.333 224 E+02", "pa"],
-        c: 1,
-        a: "mercury blood pressure tlak krvi ortut",
-      }),
-      unit("inhg", "inHg", "Inch of mercury", "Palec ortuťového stĺpca", "13595.1*G0*IN", {
+      unit(
+        "psi",
+        "psi",
+        "Pound per square inch",
+        "Libra na štvorcový palec",
+        "Libra síly na čtvereční palec",
+        "LBF/IN/IN",
+        {
+          src: "sp811",
+          nist: ["6.894 757 E+03", "pa"],
+          c: 1,
+          a: "psi pounds per square inch tyres pneumatiky",
+        },
+      ),
+      unit(
+        "mmhg",
+        "mmHg",
+        "Millimetre of mercury",
+        "Milimeter ortuťového stĺpca",
+        "Milimetr rtuťového sloupce",
+        "13595.1*G0/1000",
+        {
+          src: "sp811",
+          nist: ["1.333 224 E+02", "pa"],
+          c: 1,
+          a: "mercury blood pressure tlak krvi ortut krevní tlak rtuť",
+        },
+      ),
+      unit("inhg", "inHg", "Inch of mercury", "Palec ortuťového stĺpca", "Palec rtuťového sloupce", "13595.1*G0*IN", {
         src: "sp811",
         nist: ["3.386 389 E+03", "pa"],
         a: "inch mercury barometer",
       }),
-      unit("torr", "Torr", "Torr", "Torr", "101325/760", { src: "sp811", nist: ["1.333 224 E+02", "pa"], a: "torr" }),
-      unit("cmh2o", "cmH₂O", "Centimetre of water", "Centimeter vodného stĺpca", "98.0665", {
+      unit("torr", "Torr", "Torr", "Torr", "Torr", "101325/760", {
         src: "sp811",
-        nist: ["9.806 65 E+01", "pa"],
-        x: 1,
-        a: "centimeter water cmh2o voda",
+        nist: ["1.333 224 E+02", "pa"],
+        a: "torr",
       }),
-      unit("inh2o", "inH₂O", "Inch of water", "Palec vodného stĺpca", "G0*1000*IN", {
+      unit(
+        "cmh2o",
+        "cmH₂O",
+        "Centimetre of water",
+        "Centimeter vodného stĺpca",
+        "Centimetr vodního sloupce",
+        "98.0665",
+        {
+          src: "sp811",
+          nist: ["9.806 65 E+01", "pa"],
+          x: 1,
+          a: "centimeter water cmh2o voda",
+        },
+      ),
+      unit("inh2o", "inH₂O", "Inch of water", "Palec vodného stĺpca", "Palec vodního sloupce", "G0*1000*IN", {
         src: "sp811",
         nist: ["2.490 889 E+02", "pa"],
         a: "inch water inh2o",
@@ -3691,43 +4121,47 @@ const RAW = [
     id: "angle",
     en: "Angle",
     sk: "Uhol",
+    cs: "Úhel",
     signed: true,
     pair: ["deg", "rad"],
     units: [
-      unit("turn", "turn", "Turn", "Otáčka", "360", {
+      unit("turn", "turn", "Turn", "Otáčka", "Otáčka", "360", {
         src: "sp811",
         nist: ["6.283 185 E+00", "rad"],
         c: 1,
         a: "revolution turns full circle otacka kruh",
       }),
-      unit("deg", "°", "Degree", "Stupeň", "1", {
+      unit("deg", "°", "Degree", "Stupeň", "Stupeň", "1", {
         src: "sp811",
         nist: ["1.745 329 E-02", "rad"],
         c: 1,
-        a: "degrees deg stupne stupnov",
+        a: "degrees deg stupne stupnov stupňů",
       }),
-      unit("arcmin", "′", "Minute of arc", "Uhlová minúta", "1/60", {
+      unit("arcmin", "′", "Minute of arc", "Uhlová minúta", "Úhlová minuta", "1/60", {
         src: "sp811",
         nist: ["2.908 882 E-04", "rad"],
         c: 1,
         a: "arcminute arc minute minuta",
       }),
-      unit("arcsec", "″", "Second of arc", "Uhlová sekunda", "1/3600", {
+      unit("arcsec", "″", "Second of arc", "Uhlová sekunda", "Úhlová vteřina", "1/3600", {
         src: "sp811",
         nist: ["4.848 137 E-06", "rad"],
         c: 1,
-        a: "arcsecond arc second sekunda",
+        a: "arcsecond arc second sekunda úhlová sekunda",
       }),
-      unit("rad", "rad", "Radian", "Radián", "180/PI", { src: "si", c: 1, a: "radians radiany" }),
-      unit("mrad", "mrad", "Milliradian", "Miliradián", "180/1000/PI", { src: "si", a: "milliradian mil" }),
-      unit("gon", "gon", "Gradian", "Grad", "0.9", {
+      unit("rad", "rad", "Radian", "Radián", "Radián", "180/PI", { src: "si", c: 1, a: "radians radiany" }),
+      unit("mrad", "mrad", "Milliradian", "Miliradián", "Miliradián", "180/1000/PI", {
+        src: "si",
+        a: "milliradian mil",
+      }),
+      unit("gon", "gon", "Gradian", "Grad", "Gradián", "0.9", {
         src: "sp811",
         nist: ["9.0 E-01", "deg"],
         x: 1,
         c: 1,
         a: "gradian grade grads gon grady",
       }),
-      unit("mil", "mil", "Mil (6400 a turn)", "Dielec (6400 na otáčku)", "360/6400", {
+      unit("mil", "mil", "Mil (6400 a turn)", "Dielec (6400 na otáčku)", "Dílec (6 400 na otáčku)", "360/6400", {
         src: "sp811",
         nist: ["5.625 E-02", "deg"],
         x: 1,
@@ -3739,49 +4173,66 @@ const RAW = [
     id: "force",
     en: "Force",
     sk: "Sila",
+    cs: "Síla",
     pair: ["n", "lbf"],
     units: [
-      unit("n", "N", "Newton", "Newton", "1", { src: "si", c: 1, a: "newtons newtony" }),
-      unit("kn", "kN", "Kilonewton", "Kilonewton", "1000", { src: "si", c: 1, a: "kilonewtons" }),
-      unit("kgf", "kgf", "Kilogram-force", "Kilopond", "G0", {
+      unit("n", "N", "Newton", "Newton", "Newton", "1", { src: "si", c: 1, a: "newtons newtony" }),
+      unit("kn", "kN", "Kilonewton", "Kilonewton", "Kilonewton", "1000", { src: "si", c: 1, a: "kilonewtons" }),
+      unit("kgf", "kgf", "Kilogram-force", "Kilopond", "Kilopond", "G0", {
         src: "sp811",
         nist: ["9.806 65 E+00", "n"],
         x: 1,
         c: 1,
         a: "kilogram force kp kilopond",
       }),
-      unit("lbf", "lbf", "Pound-force", "Libra sily", "LBF", {
+      unit("lbf", "lbf", "Pound-force", "Libra sily", "Libra síly", "LBF", {
         src: "sp811",
         nist: ["4.448 222 E+00", "n"],
         c: 1,
         a: "pound force libra sily",
       }),
-      unit("dyn", "dyn", "Dyne", "Dyn", "1e-5", { src: "sp811", nist: ["1.0 E-05", "n"], x: 1, a: "dyne dynes" }),
+      unit("dyn", "dyn", "Dyne", "Dyn", "Dyn", "1e-5", {
+        src: "sp811",
+        nist: ["1.0 E-05", "n"],
+        x: 1,
+        a: "dyne dynes",
+      }),
     ],
   },
   {
     id: "torque",
     en: "Torque",
     sk: "Krútiaci moment",
+    cs: "Točivý moment",
     pair: ["nm", "lbfft"],
     units: [
-      unit("nm", "N·m", "Newton-metre", "Newtonmeter", "1", { src: "si", c: 1, a: "newton meter nm newtonmetre" }),
-      unit("ncm", "N·cm", "Newton-centimetre", "Newtoncentimeter", "0.01", { src: "si", a: "newton centimeter ncm" }),
-      unit("knm", "kN·m", "Kilonewton-metre", "Kilonewtonmeter", "1000", { src: "si", a: "kilonewton meter knm" }),
-      unit("kgfm", "kgf·m", "Kilogram-force metre", "Kilopondmeter", "G0", {
+      unit("nm", "N·m", "Newton-metre", "Newtonmeter", "Newtonmetr", "1", {
+        src: "si",
+        c: 1,
+        a: "newton meter nm newtonmetre",
+      }),
+      unit("ncm", "N·cm", "Newton-centimetre", "Newtoncentimeter", "Newtoncentimetr", "0.01", {
+        src: "si",
+        a: "newton centimeter ncm",
+      }),
+      unit("knm", "kN·m", "Kilonewton-metre", "Kilonewtonmeter", "Kilonewtonmetr", "1000", {
+        src: "si",
+        a: "kilonewton meter knm",
+      }),
+      unit("kgfm", "kgf·m", "Kilogram-force metre", "Kilopondmeter", "Kilopondmetr", "G0", {
         src: "sp811",
         nist: ["9.806 65 E+00", "nm"],
         x: 1,
         c: 1,
         a: "kilogram force meter kpm",
       }),
-      unit("lbfft", "lbf·ft", "Pound-foot", "Libra-stopa", "LBF*FT", {
+      unit("lbfft", "lbf·ft", "Pound-foot", "Libra-stopa", "Libra-stopa", "LBF*FT", {
         src: "sp811",
         nist: ["1.355 818 E+00", "nm"],
         c: 1,
-        a: "pound foot foot pound lb ft torque",
+        a: "pound foot foot pound lb ft torque krouticí moment",
       }),
-      unit("lbfin", "lbf·in", "Pound-inch", "Libra-palec", "LBF*IN", {
+      unit("lbfin", "lbf·in", "Pound-inch", "Libra-palec", "Libra-palec", "LBF*IN", {
         src: "sp811",
         nist: ["1.129 848 E-01", "nm"],
         c: 1,
@@ -3793,18 +4244,19 @@ const RAW = [
     id: "frequency",
     en: "Frequency",
     sk: "Frekvencia",
+    cs: "Frekvence",
     pair: ["rpm", "hz"],
     units: [
-      unit("hz", "Hz", "Hertz", "Hertz", "1", { src: "si", c: 1, a: "hertz herty" }),
-      unit("khz", "kHz", "Kilohertz", "Kilohertz", "1000", { src: "si", c: 1, a: "kilohertz" }),
-      unit("mhz", "MHz", "Megahertz", "Megahertz", "1e6", { src: "si", c: 1, a: "megahertz" }),
-      unit("ghz", "GHz", "Gigahertz", "Gigahertz", "1e9", { src: "si", c: 1, a: "gigahertz" }),
-      unit("rpm", "rpm", "Revolutions per minute", "Otáčky za minútu", "1/60", {
+      unit("hz", "Hz", "Hertz", "Hertz", "Hertz", "1", { src: "si", c: 1, a: "hertz herty kmitočet" }),
+      unit("khz", "kHz", "Kilohertz", "Kilohertz", "Kilohertz", "1000", { src: "si", c: 1, a: "kilohertz" }),
+      unit("mhz", "MHz", "Megahertz", "Megahertz", "Megahertz", "1e6", { src: "si", c: 1, a: "megahertz" }),
+      unit("ghz", "GHz", "Gigahertz", "Gigahertz", "Gigahertz", "1e9", { src: "si", c: 1, a: "gigahertz" }),
+      unit("rpm", "rpm", "Revolutions per minute", "Otáčky za minútu", "Otáčky za minutu", "1/60", {
         src: "def",
         c: 1,
         a: "rpm revolutions per minute bpm beats otacky",
       }),
-      unit("rads", "rad/s", "Radian per second", "Radián za sekundu", "1/2/PI", {
+      unit("rads", "rad/s", "Radian per second", "Radián za sekundu", "Radián za sekundu", "1/2/PI", {
         src: "si",
         a: "angular velocity radians per second",
       }),
@@ -3838,9 +4290,9 @@ function unitOf(catId, unitId) {
   return (cat && cat.units.find((u) => u.id === unitId)) || null;
 }
 
-/** A unit's name in the language ("en" or "sk"). */
-const unitName = (u, lang) => (lang === "sk" ? u.sk : u.en);
-const categoryName = (c, lang) => (lang === "sk" ? c.sk : c.en);
+/** Unknown languages fall back to English, as the screen texts do. */
+const unitName = (u, lang) => (lang === "sk" || lang === "cs" ? u[lang] : u.en);
+const categoryName = (c, lang) => (lang === "sk" || lang === "cs" ? c[lang] : c.en);
   return { SOURCES, CONSTANTS, CATEGORIES, category, unitOf, unitName, categoryName };
 })();
 
@@ -4488,6 +4940,7 @@ function exitButton() {
     t("exit"),
     async () => {
       if (leave.disabled) return;
+      if (!(await window.confirmToolExit()) || leave.disabled) return;
       leave.disabled = true;
       try {
         await z.app.close();
@@ -4808,7 +5261,7 @@ async function copyText(text) {
 
 // ---------------------------------------------------------------- js/search.mjs
 modules["js/search.mjs"] = (() => {
-// Finding units by name or symbol in English and Slovak: "ft", "stopa", "kwh", "lyzica" (accents and case do not
+// Finding units by name or symbol in English, Slovak and Czech: "ft", "lyzica", "lzice" (accents and case do not
 // matter). Every word typed must match a symbol, a name or one of the unit's search words; exact symbols and names
 // come first, then names that start with the words, then the rest.
 
@@ -4852,6 +5305,12 @@ const CURRENCY = new Set(
     "pound sterling",
     "koruna",
     "koruny",
+    "korun",
+    "Kč",
+    "peníze",
+    "dolary",
+    "dolarů",
+    "směna",
     "mena",
     "meny",
     "kurz",
@@ -4873,7 +5332,7 @@ function asksForCurrency(query) {
   if (!raw) return false;
   if (CURRENCY_SIGNS.test(raw)) return true;
   const f = fold(raw);
-  return CURRENCY.has(f) || f.split(" ").some((w) => w.length > 2 && CURRENCY.has(w) && w !== "pound");
+  return CURRENCY.has(f) || f.split(" ").some((w) => (w.length > 2 || w === "kc") && CURRENCY.has(w) && w !== "pound");
 }
 
 let index = null;
@@ -4882,9 +5341,10 @@ function buildIndex() {
   const out = [];
   CATEGORIES.forEach((cat, ci) => {
     cat.units.forEach((u, ui) => {
-      const names = [fold(u.en), fold(u.sk)];
+      const names = [fold(u.en), fold(u.sk), fold(u.cs)];
       const words = new Set();
-      for (const text of [u.en, u.sk, u.a || ""]) for (const w of fold(text).split(/[\s,()+-]+/)) if (w) words.add(w);
+      for (const text of [u.en, u.sk, u.cs, u.a || ""])
+        for (const w of fold(text).split(/[\s,()+-]+/)) if (w) words.add(w);
       out.push({ cat, unit: u, sym: fold(u.sym), symRaw: u.sym, names, words: [...words], order: ci * 100 + ui });
     });
   });
@@ -4936,7 +5396,7 @@ function searchCategories(query) {
   const q = fold(query);
   if (q.length < 2) return [];
   return CATEGORIES.filter((c) =>
-    [c.en, c.sk].some(
+    [c.en, c.sk, c.cs].some(
       (name) =>
         fold(name).startsWith(q) ||
         fold(name)
@@ -5972,7 +6432,7 @@ function pickUnit(cat, current, title) {
       const fill = () => {
         const f = fold(filter.value);
         list.textContent = "";
-        const found = groups(cat, (u) => !f || [u.en, u.sk, u.sym, u.a || ""].some((x) => fold(x).includes(f)));
+        const found = groups(cat, (u) => !f || [u.en, u.sk, u.cs, u.sym, u.a || ""].some((x) => fold(x).includes(f)));
         if (!found.length) list.appendChild(h("p", { class: "help pick-empty", text: t("noUnitMatch") }));
         for (const g of found) {
           list.appendChild(h("h3", { class: "pick-group", text: g.title }));
@@ -6121,7 +6581,7 @@ function infoSheet({ unit, value, from, typed }) {
           ),
         );
       }
-      const sources = [...new Set([from.src, unit.src])].map((k) => SOURCES[k]);
+      const sources = [...new Set([from.src, unit.src])].map((k) => SOURCES[k][ctx.lang]);
       blocks.push(
         h(
           "section",
@@ -7105,6 +7565,7 @@ function render() {
     ["auto", t("phoneLanguage")],
     ["en", "English"],
     ["sk", "Slovenčina"],
+    ["cs", "Čeština"],
   ];
   const recentCount = store.recents.length;
   return h(
@@ -7406,21 +7867,15 @@ function phoneTag() {
   } catch {
     // The browser's language is good enough.
   }
-  return String(phone);
+  return String(phone).replace(/_/g, "-");
 }
 
 function applyLanguage() {
   const phone = phoneTag();
   ctx.phone = phone;
   ctx.lang = pickLanguage(store.settings.lang, phone);
-  ctx.locale =
-    ctx.lang === "sk"
-      ? phone.toLowerCase().startsWith("sk")
-        ? phone
-        : "sk-SK"
-      : phone.startsWith("en")
-        ? phone
-        : "en-GB";
+  const defaults = { sk: "sk-SK", cs: "cs-CZ", en: "en-GB" };
+  ctx.locale = phone.split("-")[0].toLowerCase() === ctx.lang ? phone : defaults[ctx.lang];
   ctx.numberLocale = NUMBER_STYLES[store.settings.numberStyle] || phone;
   ctx.t = translator(ctx.lang);
   document.documentElement.lang = ctx.lang;
@@ -7513,5 +7968,98 @@ start();
   return { parseRoute };
 })();
     </script>
+<script data-exit-dialog>
+// The page stays open unless the person presses Exit in this dialog.
+(() => {
+  let asking = false;
+  window.confirmToolExit = async (locale) => {
+    if (asking || document.hidden) return false;
+    const lang = (locale || document.documentElement.lang || "en").toLowerCase().split("-")[0];
+    const [question, stay, leave] = lang === "cs"
+      ? ["Ukončit nástroj?", "Zůstat", "Ukončit"]
+      : lang === "sk"
+        ? ["Ukončiť nástroj?", "Zostať", "Ukončiť"]
+        : ["Exit this tool?", "Stay", "Exit"];
+    const box = document.createElement("dialog");
+    box.id = "zapli-exit-confirm";
+    box.lang = lang;
+    box.setAttribute("aria-labelledby", "zapli-exit-title");
+    const style = document.createElement("style");
+    style.textContent = `
+        #zapli-exit-confirm[open] {
+          all: revert; position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+          display: block; width: min(22rem, 92vw); max-height: 90vh; overflow: auto;
+          padding: 22px; background: #fff; color: #17213a; border: 0; border-radius: 22px;
+          box-shadow: 0 16px 54px #07102844; font: 1rem/1.35 system-ui, sans-serif;
+        }
+        #zapli-exit-confirm::backdrop { background: rgba(8, 15, 32, .55); }
+        #zapli-exit-confirm h2 {
+          all: unset; display: block; font-size: 1.24em; font-weight: 700;
+          text-align: center; overflow-wrap: anywhere; margin-bottom: 20px;
+        }
+        #zapli-exit-confirm div { all: unset; display: flex; flex-wrap: wrap; gap: 10px; }
+        #zapli-exit-confirm button {
+          all: unset; display: block; flex: 1 1 5em; padding: 4px 12px; min-height: 44px;
+          text-align: center; overflow-wrap: anywhere; border-radius: 14px; cursor: pointer;
+          font-weight: 650; color: #203458; background: #e9eef8;
+        }
+        #zapli-exit-confirm button[data-leave] { background: #3156bc; color: white; }
+        #zapli-exit-confirm button:focus-visible { outline: 3px solid #7998ef; outline-offset: 2px; }
+        #zapli-exit-confirm button:active { opacity: .8; }
+        @media (prefers-color-scheme: dark) {
+          #zapli-exit-confirm[open] { background: #20283a; color: #f7f9ff; }
+          #zapli-exit-confirm button { background: #36435b; color: #fff; }
+          #zapli-exit-confirm button[data-leave] { background: #b7caff; color: #132854; }
+        }
+    `;
+    const heading = document.createElement("h2");
+    heading.id = "zapli-exit-title";
+    heading.textContent = question;
+    const actions = document.createElement("div");
+    const cancel = document.createElement("button");
+    const confirm = document.createElement("button");
+    cancel.type = confirm.type = "button";
+    cancel.setAttribute("data-stay", "");
+    cancel.setAttribute("autofocus", "");
+    confirm.setAttribute("data-leave", "");
+    cancel.textContent = stay;
+    confirm.textContent = leave;
+    actions.append(cancel, confirm);
+    box.append(style, heading, actions);
+    if (typeof box.showModal !== "function") return window.confirm(question);
+    asking = true;
+    return new Promise((resolve) => {
+      let done = false;
+      function finish(leave) {
+        if (done) return;
+        done = true;
+        window.removeEventListener("pagehide", dismiss);
+        document.removeEventListener("visibilitychange", dismiss);
+        if (box.open) box.close();
+        box.remove();
+        asking = false;
+        resolve(leave);
+      }
+      const dismiss = () => finish(false);
+      cancel.addEventListener("click", dismiss);
+      confirm.addEventListener("click", () => finish(!document.hidden));
+      box.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        dismiss();
+      });
+      box.addEventListener("close", dismiss);
+      box.addEventListener("keydown", (event) => event.stopPropagation());
+      window.addEventListener("pagehide", dismiss);
+      document.addEventListener("visibilitychange", dismiss);
+      document.body.append(box);
+      try {
+        box.showModal();
+      } catch {
+        dismiss();
+      }
+    });
+  };
+})();
+</script>
     </body>
 </html>

@@ -1,7 +1,7 @@
 // The page against its listing and the library's rules, read from the source (no browser):
 // - the manifest and the listing name the same id and licence; no permission, no host, no mandatory WebGPU;
 // - the original's MIT notice, its copyright line and the visible credit line are kept;
-// - every element the script looks up exists; every button and the stick have a name in both languages;
+// - every element the script looks up exists; every button and the stick have a name in all languages;
 // - touch targets of at least 48 px;
 // - a phone on its side: the menu keeps 24 px above the title, the short-window sizes come after the rules they
 //   replace (so they apply), closed panels take no room there, iOS does not enlarge text on its own, a panel opens at
@@ -66,10 +66,10 @@ const ids = new Set([...markup.matchAll(/\sid="?([\w-]+)"?/g)].map((m) => m[1]))
 const looked = new Set([...script.matchAll(/(?:\$|getElementById)\('([\w-]+)'\)/g)].map((m) => m[1]));
 for (const id of looked) expect(ids.has(id), `the script looks up #${id}, which the page does not have`);
 
-// every button and the stick have a name, in both languages
+// every button and the stick have a name, in all languages
 const named = (attrs, inner) => {
   const a = attrs.match(/data-a=([A-Za-z_]+)/);
-  if (a) return a[1] in TX.en && a[1] in TX.sk ? "" : `data-a=${a[1]} has no text`;
+  if (a) return Object.values(TX).every((table) => a[1] in table) ? "" : `data-a=${a[1]} has no text`;
   const by = attrs.match(/aria-labelledby="([^"]+)"/);
   if (by) {
     const missing = by[1].split(/\s+/).filter((id) => !ids.has(id));
@@ -77,7 +77,7 @@ const named = (attrs, inner) => {
   }
   if (/aria-label=/.test(attrs)) return "";
   const t = `${attrs} ${inner}`.match(/data-t=([A-Za-z_]+)/);
-  if (t) return t[1] in TX.en && t[1] in TX.sk ? "" : `data-t=${t[1]} has no text`;
+  if (t) return Object.values(TX).every((table) => t[1] in table) ? "" : `data-t=${t[1]} has no text`;
   return inner.replace(/<[^>]*>/g, "").trim() ? "" : "no name";
 };
 let buttons = 0;
@@ -94,7 +94,7 @@ for (const m of markup.matchAll(/<button([^>]*data-l=(\w+)[^>]*)>/g)) {
   expect(new RegExp(`lang=${m[2]}\\b`).test(m[1]), `the ${m[2]} language button has no lang attribute`);
 }
 
-// the calm screen (no WebGPU or Canvas) is never a dead end: a Try again button of its own, named in both languages
+// the calm screen (no WebGPU or Canvas) is never a dead end: a Try again button of its own, named in all languages
 expect(
   /<div id=fb[^>]*>(?:(?!<\/div>)[\s\S])*<button id=fr data-t=retry>/.test(markup),
   "the calm screen has no Try again button (#fr, data-t=retry)",

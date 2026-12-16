@@ -1,5 +1,5 @@
 # Accepted words: verbal nouns, nouns of qualities, possessive adjectives, and words of sport, music, writing
-# and everyday life. Hand-written for this list (CC0 1.0). The game accepts them as extra words.
+# and everyday life. Released under CC0 1.0. The game accepts them as extra words.
 
 # verbal nouns
 hranie mytie krytie rytie liatie siatie žatie tkanie oranie česanie kopanie písanie čítanie

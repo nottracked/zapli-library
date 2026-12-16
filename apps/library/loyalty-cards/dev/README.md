@@ -26,7 +26,7 @@ order they import each other. Nothing is minified: names, comments and lines sta
 | `formats.mjs`          | Barcode types: the type of a typed number, the number checks, cleaning and grouping               |
 | `barcode/*.mjs`        | The encoders of all thirteen barcode types and the SVG drawing                                    |
 | `photos.mjs`           | Photos of cards (made small for the store), barcodes read from pictures                           |
-| `i18n.mjs`             | Every text in English and Slovak                                                                  |
+| `i18n.mjs`             | Every text in English, Czech and Slovak                                                           |
 | `ui.mjs`               | Shared pieces: elements, the snackbar with Undo, sheets, the bar above the keyboard, haptics      |
 | `icons.mjs`            | The app's own line icons, including the door and Exit arrow                                       |
 | `sample.mjs`           | Made-up cards for the browser preview and the listing                                             |

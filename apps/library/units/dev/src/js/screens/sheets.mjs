@@ -66,7 +66,7 @@ export function pickUnit(cat, current, title) {
       const fill = () => {
         const f = fold(filter.value);
         list.textContent = "";
-        const found = groups(cat, (u) => !f || [u.en, u.sk, u.sym, u.a || ""].some((x) => fold(x).includes(f)));
+        const found = groups(cat, (u) => !f || [u.en, u.sk, u.cs, u.sym, u.a || ""].some((x) => fold(x).includes(f)));
         if (!found.length) list.appendChild(h("p", { class: "help pick-empty", text: t("noUnitMatch") }));
         for (const g of found) {
           list.appendChild(h("h3", { class: "pick-group", text: g.title }));
@@ -215,7 +215,7 @@ export function infoSheet({ unit, value, from, typed }) {
           ),
         );
       }
-      const sources = [...new Set([from.src, unit.src])].map((k) => SOURCES[k]);
+      const sources = [...new Set([from.src, unit.src])].map((k) => SOURCES[k][ctx.lang]);
       blocks.push(
         h(
           "section",

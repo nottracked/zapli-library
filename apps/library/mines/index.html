@@ -12,7 +12,7 @@
                     "id": "library/mines",
                     "kind": "web",
                     "name": "Mines",
-                    "version": "1.1.1",
+                    "version": "1.2.0",
                     "icon": "flag",
                     "category": "game_puzzle",
                     "ageRating": "everyone",
@@ -1452,7 +1452,7 @@
                         <option value="dark" data-t="themeDark">Dark</option>
                     </select>
                 </div>
-                <p class="hint-text">Mines 1.1.1</p>
+                <p class="hint-text">Mines 1.2.0</p>
             </div>
         </dialog>
 
@@ -1954,7 +1954,7 @@
                 // ---- The page ----
                 const $ = (id) => document.getElementById(id);
 
-                // ---- Words: English and Slovak, picked by the phone's language (Zapli tells the page; a browser has
+                // ---- Words: English, Slovak and Czech, picked by the phone's language (Zapli tells the page; a browser has
                 // its own). A value is text, a function of its arguments, or the plural forms of a count.
                 const STRINGS = {
                     en: {
@@ -2282,6 +2282,176 @@
                         statsDeleted: "Štatistiky sú vymazané.",
                         welcomeBack: "Vitajte späť. Čas sa rozbehne vaším ďalším ťahom.",
                     },
+                    cs: {
+                        exit: "Ukončit",
+                        exitFailed: "Hra je stále otevřená. Zkuste znovu klepnout na Ukončit.",
+                        appName: "Mines",
+                        chooseLevel: ", vybrat obtížnost",
+                        statistics: "Statistiky",
+                        howToPlay: "Jak hrát",
+                        settings: "Nastavení",
+                        game: "Hra",
+                        minesLeft: "Zbývá min",
+                        newField: "Nové pole",
+                        time: "Čas",
+                        minefield: "Minové pole",
+                        boardKeys:
+                            "Šipkami se pohybujete mezi políčky. Mezerník nebo Enter odkryje políčko, F přidá nebo odebere vlajku a H zobrazí nápovědu.",
+                        tapDoes: "Akce při klepnutí",
+                        reveal: "Odkrýt",
+                        flag: "Vlajka",
+                        hint: "Nápověda",
+                        squareSize: "Velikost políček",
+                        smaller: "Menší políčka",
+                        larger: "Větší políčka",
+                        fieldCleared: "Pole vyčištěno",
+                        mineHit: "Mina vybuchla",
+                        playAgain: "Hrát znovu",
+                        retry: "Zkusit stejné pole znovu",
+                        changeLevel: "Změnit obtížnost",
+                        close: "Zavřít",
+                        level: "Obtížnost",
+                        level_easy: "Lehká",
+                        level_medium: "Střední",
+                        level_hard: "Těžká",
+                        level_custom: "Vlastní",
+                        levelEasyMeta: "9 × 9 políček, 10 min",
+                        levelMediumMeta: "16 × 16 políček, 40 min",
+                        levelHardMeta: "16 × 30 políček, 99 min. Na úzké obrazovce se pole otočí na výšku.",
+                        customOwn: "Vlastní rozměry a počet min",
+                        rows: "Řádky",
+                        columns: "Sloupce",
+                        minesLabel: "Miny",
+                        sideRange: "Počet řádků i sloupců může být od 5 do 50.",
+                        logicOnly: "Pole bez hádání",
+                        logicOnlySub: "Každé pole vyřešíte jen pomocí logiky. Nemusíte hádat.",
+                        leaveNote: "Když začnete nové pole, tohle se započítá jako odehrané.",
+                        keepPlaying: "Hrát dál",
+                        openedLabel: "Odkryto",
+                        replaceField: "Začít nové pole",
+                        start: "Začít",
+                        cancel: "Zrušit",
+                        statsNote:
+                            "Nedohrané pole se počítá jako odehrané. Hry s nápovědou neovlivní nejlepší časy a opakované hry se nepočítají. Vše zůstává v tomto zařízení.",
+                        resetStats: "Vynulovat statistiky",
+                        resetAsk: "Smazat všechny nejlepší časy, výhry a série? Tuto akci nelze vrátit.",
+                        resetYes: "Smazat statistiky",
+                        resetNo: "Ponechat",
+                        marks: "Otazníky",
+                        marksSub: "Když si nejste jistí, označte políčko s vlajkou ještě jednou. Objeví se otazník.",
+                        chord: "Klepnutím na číslo odkrýt okolí",
+                        chordSub: "Funguje, když počet vlajek kolem čísla odpovídá jeho hodnotě.",
+                        pressTime: "Délka přidržení",
+                        pressShort: "Krátké (čtvrt sekundy)",
+                        pressNormal: "Běžné (necelá půlsekunda)",
+                        pressLong: "Dlouhé (víc než půl sekundy)",
+                        appearance: "Vzhled",
+                        themeSystem: "Podle zařízení",
+                        themeLight: "Světlý",
+                        themeDark: "Tmavý",
+                        help0: "Pod některými políčky jsou miny. Odkryjte všechna políčka bez min.",
+                        help1: "Políčko odkryjete klepnutím. První klepnutí je vždy bezpečné a odkryje celou oblast.",
+                        help2: "Číslo udává, kolik min se skrývá na osmi okolních políčkách. Pokud v okolí žádná mina není, sousední políčka se odkryjí sama.",
+                        help3: "Kde je podle vás mina, podržte prst nebo klikněte pravým tlačítkem myši. Na políčku se objeví vlajka. Chcete vlajky přidávat klepnutím? Pod polem přepněte z volby Odkrýt na Vlajka.",
+                        help4: "Když je kolem čísla správný počet vlajek, klepnutím na číslo odkryjete všechna ostatní sousední políčka najednou.",
+                        help5: "Jakmile odkryjete všechna bezpečná políčka, vyhráváte. Když odkryjete minu, hra končí.",
+                        help6: "Nevíte, jak dál? Nápověda ukáže políčko, u kterého je řešení jisté, nebo vám řekne, že už zbývá jen hádat.",
+                        numbers: "Čísla",
+                        numbersLegend: "Čísla 1 až 8 tak, jak vypadají na hracím poli",
+                        keyboard: "Klávesnice",
+                        keys1: "[←] [↑] [→] [↓] pohyb mezi políčky",
+                        keys2: "[Mezerník] nebo [Enter] odkryje políčko",
+                        keys3: "[F] přidá nebo odebere vlajku, [H] zobrazí nápovědu",
+                        keys4: "[N] po skončení hry otevře nové pole",
+                        logicTitle: "Pole bez hádání",
+                        logicHelp:
+                            "V nabídce Nové pole zapněte volbu Pole bez hádání. Pak vám k vyřešení každého pole vystačí logika. U klasických polí je někdy nutné hádat.",
+                        nMines: { one: "# mina", few: "# miny", many: "# miny", other: "# min" },
+                        nFlags: { one: "# vlajka", few: "# vlajky", many: "# vlajky", other: "# vlajek" },
+                        nFlagsMore: {
+                            one: "ještě # vlajku",
+                            few: "ještě # vlajky",
+                            many: "ještě # vlajky",
+                            other: "ještě # vlajek",
+                        },
+                        nMinesLeft: {
+                            one: "Zbývá # mina.",
+                            few: "Zbývají # miny.",
+                            many: "Zbývá # miny.",
+                            other: "Zbývá # min.",
+                        },
+                        nOpened: {
+                            one: "Odkryto # políčko.",
+                            few: "Odkryta # políčka.",
+                            many: "Odkryto # políčka.",
+                            other: "Odkryto # políček.",
+                        },
+                        statusReady: "Začněte klepnutím na libovolné políčko. První klepnutí je vždy bezpečné.",
+                        statusFlagMode: "Režim vlajek. Klepnutím přidáte vlajku, přidržením odkryjete políčko.",
+                        boardLabel: (a) => `Minové pole, řádky ${a.rows}, sloupce ${a.cols}, ${a.mines}`,
+                        state_cov: "zakryté",
+                        state_flag: "s vlajkou",
+                        state_mark: "otazník",
+                        state_mine: "mina",
+                        state_hit: "odkrytá mina",
+                        state_wrong: "s vlajkou, ale bez miny",
+                        openNone: "odkryté, v okolí nejsou miny",
+                        openNear: (a) => `v okolí ${a.mines}`,
+                        cellLabel: (a) => `Řádek ${a.r}, sloupec ${a.c}, ${a.what}`,
+                        hintedMine: ", podle nápovědy je tu určitě mina",
+                        hintedSafe: ", podle nápovědy je políčko bezpečné",
+                        logicSuffix: ", bez hádání",
+                        squaresWide: (a) => `Šířka políček je ${a.n} pixelů.`,
+                        flagFirst: "Na políčku je vlajka. Nejdřív ji odeberte nebo odkryjte jiné políčko.",
+                        openedNone: "Odkryto, v okolí nejsou miny.",
+                        openedNear: (a) => `Odkryto, v okolí ${a.mines}.`,
+                        needFlags: (a) =>
+                            `Kolem čísla ${a.n}: ${a.flags}. Přidejte ${a.more} a klepnutím odkryjte zbytek.`,
+                        tooManyFlags: (a) => `Kolem čísla ${a.n} je příliš mnoho vlajek (${a.flags}). Některá je na špatném místě.`,
+                        flagPlaced: "Vlajka přidána.",
+                        markPlaced: "Otazník.",
+                        flagRemoved: "Vlajka odebrána.",
+                        laying: "Připravuje se pole, které vyřešíte bez hádání…",
+                        noLogicField:
+                            "Pole bez hádání se nepodařilo připravit včas. Na tomto klasickém poli možná budete muset hádat.",
+                        hintFirst: "Poprvé můžete klepnout kamkoli. První klepnutí je vždy bezpečné.",
+                        hintNone: "Podle odkrytých políček se teď nedá nic určit s jistotou. Musíte hádat.",
+                        hintFlagWrong: (a) => `Vlajka na řádku ${a.r} ve sloupci ${a.c} je na bezpečném políčku. Odeberte ji.`,
+                        hintSafe: (a) => `Políčko na řádku ${a.r} ve sloupci ${a.c} můžete bezpečně odkrýt.`,
+                        hintMine: (a) =>
+                            `Pod políčkem na řádku ${a.r} ve sloupci ${a.c} je určitě mina. Označte ho vlajkou.`,
+                        wonIn: (a) => `${a.level}: pole vyčištěno za ${a.time}.`,
+                        sampleNotCounted: "Ukázková pole se nepočítají.",
+                        replayNotCounted: "Opakovaná pole se nepočítají.",
+                        hintNotRanked: "Použili jste nápovědu, takže se čas nehodnotí.",
+                        newBest: (a) => `Nový nejlepší čas: ${a.time}.`,
+                        bestTime: (a) => `Nejlepší čas: ${a.time}.`,
+                        lostText: (a) => `Za ${a.time} jste odkryli ${a.opened} z ${a.safe} bezpečných políček.`,
+                        replayNote:
+                            "Hrajete stejné pole od stejného prvního políčka. Čas začne běžet s vaším dalším tahem.",
+                        sampleNote: "Ukázkové pole. Vlastní hru začnete klepnutím na Nové pole.",
+                        flagModeSay: "Režim vlajek. Klepnutím přidáte vlajku.",
+                        revealModeSay: "Režim odkrývání. Klepnutím odkryjete políčko.",
+                        rowsError: "Počet řádků musí být celé číslo od 5 do 50.",
+                        colsError: "Počet sloupců musí být celé číslo od 5 do 50.",
+                        minesError: (a) => `Počet min na poli ${a.rows} × ${a.cols} musí být od 1 do ${a.most}.`,
+                        fitHelp: (a) => `Na pole ${a.rows} × ${a.cols} se vejde nejvýše ${a.most} min.`,
+                        lastUsed: (a) => `Naposledy: ${a.rows} × ${a.cols} políček, ${a.mines}`,
+                        startSay: (a) => `${a.level}, ${a.mines}. Začněte klepnutím na libovolné políčko.`,
+                        statBest: "Nejlepší čas",
+                        statWon: "Výhry",
+                        statRate: "Úspěšnost",
+                        statStreak: "Série",
+                        wonOf: (a) => `${a.won} z ${a.played}`,
+                        pct: (a) => `${a.n}\u00a0%`,
+                        streakValue: (a) => `${a.s} (nejdelší ${a.b})`,
+                        noFields: "Zatím žádná odehraná pole",
+                        noFieldsSub:
+                            "Po dohrání prvního pole tu uvidíte nejlepší časy, výhry a série pro každou obtížnost.",
+                        totalWon: (a) => `Vyhraná pole: ${a.won} z ${a.played} (${a.pct}\u00a0%)`,
+                        statsDeleted: "Statistiky byly smazány.",
+                        welcomeBack: "Vítejte zpět. Čas začne běžet s vaším dalším tahem.",
+                    },
                 };
                 const lang = (() => {
                     let loc = "";
@@ -2292,7 +2462,8 @@
                         loc = "";
                     }
                     if (!loc) loc = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
-                    return /^sk([-_]|$)/i.test(loc) ? "sk" : "en";
+                    const code = loc.split(/[-_]/, 1)[0].toLowerCase();
+                    return code === "sk" || code === "cs" ? code : "en";
                 })();
                 const words = STRINGS[lang];
 
@@ -2302,14 +2473,14 @@
                     return v === undefined ? key : v;
                 }
 
-                // A count with its noun: {one: "# mine", other: "# mines"} (Slovak adds few and many).
+                // A count with its noun: {one: "# mine", other: "# mines"} (Czech and Slovak also use few).
                 function tn(key, n) {
                     const forms = t(key);
                     let cat = "other";
                     try {
                         cat = new Intl.PluralRules(lang).select(n);
                     } catch (e) {
-                        cat = n === 1 ? "one" : lang === "sk" && n >= 2 && n <= 4 ? "few" : "other";
+                        cat = n === 1 ? "one" : forms.few && n >= 2 && n <= 4 ? "few" : "other";
                     }
                     return (forms[cat] || forms.other).replace("#", String(n));
                 }
@@ -2491,6 +2662,7 @@
                 let lines = [];
                 let tick = 0;
                 let hostPaused = false;
+                let askingExit = false;
                 let pageHidden = false;
 
                 const GLYPH = {
@@ -2569,7 +2741,7 @@
                 // A move starts timing a field. Each pause source must clear before it can tick again.
                 function syncClock() {
                     const active =
-                        S.running && !current && !hostPaused && !pageHidden && document.visibilityState !== "hidden";
+                        S.running && !current && !askingExit && !hostPaused && !pageHidden && document.visibilityState !== "hidden";
                     if (active && !tick) {
                         S.since = performance.now();
                         tick = setInterval(drawClock, 250);
@@ -3609,15 +3781,20 @@
                                 exit.hidden = false;
                                 exit.title = t("exit");
                                 exit.addEventListener("click", async () => {
-                                    if (exit.disabled) return;
-                                    exit.disabled = true;
+                                    if (exit.disabled || askingExit) return;
+                                    askingExit = true;
+                                    syncClock();
                                     try {
+                                        if (!(await window.confirmToolExit())) return;
+                                        exit.disabled = true;
                                         saveGame();
                                         await zapli.app.close();
                                     } catch {
                                         note(t("exitFailed"));
                                     } finally {
                                         exit.disabled = false;
+                                        askingExit = false;
+                                        syncClock();
                                     }
                                 });
                             }
@@ -3672,5 +3849,98 @@
                 /* ==boot:end== */
             })();
         </script>
+<script data-exit-dialog>
+// The page stays open unless the person presses Exit in this dialog.
+(() => {
+  let asking = false;
+  window.confirmToolExit = async (locale) => {
+    if (asking || document.hidden) return false;
+    const lang = (locale || document.documentElement.lang || "en").toLowerCase().split("-")[0];
+    const [question, stay, leave] = lang === "cs"
+      ? ["Ukončit nástroj?", "Zůstat", "Ukončit"]
+      : lang === "sk"
+        ? ["Ukončiť nástroj?", "Zostať", "Ukončiť"]
+        : ["Exit this tool?", "Stay", "Exit"];
+    const box = document.createElement("dialog");
+    box.id = "zapli-exit-confirm";
+    box.lang = lang;
+    box.setAttribute("aria-labelledby", "zapli-exit-title");
+    const style = document.createElement("style");
+    style.textContent = `
+        #zapli-exit-confirm[open] {
+          all: revert; position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+          display: block; width: min(22rem, 92vw); max-height: 90vh; overflow: auto;
+          padding: 22px; background: #fff; color: #17213a; border: 0; border-radius: 22px;
+          box-shadow: 0 16px 54px #07102844; font: 1rem/1.35 system-ui, sans-serif;
+        }
+        #zapli-exit-confirm::backdrop { background: rgba(8, 15, 32, .55); }
+        #zapli-exit-confirm h2 {
+          all: unset; display: block; font-size: 1.24em; font-weight: 700;
+          text-align: center; overflow-wrap: anywhere; margin-bottom: 20px;
+        }
+        #zapli-exit-confirm div { all: unset; display: flex; flex-wrap: wrap; gap: 10px; }
+        #zapli-exit-confirm button {
+          all: unset; display: block; flex: 1 1 5em; padding: 4px 12px; min-height: 44px;
+          text-align: center; overflow-wrap: anywhere; border-radius: 14px; cursor: pointer;
+          font-weight: 650; color: #203458; background: #e9eef8;
+        }
+        #zapli-exit-confirm button[data-leave] { background: #3156bc; color: white; }
+        #zapli-exit-confirm button:focus-visible { outline: 3px solid #7998ef; outline-offset: 2px; }
+        #zapli-exit-confirm button:active { opacity: .8; }
+        @media (prefers-color-scheme: dark) {
+          #zapli-exit-confirm[open] { background: #20283a; color: #f7f9ff; }
+          #zapli-exit-confirm button { background: #36435b; color: #fff; }
+          #zapli-exit-confirm button[data-leave] { background: #b7caff; color: #132854; }
+        }
+    `;
+    const heading = document.createElement("h2");
+    heading.id = "zapli-exit-title";
+    heading.textContent = question;
+    const actions = document.createElement("div");
+    const cancel = document.createElement("button");
+    const confirm = document.createElement("button");
+    cancel.type = confirm.type = "button";
+    cancel.setAttribute("data-stay", "");
+    cancel.setAttribute("autofocus", "");
+    confirm.setAttribute("data-leave", "");
+    cancel.textContent = stay;
+    confirm.textContent = leave;
+    actions.append(cancel, confirm);
+    box.append(style, heading, actions);
+    if (typeof box.showModal !== "function") return window.confirm(question);
+    asking = true;
+    return new Promise((resolve) => {
+      let done = false;
+      function finish(leave) {
+        if (done) return;
+        done = true;
+        window.removeEventListener("pagehide", dismiss);
+        document.removeEventListener("visibilitychange", dismiss);
+        if (box.open) box.close();
+        box.remove();
+        asking = false;
+        resolve(leave);
+      }
+      const dismiss = () => finish(false);
+      cancel.addEventListener("click", dismiss);
+      confirm.addEventListener("click", () => finish(!document.hidden));
+      box.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        dismiss();
+      });
+      box.addEventListener("close", dismiss);
+      box.addEventListener("keydown", (event) => event.stopPropagation());
+      window.addEventListener("pagehide", dismiss);
+      document.addEventListener("visibilitychange", dismiss);
+      document.body.append(box);
+      try {
+        box.showModal();
+      } catch {
+        dismiss();
+      }
+    });
+  };
+})();
+</script>
     </body>
 </html>

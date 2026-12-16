@@ -52,6 +52,7 @@ export class Store {
     this.storage = null;
     this.settings = { ...DEFAULT_SETTINGS };
     this.draft = null;
+    this.pendingWrite = Promise.resolve();
     this.billRecords = [];
     this.people = [];
     this.listeners = new Set();
@@ -189,6 +190,7 @@ export class Store {
   }
 
   syncPreview() {
+    let saved = false;
     const p = this.preview;
     this.billRecords = [...p.bills].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
     this.people = [...p.people].sort((a, b) => (b.uses || 0) - (a.uses || 0));
@@ -204,11 +206,13 @@ export class Store {
             next: p.next,
           }),
         );
+        saved = true;
       } catch {
         // A full or blocked storage: the preview keeps working from memory.
       }
     }
     this.changed();
+    return saved;
   }
 
   previewId(prefix) {
@@ -218,8 +222,15 @@ export class Store {
 
   // ---------------------------------------------------------------- settings and the bill on the screen
 
+  // Finish older writes first so a slow autosave cannot overwrite a more recent bill.
+  write(key, value) {
+    const next = this.pendingWrite.then(() => this.zapli.data.kv.set(key, value));
+    this.pendingWrite = next.catch(() => {});
+    return next;
+  }
+
   async writeSettings() {
-    if (this.live) await this.zapli.data.kv.set("settings", this.settings);
+    if (this.live) await this.write("settings", this.settings);
     else if (this.preview) this.syncPreview();
   }
 
@@ -234,11 +245,13 @@ export class Store {
     this.draft = draft;
     if (this.live) {
       try {
-        await this.zapli.data.kv.set("draft", draft);
+        await this.write("draft", draft);
+        return true;
       } catch {
-        // The next change tries again.
+        return false;
       }
-    } else if (this.preview) this.syncPreview();
+    }
+    return this.preview ? this.syncPreview() : false;
   }
 
   /** A new, empty bill with the remembered settings; returns the old one for Undo. */

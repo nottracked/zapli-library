@@ -1,5 +1,5 @@
 # Accepted words, adjectives (masculine nominative singular): relational adjectives, participles used as
-# adjectives, shades, character and shape. Hand-written for this list (CC0 1.0).
+# adjectives, shades, character and shape. Released under CC0 1.0.
 
 # the body, the home, school
 zubný ušný očný nosný krčný krvný kostný kožný telesný duševný liečivý chorobný bolestný
@@ -26,7 +26,7 @@ brúsený leštený farbený pokrytý krytý zavretý skrytý ukrytý nájdený 
 ranený zranený opitý triezvy
 
 # character and mood
-mrzutý nevrlý márnivý ješitný sebecký šetrný nežný
+mrzutý nevrlý márnivý sebecký šetrný nežný
 
 # shape, matter and colour
 guľatý oválny kruhový špicatý vypuklý tekutý ohybný lámavý okrový olivový krémový bronzový
