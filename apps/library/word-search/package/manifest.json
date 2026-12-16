@@ -24,7 +24,7 @@
     "orientation": "any",
     "files": {
       "css/app.css": { "sha256": "f035e118d2f5e5e3e046dd0e2705d8c00253e3abe90b4f89d139c93f42388135", "size": 38228 },
-      "index.html": { "sha256": "703c81d19571162d2e16a3fb4bee3a30c1e54a50c10bfd3a10267b185a3f926d", "size": 27274 },
+      "index.html": { "sha256": "c592e74a471a2a029b89e5f31723f227f5d9407a4d6051c73ecfc34c35f012f5", "size": 27324 },
       "js/core/dates.mjs": {
         "sha256": "738fac189c229c43f61b84e331d289bdc3eb0bcce43ed34b16edeb7454061358",
         "size": 2516

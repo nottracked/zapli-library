@@ -892,7 +892,7 @@
     "orientation": "any",
     "files": {
       "css/app.css": { "sha256": "5faf1e2d92031f1c7fbf23eedc5f26ed681cb63b583710abc94f045b51c7b844", "size": 38012 },
-      "index.html": { "sha256": "09dd7a9f4b974c28b0f42394c173a6bdc8b5bc07a17410505dce79981ac9e7bd", "size": 4824 },
+      "index.html": { "sha256": "8b021ddf4fe2dd58726e3af17c27d318dbcf65aa052502af396fc2148a4f8158", "size": 4871 },
       "js/app.mjs": { "sha256": "0817bf9ab5a317a05e260008d9ffa5df65771ae8002357d079da4bae7511df44", "size": 14864 },
       "js/calc.mjs": { "sha256": "5be33edfedfcdf35b36d5aca1214522ff15be8bf71be08b350eee67fe3027a40", "size": 4969 },
       "js/charts.mjs": { "sha256": "9e40dab044fe12d11673d2d513efef4295882e62087b49a82258ac893ac4115e", "size": 4290 },

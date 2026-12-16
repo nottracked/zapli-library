@@ -48,7 +48,7 @@
         "sha256": "796ee5bc88378586b6cda43c22770f81e87561fcf59d83c52b7240770708fdff",
         "size": 46438
       },
-      "index.html": { "sha256": "dd2d8d30ab31e10e7241f1c3fbe22f48492d99b3d6f8463f735d8f5fe4c00626", "size": 27465 },
+      "index.html": { "sha256": "5c1f4bd00fa8c98ec80c7aee83098376228abd727d81450c7c37f15a429c97bf", "size": 27514 },
       "js/core/dates.mjs": {
         "sha256": "738fac189c229c43f61b84e331d289bdc3eb0bcce43ed34b16edeb7454061358",
         "size": 2516

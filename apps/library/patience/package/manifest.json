@@ -37,7 +37,7 @@
         "size": 11214
       },
       "css/styles.css": { "sha256": "79b8c5e8ad6cf149b4c6c093e666cbdb6c7900a7e1d415f983109f32a7cec2a5", "size": 44344 },
-      "index.html": { "sha256": "b6fa99849ee8b02e4441c9b3e24e6cb2c3a855759e3926ab5a6ef98a966b152c", "size": 48147 },
+      "index.html": { "sha256": "a1ffb0e85d709509d1c3ed297000192343efa366bea38927e4c44bb8ba9582a3", "size": 48194 },
       "js/cards.js": { "sha256": "16edc853589d8b567ed7d4f4c3d2ab0df55c210de1d41764199002d8f3311ded", "size": 20131 },
       "js/deals.js": { "sha256": "900a369aebcb71e385ce1df7ee8b8f346119a2b6b9d46184c0bd4f0a9da1862b", "size": 33659 },
       "js/dialogs.js": { "sha256": "a02c7945ac1ef635608560ac2ca890d661659c67f0ddea300178fee6635d3221", "size": 7768 },

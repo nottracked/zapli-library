@@ -39,7 +39,7 @@
     },
     "files": {
       "css/app.css": { "sha256": "5c53f4213aecad558538a28f8708acfb8c1394fb372a6ed52f3348e2af80084d", "size": 38020 },
-      "index.html": { "sha256": "7444a840458af782e529cdf192ab9b334befde789e0d12d2e8a1db8337baa281", "size": 46663 },
+      "index.html": { "sha256": "74909724c3aa91df91bb7dc413d42051be1963480e5019aaca44479eda2bb4ab", "size": 46710 },
       "js/core/i18n.mjs": {
         "sha256": "390e4eb85ab9bf4c1f56037a68cc48a8db36428236c9c11e8d8a3fc0e15a603f",
         "size": 2505

@@ -38,7 +38,7 @@
     },
     "files": {
       "css/app.css": { "sha256": "bb34562566e7e8774a229836a479a12dff7a60d891b3bbfd529f9a94aefa254c", "size": 22714 },
-      "index.html": { "sha256": "f1a02651ce62f45707db404a565dc24b4fa941220dc5239f236c36c45f7183a4", "size": 45423 },
+      "index.html": { "sha256": "3c90802ab68fdc445b89d51a61ded408d65171c9c774d7ef90b3e462193cef66", "size": 45467 },
       "js/audio/sound.mjs": {
         "sha256": "57153e76576a1feda60d0becfe291c207a107a05659b0e187f722f6557d7a10e",
         "size": 5957

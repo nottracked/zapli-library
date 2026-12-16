@@ -36,7 +36,7 @@
     },
     "files": {
       "css/app.css": { "sha256": "b81a7b20a86458572bebb32cef3db609b7085ac2054c65e949b829f7682b8e26", "size": 33437 },
-      "index.html": { "sha256": "e38f20121384e8fe4d6ed0a695a9c3f787632a12442adac2bbb05e02f266265a", "size": 25980 },
+      "index.html": { "sha256": "ab2ea0ccdd0259fea9fcdff6d98a2797e217a2497016cfccf29cf0e36d7471fd", "size": 26025 },
       "js/audio/sound.mjs": {
         "sha256": "4a4db446f81fa34dd8ebcc3c46afa5813398ecdc5a53eeac8b2bbdc0eda45d28",
         "size": 7622

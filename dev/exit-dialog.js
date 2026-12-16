@@ -1,14 +1,14 @@
-// The page stays open unless the person presses Exit in this dialog.
-(() => {
+function installExitDialog(appName) {
+  // The page stays open unless the person presses Exit in this dialog.
   let asking = false;
   window.confirmToolExit = async (locale) => {
     if (asking || document.hidden) return false;
     const lang = (locale || document.documentElement.lang || "en").toLowerCase().split("-")[0];
     const [question, stay, leave] = lang === "cs"
-      ? ["Ukončit nástroj?", "Zůstat", "Ukončit"]
+      ? [`Ukončit ${appName}?`, "Zůstat", "Ukončit"]
       : lang === "sk"
-        ? ["Ukončiť nástroj?", "Zostať", "Ukončiť"]
-        : ["Exit this tool?", "Stay", "Exit"];
+        ? [`Ukončiť ${appName}?`, "Zostať", "Ukončiť"]
+        : [`Exit ${appName}?`, "Stay", "Exit"];
     const box = document.createElement("dialog");
     box.id = "zapli-exit-confirm";
     box.lang = lang;
@@ -88,4 +88,4 @@
       }
     });
   };
-})();
+}

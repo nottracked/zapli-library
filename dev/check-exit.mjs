@@ -23,22 +23,28 @@ for (const name of readdirSync(root)) {
   const exits = code.filter((file) => file.includes(".app.close()"));
   if (!html.includes("data-exit-dialog") || !exits.length ||
       exits.some((file) => !file.includes("window.confirmToolExit("))) missing.push(name);
+  const appName = JSON.parse(read(new URL("listing.json", dir))).title;
+  const helper = html.match(/<script data-exit-dialog>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(helper, name);
+  for (const test of dialogCases(appName)) await checkDialog(helper, test);
   pages++;
 }
 assert.deepEqual(missing, [], "Missing Exit confirmation");
 assert.ok(pages > 0);
-const guide = read(new URL("../guide/prompt.txt", import.meta.url));
-for (const part of ["Exit this tool?", "Stay", "confirmation", "zapli.app.close()"]) assert.ok(guide.includes(part));
-const helper = read(new URL("exit-dialog.js", import.meta.url));
-for (const [lang, text, stayText, leaveText] of [
-  ["en", "Exit this tool?", "Stay", "Exit"],
-  ["sk-SK", "Ukončiť nástroj?", "Zostať", "Ukončiť"],
-  ["cs", "Ukončit nástroj?", "Zůstat", "Ukončit"],
-  ["de", "Exit this tool?", "Stay", "Exit"],
-]) {
+function dialogCases(appName) {
+  return [
+    ["en", `Exit ${appName}?`, "Stay", "Exit"],
+    ["sk-SK", `Ukončiť ${appName}?`, "Zostať", "Ukončiť"],
+    ["cs", `Ukončit ${appName}?`, "Zůstat", "Ukončit"],
+    ["de", `Exit ${appName}?`, "Stay", "Exit"],
+  ];
+}
+
+async function checkDialog(helper, [lang, text, stayText, leaveText]) {
   const window = new EventTarget();
   let dialog;
   const document = Object.assign(new EventTarget(), {
+    title: "A different screen",
     documentElement: { lang },
     body: { append(node) { assert.ok(!dialog); dialog = node; } },
     createElement(tag) {
@@ -74,5 +80,13 @@ for (const [lang, text, stayText, leaveText] of [
     assert.equal(await answer, action === "leave");
     assert.equal(dialog, undefined);
   }
+  document.createElement = () => ({ setAttribute() {}, append() {} });
+  window.confirm = (question) => {
+    assert.equal(question, text);
+    return false;
+  };
+  assert.equal(await window.confirmToolExit(), false);
 }
-console.log(pages + " web tools. Stay, cancel, leaving the page, repeated taps and Exit passed.");
+const guide = read(new URL("../guide/prompt.txt", import.meta.url));
+for (const part of ["Exit Block Fit?", "Stay", "confirmation", "zapli.app.close()"]) assert.ok(guide.includes(part));
+console.log(pages + " web apps. Named questions in all languages, fallback, Stay, cancel, leaving the page, repeated taps and Exit passed.");

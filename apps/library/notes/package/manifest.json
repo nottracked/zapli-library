@@ -316,7 +316,7 @@
     "orientation": "any",
     "files": {
       "css/app.css": { "sha256": "f11e0a58a6ced706d997e7162b32a7d6a855c755b2692d42b0c3ce75ff63183c", "size": 48498 },
-      "index.html": { "sha256": "f0ee1cdcc3bddf00a6e27ca3b9c1626af146f92367170bd67cf4cdefb5b978ae", "size": 4821 },
+      "index.html": { "sha256": "7168b4e8277c7e5d7f0231bb5877d58aef57bbd3bf1047f0ecfaf6d3d7e01f67", "size": 4865 },
       "js/actions.mjs": { "sha256": "8e5bec17ba7b97aa9e00adda5a77ed7545345c337a28423b8c1ef3c1d5af5d9c", "size": 15586 },
       "js/app.mjs": { "sha256": "646f7118964c7cc0d893c669830e4856fcc793fa6ce2c2df1fba8c7d5bdc63b5", "size": 8774 },
       "js/cards.mjs": { "sha256": "fd00e6be2bfed93b2f5f6b3d1f89c6093a7f7a30da8097c361eca58cda9fb470", "size": 11689 },

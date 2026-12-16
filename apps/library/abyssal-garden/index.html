@@ -3620,17 +3620,17 @@ if (/[?&]agtest\b/.test(location.search)) window.__ag = { F, ST, get cam() { ret
 })().catch(e=>{console.error(e);document.body.className='l e';const s=document.getElementById('s');s.textContent=(e.cause?'':s.dataset.f||'Failed to start: ')+e.message});
 </script>
 <script data-exit-dialog>
-// The page stays open unless the person presses Exit in this dialog.
-(() => {
+(function installExitDialog(appName) {
+  // The page stays open unless the person presses Exit in this dialog.
   let asking = false;
   window.confirmToolExit = async (locale) => {
     if (asking || document.hidden) return false;
     const lang = (locale || document.documentElement.lang || "en").toLowerCase().split("-")[0];
     const [question, stay, leave] = lang === "cs"
-      ? ["Ukončit nástroj?", "Zůstat", "Ukončit"]
+      ? [`Ukončit ${appName}?`, "Zůstat", "Ukončit"]
       : lang === "sk"
-        ? ["Ukončiť nástroj?", "Zostať", "Ukončiť"]
-        : ["Exit this tool?", "Stay", "Exit"];
+        ? [`Ukončiť ${appName}?`, "Zostať", "Ukončiť"]
+        : [`Exit ${appName}?`, "Stay", "Exit"];
     const box = document.createElement("dialog");
     box.id = "zapli-exit-confirm";
     box.lang = lang;
@@ -3710,7 +3710,7 @@ if (/[?&]agtest\b/.test(location.search)) window.__ag = { F, ST, get cam() { ret
       }
     });
   };
-})();
+})("Abyssal Garden");
 </script>
 </body>
 </html>

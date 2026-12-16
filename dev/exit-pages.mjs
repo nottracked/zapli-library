@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 const root = new URL("../apps/library/", import.meta.url);
-const script = '<script data-exit-dialog>\n' + readFileSync(new URL("exit-dialog.js", import.meta.url), "utf8") + "</script>";
+const helper = readFileSync(new URL("exit-dialog.js", import.meta.url), "utf8").trim();
 const write = process.argv.includes("--write");
 const names = process.argv.slice(2).filter((name) => name !== "--write");
 const files = readdirSync(root).filter((name) => !names.length || names.includes(name));
@@ -11,6 +11,11 @@ let count = 0;
 for (const name of files) {
   const app = new URL(name + "/", root);
   if (existsSync(new URL("app.json", app))) continue;
+  // Some pages put the current screen in document.title. The listing keeps the app name.
+  const { title } = JSON.parse(readFileSync(new URL("listing.json", app), "utf8"));
+  if (typeof title !== "string" || !title.trim()) throw new Error(name + " needs a listing title");
+  const argument = JSON.stringify(title).replaceAll("<", "\\u003c");
+  const script = `<script data-exit-dialog>\n(${helper})(${argument});\n</script>`;
   const built = existsSync(new URL("dev/src/index.html", app));
   const pkg = existsSync(new URL("package/manifest.json", app));
   const file = new URL(built ? "dev/src/index.html" : pkg ? "package/index.html" : "index.html", app);

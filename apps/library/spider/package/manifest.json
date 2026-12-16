@@ -17,7 +17,7 @@
     "orientation": "any",
     "files": {
       "css/styles.css": { "sha256": "7680485680ca04c2e21addb4ae684b48de738112a495988e8dda89be8994fd33", "size": 44748 },
-      "index.html": { "sha256": "b672eaf02c7e6a7d5f51503af7443793385f12f2f3a0dd89ede559f35512b154", "size": 37741 },
+      "index.html": { "sha256": "3ccfcd960fd45d5b2c6920171da553bfd0cb759393598606d86e9dc0c9988e94", "size": 37786 },
       "js/cards.js": { "sha256": "16edc853589d8b567ed7d4f4c3d2ab0df55c210de1d41764199002d8f3311ded", "size": 20131 },
       "js/deals.js": { "sha256": "1587b93c395aec43c7cf00d15a5b39edb17ef4d87e8abcfcd8b78e64c8283638", "size": 5983 },
       "js/dialogs.js": { "sha256": "a02c7945ac1ef635608560ac2ca890d661659c67f0ddea300178fee6635d3221", "size": 7768 },
