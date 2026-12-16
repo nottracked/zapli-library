@@ -176,6 +176,30 @@ const G = await import("../package/js/game/game.mjs");
 const P = await import("../package/js/ui/progress.mjs");
 const { makeRng } = await import("../package/js/core/rng.mjs");
 const { randomMove } = await import("./bot.mjs");
+
+// Starting without a preference always disables rotation. The current setting also wins over a saved game.
+check(!P.normSettings(null).turning && !P.normSettings({ turning: "true" }).turning, "turning defaults to off");
+const openPlay = main.slice(main.indexOf("function openPlay("), main.indexOf("function saveSession("));
+check(
+  openPlay.includes("G.restoreGame(entry.game, settings.turning)") &&
+    !openPlay.includes("G.restoreGame(entry.game)"),
+  "Play and Continue must pass the current switch when restoring a board",
+);
+{
+  const settings = P.normSettings({ turning: false });
+  const a = G.newGame({ mode: "classic", n: 10, turning: true, seed: 123456 });
+  a.score = 123;
+  const off = G.restoreGame(G.snapshot(a), settings.turning);
+  check(!off.turning, "the saved rule cannot override the switch");
+  const best = P.normBest(null);
+  P.countGame(P.normStats(null), best, G.restoreGame(G.snapshot(off)), true);
+  check(best["10"] === 0 && best["10t"] === 123, "a game with turning never takes a regular best score");
+  const regular = G.newGame({ mode: "classic", n: 10, turning: false, seed: 35 });
+  regular.score = 456;
+  P.countGame(P.normStats(null), best, G.restoreGame(G.snapshot(regular), false), true);
+  check(best["10"] === 456 && best["10t"] === 123, "regular and turning records remain independent");
+}
+
 const NAMES = ["settings", "best", "stats", "daily", "saved"];
 
 {

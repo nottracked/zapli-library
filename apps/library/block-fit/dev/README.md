@@ -48,7 +48,11 @@ After a change to any file of `package/`, run `zapli library inventory apps/libr
     keeps failing;
   - `solver.mjs`: a beam search that plays a fixed run of hands, for making daily challenges;
   - `daily.mjs`: the daily challenge of a date, made from the date alone and solvable by construction;
-  - `game.mjs`: one game in play (classic, relaxed or daily), its undo copy, saving and restoring.
+  - `game.mjs` runs Classic, Relaxed and daily games and saves the board and its undo copy. Classic
+    and Relaxed read the current Turn pieces switch on resume. The default is off. A saved hand with
+    no remaining move in its current orientations keeps its pieces, with one facing a playable way.
+    The separate `usedTurning` flag keeps scores in the turning category across switches and undo.
+    For earlier saves, the saved `turning` flag supplies that history. Daily games always disable turning.
 - `package/js/render/`: the pictures, all on a 2D canvas (no WebGL and no library needed):
   - `paint.mjs`: the look: a block (a tinted resin tile lit from the upper left, with a glow within, a rim of light, a
     darker side and the colour's mark pressed in with patterns on), the board's slab and wells for light and dark, and

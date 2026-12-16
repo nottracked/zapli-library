@@ -81,7 +81,7 @@ export function dailyStreaks(daily, today) {
 
 /** Records a finished (or left) classic game in the statistics and best scores. Returns true for a new best. */
 export function countGame(stats, best, g, first) {
-  const key = bestKey(g.n, g.turning);
+  const key = bestKey(g.n, g.usedTurning);
   const newBest = g.score > best[key] && g.score > 0;
   if (newBest) best[key] = g.score;
   if (first) {

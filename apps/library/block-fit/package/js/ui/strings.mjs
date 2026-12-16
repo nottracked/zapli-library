@@ -83,7 +83,7 @@ export const STRINGS = {
     mark_box: "a square",
     mark_peak: "a peak",
     markLine: "{colour}: {mark}",
-    keysStart: "Piece picked up. Arrow keys move it, Enter drops it, R turns it, Escape puts it back.",
+    keysStart: "Piece picked up. Arrow keys move it, Enter drops it, R turns it if enabled, Escape puts it back.",
     keysWhere: "Row {row}, column {col}. {state}",
     keysFits: "Fits here.",
     keysClears: { one: "Fits here and clears # line.", other: "Fits here and clears # lines." },
@@ -174,7 +174,7 @@ export const STRINGS = {
     vibration: "Vibration",
     vibrationNote: "A short buzz as pieces land and lines clear.",
     turning: "Turn pieces",
-    turningNote: "Tap a piece in the tray to turn it a quarter. For new games; best scores are kept apart.",
+    turningNote: "Tap a piece to turn it a quarter. Applies to new and saved games.",
     patterns: "Patterns on blocks",
     patternsNote: "Each colour also gets a mark of its own, so colours never have to be told apart by hue.",
     effects: "Effects",
@@ -219,7 +219,7 @@ export const STRINGS = {
       "Undo takes back your last move, as often as you like, one move at a time, even when no piece fits any more.",
     helpTurning: "Turning pieces",
     helpTurning1:
-      "With Turn pieces on in Settings, a tap on a piece turns it a quarter clockwise. It applies to new games, and best scores with turning are kept apart.",
+      "Turn pieces is off by default. Switch it on to turn a piece a quarter clockwise with a tap. The switch also applies to saved games. If switching it off leaves no move, one piece will face a way that fits when you resume. Scores from games that had turning on stay separate.",
     helpDaily: "Daily challenge",
     helpDaily1:
       "Every day brings a set board, a fixed run of pieces and a target: clear the starred blocks, or a number of lines, before the pieces run out. Each challenge is checked to be solvable. Meet it with as few pieces as our best solution for three stars. Pieces do not turn in challenges, and the calendar lets you play the last 60 days.",
@@ -231,7 +231,7 @@ export const STRINGS = {
       "A colour only shows which piece a block came from. With Patterns on blocks on in Settings, each colour also carries a mark:",
     helpKeys: "With a keyboard",
     helpKeys1:
-      "Tab to a piece and press Enter to pick it up. The arrow keys move it, Enter drops it, R turns it, Escape puts it back, and Ctrl+Z undoes.",
+      "Tab to a piece and press Enter to pick it up. The arrow keys move it, Enter drops it, R turns it if enabled, Escape puts it back, and Ctrl+Z undoes.",
   },
   sk: {
     appName: "Block Fit",
@@ -321,7 +321,7 @@ export const STRINGS = {
     mark_box: "štvorček",
     mark_peak: "strieška",
     markLine: "{colour}: {mark}",
-    keysStart: "Dielik je zdvihnutý. Šípky ho posúvajú, Enter ho položí, R ho otočí, Escape ho vráti.",
+    keysStart: "Dielik je zdvihnutý. Šípky ho posúvajú, Enter ho položí, R ho pri zapnutom otáčaní otočí, Escape ho vráti.",
     keysWhere: "Riadok {row}, stĺpec {col}. {state}",
     keysFits: "Tu sa zmestí.",
     keysClears: {
@@ -417,7 +417,7 @@ export const STRINGS = {
     vibrationNote: "Krátke zavibrovanie, keď dielik dopadne a línia zmizne.",
     turning: "Otáčanie dielikov",
     turningNote:
-      "Ťuknutím na dielik v zásobníku ho otočíš o štvrť otáčky. Platí pre nové hry; najlepšie skóre sa vedie zvlášť.",
+      "Ťuknutím otočíš dielik o štvrť otáčky. Platí aj pre uložené hry.",
     patterns: "Vzory na kockách",
     patternsNote: "Každá farba dostane aj vlastnú značku, takže farby netreba rozlišovať podľa odtieňa.",
     effects: "Efekty",
@@ -459,7 +459,7 @@ export const STRINGS = {
     helpUndo1: "Posledný ťah vrátiš, kedykoľvek chceš, vždy o jeden ťah, aj keď sa už žiadny dielik nezmestí.",
     helpTurning: "Otáčanie dielikov",
     helpTurning1:
-      "Keď v nastaveniach zapneš Otáčanie dielikov, ťuknutím otočíš dielik o štvrť otáčky v smere hodinových ručičiek. Platí pre nové hry a najlepšie skóre s otáčaním sa vedie zvlášť.",
+      "Otáčanie dielikov je predvolene vypnuté. Keď ho zapneš, ťuknutím otočíš dielik o štvrť otáčky v smere hodinových ručičiek. Nastavenie platí aj pre uložené hry. Ak by po vypnutí neostal žiadny ťah, pri návrate do hry bude jeden dielik otočený tak, aby sa zmestil. Skóre z hier so zapnutým otáčaním sa vedie zvlášť.",
     helpDaily: "Výzva dňa",
     helpDaily1:
       "Každý deň prinesie pripravenú plochu, pevné poradie dielikov a cieľ: zmazať hviezdičky alebo vyčistiť určitý počet línií, kým dieliky dôjdu. Pri každej výzve je overené, že sa dá splniť. Tri hviezdičky dostaneš, keď ju splníš na tak málo dielikov ako naše najlepšie riešenie. Vo výzvach sa dieliky neotáčajú a kalendár ponúka posledných 60 dní.",
@@ -471,6 +471,6 @@ export const STRINGS = {
       "Farba len ukazuje, z ktorého dielika kocka je. Keď v nastaveniach zapneš Vzory na kockách, každá farba má aj značku:",
     helpKeys: "S klávesnicou",
     helpKeys1:
-      "Tabulátorom prejdi na dielik a Enterom ho zdvihni. Šípky ho posúvajú, Enter ho položí, R ho otočí, Escape ho vráti a Ctrl+Z vráti ťah.",
+      "Tabulátorom prejdi na dielik a Enterom ho zdvihni. Šípky ho posúvajú, Enter ho položí, R ho pri zapnutom otáčaní otočí, Escape ho vráti a Ctrl+Z vráti ťah.",
   },
 };

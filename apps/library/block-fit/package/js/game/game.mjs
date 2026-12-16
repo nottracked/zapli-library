@@ -36,7 +36,8 @@ export function newGame({ mode, n, turning, seed, daily }) {
     v: VERSION,
     mode,
     n: size,
-    turning: isDaily ? false : Boolean(turning),
+    turning: !isDaily && turning === true,
+    usedTurning: !isDaily && turning === true,
     seed: seed >>> 0,
     rng: seed >>> 0,
     cells: isDaily ? daily.cells.slice() : new Array(size * size).fill(0),
@@ -221,8 +222,9 @@ export function place(g, slot, r, c) {
 /** Puts back the state before the last placement. Returns false when there is nothing to undo. */
 export function undo(g) {
   if (!g.undo) return false;
-  const prev = restoreGame(g.undo);
+  const prev = restoreGame(g.undo, g.turning);
   if (!prev) return false;
+  prev.usedTurning ||= g.usedTurning;
   for (const k of Object.keys(g)) delete g[k];
   Object.assign(g, prev, { undo: null });
   return true;
@@ -249,8 +251,27 @@ function okDaily(o) {
   return typeof o.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.day) && isCount(o.par);
 }
 
-/** A game from saved JSON, or null when it is not a whole, valid game. */
-export function restoreGame(o, depth = 0) {
+// An old hand may have only one legal move, and that move may have required a turn. In that case
+// alone, show one piece already facing a playable way. Keep its shape, the other slots and the deal.
+function keepPlayable(g) {
+  const rows = rowsOf(boardOf(g));
+  if (anyFits(rows, g.n, g.hand, false)) return;
+  for (const p of g.hand) {
+    if (!p) continue;
+    const fit = SHAPES[p.s].turns.find(({ o }) => pieceFits(rows, g.n, { s: p.s, o }, false));
+    if (fit) {
+      p.o = fit.o;
+      return;
+    }
+  }
+}
+
+/** Resume with the player's current switch, including on undo. Older saves only recorded the active rule. */
+export function restoreGame(o, turning = o?.turning === true) {
+  return readGame(o, turning, true);
+}
+
+function readGame(o, turning, withUndo) {
   if (!o || typeof o !== "object" || o.v !== VERSION || !MODES.includes(o.mode) || !SIZES.includes(o.n)) return null;
   const n = o.n;
   if (!Array.isArray(o.cells) || o.cells.length !== n * n) return null;
@@ -267,7 +288,8 @@ export function restoreGame(o, depth = 0) {
     v: VERSION,
     mode: o.mode,
     n,
-    turning: o.mode === "daily" ? false : Boolean(o.turning),
+    turning: o.mode !== "daily" && turning === true,
+    usedTurning: o.mode !== "daily" && (turning === true || o.turning === true || o.usedTurning === true),
     seed: o.seed,
     rng: o.rng,
     cells: o.cells.slice(),
@@ -295,8 +317,9 @@ export function restoreGame(o, depth = 0) {
     par: o.mode === "daily" ? o.par : 0,
     undo: null,
   };
-  if (o.undo && depth === 0) {
-    const u = restoreGame(o.undo, 1);
+  if (!g.over && !g.turning && g.usedTurning && o.turning === true) keepPlayable(g);
+  if (o.undo && withUndo) {
+    const u = readGame(o.undo, g.turning, false);
     if (u && u.mode === g.mode && u.n === g.n) g.undo = snapshot(u, false);
   }
   return g;
