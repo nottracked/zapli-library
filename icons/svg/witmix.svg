@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="indigo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#554AFF"/>
+      <stop offset="1" stop-color="#3029AD"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" fill="url(#indigo)"/>
+  <path d="M29 151L72 55H100L58 151ZM72 151L114 55H142L100 151ZM114 151L142 87H163L143 151Z" fill="#000000" opacity="0.2"/>
+  <path d="M29 143L72 47H100L58 143ZM72 143L114 47H142L100 143ZM114 143L142 79H163L143 143Z" fill="#D1FA68"/>
+  <path d="M72 47H100L94 61H66ZM114 47H142L136 61H108Z" fill="#F2FFBF"/>
+</svg>

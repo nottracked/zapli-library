@@ -1,0 +1,50 @@
+{
+  "id": "library/witmix",
+  "category": "game_puzzle",
+  "replaces": "Daily puzzle collection",
+  "title": "Witmix",
+  "summary": "Play 44 short games, follow four stories or try a daily set of three",
+  "description": "**Witmix** gives you a different mix of three games each day. Remember the order of lights, find the odd word out or race to a target number. Pick a game yourself and practice at your own pace. Each game keeps its own level.\n\n**Four stories** take you through six decisions each. In The Last Train, you have a film reel to deliver and a choice of trains. Your decisions change what happens next.\n\nPlay offline in English, Slovak or Czech. Listening exercises use a local voice when available. You can also read along. Progress stays on your device.",
+  "license": "GPL-3.0-or-later",
+  "tags": [
+    "puzzles",
+    "memory",
+    "attention",
+    "logic",
+    "math",
+    "stories",
+    "daily",
+    "words",
+    "offline"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-daily-dark.webp",
+      "caption": "Start a daily session or pick a game by difficulty",
+      "theme": "dark",
+      "sha256": "b7749c7b17a01555322e8c8e62f5106bca08723f81bff4c55d501594f6309dd2",
+      "size": 189514
+    },
+    {
+      "file": "screenshots/02-stories-dark.webp",
+      "caption": "Pick a story and make six decisions along the way",
+      "theme": "dark",
+      "sha256": "045eb74b892fe6affa28bcd43fe7ab73d29c06021a87642852a7a1bffe07de69",
+      "size": 116804
+    },
+    {
+      "file": "screenshots/03-train-dark.webp",
+      "caption": "Choose a train to get a film reel to the cinema in time",
+      "theme": "dark",
+      "sha256": "cf14f170674f7e20ae3b3e5cc08a644a2cbab8a60fc9484d5b314d5bc6c37599",
+      "size": 71890
+    },
+    {
+      "file": "screenshots/04-pulse-dark.webp",
+      "caption": "Watch the lights and repeat the sequence in Pulse Trace",
+      "theme": "dark",
+      "sha256": "bb1778afda3420a2c7f711ec3d35685e4049017227ea5056967511195df81c2d",
+      "size": 74612
+    }
+  ]
+}

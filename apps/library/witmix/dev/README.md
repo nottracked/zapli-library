@@ -1,0 +1,13 @@
+# Witmix
+
+Open `index.html` to play offline. The page contains the manifest, styles and readable source. Changes to the shared Exit dialog come from `dev/exit-pages.mjs` at the root of the library.
+
+## Provenance
+
+The game modules, scoring, sample data, vocabulary, clues, stories, illustrations, icon design and spoken prompts come from Piptrail, the original project released here as Witmix. The training scripts contain the game rules and generate the puzzles on the device. Illustrations are local SVG and canvas drawings. Programmatic tones provide the sound effects. Speech uses a local voice in the selected language when one is available. The page can show timed text instead. No recordings, third-party speech models, fonts or external scripts are bundled. The page does not record audio.
+
+## Checks
+
+From this app’s folder, run `for file in dev/check-*.mjs; do node "$file" || exit 1; done` with Node 22 or later. These checks load the scripts from the same HTML file that runs on a phone. They exercise the game ratings, branching stories, language selection, navigation, pause clock, queued saves, large profiles and Exit.
+
+On a phone, start a daily session, skip the guided round and pause. Check that Stay leaves the pause sheet open. Back to games should return to the session card. After a confirmed Exit and relaunch, check that the unfinished game is still in the list. In a story, answer one question and leave before continuing. On return, check that the explanation and prior choice are still there.
