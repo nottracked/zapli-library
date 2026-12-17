@@ -1249,6 +1249,7 @@ export function createRenderer(canvas) {
     intro,
     skip,
     showBanner,
+    bannerVisible: () => Boolean(fx.banner),
     clearEffects,
     busy,
     slowed,
