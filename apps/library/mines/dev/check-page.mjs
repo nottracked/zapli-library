@@ -8,6 +8,21 @@ const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const script = html.split("<script>")[1].split("</script>")[0];
 const exitTag = html.match(/<button\b[^>]*\bdata-zapli-exit\b[^>]*>/)?.[0];
 
+test("the play toolbar reserves its space for the level and four actions", () => {
+  const toolbar = html.match(/<header class="top">([\s\S]*?)<\/header>/)[1];
+  assert.match(toolbar, /<h1 class="vh" data-t="appName">Mines<\/h1>/);
+  assert.deepEqual(
+    Array.from(toolbar.matchAll(/<button\b[^>]*\bid="([^"]+)"/g), (match) => match[1]),
+    ["levelBtn", "statsBtn", "helpBtn", "settingsBtn", "exitBtn"],
+  );
+  assert.match(html, /--target:\s*48px/);
+});
+
+test("status text has its own space and zoom buttons use the same target as other icons", () => {
+  assert.match(html, /\.status\s*\{[^}]*flex:\s*none;/);
+  assert.doesNotMatch(html, /\.zoom \.icon-btn\s*\{[^}]*\bwidth:\s*44px/);
+});
+
 class Element {
   dataset = {};
   attrs = {};
