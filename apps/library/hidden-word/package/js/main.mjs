@@ -966,7 +966,7 @@ function showShareBox(text) {
 
 // ---- fitting the board to its space
 
-const SIDEWAYS = "(orientation: landscape) and (min-width: 36rem) and (max-height: 34rem)";
+const SIDEWAYS = "(orientation: landscape) and (min-width: 32rem) and (max-height: 34rem)";
 
 function fit() {
   if (!game) return;
