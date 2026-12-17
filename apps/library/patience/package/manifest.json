@@ -4,7 +4,7 @@
     "id": "library/patience",
     "kind": "web",
     "name": "Patience",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "icon": "sports_esports",
     "category": "game_card",
     "ageRating": "everyone",
@@ -36,7 +36,7 @@
         "sha256": "5a86a88cc2057273763a06c5f5f02affde96374b9cd2e96eb9e0f0d67533e152",
         "size": 11214
       },
-      "css/styles.css": { "sha256": "79b8c5e8ad6cf149b4c6c093e666cbdb6c7900a7e1d415f983109f32a7cec2a5", "size": 44344 },
+      "css/styles.css": { "sha256": "cc09bd9ed796b6fee2c93cd7b15b3498240f1414459e1b14ae018540ae22ce7b", "size": 44454 },
       "index.html": { "sha256": "a1ffb0e85d709509d1c3ed297000192343efa366bea38927e4c44bb8ba9582a3", "size": 48194 },
       "js/cards.js": { "sha256": "16edc853589d8b567ed7d4f4c3d2ab0df55c210de1d41764199002d8f3311ded", "size": 20131 },
       "js/deals.js": { "sha256": "900a369aebcb71e385ce1df7ee8b8f346119a2b6b9d46184c0bd4f0a9da1862b", "size": 33659 },
@@ -45,7 +45,7 @@
       "js/rules.js": { "sha256": "41bc1c5f7c5a441dbb6ce40c16c861b3a93abd2dc19e333fad7f8bb527726b6d", "size": 13436 },
       "js/solver.js": { "sha256": "3df6d2aee8d159c3e53dede58f6e0964e054200e7182ef0d1fc32cc5ac294498", "size": 14424 },
       "js/store.js": { "sha256": "86d55055a6f4860327863a67e1bf861b5144078dba415c5e16b061fb77dc77fa", "size": 4175 },
-      "js/ui.js": { "sha256": "923a870edcf1a6157b1ce59b523ad3cac223cd1e537e3c97cbca564098749e80", "size": 91727 },
+      "js/ui.js": { "sha256": "7e825b896073a8504c2a760c2cd74461a931200835ec7f8c777371ff5a9862c2", "size": 92026 },
       "js/worker.js": { "sha256": "a76cfdc35f20bf9476a956bf452e6e7b6268618a8b4e114a7110fe35a692bfc4", "size": 1992 }
     }
   }
