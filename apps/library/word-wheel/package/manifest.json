@@ -4,7 +4,7 @@
     "id": "library/word-wheel",
     "kind": "web",
     "name": "Word Wheel",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "icon": "menu_book",
     "category": "game_word",
     "ageRating": "everyone",
@@ -23,7 +23,7 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "61d09db140959a478f8a17e5aeebd0201e498b2a1fd1dfc63c08283d3c534987", "size": 38417 },
+      "css/app.css": { "sha256": "6ab99c3cc2bc803135d73e3702bbb1bf8ea8537c067c074e103c12369925cd5a", "size": 38275 },
       "data/meanings-cs.txt": {
         "sha256": "374a605ffa5f202309c8631c0c196c82ad68beac818cfdc0704860bfef55e6b7",
         "size": 175762
@@ -74,7 +74,7 @@
         "sha256": "f221e9f90ffdd35172306acdbc6fdcf0a1026aa622f3abb711fab488da0c0892",
         "size": 1673
       },
-      "js/main.mjs": { "sha256": "d84d4aaac632eaaff8010ae991e4856a57d9e1fa4321229ab28909e2a50e84c2", "size": 51986 },
+      "js/main.mjs": { "sha256": "fc125b66354e73a3e29e6f6c67587faf7ecdd81c5bde75822a5966a7cfd6c8e1", "size": 51419 },
       "js/ui/calendar-view.mjs": {
         "sha256": "bacdc7ebc30f1e8574bb26aa47e873f26fe638e969ce8c115b2dd37589bc73d3",
         "size": 2535
