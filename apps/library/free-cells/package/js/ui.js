@@ -252,7 +252,12 @@ function fitBands() {
   root.classList.remove("compact", "tight");
   const top = document.querySelector(".top");
   const bar = document.querySelector(".toolbar");
-  const over = (el) => el.scrollWidth > el.clientWidth + 1;
+  const status = document.querySelector(".status");
+  const tools = document.querySelector(".tools");
+  // Wrapped controls fit horizontally but take a second row from the table.
+  const over = (el) =>
+    el.scrollWidth > el.clientWidth + 1 ||
+    (el === top && !status.hidden && tools.getBoundingClientRect().top >= status.getBoundingClientRect().bottom);
   if (window.matchMedia && window.matchMedia("(orientation: landscape) and (max-height: 540px)").matches)
     root.classList.toggle("compact", over(top) || over(bar));
   root.classList.toggle("tight", over(top));

@@ -77,7 +77,7 @@ export function createBoard(els, { t, onSlot }) {
   }
 
   function scrollEnd() {
-    log.scrollTop = log.scrollHeight;
+    log.scrollTop = cards.children.length ? log.scrollHeight : 0;
   }
 
   /** Builds the lock's places for a word length. */

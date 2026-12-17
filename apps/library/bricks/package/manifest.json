@@ -4,7 +4,7 @@
     "id": "library/bricks",
     "kind": "web",
     "name": "Bricks",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "icon": "grid_view",
     "category": "game_arcade",
     "ageRating": "everyone",
@@ -78,7 +78,7 @@
         "sha256": "c3b09de359751dbc21247ee27b21ba7f34fc6de43fbb8d87b81c472f12ecdb7d",
         "size": 5369
       },
-      "js/main.mjs": { "sha256": "50fb56018bdc1a908086b6fb3b768bd7aab6487f2212b1cae21dffd84fdc08a0", "size": 60554 },
+      "js/main.mjs": { "sha256": "8926fddb86c70fa1a8f3370be0a2fd24981e39cec248b9f9dda81daa36f56ac4", "size": 60815 },
       "js/render/renderer.mjs": {
         "sha256": "0a2b9f738c058ede1149507be89ddc2601c29fdf8596aa6d50d8740a77a284ba",
         "size": 24160

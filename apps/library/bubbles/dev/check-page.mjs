@@ -474,8 +474,11 @@ check(created.some((e) => e.tagName === "BUTTON") && !nameless.length, "a button
 
 $p("level-grid").children[0].children[0].click();
 check(location.hash === "#/play/level/1-1" && pending.size === 1, "a level opens and starts the loop");
+check($p("hud-title").textContent === "Level 1‑1" && !$p("hud-sub").textContent, "only the level number during play");
+check($p("play-hint").hidden, "the first hint stays out of the way of the level banner");
 n = runFrames(3000);
 check(n >= 140 && n < 400, `the start banner plays out, then the loop stops (${n} frames)`);
+check(!$p("play-hint").hidden, "the first hint appears once the banner is gone");
 check(pending.size === 0, "no frame is asked for while the field holds still");
 
 // A touch high above the launcher aims there; lifting the finger shoots.
@@ -490,6 +493,7 @@ const shotsBefore = $p("hud-shots").textContent;
 clockMs += 30000; // half a minute of thinking, with no frames
 $p("screen-play").fire("pointerdown", at(176, 120));
 check(pending.size === 1, "a touch asks for a frame again");
+check($p("play-hint").hidden, "aiming ends the first hint");
 runFrames(10);
 check(pending.size === 1, "the loop keeps going while the finger aims");
 $p("screen-play").fire("pointerup", at(176, 120));
@@ -499,6 +503,7 @@ check($p("hud-shots").textContent !== shotsBefore, "the shot was fired");
 
 $p("btn-pause").click();
 check($p("dlg-pause").open, "the pause card opens");
+check($p("pause-sub").textContent === "Curtain · Level 1‑1 · Dawn", "the pause card keeps the level and world names");
 n = runFrames(50);
 check(pending.size === 0 && n <= 3, `paused, the loop stops (${n} frames)`);
 const played = JSON.parse(pageStore.get("bubbles/stats") || "{}").seconds || 0;

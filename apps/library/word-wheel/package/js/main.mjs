@@ -44,7 +44,7 @@ const LANGUAGE_PILL = { sk: "langPillSk", en: "langPillEn", cs: "langPillCs" };
 const NEXT_AFTER_MS = 2600;
 const LETTER_SCALE = { normal: 1, large: 1.25, largest: 1.5 };
 // Turned sideways on a phone: the crossword on the left, the word and the wheel on the right (css/app.css).
-const SIDEWAYS = "(orientation: landscape) and (min-width: 36rem) and (max-height: 34rem)";
+const SIDEWAYS = "(orientation: landscape) and (min-width: 32rem) and (max-height: 34rem)";
 // Holding the delete button this long clears the whole word.
 const HOLD_MS = 450;
 
@@ -237,18 +237,6 @@ function sizeWheel() {
   // On the play area, so the sideways layout can size the wheel's column from it too (css/app.css).
   play.style.setProperty("--size", `${size}px`);
   grid.fit();
-  fitHeader();
-}
-
-// The top bar holds the word-language pill and five buttons. Where they do not fit (a narrow screen, a large text
-// size), the pill drops its chevron, then its globe; the code and its label for screen readers stay.
-function fitHeader() {
-  const top = document.querySelector(".top");
-  const pill = $("btn-lang");
-  const over = () => pill.scrollWidth > pill.clientWidth + 1 || top.scrollWidth > top.clientWidth + 1;
-  top.classList.remove("tight", "tighter");
-  if (over()) top.classList.add("tight");
-  if (over()) top.classList.add("tighter");
 }
 
 // ---- the views

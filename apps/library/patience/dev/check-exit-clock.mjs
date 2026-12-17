@@ -51,3 +51,29 @@ test("Stay and a refused Exit count only time spent playing", async () => {
   page.syncTimer();
   assert.equal(page.runningSince, now);
 });
+
+test("The landscape toolbar makes space when Exit wraps without horizontal overflow", () => {
+  const fit = code.match(/^( *)function fitBands\(\) \{[\s\S]*?^\1\}/m)[0];
+  const classes = new Set();
+  const classList = {
+    add: (name) => classes.add(name),
+    remove: (...names) => names.forEach((name) => classes.delete(name)),
+    toggle: (name, flag) => (flag ? classes.add(name) : classes.delete(name)),
+  };
+  const top = { scrollWidth: 320, clientWidth: 320 };
+  const status = { getBoundingClientRect: () => ({ bottom: 40 }) };
+  let y = 52;
+  const tools = { getBoundingClientRect: () => ({ top: y }) };
+  const nodes = { ".top": top, ".toolbar": { scrollWidth: 248, clientWidth: 248 }, ".status": status, ".tools": tools };
+  const page = {
+    root: { classList },
+    document: { querySelector: (selector) => nodes[selector] },
+    window: { matchMedia: () => ({ matches: true }) },
+  };
+  vm.runInNewContext(fit, page);
+  page.fitBands();
+  assert.ok(classes.has("compact"));
+  y = 2;
+  page.fitBands();
+  assert.ok(!classes.has("compact"));
+});

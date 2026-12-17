@@ -693,9 +693,9 @@ function showStartBanner() {
 function setHudTitle() {
   const s = session;
   if (s.mode === "level") {
-    const l = levelById(s.key.id);
-    $("hud-title").textContent = l.name[i18n.lang];
-    $("hud-sub").textContent = t("hudLevel", { id: l.id });
+    // Keep the number together. The banner and pause card have room for the name.
+    $("hud-title").textContent = t("hudLevel", { id: s.key.id.replace("-", "‑") });
+    $("hud-sub").textContent = "";
   } else if (s.mode === "daily") {
     $("hud-title").textContent = t("daily");
     $("hud-sub").textContent = longDate(s.key.day);
@@ -752,7 +752,13 @@ function pauseGame(showDialog) {
   saveSession();
   flushStats();
   if (showDialog !== false || !$("dlg-pause").open) {
-    $("pause-sub").textContent = `${$("hud-title").textContent} · ${$("hud-sub").textContent}`;
+    const title = $("hud-title").textContent;
+    if (session.mode === "level") {
+      const level = levelById(session.key.id);
+      $("pause-sub").textContent = `${level.name[i18n.lang]} · ${title}`;
+    } else {
+      $("pause-sub").textContent = `${title} · ${$("hud-sub").textContent}`;
+    }
     $("pause-sound").checked = settings.sound;
     $("pause-vibration").checked = settings.vibration;
     $("pause-vibration-row").hidden = !canBuzz;

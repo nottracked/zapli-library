@@ -4,7 +4,7 @@
     "id": "library/hidden-word",
     "kind": "web",
     "name": "Hidden Word",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "icon": "lock",
     "category": "game_word",
     "ageRating": "everyone",
@@ -41,7 +41,7 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "95abd5ac50b200822bdab22fe385eb3e0fdd4dc23ee510325e10dfe847aaee9a", "size": 43740 },
+      "css/app.css": { "sha256": "10a77f7da7d94c3a99b1740fe21de2e4eaa46d2134c2829232d047d873ce5f40", "size": 44771 },
       "data/words-cs.txt": {
         "sha256": "904e0736ec32a251b5793a148f30dc4d8a156c9cc9ef1e1908aefb7dd7eab829",
         "size": 27368
@@ -92,8 +92,8 @@
         "sha256": "8ce529ff4e6609d9563f43bf9e7df727a16723a166e3d6a363bbafb4a6783c56",
         "size": 10588
       },
-      "js/main.mjs": { "sha256": "8ed62382f92937dec524ec2d67458c32089fe4f2b61a0e0a0d1a29698d3acc88", "size": 51753 },
-      "js/ui/board.mjs": { "sha256": "b058c67d247acafd60da380e547a1ea098d461da22989e1c082fbe948049f411", "size": 6272 },
+      "js/main.mjs": { "sha256": "12865504ac8acdf229015486d56ba7990250119ec1a1ccca78d8c4f438ac3f49", "size": 51753 },
+      "js/ui/board.mjs": { "sha256": "fb9978719746cf8a02cd5ac124042e3305b0994088a9dea74fadac9e4d076af4", "size": 6300 },
       "js/ui/calendar-view.mjs": {
         "sha256": "160d5fa50bbbd731cbc6d7594cd89b801fe39c94c7da125885fd4b6eee5b7db9",
         "size": 2644

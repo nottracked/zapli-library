@@ -41,7 +41,7 @@ import { AMBIENT_MS, ambientRate, STAR_AT, COUNT_FROM, countAt } from "./ui/moti
 import { createSteady } from "./ui/steady.mjs";
 
 /** The app's version, as in manifest.json (dev/check-page.mjs holds them together). */
-export const VERSION = "1.2.0";
+export const VERSION = "1.2.1";
 
 const host = window.zapli;
 const $ = (id) => document.getElementById(id);
@@ -846,12 +846,12 @@ function startSession(mode, key, snap) {
   showWorld(tintFor(mode, key));
   setHudTitle();
   fitArena();
-  updateHint();
   if (resumed) pauseGame(false);
   else {
     renderer.intro();
     showStartBanner();
   }
+  updateHint();
 }
 
 function showStartBanner() {
@@ -866,9 +866,9 @@ function showStartBanner() {
 function setHudTitle() {
   const s = session;
   if (s.mode === "level") {
-    const l = levelById(s.key.id);
-    $("hud-title").textContent = l.name[i18n.lang];
-    $("hud-sub").textContent = `${t("hudLevel", { id: l.id })} · ${t(`world_${worldOf(l).key}`)}`;
+    // Keep the number together. The banner and pause card have room for the name.
+    $("hud-title").textContent = t("hudLevel", { id: s.key.id.replace("-", "‑") });
+    $("hud-sub").textContent = "";
   } else if (s.mode === "daily") {
     $("hud-title").textContent = t("daily");
     $("hud-sub").textContent = longDate(s.key.day);
@@ -918,7 +918,13 @@ function pauseGame(showDialog) {
   saveSession();
   flushStats();
   if (showDialog !== false || !$("dlg-pause").open) {
-    $("pause-sub").textContent = `${$("hud-title").textContent} · ${$("hud-sub").textContent}`;
+    const title = $("hud-title").textContent;
+    if (session.mode === "level") {
+      const level = levelById(session.key.id);
+      $("pause-sub").textContent = `${level.name[i18n.lang]} · ${title} · ${t(`world_${worldOf(level).key}`)}`;
+    } else {
+      $("pause-sub").textContent = `${title} · ${$("hud-sub").textContent}`;
+    }
     $("pause-sound").checked = settings.sound;
     $("pause-vibration").checked = settings.vibration;
     $("pause-vibration-row").hidden = !canBuzz;
@@ -1225,7 +1231,7 @@ function updateHint() {
   if (s && !s.done && s.game.phase === "play") {
     if (aim.active && aim.cancel) text = t("hintCancel");
     else if (aim.active && aim.mode === "fine") text = t("hintFine");
-    else if (!aim.active && !s.hintDone && s.game.shots === 0 && stats.shots < 40) {
+    else if (!aim.active && !s.hintDone && s.game.shots === 0 && stats.shots < 40 && !renderer.bannerVisible()) {
       text = t(inputKind === "mouse" ? "hintMouse" : inputKind === "keys" ? "hintKeys" : "hintTouch");
     }
   }
@@ -1363,6 +1369,7 @@ function aimShown() {
 /** Draws the field of the game in play, `dt` seconds on from the last frame. */
 function drawArena(dt, aiming = aimShown()) {
   const s = session;
+  const banner = renderer.bannerVisible();
   renderer.draw(s.game, dt, {
     angle: s.angle,
     aiming,
@@ -1372,6 +1379,8 @@ function drawArena(dt, aiming = aimShown()) {
     fontScale: Math.min(1.5, textScale),
     ambient: ambientT,
   });
+  // Long hints can cover the level banner on a short field.
+  if (banner && !renderer.bannerVisible() && !s.hintDone) updateHint();
   s.needsDraw = false;
 }
 

@@ -275,27 +275,30 @@ button:disabled {
 }
 .top {
     display: flex;
+    container-type: inline-size;
     align-items: center;
-    gap: 0.25rem 0.5rem;
+    gap: 4px;
     min-height: 52px;
     padding-top: max(2px, env(safe-area-inset-top, 0px));
     padding-bottom: 2px;
 }
+/* Keep the heading available to screen readers without using a row above the board. */
 .brand {
-    margin: 0 auto 0 0;
-    font-weight: 800;
-    font-size: 1rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    white-space: nowrap;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
 }
 /* The word language: a globe, the language's code and a chevron, so it reads as a choice that opens. */
 .lang-btn {
     display: inline-flex;
+    margin-right: auto;
     align-items: center;
     gap: 0.35rem;
     min-width: 48px;
-    height: 40px;
+    height: 48px;
     padding: 0 0.6rem 0 0.55rem;
     border: 2px solid var(--on-band-dim);
     border-radius: 999px;
@@ -326,6 +329,7 @@ button:disabled {
 }
 .tools {
     display: flex;
+    flex: none;
 }
 .icon-btn {
     display: grid;
@@ -352,16 +356,21 @@ button:disabled {
     margin-right: -0.3rem;
     stroke-width: 2.6;
 }
-@media (max-width: 26rem) {
-    .brand {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-    }
+@container (max-width: 370px) {
     .lang-btn {
-        margin-right: auto;
+        padding-inline: 5px;
+    }
+    .lang-btn .ico.tiny {
+        display: none;
+    }
+}
+@container (max-width: 334px) {
+    .lang-btn {
+        justify-content: center;
+        padding-inline: 2px;
+    }
+    .lang-btn .globe {
+        display: none;
     }
 }
 
@@ -375,6 +384,7 @@ button:disabled {
     padding: 0 max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
 }
 .status {
+    flex: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -418,8 +428,8 @@ button:disabled {
 }
 
 .log {
-    flex: 1 1 auto;
-    min-height: 3rem;
+    flex: 1 1 0;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
@@ -577,6 +587,11 @@ button:disabled {
     text-align: center;
     color: var(--paper-muted);
     font-size: calc(1rem * var(--cap));
+}
+.log-empty:has(.squeezed) {
+    padding: 2px 0;
+    gap: 4px;
+    line-height: 1.2;
 }
 .log-empty p {
     margin: 0;
@@ -1282,7 +1297,7 @@ button:disabled {
 }
 
 /* ---- sideways: guesses on the left, the lock and the keyboard on the right ---- */
-@media (orientation: landscape) and (min-width: 36rem) and (max-height: 34rem) {
+@media (orientation: landscape) and (min-width: 32rem) and (max-height: 34rem) {
     :root {
         --key-h: clamp(30px, 9.5vh, 40px);
     }
@@ -1344,6 +1359,36 @@ button:disabled {
     .result {
         min-height: 0;
         max-height: none;
+    }
+}
+
+/* Keep all three rows of keys visible on short phones. Messages sit below the guesses. */
+@media (orientation: landscape) and (min-width: 32rem) and (max-height: 23rem) {
+    .app {
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
+    }
+    .dock {
+        display: contents;
+    }
+    .lock-wrap {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 4px max(6px, env(safe-area-inset-right, 0px)) 4px 6px;
+    }
+    .lock {
+        padding-top: 0;
+    }
+    .shackle {
+        display: none;
+    }
+    .feedback {
+        grid-column: 1;
+        grid-row: 4;
+        padding-inline: max(8px, env(safe-area-inset-left, 0px)) 8px;
+        min-height: 0;
+    }
+    .tray {
+        grid-row: 3 / span 2;
     }
 }
 

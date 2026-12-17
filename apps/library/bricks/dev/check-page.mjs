@@ -295,7 +295,7 @@ if (scenario === "browser") {
   await advance(200);
   check(env.win.location.hash === "#/play/level/1-1", `play at ${env.win.location.hash}`);
   check(shown("play"), "the play screen is not shown");
-  check($("hud-title").textContent === "First light", `HUD title "${$("hud-title").textContent}"`);
+  check($("hud-title").textContent === "Level 1‑1" && !$("hud-sub").textContent, "only the level number during play");
   check($("hud-lives").children.length === 3, "three balls at the start");
   const canvas = $("arena");
   check(canvas.width > 300 && canvas.height > canvas.width, `arena canvas ${canvas.width} × ${canvas.height}`);
@@ -311,6 +311,7 @@ if (scenario === "browser") {
   env.win.history.back();
   await advance(100);
   check($("dlg-pause").open, "Back during play did not pause");
+  check($("pause-sub").textContent === "First light · Level 1‑1", "the pause card keeps the full level name");
   check(env.win.location.hash === "#/play/level/1-1", `after the first Back the page is at ${env.win.location.hash}`);
   // Back on the pause card (in Zapli, Back closes the open card): the game plays on.
   $("dlg-pause").close();
@@ -371,7 +372,7 @@ if (scenario === "clear") {
   $("result-main").click();
   await advance(300);
   check(env.win.location.hash === "#/play/level/1-2", `Next level went to ${env.win.location.hash}`);
-  check($("hud-title").textContent === "Valley", `the next level is "${$("hud-title").textContent}"`);
+  check($("hud-title").textContent === "Level 1‑2", "the next level number replaces the previous one");
   check(!$("dlg-result").open, "the result stayed open");
   // Back from the new level pauses; the way back leads to the start screen it came from.
   env.win.history.back();
