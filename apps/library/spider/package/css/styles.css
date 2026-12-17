@@ -240,29 +240,11 @@ button {
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 0.25rem 0.75rem;
+    gap: 4px;
+    padding-left: max(4px, env(safe-area-inset-left, 0px));
+    padding-right: max(4px, env(safe-area-inset-right, 0px));
     min-height: 52px;
     padding-block: 0.125rem;
-}
-.brand {
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-weight: 800;
-    font-size: calc(1rem * min(1, 1.3 / var(--tz)));
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-}
-.brand .pips {
-    display: inline-flex;
-    gap: 3px;
-    color: var(--on-band-dim);
-}
-.brand svg {
-    width: 0.7rem;
-    height: 0.7rem;
-    fill: currentColor;
 }
 .status {
     display: flex;
@@ -273,7 +255,7 @@ button {
 .stat {
     display: flex;
     flex-direction: column;
-    min-width: 3rem;
+    min-width: 48px;
 }
 .stat .lbl {
     font-size: calc(0.7rem * min(1, 1.3 / var(--tz)));
@@ -290,11 +272,28 @@ button {
 .top:has([data-zapli-exit]:not([hidden])) .status {
     gap: 6px;
 }
+/* Keep moves and elapsed time together on the narrowest phones. */
+@media (max-width: 359px) {
+    .top:has(#stat-time:not([hidden])) .status {
+        flex-direction: column;
+        gap: 0;
+    }
+    .status:has(#stat-time:not([hidden])) .lbl {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+    .status:has(#stat-time:not([hidden])) b {
+        font-size: calc(1rem * min(1, 1.3 / var(--tz)));
+    }
+}
 .tools {
     display: flex;
-    gap: 2px;
 }
 .icon-btn {
+    flex: none;
     display: grid;
     place-items: center;
     width: 48px;
@@ -318,16 +317,6 @@ button {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-@media (max-width: 34rem) {
-    .brand {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-    }
-}
-
 .felt-area {
     position: relative;
     flex: 1;
@@ -1734,8 +1723,9 @@ table.stats {
     .status {
         gap: 0.9rem;
     }
-    .brand {
-        display: none;
+    .compact .stat {
+        flex-direction: column;
+        gap: 0;
     }
     /* When the band is too narrow for the buttons' words, the buttons show their icons only (their
        words stay for screen readers). */
