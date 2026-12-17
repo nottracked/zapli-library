@@ -4,7 +4,7 @@
     "id": "library/word-search",
     "kind": "web",
     "name": "Word Search",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "icon": "search",
     "category": "game_word",
     "ageRating": "everyone",
@@ -23,7 +23,7 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "f035e118d2f5e5e3e046dd0e2705d8c00253e3abe90b4f89d139c93f42388135", "size": 38228 },
+      "css/app.css": { "sha256": "7c1a2c268ad9542b48aaf35549d2a1f1e428d81dac3133614dd8cffef618f194", "size": 38215 },
       "index.html": { "sha256": "c592e74a471a2a029b89e5f31723f227f5d9407a4d6051c73ecfc34c35f012f5", "size": 27324 },
       "js/core/dates.mjs": {
         "sha256": "738fac189c229c43f61b84e331d289bdc3eb0bcce43ed34b16edeb7454061358",

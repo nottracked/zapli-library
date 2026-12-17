@@ -258,26 +258,28 @@ input:focus-visible + span,
 }
 .top {
     display: flex;
+    container-type: inline-size;
     align-items: center;
-    gap: 0.25rem 0.5rem;
+    gap: 4px;
     min-height: 52px;
     padding-top: max(2px, env(safe-area-inset-top, 0px));
     padding-bottom: 2px;
 }
+/* Keep the heading available to screen readers without using a row above the board. */
 .brand {
-    margin: 0 auto 0 0;
-    font-weight: 800;
-    font-size: calc(1rem * var(--cap));
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    white-space: nowrap;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
 }
 /* The word language: a globe, the language's code and a chevron, so it reads as a choice that opens. */
 .lang-btn {
-    flex: 0 1 auto;
     min-width: 48px;
-    min-height: 40px;
+    min-height: 48px;
     display: inline-flex;
+    margin-right: auto;
     align-items: center;
     gap: 0.35rem;
     padding: 0.2rem 0.6rem 0.2rem 0.55rem;
@@ -307,11 +309,8 @@ input:focus-visible + span,
     stroke-width: 2.6;
 }
 .tools {
-    flex: none;
-}
-
-.tools {
     display: flex;
+    flex: none;
 }
 .icon-btn {
     display: grid;
@@ -344,16 +343,21 @@ input:focus-visible + span,
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-@media (max-width: 34rem) {
-    .brand {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-    }
+@container (max-width: 322px) {
     .lang-btn {
-        margin-right: auto;
+        padding-inline: 5px;
+    }
+    .lang-btn .chev {
+        display: none;
+    }
+}
+@container (max-width: 286px) {
+    .lang-btn {
+        justify-content: center;
+        padding-inline: 2px;
+    }
+    .lang-btn .globe {
+        display: none;
     }
 }
 
@@ -367,6 +371,7 @@ input:focus-visible + span,
     padding: 0.25rem max(12px, env(safe-area-inset-right, 0px)) 0.25rem max(12px, env(safe-area-inset-left, 0px));
 }
 .status {
+    flex: none;
     order: 1;
     display: flex;
     flex-wrap: wrap;
@@ -823,7 +828,7 @@ input:focus-visible + span,
     order: 4;
     flex: 0 1 auto;
     min-height: 0;
-    max-height: 36%;
+    max-height: min(36%, max(88px, 100% - 24rem));
     overflow: auto;
     overscroll-behavior: contain;
     padding: 0 0 0.75rem;
@@ -1113,7 +1118,7 @@ input:focus-visible + span,
 }
 
 /* ---- sideways: the grid on the left at full height, everything else in a column on the right ---- */
-@media (orientation: landscape) and (min-width: 36rem) and (max-height: 34rem) {
+@media (orientation: landscape) and (min-width: 32rem) and (max-height: 34rem) {
     .app {
         position: relative;
         display: grid;
@@ -1132,16 +1137,6 @@ input:focus-visible + span,
     .top {
         grid-area: top;
         padding-right: max(8px, env(safe-area-inset-right, 0px));
-    }
-    .brand {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-    }
-    .lang-btn {
-        margin-right: auto;
     }
     .bottom {
         grid-area: tools;
