@@ -8,6 +8,8 @@ The game modules, scoring, sample data, vocabulary, clues, stories, illustration
 
 ## Checks
 
-From this app’s folder, run `for file in dev/check-*.mjs; do node "$file" || exit 1; done` with Node 22 or later. These checks load the scripts from the same HTML file that runs on a phone. They exercise the game ratings, branching stories, language selection, navigation, pause clock, queued saves, large profiles and Exit.
+From this app’s folder, run `for file in dev/check-*.mjs; do node "$file" || exit 1; done` with Node 22 or later. These checks load the scripts from the same HTML file that runs on a phone. They exercise the game ratings, the search for a starting level in every game, branching stories, language selection, navigation, pause clock, queued saves, large profiles and Exit.
+
+On a phone, open a game never played and check that Find my level is chosen. Play a set: each right answer should ask a harder question. Close the app half way and reopen it; the set should continue at the same level. On a played game, Change my level should offer both choices again.
 
 On a phone, start a daily session, skip the guided round and pause. Check that Stay leaves the pause sheet open. Back to games should return to the session card. After a confirmed Exit and relaunch, check that the unfinished game is still in the list. In a story, answer one question and leave before continuing. On return, check that the explanation and prior choice are still there.

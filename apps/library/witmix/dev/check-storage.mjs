@@ -56,10 +56,24 @@ for (const id of T.ids) {
     }
   }
 }
+// An unfinished search for a level, between sets and inside a set, is part of the save.
+T.opening(state, "parcel", "find");
+T.opening(state, "lake", "find");
+const search = T.start(state, "lake", "lake");
+T.assess(
+  state,
+  search,
+  T.context(search, (en) => en),
+  true,
+  5,
+);
 const raw = JSON.stringify(state);
 assert.ok(Buffer.byteLength(raw) > 1048576);
 await store.write(raw);
 assert.deepEqual(clone(await P.storage(kv, key).read()), clone(state));
+const reread = clone(await P.storage(kv, key).read());
+assert.equal(reread.skills.parcel.placement.step, 8);
+assert.equal(reread.active.lake.placement.level, 9);
 const saved = clone(state);
 state.skills.lake.records[5].hits = 765;
 for (const failure of [key + ".history.0.2", key]) {

@@ -13,7 +13,8 @@ export function gameModules(document) {
   return window;
 }
 
-export async function page(language, bridge = true) {
+// `saved` is a stored profile the page finds at start, as after an earlier visit.
+export async function page(language, bridge = true, saved = null) {
   function element() {
     return {
       dataset: {},
@@ -58,7 +59,7 @@ export async function page(language, bridge = true) {
       window.handlers.hashchange();
     },
   };
-  const writes = new Map();
+  const writes = new Map(saved ? [[ui.match(/const storageKey = "([^"]+)";/)[1], saved]] : []);
   if (bridge)
     window.zapli = {
       ready: Promise.resolve(),

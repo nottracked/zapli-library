@@ -30,12 +30,31 @@ for (const [i, language] of languages.entries()) {
         }
         const result = T.record(state, id, day);
         assert.equal(result.speed, null);
+        // An adaptive set moves the level by 3 at most. Placement moves further.
         assert.ok(Math.abs(result.rankDelta) <= 3);
+        assert.equal(result.placement, undefined);
         finishes.add(state.skills[id].rating);
       }
       // Moving the missed answer around must not change the final rating.
       assert.equal(finishes.size, 1, id);
     }
+    // A placement set is rated the same way but may cross most of the scale.
+    const state = T.profile(language);
+    T.opening(state, id, "find");
+    const run = T.start(state, id, id, 0);
+    while (run.answers.length < game.rounds) {
+      const ctx = T.context(run, t);
+      T.assess(state, run, ctx, true, 5);
+      rounds++;
+    }
+    const result = T.record(state, id, day);
+    assert.ok(result.rankDelta > 3 && result.rank <= 30, id);
+    assert.equal(result.rankDelta, result.rank - result.initial);
+    assert.equal(state.skills[id].plays, 1);
   }
 }
-console.log("Passed", rounds, "training rounds across all 44 games, three languages and three starting ratings.");
+console.log(
+  "Passed",
+  rounds,
+  "training rounds across all 44 games, three languages, three starting ratings and placement.",
+);

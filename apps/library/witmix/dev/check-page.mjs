@@ -6,13 +6,20 @@ for (const language of ["en", "sk-SK", "cs-CZ"]) {
   assert.ok(main.innerHTML.includes("data-zapli-exit"));
   tap("settings");
   assert.ok(sheet.open);
-  assert.ok(sheet.innerHTML.includes("Witmix · 1.0.0"));
-  for (const tag of [main, sheet]) {
-    assert.doesNotMatch(tag.innerHTML, /undefined|NaN|\[object Object\]/);
-    for (const [, attrs, body] of tag.innerHTML.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
+  assert.ok(sheet.innerHTML.includes("Witmix · 1.1.0"));
+  const screens = [main.innerHTML, sheet.innerHTML];
+  // The sheet of a new game, with its two ways to start, and the help on levels.
+  tap("game-lake");
+  screens.push(sheet.innerHTML);
+  tap("levels");
+  screens.push(sheet.innerHTML);
+  for (const html of screens) {
+    assert.doesNotMatch(html, /undefined|NaN|\[object Object\]/);
+    for (const [, attrs, body] of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
       const label = body.replace(/<svg\b[\s\S]*?<\/svg>|<[^>]+>/g, "").trim();
       assert.ok(label || /aria-label="[^"]+"/.test(attrs), attrs);
     }
+    for (const [input] of html.matchAll(/<input\b[^>]*>/g)) assert.match(input, /aria-label="[^"]+"/);
   }
   assert.ok(!(await page(language, false)).main.innerHTML.includes("data-zapli-exit"));
 }

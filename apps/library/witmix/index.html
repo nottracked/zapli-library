@@ -13,7 +13,7 @@
     "id": "library/witmix",
     "kind": "web",
     "name": "Witmix",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "GPL-3.0-or-later",
     "category": "game_puzzle",
     "icon": "psychology",
@@ -852,10 +852,136 @@ dialog[open],
     color: var(--dim);
     text-align: center;
 }
-.practice-controls input {
+.practice-controls input,
+.start-level input {
     width: 100%;
     min-height: 48px;
     accent-color: var(--accent);
+}
+/* Two ways to start a game: search for the level, or pick it. */
+.start-pick {
+    display: grid;
+    gap: 8px;
+}
+.start-pick button {
+    display: grid;
+    gap: 3px;
+    text-align: start;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+}
+.start-pick b {
+    font-size: 1rem;
+}
+.start-pick small {
+    color: var(--dim);
+    font-size: 0.86rem;
+    line-height: 1.3;
+}
+.start-pick [aria-pressed="true"] {
+    background: var(--soft);
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+.start-pick [aria-pressed="true"] b {
+    color: var(--accent);
+}
+.start-level strong {
+    display: block;
+    color: var(--accent);
+    margin-top: 4px;
+}
+.adaptive-controls,
+.start-area {
+    display: grid;
+    gap: 12px;
+}
+.adaptive-controls[hidden],
+.start-area[hidden],
+.start-level[hidden] {
+    display: none;
+}
+.change-level {
+    align-self: center;
+    padding: 0 12px;
+}
+.start-offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 10px;
+    margin: -14px 0 -8px;
+    color: var(--dim);
+    font-size: 0.9rem;
+}
+.start-offer .text-button {
+    padding: 0 8px;
+}
+.place-note {
+    margin: 6px 0 0;
+    color: var(--dim);
+    font-size: 0.88rem;
+    line-height: 1.3;
+}
+.place-offer.text-button {
+    justify-content: flex-start;
+    padding: 0;
+    text-align: start;
+}
+/* The climb of a placement set: one dot per answer at the level it was asked. */
+.place-climb {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 4px 0 -4px;
+    overflow: visible;
+}
+.place-climb .grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.place-climb .route {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    animation: climb-draw 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+.place-climb g {
+    animation: climb-dot 0.34s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    animation-delay: calc(var(--i) * 0.16s + 0.1s);
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
+.place-climb circle {
+    fill: var(--accent);
+    stroke: var(--surface);
+    stroke-width: 3;
+}
+.place-climb .miss circle {
+    fill: #ff8266;
+}
+.place-climb text {
+    fill: var(--ink);
+    font: 700 12px var(--head);
+    text-anchor: middle;
+}
+@keyframes climb-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+@keyframes climb-dot {
+    from {
+        opacity: 0;
+        transform: scale(0.2);
+    }
 }
 .toggle {
     text-align: left;
@@ -27334,7 +27460,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
   }
   const clamp = (v) => Math.min(30, Math.max(1, v));
   const rank = (v) => Math.round(clamp(v));
-  const contentVersion = "2.3";
+  const contentVersion = "2.4";
   const spanLength = (level) => 3 + Math.floor((level - 1) / 2);
   function newSkill() {
     return {
@@ -27352,6 +27478,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       review: [],
       scheduled: [],
       history: {},
+      // An unfinished search for the player's level between two sets: { level, step, sets }.
+      placement: null,
     };
   }
   function profile(language) {
@@ -27369,6 +27497,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       pins: [],
       still: false,
       relaxed: false,
+      // How a game never played starts: "find" searches for the level, "choose" starts at a picked one.
+      newGame: "find",
       trek: null,
       active: {},
       days: [],
@@ -27388,9 +27518,12 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       throw new Error("Unrecognized save");
     // The original nine skills used the same storage key. Extend their profile in place.
     const legacy = !saved.contentVersion || parseFloat(saved.contentVersion) < 1.4;
+    // From 2.4 a player can choose any starting level, 3 included.
+    const choosable = !legacy && parseFloat(saved.contentVersion) >= 2.4;
     if (!saved.skills.edit && saved.theme === "system") saved.theme = "dark";
     saved.manual ??= false;
     saved.visual ??= false;
+    if (!["find", "choose"].includes(saved.newGame)) saved.newGame = "find";
     for (const field of ["libraryBand", "sessionBand"]) if (!Object.hasOwn(buckets, saved[field])) saved[field] = "all";
     if (!Object.hasOwn(categories, saved.focus)) saved.focus = "all";
     saved.pins = Array.isArray(saved.pins) ? [...new Set(saved.pins.filter((id) => ids.includes(id)))] : [];
@@ -27401,7 +27534,10 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       if (!s || !Number.isFinite(s.rating) || !Array.isArray(s.trend) || !Array.isArray(s.seen))
         throw new Error("Missing skill");
       // Only untouched defaults migrate. A partially played set retains its exact inputs.
-      if (!s.plays && !s.count && s.rating === 3 && !saved.active[id] && saved.active.daily?.id !== id) s.rating = 1;
+      if (!choosable && !s.plays && !s.count && s.rating === 3 && !saved.active[id] && saved.active.daily?.id !== id)
+        s.rating = 1;
+      // A damaged search is dropped. The skill keeps its level and plays on adaptively.
+      if (!staircase(s.placement)) s.placement = null;
       s.review ??= [];
       s.scheduled ??= [];
       s.mechanics ??= {};
@@ -27436,6 +27572,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       }
       run.stepped ??= false;
       for (const entry of run.misses || []) entry.stepped ??= false;
+      if ("placement" in run && !staircase(run.placement)) delete run.placement;
       if (run.waiting) restoreRun(run.waiting);
     }
     for (const run of Object.values(saved.active)) restoreRun(run);
@@ -27488,6 +27625,54 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     for (let d = played.has(day) ? day : day - 1; played.has(d); d--) count++;
     return count;
   }
+  // Placement is a staircase over the game's own questions. It starts at the
+  // current level with a step of 8. A right answer raises the level by the step.
+  // A miss lowers it by the step and halves the step (8, 4, 2, 1). The search ends
+  // with the set in which the step fell to 2 or less, or a question at level 30
+  // was answered right, or with the third set.
+  // N-Back keeps one level for a whole set, so there the set counts as one answer
+  // (right with 80 % right). Three sets give it only three answers, so its first
+  // step is 12 (1, 13, 25, 30), and a missed set at level 1 ends the search.
+  const steady = (id) => id === "shift";
+  const firstStep = (id) => (steady(id) ? 12 : 8);
+  const searchSets = 3;
+  function staircase(p) {
+    if (p == null) return false;
+    const whole = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
+    return whole(p.level, 1, 30) && whole(p.step, 1, 12) && whole(p.sets, 0, searchSets - 1);
+  }
+  function climb(p, ok) {
+    if (ok) {
+      if (p.level === 30) p.done = true;
+      p.level = Math.min(30, p.level + p.step);
+      return;
+    }
+    p.level = Math.max(1, p.level - p.step);
+    p.step = Math.max(1, Math.floor(p.step / 2));
+    if (p.step <= 2) p.done = true;
+  }
+  // Search again from the level the player has now.
+  function place(state, id) {
+    const s = state.skills[id];
+    s.placement = { level: rank(s.rating), step: firstStep(id), sets: 0 };
+  }
+  // A chosen level becomes the skill's level, and adaptive play goes on from it.
+  function choose(state, id, level) {
+    const s = state.skills[id];
+    s.rating = rank(level);
+    s.placement = null;
+  }
+  // Start a game the way the player picked and remember the pick for the next new game.
+  function opening(state, id, pick, level = 1) {
+    if (pick === "find") place(state, id);
+    else choose(state, id, level);
+    state.newGame = pick === "find" ? "find" : "choose";
+  }
+  // A game never played: no rated set and no saved set that counts. Practice never counts.
+  function fresh(state, id) {
+    const runs = Object.values(state.active).flatMap((run) => [run, run.waiting]);
+    return !state.skills[id].plays && !runs.some((run) => run?.id === id && !run.practice);
+  }
   function start(state, key, id, practiceLevel = 0) {
     const s = state.skills[id];
     const active = state.active;
@@ -27503,8 +27688,9 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       delete active[id];
       return active.daily;
     }
-    const rating = practiceLevel || s.rating;
-    return (active[key] = {
+    const search = !practiceLevel && s.placement;
+    const rating = practiceLevel || (search ? s.placement.level : s.rating);
+    const run = (active[key] = {
       id,
       practice: !!practiceLevel,
       entryHelp: true,
@@ -27517,11 +27703,14 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       answers: [],
       elapsed: 0,
     });
+    // The set carries its own copy of the staircase, so a set left half way resumes exactly.
+    if (search) run.placement = { ...s.placement, done: false };
+    return run;
   }
   function context(run, t) {
     const { id, answers, seed } = run,
       round = answers.length;
-    const current = id === "shift" ? run.initial : rank(run.rating);
+    const current = steady(id) ? run.initial : rank(run.rating);
     const random = seedRandom((seed ^ Math.imul(round + 1, 0x9e3779b9)) >>> 0);
     return {
       rank: current,
@@ -27588,7 +27777,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const weight = Math.min(12, count + 4);
     return tenths(((previous ?? 75) * weight + 100 * hits(answers)) / (weight + answers.length));
   }
-  function adapt(s, run) {
+  // The skill as it was when the set began, for the set's mastery and best score.
+  function baseline(s, run) {
     // Continue an interrupted 1.3 set at its saved rating. Its earlier answers
     // have already affected that rating, but still count for accuracy and history.
     if (!run.baseline) {
@@ -27604,7 +27794,10 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
         step: 1.25 + 0.75 / (1 + s.plays / 4) + 0.5 / (1 + samples / 8),
       };
     }
-    const base = run.baseline;
+    return run.baseline;
+  }
+  function adapt(s, run) {
+    const base = baseline(s, run);
     const responses = run.answers.slice(base.offset);
     const rounds = window.PipGames[run.id].rounds;
     // Always calculate from the start. Clamping a running sum after each
@@ -27613,6 +27806,26 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const speeds = paces(responses);
     const pace = speeds.length && evidence > 0 ? (mean(speeds) - 50) / 250 : 0;
     run.rating = clamp(base.rating + evidence * (base.step + pace));
+  }
+  // Each answer moves the staircase, and the next question is made at its level.
+  function search(s, run, ok) {
+    baseline(s, run);
+    const p = run.placement,
+      set = run.answers;
+    if (steady(run.id)) {
+      if (set.length < window.PipGames[run.id].rounds) return;
+      ok = hits(set) >= 0.8 * set.length;
+      if (!ok && p.level === 1) p.done = true;
+    }
+    climb(p, ok);
+    run.rating = p.level;
+  }
+  // Keep searching in the next set of this game, or settle at the level found.
+  function conclude(s, p) {
+    const sets = p.sets + 1,
+      done = p.done || sets >= searchSets;
+    s.placement = done ? null : { level: p.level, step: p.step, sets };
+    return { done, sets };
   }
   function assess(state, run, ctx, ok, seconds, measurement) {
     const { rank: r, round } = ctx;
@@ -27632,7 +27845,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     }
     run.answers.push(answer);
     if (!run.practice) {
-      adapt(state.skills[run.id], run);
+      if (run.placement) search(state.skills[run.id], run, ok);
+      else adapt(state.skills[run.id], run);
       if (!ok) {
         run.misses ??= [];
         // Store the inputs, never a copy of the rendered board or its answer.
@@ -27807,6 +28021,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const result = { ...summary(run), day };
     if (!run.practice) {
       s.rating = run.rating;
+      if (run.placement) result.placement = conclude(s, run.placement);
       window.PipPerformance?.record(state, run, day);
       s.mastery = result.mastery;
       recordMechanics(s, run);
@@ -27867,6 +28082,11 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     daily,
     profile,
     restore,
+    steady,
+    place,
+    choose,
+    opening,
+    fresh,
     start,
     context,
     reviewContext,
@@ -32617,13 +32837,14 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       <small>${t("Beat your pace target for more bonus points. Keep solving after zero. Practice and speed-free scoring hide the clock.", "Rýchlejšie riešenie získa viac bodov. Po nule môžeš pokračovať. Pri cvičení a bez hodnotenia rýchlosti sa čas nezobrazuje.", "Za rychlejší řešení získáš víc bodů. Po nule můžeš pokračovat. Při cvičení a bez hodnocení rychlosti se čas nezobrazuje.")}</small>
       <small>${t("Changes to scoring apply to new games. Progress stays on this device.", "Zmeny bodovania platia pre nové hry. Pokrok ostáva v tomto zariadení.", "Změny bodování platí pro nové hry. Pokrok zůstává v tomto zařízení.")}</small>
       ${btn("levels", t("How training works", "Ako funguje tréning", "Jak funguje trénink") + icon("next"), "text-button")}
-      <small>Witmix · 1.0.0</small>`,
+      <small>Witmix · 1.1.0</small>`,
     );
   }
   function levels() {
     modal(
       t("Adaptive training", "Prispôsobivý tréning", "Adaptivní trénink"),
-      `<p>${t("Each game has its own level from 1 to 30. Your first few answers help find a starting point. Correct answers raise the challenge. Misses bring it back down.", "Každá hra má vlastnú úroveň od 1 do 30. Prvé odpovede určia štartovaciu úroveň. Správne odpovede zvyšujú náročnosť, chyby ju znižujú.", "Každá hra má vlastní úroveň od 1 do 30. První odpovědi pomohou určit počáteční úroveň. Správné odpovědi zvyšují obtížnost a chyby ji snižují.")}</p>
+      `<p>${t("Each game has its own level from 1 to 30. A new game starts with Find my level: a right answer jumps several levels ahead, a miss steps back, and the jumps get smaller until your level is clear. A set or two is usually enough.", "Každá hra má vlastnú úroveň od 1 do 30. Nová hra začína voľbou Zistiť moju úroveň: správna odpoveď ťa posunie o niekoľko úrovní vyššie, chyba nižšie a skoky sa zmenšujú, kým sa neukáže tvoja úroveň. Zvyčajne na to stačí jedna či dve série.", "Každá hra má vlastní úroveň od 1 do 30. Nová hra začíná volbou Zjistit mou úroveň: správná odpověď tě posune o několik úrovní výš, chyba níž a skoky se zmenšují, dokud se neukáže tvá úroveň. Obvykle stačí jedna nebo dvě série.")}</p>
+      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují.")}</p>
       <p>${t("Earn 75 points plus 5 per level for each hit, with a bonus of up to 25 for speed. There’s no deadline. Speaking, listening, Pulse Trace, Motion Trace, Afterimage, Layers, Standing Orders, Blind Navigator and Shift Plan use a fixed bonus. You can turn speed scoring off for all games. N-Back updates after the full set.", "Každá správna odpoveď znamená 75 bodov, 5 za každú úroveň a bonus do 25 za rýchlosť. Čas nie je obmedzený. Pevný bonus majú hry na reč a počúvanie, Stopa pulzu, Sledovanie pohybu, Dozvuk obrazu, Vrstvy, Stále pokyny, Navigácia naslepo a Plán rozvozu. Hodnotenie rýchlosti môžeš vypnúť pre všetky hry. N-späť upraví úroveň až po sérii.", "Za správnou odpověď získáš 75 bodů, 5 za každou úroveň a bonus až 25 za rychlost. Čas není omezen. Hry na řeč, poslech a vybrané úlohy s pohybem či pamětí mají pevný bonus. Hodnocení rychlosti můžeš vypnout pro všechny hry. U hry N zpět se úroveň mění až po celé sérii.")}</p>
       <p>${t("Daily sessions revisit weaker skills and games you haven’t played in a while. A corrected question comes back after 1, 3, 7 and 14 days. Open Progress to review missed questions. Practice and retries leave your level unchanged. Scores measure performance in these games.", "Denné tréningy kombinujú slabšie zručnosti s hrami, ktoré si dlhšie nehral. Opravená úloha sa vráti po 1, 3, 7 a 14 dňoch. Chyby si zopakuješ v časti Pokrok. Opakovanie ani cvičenie nemenia úroveň. Výsledky opisujú výkon v týchto hrách.", "Denní trénink střídá slabší dovednosti s hrami, které už nějakou dobu nehraješ. Opravená úloha se vrací po 1, 3, 7 a 14 dnech. Chyby si můžeš zopakovat v sekci Pokrok. Opakování ani cvičení nemění úroveň. Výsledky popisují výkon v těchto hrách.")}</p>`,
     );
@@ -32674,6 +32895,31 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     const step = Math.ceil(r / 2);
     return `${t("Step", "Stupeň", "Stupeň")} ${step}/15 · ${challenge(id, r)}`;
   }
+  const finding = () => t("Finding your level", "Hľadanie úrovne", "Hledání úrovně");
+  // The two ways to start: search for the level, or pick one on the slider.
+  function startPick(id, pick, level) {
+    const option = (value, title, note) =>
+      `<button data-action="pick-${value}" aria-pressed="${pick === value}"><b>${title}</b><small>${note}</small></button>`;
+    return `<div class="start-pick" role="group" aria-label="${t("How to start", "Ako začať", "Jak začít")}">
+      ${option("find", t("Find my level", "Zistiť moju úroveň", "Zjistit mou úroveň"), t("Questions get harder after each right answer and easier after a miss, until your level is clear.", "Po správnej odpovedi príde ťažšia otázka, po chybe ľahšia, kým sa neukáže tvoja úroveň.", "Po správné odpovědi přijde těžší otázka, po chybě lehčí, dokud se neukáže tvá úroveň."))}
+      ${option("choose", t("Choose a level", "Vybrať úroveň", "Vybrat úroveň"), t("Start at the level you pick. It still adjusts as you play.", "Začneš na úrovni, ktorú si vyberieš. Potom sa mení podľa tvojich odpovedí.", "Začneš na úrovni, kterou si vybereš. Pak se mění podle tvých odpovědí."))}</div>
+      <div class="start-level" ${pick === "choose" ? "" : "hidden"}><label for="start-level">${grade(level)} / 30</label><strong>${stepPreview(id, level)}</strong>
+      <input id="start-level" aria-label="${t("Starting level", "Počiatočná úroveň", "Počáteční úroveň")}" type="range" min="1" max="30" value="${level}"></div>`;
+  }
+  // Mark the chosen start in the open sheet. The slider shows only for a chosen level.
+  function pickStart(pick) {
+    panel.pick = pick;
+    for (const option of sheet.querySelectorAll(".start-pick button"))
+      option.setAttribute("aria-pressed", String(option.dataset.action === "pick-" + pick));
+    const slider = sheet.querySelector(".start-level");
+    if (slider) slider.hidden = pick !== "choose";
+    showStart();
+  }
+  // The instructions describe the level the next set opens at.
+  function showStart() {
+    const text = sheet.querySelector(".game-instructions");
+    if (text) text.textContent = instructions(panel.id, panel.pick === "choose" ? panel.level : T.rank(state.skills[panel.id].rating));
+  }
   function intro(id, daily = false) {
     const fromDaily = state.active.daily?.id === id && !state.active[id];
     const slot = daily || fromDaily ? "daily" : id;
@@ -32682,8 +32928,11 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       (daily ? state.active[id]?.waiting : null) ||
       (daily && !state.active[id]?.practice ? state.active[id] : null);
     const game = G[id],
-      r = run?.initial || T.rank(state.skills[id].rating);
-    panel = { id, daily, slot, practiceLevel: r };
+      s = state.skills[id],
+      r = run?.initial || T.rank(s.rating);
+    // A game never played asks how to start. The last answer is the default.
+    const fresh = !run && T.fresh(state, id);
+    panel = { id, daily, slot, practiceLevel: r, pick: fresh ? state.newGame : null, level: r };
     const set = run ? run.answers.length + 1 : 1;
     modal(
       name(id),
@@ -32693,9 +32942,15 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       ${T.group(id) === "speaking" ? `<small class="voice-note">${t("Say your answer aloud. Only your on-screen choices are scored. No microphone is used.", "Povedz odpoveď nahlas. Hodnotí sa iba tvoj výber na obrazovke. Mikrofón sa nepoužíva.", "Řekni odpověď nahlas. Hodnotí se jen tvůj výběr na obrazovce. Mikrofon se nepoužívá.")}</small>` : ""}
       ${
         run
-          ? `<b>${run.practice ? t("Practice", "Cvičenie", "Cvičení") : t("Adaptive", "Adaptívne", "Adaptivně")} · ${grade(T.context(run, t).rank)}</b>`
+          ? `<b>${run.practice ? t("Practice", "Cvičenie", "Cvičení") : run.placement ? finding() : t("Adaptive", "Adaptívne", "Adaptivně")} · ${grade(T.context(run, t).rank)}</b>`
           : `${slot !== "daily" ? `<div class="mode-pick">${btn("adaptive", t("Adaptive", "Adaptívne", "Adaptivně"), "chosen")}${btn("practice", t("Practice", "Cvičenie", "Cvičení"))}</div>` : ""}
-        <div class="mode-note">${grade(r)} · ${t("Adjusts as you play", "Mení sa počas hry", "Mění se během hry")}</div>
+        <div class="adaptive-controls">${
+          fresh
+            ? startPick(id, panel.pick, r)
+            : `<div class="mode-note">${grade(r)} · ${s.placement ? finding() : t("Adjusts as you play", "Mení sa počas hry", "Mění se během hry")}</div>
+          <button data-action="changelevel" class="text-button change-level" aria-expanded="false">${t("Change my level", "Zmeniť úroveň", "Změnit úroveň")}</button>
+          <div class="start-area" hidden>${startPick(id, null, r)}</div>`
+        }</div>
         <div class="practice-controls" hidden><label for="level">${grade(r)} / 30</label><strong>${stepPreview(id, r)}</strong>
         <input id="level" aria-label="${t("Practice level", "Úroveň cvičenia", "Úroveň cvičení")}" type="range" min="1" max="30" value="${r}">
         <small>${t("Fixed level. No effect on your stats.", "Pevná úroveň. Bez vplyvu na štatistiky.", "Pevná úroveň. Bez vlivu na statistiky.")}</small></div>`
@@ -32805,6 +33060,15 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     save();
     const id = play.run.id;
     const r = play.currentRank;
+    if (showRules === "start") {
+      // Nothing is answered yet, so the set can start again another way.
+      panel = { id, slot: key, pick: "choose", level: r, returnDaily: play.returnDaily };
+      return modal(
+        t("How to start", "Ako začať", "Jak začít"),
+        `<p>${t("Nothing is scored yet. Pick how this game starts.", "Zatiaľ sa nič nehodnotí. Vyber si, ako sa hra začne.", "Zatím se nic nehodnotí. Vyber si, jak hra začne.")}</p>
+        ${startPick(id, "choose", r)}${next("restartpick", t("Play", "Hrať", "Hrát"))}`,
+      );
+    }
     if (showRules) {
       return modal(
         t("How to play", "Ako hrať", "Jak hrát"),
@@ -32882,12 +33146,24 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       return guide(start);
     key = slot;
     hide();
+    // A new game starts the way the player picked, or the way they picked last time.
+    const fresh = !fixed && T.fresh(state, id);
+    if (!fixed && (start.pick || fresh))
+      T.opening(state, id, start.pick || state.newGame, start.level ?? T.rank(state.skills[id].rating));
     const run = T.start(state, key, id, fixed ? practiceLevel : 0);
     if (start.returnDaily) run.returnDay = state.trek.day;
     save();
     showRoute("game");
     page = "game";
-    play = { run, jobs: new Set(), paused: false, answered: false, returnDaily: run.returnDay === state.trek.day };
+    play = {
+      run,
+      jobs: new Set(),
+      paused: false,
+      answered: false,
+      returnDaily: run.returnDay === state.trek.day,
+      // Started without the question, as from a daily session: offer it on the first round.
+      offer: fresh && !start.pick,
+    };
     detail = null;
     round();
   }
@@ -32968,8 +33244,9 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     el.innerHTML = `<main class="game-shell" ${attrs(run)}>
       <div class="game-top">${roundBtn("pause", "pause", t("Pause", "Pauza", "Pauza"))}<div class="game-info"><h2>${name(run.id)}${icon("help")}</h2>
         ${btn("rules", "", "rules-open", t("How to play", "Ako hrať", "Jak hrát") + " · " + name(run.id))}
-        <small>${lesson ? t("Guided round", "Ukážkové kolo", "Ukázkové kolo") : retry ? t("Review", "Opakovanie", "Opakování") + " · " + lang.toUpperCase() : run.practice ? t("Practice", "Cvičenie", "Cvičení") : skill(run.id)} · ${grade(ctx.rank)}</small></div>${lesson ? btn("skip", t("Skip", "Preskočiť", "Přeskočit"), "skip-guide") : ""}<b ${lesson ? "hidden" : ""}><span>${index + 1}/${count}</span><small class="score">${run.answers.reduce((sum, a) => sum + a.points, 0)} ${t("pts", "b.", "b.")}</small></b></div>
+        <small>${lesson ? t("Guided round", "Ukážkové kolo", "Ukázkové kolo") : retry ? t("Review", "Opakovanie", "Opakování") + " · " + lang.toUpperCase() : run.practice ? t("Practice", "Cvičenie", "Cvičení") : run.placement ? finding() : skill(run.id)} · ${grade(ctx.rank)}</small></div>${lesson ? btn("skip", t("Skip", "Preskočiť", "Přeskočit"), "skip-guide") : ""}<b ${lesson ? "hidden" : ""}><span>${index + 1}/${count}</span><small class="score">${run.answers.reduce((sum, a) => sum + a.points, 0)} ${t("pts", "b.", "b.")}</small></b></div>
       <div class="rounds" ${lesson ? "hidden" : ""} aria-hidden="true">${Array.from({ length: count }, (_, i) => `<i class="${i < index ? (run.answers[i].ok ? "good" : "miss") : i === index ? "here" : ""}"></i>`).join("")}</div>
+      ${play.offer && !index && !lesson ? `<div class="start-offer"><span>${t("New game", "Nová hra", "Nová hra")}</span>${btn("startchoice", t("Choose a level", "Vybrať úroveň", "Vybrat úroveň"), "text-button")}</div>` : ""}
       <h1 class="hint" tabindex="-1">${roundText(...game.hint)}</h1>
       <section id="board" lang="${lang}"></section><div id="feedback" aria-live="polite"></div></main>`;
     const root = $("#board"),
@@ -33061,6 +33338,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       ? t("Resume", "Rozohrané", "Rozehráno")
       : toDaily
         ? t("Daily", "Tréning", "Trénink") + " " + (state.trek.results.length + 1) + "/3"
+        : !fixedLevel && state.skills[id].placement
+          ? finding()
         : inSession && state.trek.results.length < 3
           ? t("Extra set", "Séria navyše", "Série navíc")
           : play.queue
@@ -33071,11 +33350,30 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       <span class="choice-copy"><span class="choice-title">${label}${mode ? `<span class="choice-mode">${mode}</span>` : ""}</span>
       <span class="choice-destination">${name(id)} · ${grade(level)}</span></span>${icon("right")}</button>`;
   }
+  // A small chart of a placement set: each answer at the level it was asked.
+  // The route draws in once; reduced motion shows it finished.
+  function climb(run) {
+    const levels = run.answers.map((a) => a.r);
+    if (new Set(levels).size < 2) return "";
+    const x = (i) => 14 + (i * 272) / Math.max(1, levels.length - 1);
+    const y = (r) => 74 - ((r - 1) * 56) / 29;
+    const points = levels.map((r, i) => `${x(i).toFixed(1)},${y(r).toFixed(1)}`);
+    const label = t("Levels asked", "Úrovne otázok", "Úrovně otázek") + ": " + levels.join(", ");
+    return `<svg class="place-climb" viewBox="0 0 300 84" role="img" aria-label="${label}">
+      ${[1, 10, 20, 30].map((r) => `<line class="grid" x1="0" x2="300" y1="${y(r)}" y2="${y(r)}"/>`).join("")}
+      <polyline class="route" pathLength="1" points="${points.join(" ")}"/>
+      ${run.answers
+        .map(
+          (a, i) =>
+            `<g class="${a.ok ? "hit" : "miss"}" style="--i:${i}"><circle cx="${x(i).toFixed(1)}" cy="${y(a.r).toFixed(1)}" r="6"/><text x="${x(i).toFixed(1)}" y="${(y(a.r) - 11).toFixed(1)}">${a.r}</text></g>`,
+        )
+        .join("")}</svg>`;
+  }
   function advance() {
     if (!play?.answered || play.paused) return;
     clearJobs();
     if (!detail) return round();
-    const { id, initial, rank, acc, time, hits, total, points, record, practice } = detail;
+    const { id, initial, rank, acc, time, hits, total, points, record, practice, placement } = detail;
     const daily = key === "daily" || !!play.returnDaily,
       more = daily && state.trek.results.length < 3;
     recent.unshift(id);
@@ -33089,6 +33387,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     const status = play.queue ? t("Review complete", "Opakovanie hotové", "Opakování hotovo")
       : practice ? t("Practice complete", "Cvičenie hotové", "Cvičení hotovo")
       : earned ? t("Badge earned", "Nový odznak", "Nový odznak")
+      : placement?.done ? t("Level found", "Úroveň zistená", "Úroveň zjištěna")
+      : placement ? finding()
       : record ? t("Personal best", "Osobný rekord", "Osobní rekord")
       : acc === 100 ? t("Perfect set", "Bez chyby", "Bez chyby")
       : t("Set complete", "Séria hotová", "Série hotová");
@@ -33097,6 +33397,20 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       : practice
         ? t(`Fixed at level ${initial}`, `Pevná úroveň ${initial}`, `Pevná úroveň ${initial}`)
         : grade(initial) + (rank !== initial ? ` ${icon("right")} ${grade(rank)}` : "");
+    // A placement set says what comes next. An ordinary set far off the player's
+    // level offers a new search from the level just reached.
+    const placeNote = placement
+      ? `<p class="place-note">${placement.done ? t("From here the level adjusts as you play.", "Odteraz sa úroveň mení podľa tvojich odpovedí.", "Od teď se úroveň mění podle tvých odpovědí.") : t("Your next set of this game continues the search.", "Ďalšia séria tejto hry v hľadaní pokračuje.", "Další série této hry v hledání pokračuje.")}</p>`
+      : "";
+    const unsaved = !state.active[id] && state.active.daily?.id !== id;
+    const offer =
+      practice || play.queue || placement || !unsaved
+        ? ""
+        : acc === 100 && rank < 30
+          ? t("Too easy? Find my level", "Príliš ľahké? Zistiť moju úroveň", "Příliš snadné? Zjistit mou úroveň")
+          : acc <= 40 && rank > 1
+            ? t("Too hard? Find my level", "Príliš ťažké? Zistiť moju úroveň", "Příliš těžké? Zjistit mou úroveň")
+            : "";
     const complete = daily && !more;
     const nextTitle = complete ? t("Session complete", "Tréning je hotový", "Trénink je hotový")
       : more ? t("Daily session", "Denný tréning", "Denní trénink") + " · " + state.trek.results.length + "/3"
@@ -33109,7 +33423,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       <div class="result-art">${A.illustration(id)}</div>
       <div><div class="eyebrow">${icon(earned || record ? "badge" : "check")} ${status}</div>
       <h1>${name(id)}</h1>
-      <div class="pt-level">${levelLine}</div></div></header>
+      <div class="pt-level">${levelLine}</div>${placeNote}${offer ? btn("place", offer, "text-button place-offer") : ""}</div></header>
+      ${placement ? climb(play.run) : ""}
       ${statsRow([
         [`${hits}/${total}`, t("Correct", "Správne", "Správně")],
         [points, t("Points", "Body", "Body")],
@@ -33234,6 +33549,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       refreshCards();
       return;
     }
+    if (verb === "pick") return pickStart(id);
     if (verb === "stat") return skillDetail(id);
     if (verb === "review") return review(id);
     if (verb === "game") return intro(id);
@@ -33304,12 +33620,42 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
         return intro(state.trek.legs[state.trek.results.length], true);
       case "begin":
         return begin();
+      case "changelevel": {
+        // Open or close the two choices for a game already played.
+        const area = sheet.querySelector(".start-area"),
+          open = area.hidden;
+        area.hidden = !open;
+        sheet.querySelector(".change-level").setAttribute("aria-expanded", String(open));
+        if (open) return pickStart("find");
+        panel.pick = null;
+        return showStart();
+      }
+      case "startchoice":
+        return pause("start");
+      case "restartpick": {
+        if (!play || play.run.answers.length) return hide();
+        const start = { ...panel };
+        clearJobs();
+        if (state.active[key] === play.run) delete state.active[key];
+        return begin(start, true);
+      }
+      case "place":
+        T.place(state, detail.id);
+        return begin(
+          {
+            id: detail.id,
+            slot: detail.id,
+            returnDaily: (key === "daily" || play.returnDaily) && state.trek.results.length < 3,
+          },
+          true,
+        );
       case "practice":
       case "adaptive": {
         panel.fixed = action === "practice";
-        $(".game-instructions").textContent = instructions(panel.id, panel.fixed ? panel.practiceLevel : T.rank(state.skills[panel.id].rating));
+        if (panel.fixed) $(".game-instructions").textContent = instructions(panel.id, panel.practiceLevel);
+        else showStart();
         $(".practice-controls").hidden = !panel.fixed;
-        $(".mode-note").hidden = panel.fixed;
+        $(".adaptive-controls").hidden = panel.fixed;
         sheet
           .querySelectorAll(".mode-pick button")
           .forEach((b) => b.classList.toggle("chosen", b.dataset.action === action));
@@ -33388,10 +33734,16 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       if (e.target.id === "library-query") searchLibrary();
     });
     sheet.addEventListener("input", (e) => {
+      if (e.target.id === "start-level") {
+        panel.level = Number(e.target.value);
+        sheet.querySelector(".start-level label").textContent = grade(panel.level) + " / 30";
+        sheet.querySelector(".start-level strong").textContent = stepPreview(panel.id, panel.level);
+        return showStart();
+      }
       if (e.target.id !== "level") return;
       panel.practiceLevel = Number(e.target.value);
       $(".game-instructions").textContent = instructions(panel.id, panel.practiceLevel);
-      sheet.querySelector("label").textContent = grade(panel.practiceLevel) + " / 30";
+      sheet.querySelector(".practice-controls label").textContent = grade(panel.practiceLevel) + " / 30";
       sheet.querySelector(".practice-controls strong").textContent = stepPreview(panel.id, panel.practiceLevel);
     });
     sheet.addEventListener("close", () => {
