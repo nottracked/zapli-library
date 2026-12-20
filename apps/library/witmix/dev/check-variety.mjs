@@ -53,14 +53,38 @@ for (const rank of odd(1, 15))
   for (let k = 1; k <= 50; k++) make("clues", "en", rank, seedOf(k), 0).items.forEach((item) => symbols.add(item));
 expect(symbols.size === 5, `clues: only ${symbols.size} symbols appear before level 17`);
 
-// A set remembers its last 100 items, so larger banks run through before an item returns.
-{
+// A set remembers its last 30 items. The word grid, whose rounds use two words each,
+// remembers 60, so a word comes back only after about 30 rounds.
+for (const id of T.ids) {
   const state = T.profile("en");
-  const run = T.start(state, "weave", "weave");
+  const run = T.start(state, id, id);
   const ctx = T.context(run, tFor("en"));
   for (let i = 0; i < 150; i++) ctx.seen.add("item-" + i);
   T.assess(state, run, ctx, true, 5);
-  expect(run.seen.length === 100, `seen: a set keeps ${run.seen.length} items`);
+  const size = id === "weave" ? 60 : 30;
+  expect(run.seen.length === size, `seen: ${id} keeps ${run.seen.length} items, not ${size}`);
+}
+for (const level of [21, 29]) {
+  const state = T.profile("en");
+  const last = new Map();
+  let soonest = Infinity,
+    round = 0;
+  for (let set = 0; set < 12; set++) {
+    state.skills.weave.rating = level;
+    const run = T.start(state, "weave", "weave");
+    run.seed = seedOf(set + 1);
+    while (run.answers.length < G.weave.rounds) {
+      const ctx = T.context(run, tFor("en"));
+      for (const { word } of G.weave.createPuzzle(ctx).targets) {
+        if (last.has(word)) soonest = Math.min(soonest, round - last.get(word));
+        last.set(word, round);
+      }
+      T.assess(state, run, ctx, true, 5);
+      round++;
+    }
+    T.record(state, "weave", 21000 + set);
+  }
+  expect(soonest >= 30, `weave level ${level}: a word returns after ${soonest} rounds`);
 }
 
 // Wording.

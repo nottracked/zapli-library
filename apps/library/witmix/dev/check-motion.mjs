@@ -14,6 +14,7 @@ const play = {
   narration: { pause: () => calls.push("pause"), resume: () => calls.push("resume") },
 };
 const timers = new Map();
+const shell = new Set();
 const context = {
   play,
   detail: null,
@@ -25,7 +26,8 @@ const context = {
   clearTimeout(fn) {
     timers.delete(fn);
   },
-  $: () => null,
+  $: (selector) =>
+    selector === ".game-shell" ? { classList: { add: (c) => shell.add(c), remove: (c) => shell.delete(c) } } : null,
   save: () => calls.push("save"),
   modal: (title) => calls.push(title),
   t: (a) => a,
@@ -42,9 +44,13 @@ clock = 350;
 context.pause();
 assert.equal(play.run.elapsed, 350);
 assert.equal(timers.size, 0);
+// The puzzle hides while the clock is stopped.
+assert.ok(shell.has("paused"));
+assert.ok(/\.game-shell\.paused #board \{\s*visibility: hidden;/.test(html));
 clock += 60000;
 context.pause();
 context.resume();
+assert.ok(!shell.has("paused"));
 assert.equal(play.run.elapsed, 350);
 assert.equal(play.start, clock);
 assert.deepEqual([...timers.values()], [550]);

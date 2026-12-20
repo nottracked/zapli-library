@@ -67,11 +67,19 @@ T.assess(
   true,
   5,
 );
-// Every game at its largest: 100 remembered items, copied into each saved question
-// and into an unfinished set that missed every round.
-const seen = Array.from({ length: 100 }, (_, i) => "story-5-" + String(i).padStart(14, "0"));
-const miss = (round) => ({ seed: 2147483646, rank: 30, round, seen, language: "en", stepped: true, entryHelp: true });
+// Every game at its largest: as many remembered items as the game keeps, copied into each
+// saved question and into an unfinished set that missed every round.
+function remembered(id) {
+  const scratch = T.profile("en");
+  const run = T.start(scratch, id, id);
+  const ctx = T.context(run, (en) => en);
+  for (let i = 0; i < 150; i++) ctx.seen.add("story-5-" + String(i).padStart(14, "0"));
+  T.assess(scratch, run, ctx, true, 5);
+  return run.seen;
+}
 for (const id of T.ids) {
+  const seen = remembered(id);
+  const miss = (round) => ({ seed: 2147483646, rank: 30, round, seen, language: "en", stepped: true, entryHelp: true });
   const s = state.skills[id];
   s.seen = seen;
   s.review = Array.from({ length: 5 }, (_, i) => miss(i));
@@ -82,6 +90,9 @@ for (const id of T.ids) {
 }
 const raw = JSON.stringify(state);
 assert.ok(Buffer.byteLength(raw) > 1048576);
+// The profile is written after every answer. With 30 remembered items a game (60 in the
+// word grid) the largest one stays near 2.3 MB, split into keys under the 1 MiB limit.
+assert.ok(Buffer.byteLength(raw) < 2400000, "the largest profile grew to " + Buffer.byteLength(raw) + " bytes");
 await store.write(raw);
 assert.deepEqual(clone(await P.storage(kv, key).read()), clone(state));
 const reread = clone(await P.storage(kv, key).read());

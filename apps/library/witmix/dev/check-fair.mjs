@@ -1,8 +1,10 @@
 // Fair answers: no question grades a reading the player can defend, no wording gives the
 // answer away, and help that shows the answer again never raises the level.
+import { games as dom, mount } from "./dom.mjs";
 import { gameModules, html } from "./page.mjs";
 
-const { PipTraining: T, PipGames: G } = gameModules();
+const W = gameModules();
+const { PipTraining: T, PipGames: G } = W;
 const languages = ["en", "sk", "cs"];
 const tFor =
   (language) =>
@@ -290,34 +292,210 @@ for (const rank of odd(3)) {
   if (rank >= 13) expect(end >= 0.3 * n, `orbit level ${rank}: the symbol ends hidden in ${end} of ${n}`);
 }
 
-// Help that shows the task again keeps its points but never raises the level.
+// Help that shows the task or its answer again. The clock marks it; an answer after it earns
+// only the base points, moves no level up, sets no record and earns no badge. A miss still counts.
+const P = W.PipPerformance;
+for (const [reason, shown] of [
+  ["replay", true],
+  ["clue", true],
+  ["reminder", true],
+  [undefined, false],
+  ["visual", false],
+]) {
+  const clock = P.clock("lake", () => 0);
+  clock.api.assisted(reason);
+  expect(!!clock.finish(true, 0).reshown === shown, `help: "${reason ?? "a preview"}" is${shown ? " not" : ""} shown again`);
+}
+expect(P.clock("sums", () => 0, true).finish(true, 0).reshown === true, "help: a reopened puzzle is not shown again");
+
 const day = T.today(new Date(2026, 11, 15));
 const help = { assisted: true, reshown: true, answerMs: 4000, readyMs: 0, studyMs: 0 };
-for (const id of ["drift", "mosaic", "strata", "bridge"]) {
-  const state = T.profile("en");
-  T.opening(state, id, "choose", 12);
+// One set; `answer(i)` gives each round's result and measurement.
+function playSet(state, id, answer) {
   const run = T.start(state, id, id);
-  let points = 0;
-  while (run.answers.length < G[id].rounds)
-    points += T.assess(state, run, T.context(run, tFor("en")), true, 5, { ...help });
-  expect(points > 0 && T.record(state, id, day).rank === 12, `${id}: answers after help raised the level`);
-  const search = T.profile("en");
-  T.opening(search, id, "find");
-  const steps = T.start(search, id, id);
-  const from = steps.placement.level;
-  for (let i = 0; i < G[id].rounds; i++) T.assess(search, steps, T.context(steps, tFor("en")), true, 5, { ...help });
-  expect(steps.placement.level === from, `${id}: a right answer after help moved the search for a level`);
+  const points = [];
+  while (run.answers.length < G[id].rounds) {
+    const [ok, measurement] = answer(run.answers.length);
+    points.push(T.assess(state, run, T.context(run, tFor("en")), ok, 5, measurement && { ...measurement }));
+  }
+  return { run, points, result: T.record(state, id, day) };
 }
-for (const [reason, count] of [
-  ["replay", 2],
-  ["clue", 1],
-])
-  expect(
-    (html.match(new RegExp(`perf\\?\\.assisted\\("${reason}"\\)`, "g")) ?? []).length === count,
-    `help: ${reason} is not marked`,
-  );
+function chosen(id, level) {
+  const state = T.profile("en");
+  T.opening(state, id, "choose", level);
+  return state;
+}
+for (const id of T.ids) {
+  const right = playSet(chosen(id, 12), id, () => [true, help]);
+  expect(right.points.every((p) => p === 75), `${id}: a right answer after help earns ${right.points[0]} points, not 75`);
+  expect(right.result.rank === 12, `${id}: answers after help moved the level to ${right.result.rank}`);
+  const wrong = playSet(chosen(id, 12), id, () => [false, help]).result.rank;
+  const plain = playSet(chosen(id, 12), id, () => [false, null]).result.rank;
+  expect(wrong === plain && wrong < 12, `${id}: misses after help leave level ${wrong}, plain misses ${plain}`);
+}
+// A flawless set with help is neither a personal best nor a badge.
+{
+  const state = chosen("sums", 12);
+  const first = playSet(state, "sums", () => [true, null]).result;
+  const helped = playSet(state, "sums", (i) => [true, i ? null : help]).result;
+  const clean = playSet(state, "sums", () => [true, null]).result;
+  expect(first.flawless && clean.flawless && !helped.flawless, "badge: a set with help counted as flawless");
+  expect(state.skills.sums.perfect === 2, `badge: ${state.skills.sums.perfect} flawless sets counted, not 2`);
+  expect(!helped.record && clean.record, "record: a set with help set a personal best");
+}
+// Find my level: a right answer after help keeps the step; a miss after help steps down.
+for (const id of ["lake", "drift", "relay", "bridge", "sums"]) {
+  const state = T.profile("en");
+  T.opening(state, id, "find", 12);
+  const run = T.start(state, id, id);
+  const { level, step } = run.placement;
+  T.assess(state, run, T.context(run, tFor("en")), true, 5, { ...help });
+  expect(run.placement.level === level, `${id}: a right answer after help moved the search for a level`);
+  T.assess(state, run, T.context(run, tFor("en")), false, 5, { ...help });
+  expect(run.placement.step === step / 2, `${id}: a miss after help did not count in the search for a level`);
+}
+// N-Back rates a whole set: a set that passes only with help leaves the search where it was.
+{
+  const state = T.profile("en");
+  T.opening(state, "shift", "find", 13);
+  const run = T.start(state, "shift", "shift");
+  const { level } = run.placement;
+  while (run.answers.length < G.shift.rounds)
+    T.assess(state, run, T.context(run, tFor("en")), true, 5, run.answers.length < 6 ? { ...help } : null);
+  expect(run.placement.level === level, `shift: a set passed with help moved the search to ${run.placement.level}`);
+}
+
+// Speed: reopening a puzzle or opening a preview never beats the same answer timed. Turning
+// speed off, and the games without a clock, keep their documented fixed half bonus.
+function scored(id, seconds, { relaxed = false, reason = null, resumed = false } = {}) {
+  const state = chosen(id, 10);
+  state.relaxed = relaxed;
+  const run = T.start(state, id, id);
+  const clock = P.clock(id, () => seconds * 1000, resumed);
+  if (reason !== null) clock.api.assisted(reason || undefined);
+  return T.assess(state, run, T.context(run, tFor("en")), true, seconds, clock.finish(true, 0));
+}
+for (const id of ["reverse", "sums", "cipher"])
+  for (const seconds of [3, 20, 60, 240]) {
+    const timed = scored(id, seconds);
+    for (const [label, how] of [
+      ["reopened", { resumed: true }],
+      ["preview", { reason: "" }],
+      ["reopened without speed scoring", { resumed: true, relaxed: true }],
+      ["preview without speed scoring", { reason: "", relaxed: true }],
+    ])
+      expect(scored(id, seconds, how) <= timed, `${id} at ${seconds} s: ${label} beats the timed answer`);
+    expect(scored(id, seconds, { relaxed: true }) === 138, `${id}: speed scoring off is not the fixed bonus`);
+  }
+for (const id of ["lake", "orders", "relay"])
+  for (const how of [{}, { reason: "" }, { relaxed: true }])
+    expect(scored(id, 60, how) === 138, `${id}: an unpaced answer lost its fixed bonus`);
+
+// The games: one Replay or Slow per question, the controls off after it, and the help marked.
+const D = dom();
+function round(id, rank = 9, extra) {
+  const run = { id, seed: 77, initial: rank, rating: rank, answers: [], seen: [], stepped: true, entryHelp: true };
+  return mount(D.window, D.document, id, run, tFor("en"), extra);
+}
+const off = (g, ...selectors) => selectors.every((selector) => g.$(selector)?.disabled);
+{
+  const plain = round("lake");
+  plain.flush();
+  expect(!off(plain, ".fl-again") && !off(plain, ".fl-slow"), "lake: Replay and Slow are off before any help");
+  expect(!plain.measure().reshown, "lake: the first showing counts as help");
+  for (const control of [".fl-again", ".fl-slow"]) {
+    const g = round("lake");
+    g.flush();
+    g.$(control).click();
+    g.flush();
+    expect(off(g, ".fl-again", ".fl-slow"), `lake: ${control} leaves Replay or Slow on`);
+    expect(g.measure().reshown, `lake: ${control} is not marked as help`);
+  }
+  const next = round("lake");
+  expect(next.$(".fl-slow").getAttribute("aria-pressed") === "false", "lake: Slow carries over to the next question");
+}
+for (const id of ["mosaic", "strata"]) {
+  const g = round(id);
+  g.$(".si-begin").click();
+  g.flush();
+  expect(!off(g, ".si-replay"), `${id}: Replay is off before any help`);
+  g.$(".si-replay").click();
+  g.flush();
+  expect(off(g, ".si-replay") && g.measure().reshown, `${id}: Replay can be used twice or is not marked`);
+}
+{
+  const g = round("drift");
+  g.$(".si-begin").click();
+  g.flush();
+  expect(!off(g, ".si-replay") && !g.measure().reshown, "drift: a plain first run counts as help");
+  const r = round("drift");
+  r.$(".si-begin").click();
+  r.flush();
+  r.$(".si-replay").click();
+  expect(off(r, ".si-walk"), "drift: Step by step is offered after a Replay");
+  r.$(".si-begin").click();
+  r.flush();
+  expect(off(r, ".si-replay") && r.measure().reshown, "drift: Replay can be used twice or is not marked");
+  const w = round("drift");
+  w.$(".si-walk").click();
+  for (let i = 0; i < 99 && !w.$(".si-replay"); i++) {
+    w.$(".si-step")?.click();
+    w.flush();
+  }
+  expect(off(w, ".si-replay") && w.measure().reshown, "drift: Step by step is not the question's help");
+}
+for (const id of ["relay", "queue", "dispatch", "echo"]) {
+  const plain = round(id);
+  plain.$(".ear-hear").click();
+  plain.flush();
+  expect(!off(plain, ".ear-hear") && !plain.measure().reshown, `${id}: the first play counts as help`);
+  const g = round(id);
+  g.$(".ear-hear").click();
+  g.flush();
+  g.$(".ear-hear").click();
+  g.flush();
+  expect(off(g, ".ear-hear", ".ear-text", ".ear-speed"), `${id}: a second replay is possible`);
+  expect(g.measure().reshown, `${id}: Replay is not marked as help`);
+  const slow = round(id);
+  slow.$(".ear-speed").click();
+  slow.$(".ear-hear").click();
+  slow.flush();
+  expect(off(slow, ".ear-hear", ".ear-text") && slow.measure().reshown, `${id}: a slow play is not the help`);
+  // Stopping the play that used the help opens the answers instead of a dead end.
+  const stop = round(id);
+  for (let i = 0; i < 4; i++) stop.$(".ear-hear").click();
+  stop.flush();
+  expect(!stop.$(".ear-body").hidden && stop.measure().reshown, `${id}: stopping the replay leaves no answers`);
+}
+{
+  const orders = round("orders", 2);
+  orders.$(".fd-continue").click();
+  orders.$(".fd-help").click();
+  expect(orders.measure().reshown, "orders: the flag rule reminder is not marked as help");
+  const city = round("navigator", 2);
+  for (let i = 0; i < 20 && city.$(".fd-walk"); i++) city.$(".fd-walk").click();
+  city.$(".fd-help").click();
+  expect(city.measure().reshown, "navigator: the map reminder is not marked as help");
+  const brief = round("brief");
+  brief.$(".vo-start").click();
+  brief.$(".vo-reset").click();
+  expect(brief.measure().reshown, "brief: Start over shows the facts again unmarked");
+  const bridge = round("bridge");
+  bridge.$(".vo-start").click();
+  bridge.$(".vo-help").click();
+  expect(bridge.measure().reshown, "bridge: Show clue is not marked as help");
+}
+// Restarting a set keeps the items it showed, so they do not come back at once.
+{
+  const state = T.profile("en");
+  const run = T.start(state, "weave", "weave");
+  run.seen = [...run.seen, "shown-1", "shown-2"];
+  T.keepSeen(state, run);
+  expect(state.skills.weave.seen.includes("shown-2"), "restart: the items a cleared set showed are forgotten");
+  expect(/case "confirm": \{[^}]*T\.keepSeen/.test(html), "restart: Restart this game does not keep what was shown");
+}
 expect(
-  /Replay or Show clue keeps its points/.test(html),
+  /Replay, Slow, Step by step, Show clue/.test(html) && /base 75 points/.test(html),
   "help: the Adaptive training sheet does not say what help costs",
 );
 

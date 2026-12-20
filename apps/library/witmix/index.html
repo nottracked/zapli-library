@@ -1378,6 +1378,10 @@ dialog[open],
 #feedback.timed.paused .primary:after {
     animation-play-state: paused;
 }
+/* The clock stops while paused, so the puzzle cannot be studied behind the sheet. */
+.game-shell.paused #board {
+    visibility: hidden;
+}
 @keyframes advance-bar {
     from {
         transform: scaleX(1);
@@ -12126,7 +12130,6 @@ dialog[open],
   }
 
   const pitches = [392, 440, 523, 587, 659, 784, 880, 1047, 1175];
-  let slowLake = false;
   function echoPattern({ rank, round, random, seen, stepped }) {
     const reverse = rank >= 13 && (round === 2 || (round > 0 && random() < (rank - 10) / 25));
     // Length belongs to the player's level. Starting another set, or switching
@@ -12153,8 +12156,8 @@ dialog[open],
     title: ["Pulse Trace", "Stopa pulzu", "Stopa pulzu"],
     hint: ["Watch the circles, then tap them.", "Sleduj kruhy, potom na ne ťukaj.", "Sleduj kruhy, pak na ně klepej."],
     how: [
-      "Tap the keys in the order they light up. If the cue says Backwards, start with the last pulse. Before your first tap you can replay or slow the pattern down.",
-      "Ťukaj na kruhy v poradí, v akom sa rozsvietili. Pri pokyne Odzadu začni posledným pulzom. Pred prvým ťuknutím si môžeš ukážku zopakovať alebo spomaliť.", "Klepej na kruhy v pořadí, v jakém se rozsvítily. Při pokynu Pozpátku začni posledním pulzem. Před prvním klepnutím si můžeš ukázku zopakovat nebo zpomalit.",
+      "Tap the keys in the order they light up. If the cue says Backwards, start with the last pulse. Before your first tap you can watch the pattern once more, at full speed or slowly.",
+      "Ťukaj na kruhy v poradí, v akom sa rozsvietili. Pri pokyne Odzadu začni posledným pulzom. Pred prvým ťuknutím si môžeš ukážku raz zopakovať, normálne alebo pomaly.", "Klepej na kruhy v pořadí, v jakém se rozsvítily. Při pokynu Pozpátku začni posledním pulzem. Před prvním klepnutím si můžeš ukázku jednou zopakovat, normálně nebo pomalu.",
     ],
     rounds: 5,
     createPuzzle: echoPattern,
@@ -12203,7 +12206,7 @@ dialog[open],
               <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
                 <path d="M5 8a8 8 0 1 1-1 7M5 3v6h6"/></svg>
             </button>
-            <button type="button" class="fl-slow" aria-pressed="${slowLake}">
+            <button type="button" class="fl-slow" aria-pressed="false">
               <svg viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M3 18a10 10 0 1 1 18 0M12 14L7 9"/><circle cx="12" cy="14" r="1.6"/></svg>
               ${t("Slow", "Pomaly", "Pomalu")}
             </button>
@@ -12233,12 +12236,18 @@ dialog[open],
         pads.forEach((pad, j) => pad.classList.toggle("fl-open", i === j));
         if (i !== undefined) ctx.tone(pitches[i]);
       }
-      function play() {
+      // The first showing is at full speed. One replay a question, at full speed or slowly,
+      // shows the pattern again, so both buttons turn off after it.
+      function play(slowly = false) {
         // A replay cancels any in-flight highlights without touching the shell's pause-aware timers.
         const token = ++take;
-        if (token > 1 || slowLake) ctx.perf?.assisted();
+        if (token > 1) {
+          ctx.perf?.assisted("replay");
+          slow.disabled = again.disabled = true;
+          slow.setAttribute("aria-pressed", String(slowly));
+        }
         ctx.perf?.study();
-        const beat = (820 - 14 * rank) * (slowLake ? 1.65 : 1);
+        const beat = (820 - 14 * rank) * (slowly ? 1.65 : 1);
         const watch = t("Watch", "Sleduj", "Sleduj");
         turn(false);
         show();
@@ -12265,12 +12274,8 @@ dialog[open],
         }
         ctx.after(() => pulse(0), 630);
       }
-      again.addEventListener("click", play);
-      slow.addEventListener("click", () => {
-        slowLake = !slowLake;
-        slow.setAttribute("aria-pressed", String(slowLake));
-        play();
-      });
+      again.addEventListener("click", () => play());
+      slow.addEventListener("click", () => play(true));
       root.querySelector(".fl-pads").addEventListener("keydown", (event) => {
         const index = pads.indexOf(event.target);
         const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[event.key];
@@ -18967,7 +18972,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       else mark = select(ctx, p, stage, values, check, ready, infer);
       root.querySelector(".vo-reset").addEventListener("click", () => {
         if (done) return;
-        ctx.perf?.assisted();
+        // A brief's facts are hidden while answering, so starting over shows them again.
+        ctx.perf?.assisted(p.id === "brief" ? "replay" : undefined);
         if (ctx.hint) ctx.hint.textContent = t(...games[p.id].hint);
         rehearse();
       });
@@ -19850,6 +19856,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       ready = false,
       busy = false,
       slow = false,
+      plays = 0,
+      helped = false,
       cancel = null;
     const visualLabel = notes ? t("Show keys", "Ukázať tóny", "Ukázat tóny") : t("Read", "Čítať", "Číst");
     const action = {
@@ -19900,7 +19908,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       caption.hidden = true;
       caption.textContent = "";
       wave.hidden = false;
-      text.disabled = pace.disabled = false;
+      // After the one replay, nothing plays the lines again.
+      text.disabled = pace.disabled = hear.disabled = helped;
       text.hidden = false;
       text.innerHTML = silent
         ? play + (ready ? t("Replay", "Znova", "Znovu") : visualLabel)
@@ -19928,21 +19937,26 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     }
     function start(asText) {
       if (busy) {
-        ctx.perf?.assisted();
+        // Stopping the one replay opens the answers, so a question never ends in a dead end.
         const cleanup = cancel;
-        reset(false);
+        reset(helped);
         cleanup?.();
         return;
       }
+      if (helped) return;
       const token = ++generation;
-      if (ready || slow) ctx.perf?.assisted();
+      // A second play, or a slow one, is the question's one replay.
+      if (plays++ || slow) {
+        helped = true;
+        ctx.perf?.assisted("replay");
+      }
       ctx.perf?.ready();
       cancel = null;
       busy = true;
       stage.classList.add("ear-playing");
       status.textContent = t("Loading…", "Načítava sa…", "Načítání…");
       hear.innerHTML = stop + t("Stop", "Zastaviť", "Zastavit");
-      hear.hidden = false;
+      hear.hidden = hear.disabled = false;
       if (silent && document.activeElement === text) hear.focus({ preventScroll: true });
       text.hidden = !!silent;
       text.disabled = pace.disabled = true;
@@ -21669,11 +21683,12 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     el.classList.add(ok ? "si-good" : "si-bad");
     el.insertAdjacentHTML("beforeend", `<i class="si-mark">${ok ? "✓" : "×"}</i>`);
   }
-  function multi(ctx, ui, p, caption, { label = (i) => pos(i, p.n), miss, replay } = {}) {
+  function multi(ctx, ui, p, caption, { label = (i) => pos(i, p.n), miss, replay, replayed = false } = {}) {
     const { t } = ctx,
       chosen = new Set();
     const keys = [...ui.stage.querySelectorAll(".si-cell")];
-    ui.actions.innerHTML = (replay ? button("replay", t("Replay", "Znova", "Znovu")) : "") + checkButton(t);
+    ui.actions.innerHTML =
+      (replay ? button("replay", t("Replay", "Znova", "Znovu"), replayed ? "disabled" : "") : "") + checkButton(t);
     if (replay) ui.get("replay").addEventListener("click", replay);
     const verify = ui.get("check");
     function paint() {
@@ -21733,7 +21748,14 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const { frames, order, targets, steps } = p;
     const final = frames.length - 1,
       still = reduce();
-    let tokens, paths;
+    let tokens,
+      paths,
+      helped = false;
+    // One help a question: a Replay, or the trails of Step by step at your own pace.
+    function help() {
+      helped = true;
+      ctx.perf?.assisted("replay");
+    }
     function place(el, [x, y]) {
       el.style.left = x / 3 + "%";
       el.style.top = y / 3 + "%";
@@ -21747,7 +21769,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       tokens = [...ui.stage.querySelectorAll(".si-ball")];
       paths = ui.stage.querySelector("svg");
       tokens.forEach((el, i) => place(el, frames[0][i]));
-      ui.actions.innerHTML = button("walk", t("Step by step", "Krok za krokom", "Krok za krokem")) + button("begin", t("Start", "Štart", "Start"));
+      ui.actions.innerHTML =
+        button("walk", t("Step by step", "Krok za krokom", "Krok za krokem"), helped ? "disabled" : "") +
+        button("begin", t("Start", "Štart", "Start"));
       ui.get("begin").addEventListener("click", () => start(false));
       ui.get("walk").addEventListener("click", () => start(true));
     }
@@ -21759,9 +21783,10 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       ctx.perf?.respond();
       multi(ctx, ui, p, t("Tap the disks you tracked", "Ťukni na sledované kotúče", "Klepni na sledované kotouče"), {
         replay: () => {
-          ctx.perf?.assisted("replay");
+          help();
           setup();
         },
+        replayed: helped,
         miss: (list, ok) =>
           ok
             ? t("Every target tracked.", "Všetky ciele sú správne.", "Všechny cíle jsou správně.")
@@ -21771,7 +21796,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     function start(manual) {
       let frame = 0;
       const discrete = manual || still;
-      if (discrete) ctx.perf?.assisted();
+      if (manual) help();
+      else if (still) ctx.perf?.assisted();
       tokens.forEach((el) => el.classList.remove("si-target"));
       ui.actions.innerHTML = manual ? button("step", t("Next step", "Ďalší krok", "Další krok")) : "";
       ui.say(t("Follow the disks", "Sleduj kotúče", "Sleduj kotouče"));
@@ -21813,6 +21839,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   // actual study image isn't present in the DOM before or after exposure.
   function study(ctx, ui, p, { prompt, preview, scene, ask }) {
     const { t, after } = ctx;
+    // One replay a question; its button stays, turned off, after it.
+    let replayed = false;
     ctx.perf?.ready();
     function start() {
       ctx.perf?.study();
@@ -21829,9 +21857,10 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
           after(() => {
             ui.meter(null);
             ask(() => {
+              replayed = true;
               ctx.perf?.assisted("replay");
               start();
-            });
+            }, replayed);
             ctx.perf?.respond();
           }, 330);
         } else {
@@ -21871,10 +21900,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
           n,
           before.map((v) => `<div class="si-face">${tile(v)}</div>`),
         ),
-      ask(replay) {
+      ask(replay, replayed) {
         ui.stage.innerHTML = grid(n, after, tile, label);
         multi(ctx, ui, p, t("Tap the changed tiles", "Ťukni na zmenené dieliky", "Klepni na změněné dílky"), {
           replay,
+          replayed,
           miss: (missing, ok) => {
             if (!ok) {
               const keys = ui.stage.querySelectorAll(".si-cell");
@@ -22024,13 +22054,15 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       prompt,
       preview: `<div class="si-sleeves">${p.choices.map((id) => `<div style="--hue:${hue[id]}">${stamp(id)}</div>`).join("")}</div>`,
       scene,
-      ask(replay) {
+      ask(replay, replayed) {
         const selected = [];
         ctx.hint.textContent = t("Tap the symbols in order.", "Ťukaj na znaky v poradí.", "Klepej na znaky v pořadí.");
         ui.stage.innerHTML = `<div class="si-row" role="status"></div>
           <div class="si-options">${p.choices.map((id) => button("strip", token(id), `aria-label="${terms[id]}"`)).join("")}</div>`;
         ui.actions.innerHTML =
-          button("replay", t("Replay", "Znova", "Znovu")) + button("undo", t("Undo", "Späť", "Zpět")) + checkButton(t);
+          button("replay", t("Replay", "Znova", "Znovu"), replayed ? "disabled" : "") +
+          button("undo", t("Undo", "Späť", "Zpět")) +
+          checkButton(t);
         const row = ui.get("row"),
           buttons = [...ui.stage.querySelectorAll(".si-strip")];
         const undo = ui.get("undo"),
@@ -25916,7 +25948,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         <small>${answerTip}</small></div>`,
       );
       ctx.perf?.respond();
-      on(root, "help", () => ctx.perf?.assisted());
+      // The reminder shows the rule to remember again.
+      on(root, "help", () => ctx.perf?.assisted("reminder"));
       on(root, "mark", (j, el) => {
         selected[j] = !selected[j];
         el.setAttribute("aria-pressed", String(selected[j]));
@@ -26424,7 +26457,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         </div>`,
       );
       ctx.perf?.respond();
-      on(root, "help", () => ctx.perf?.assisted());
+      // The map shows the route walked and the goal.
+      on(root, "help", () => ctx.perf?.assisted("reminder"));
       on(root, "turn", (j) => {
         moves.push(j);
         navigate();
@@ -27665,7 +27699,10 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const focus = pool.filter((id) => group(id) === state.focus);
     if (!state.log.length && !focus.length && pool.includes("lake")) legs.push("lake", "sums", "words");
     else {
-      legs.push((focus.length ? focus : pool.slice()).sort((a, b) => priority(b) - priority(a))[0]);
+      // The game that led the last session does not lead this one, so a game the player
+      // keeps missing comes back often but cannot hold the first place every day.
+      const lead = (focus.length ? focus : pool.slice()).sort((a, b) => priority(b) - priority(a));
+      legs.push(lead.find((id) => id !== state.trek?.legs?.[0]) ?? lead[0]);
       legs.push(
         choose(pool)
           .filter((id) => group(id) !== group(legs[0]))
@@ -27859,8 +27896,9 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     }
     return run.baseline;
   }
-  // An answer given after the task was shown again keeps its points but moves no level.
-  const counted = (answers) => answers.filter((a) => !a.helped);
+  // A right answer given after the task was shown again keeps the level where it is.
+  // A miss counts whatever help came before it.
+  const counted = (answers) => answers.filter((a) => !(a.helped && a.ok));
   function adapt(s, run) {
     const base = baseline(s, run);
     const responses = counted(run.answers.slice(base.offset));
@@ -27881,6 +27919,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     if (steady(run.id)) {
       if (set.length < window.PipGames[run.id].rounds) return;
       ok = hits(set) >= 0.8 * set.length;
+      // A set that passes only with answers given after help leaves the search where it is.
+      helped = ok && hits(counted(set)) < 0.8 * set.length;
       if (!ok && p.level === 1) p.done = true;
     }
     if (!(ok && helped)) climb(p, ok);
@@ -27901,11 +27941,25 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const untimed = run.relaxed || unpaced(run.id) || measurement?.assisted || (run.id === "shift" && !round);
     const active = measurement && run.id !== "notes" ? measurement.answerMs / 1000 : seconds;
     const ratio = target / Math.max(0.25, active);
-    const speed = untimed ? 0.5 : Math.min(1, ratio * 0.65);
+    // An answer given after the task or its answer was shown again earns the base 75
+    // points only. Games without a clock and speed-free scoring get a fixed half bonus.
+    // A preview, a reminder or an extra test costs the speed bonus, so help never
+    // scores more than the same answer on the clock.
+    const helped = !!measurement?.reshown;
+    const fixed = unpaced(run.id) || (run.id === "shift" && !round);
+    const speed = helped
+      ? 0
+      : fixed
+        ? 0.5
+        : measurement?.assisted
+          ? 0
+          : run.relaxed
+            ? 0.5
+            : Math.min(1, ratio * 0.65);
     const pace = !untimed && ok ? Math.round(100 * Math.min(1, ratio)) : null;
-    const points = ok ? Math.round(75 + 5 * r + speed * 25) : 0;
+    const points = ok ? (helped ? 75 : Math.round(75 + 5 * r + speed * 25)) : 0;
     const answer = { r, ok, sec: tenths(seconds), points, speed: pace };
-    if (measurement?.reshown) answer.helped = true;
+    if (helped) answer.helped = true;
     if (measurement) {
       answer.performance = measurement;
       if (measurement.targetMs) measurement.bonus = ok && !untimed ? points - 75 - 5 * r : 0;
@@ -27925,10 +27979,16 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       }
     }
     run.elapsed = 0;
-    // Remember the last 100 items so larger banks cycle before an item returns.
-    // Each saved miss keeps a copy; the storage check covers the largest profile.
-    run.seen = [...ctx.seen].slice(-100);
+    run.seen = [...ctx.seen].slice(-remember(run.id));
     return points;
+  }
+  // Remember the last 30 items so banks cycle before an item returns. The word grid
+  // uses two words a round and keeps 60. Each saved miss keeps a copy; the storage
+  // check covers the largest profile, which is written after every answer.
+  const remember = (id) => (id === "weave" ? 60 : 30);
+  // A set cleared before its end keeps the items it showed, so they don't return at once.
+  function keepSeen(state, run) {
+    if (!run.practice) state.skills[run.id].seen = run.seen.slice(-remember(run.id));
   }
   function summary(run) {
     const a = run.answers;
@@ -27948,6 +28008,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       points: a.reduce((s, r) => s + r.points, 0),
       acc: accuracy(a),
       hits: hits(a),
+      helped: a.filter((r) => r.helped).length,
       total: a.length,
       time: mean(a.map((r) => r.sec)),
     };
@@ -28100,9 +28161,11 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       s.last = day;
       s.seen = run.seen;
       s.review = s.review.concat(run.misses || []).slice(-5);
-      if (result.acc === 100) s.perfect++;
-      result.record = result.points > s.best && s.best > 0;
-      s.best = Math.max(s.best, result.points);
+      // A set with help is neither a flawless set for the badge nor a personal best.
+      result.flawless = result.acc === 100 && !result.helped;
+      if (result.flawless) s.perfect++;
+      result.record = !result.helped && result.points > s.best && s.best > 0;
+      if (!result.helped) s.best = Math.max(s.best, result.points);
       const { acc, rank: level, rankDelta, speed, mastery, mechanic, points, previousBest } = result;
       s.trend.push({
         acc,
@@ -28157,6 +28220,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     opening,
     fresh,
     start,
+    keepSeen,
     context,
     reviewContext,
     assess,
@@ -28234,8 +28298,9 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
         if (closed) return;
         data.assisted = true;
         data.reason ||= reason || "help";
-        // Replaying the study phase or revealing the clue shows the task again.
-        if (reason === "replay" || reason === "clue") data.reshown = true;
+        // Replaying the study phase, revealing a clue, a reminder of the rule or map, and
+        // reopening a puzzle already shown all show the task again.
+        if (["replay", "clue", "reminder", "resume"].includes(reason)) data.reshown = true;
       },
     };
     if (resumed) api.assisted("resume");
@@ -32915,7 +32980,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     modal(
       t("Adaptive training", "Prispôsobivý tréning", "Adaptivní trénink"),
       `<p>${t("Each game has its own level from 1 to 30. A new game starts with Find my level: a right answer jumps several levels ahead, a miss steps back, and the jumps get smaller until your level is clear. A set or two is usually enough.", "Každá hra má vlastnú úroveň od 1 do 30. Nová hra začína voľbou Zistiť moju úroveň: správna odpoveď ťa posunie o niekoľko úrovní vyššie, chyba nižšie a skoky sa zmenšujú, kým sa neukáže tvoja úroveň. Zvyčajne na to stačí jedna či dve série.", "Každá hra má vlastní úroveň od 1 do 30. Nová hra začíná volbou Zjistit mou úroveň: správná odpověď tě posune o několik úrovní výš, chyba níž a skoky se zmenšují, dokud se neukáže tvá úroveň. Obvykle stačí jedna nebo dvě série.")}</p>
-      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down. An answer given after Replay or Show clue keeps its points but does not raise your level.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú. Odpoveď po ťuknutí na Znova alebo Zobraziť pomôcku získa body, ale úroveň nezvýši.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují. Odpověď po klepnutí na Znovu nebo Zobrazit nápovědu získá body, ale úroveň nezvýší.")}</p>
+      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down. Help has a price. After Replay, Slow, Step by step, Show clue, a rule or map reminder, or in a puzzle you left and reopened, a right answer earns only the base 75 points. It does not raise your level, set a record or earn a badge, and a miss counts as usual. Each puzzle allows one Replay or Slow. A preview or an extra test only costs the speed bonus.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú. Pomoc niečo stojí. Po ťuknutí na Znova, Pomaly, Krok za krokom, Zobraziť pomôcku, po pripomenutí pravidla či mapy alebo v úlohe, ktorú si opustil a znova otvoril, získa správna odpoveď iba základných 75 bodov. Nezvýši úroveň, neprinesie rekord ani odznak a chyba sa počíta ako vždy. Každá úloha dovolí jedno Znova alebo Pomaly. Náhľad alebo pokus navyše stojí len bonus za rýchlosť.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují. Pomoc něco stojí. Po klepnutí na Znovu, Pomalu, Krok za krokem, Zobrazit nápovědu, po připomenutí pravidla či mapy nebo v úloze, kterou jsi opustil a znovu otevřel, získá správná odpověď jen základních 75 bodů. Nezvýší úroveň, nepřinese rekord ani odznak a chyba se počítá jako vždy. Každá úloha dovolí jedno Znovu nebo Pomalu. Náhled nebo pokus navíc stojí jen bonus za rychlost.")}</p>
       <p>${t("Earn 75 points plus 5 per level for each hit, with a bonus of up to 25 for speed. There’s no deadline. Speaking, listening, Pulse Trace, Motion Trace, Afterimage, Layers, Standing Orders, Blind Navigator and Shift Plan use a fixed bonus. You can turn speed scoring off for all games. N-Back updates after the full set.", "Každá správna odpoveď znamená 75 bodov, 5 za každú úroveň a bonus do 25 za rýchlosť. Čas nie je obmedzený. Pevný bonus majú hry na reč a počúvanie, Stopa pulzu, Sledovanie pohybu, Dozvuk obrazu, Vrstvy, Stále pokyny, Navigácia naslepo a Plán rozvozu. Hodnotenie rýchlosti môžeš vypnúť pre všetky hry. N-späť upraví úroveň až po sérii.", "Za správnou odpověď získáš 75 bodů, 5 za každou úroveň a bonus až 25 za rychlost. Čas není omezen. Hry na řeč, poslech a vybrané úlohy s pohybem či pamětí mají pevný bonus. Hodnocení rychlosti můžeš vypnout pro všechny hry. U hry N zpět se úroveň mění až po celé sérii.")}</p>
       <p>${t("Daily sessions revisit weaker skills and games you haven’t played in a while. A corrected question comes back after 1, 3, 7 and 14 days. Open Progress to review missed questions. Practice and retries leave your level unchanged. Scores measure performance in these games.", "Denné tréningy kombinujú slabšie zručnosti s hrami, ktoré si dlhšie nehral. Opravená úloha sa vráti po 1, 3, 7 a 14 dňoch. Chyby si zopakuješ v časti Pokrok. Opakovanie ani cvičenie nemenia úroveň. Výsledky opisujú výkon v týchto hrách.", "Denní trénink střídá slabší dovednosti s hrami, které už nějakou dobu nehraješ. Opravená úloha se vrací po 1, 3, 7 a 14 dnech. Chyby si můžeš zopakovat v sekci Pokrok. Opakování ani cvičení nemění úroveň. Výsledky popisují výkon v těchto hrách.")}</p>`,
     );
@@ -33124,6 +33189,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     play.paused = true;
     play.narration?.pause();
     $("#feedback")?.classList.add("paused");
+    // The clock stops, so the puzzle hides until play resumes.
+    $(".game-shell")?.classList.add("paused");
     for (const job of play.jobs) {
       clearTimeout(job.handle);
       job.left = Math.max(0, job.left - (performance.now() - job.start));
@@ -33151,7 +33218,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     modal(
       t("Paused", "Prestávka", "Přestávka"),
       `<h3>${name(id)}</h3>${window.PipExample(id, t)}<p>${instructions(id, r)}</p>
-      <small>${t("Your place is saved. An unfinished puzzle restarts when reopened.", "Pozícia je uložená. Nedokončená úloha sa po návrate spustí odznova.", "Pozice je uložená. Nedokončená úloha se po návratu spustí znovu.")}</small>
+      <small>${t("Your place is saved. A puzzle you leave restarts when reopened and then earns base points only.", "Pozícia je uložená. Úloha, ktorú opustíš, sa po návrate spustí odznova a získa už len základné body.", "Pozice je uložená. Úloha, kterou opustíš, se po návratu spustí znovu a získá už jen základní body.")}</small>
       ${next("resume", t("Resume", "Pokračovať", "Pokračovat"))}${btn("play", t("Back to games", "Späť na hry", "Zpět na hry"), "text-button")}
       ${exitButton()}<small role="status" class="exit-status"></small>`,
       false,
@@ -33163,6 +33230,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     play.start = performance.now();
     play.jobs.forEach(timer);
     $("#feedback")?.classList.remove("paused");
+    $(".game-shell")?.classList.remove("paused");
     play.narration?.resume();
   }
   function workout() {
@@ -33444,7 +33512,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     if (!play?.answered || play.paused) return;
     clearJobs();
     if (!detail) return round();
-    const { id, initial, rank, acc, time, hits, total, points, record, practice, placement } = detail;
+    const { id, initial, rank, acc, time, hits, total, points, record, practice, placement, flawless } = detail;
     const daily = key === "daily" || !!play.returnDaily,
       more = daily && state.trek.results.length < 3;
     recent.unshift(id);
@@ -33454,14 +33522,14 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     const toDaily = !!leg && leg !== id;
     const nextId = toDaily ? leg : T.following(state, id, recent, daily ? state.sessionBand : state.libraryBand);
     const primary = `<div class="result-choices">${resultChoice(id, fixedLevel, true, play.returnDaily && leg === id, daily)}${resultChoice(nextId, fixedLevel, false, toDaily, daily)}</div>`;
-    const earned = acc === 100 && !practice && state.skills[id].perfect === 1;
+    const earned = flawless && !practice && state.skills[id].perfect === 1;
     const status = play.queue ? t("Review complete", "Opakovanie hotové", "Opakování hotovo")
       : practice ? t("Practice complete", "Cvičenie hotové", "Cvičení hotovo")
       : earned ? t("Badge earned", "Nový odznak", "Nový odznak")
       : placement?.done ? t("Level found", "Úroveň zistená", "Úroveň zjištěna")
       : placement ? finding()
       : record ? t("Personal best", "Osobný rekord", "Osobní rekord")
-      : acc === 100 ? t("Perfect set", "Bez chyby", "Bez chyby")
+      : flawless ? t("Perfect set", "Bez chyby", "Bez chyby")
       : t("Set complete", "Séria hotová", "Série hotová");
     const levelLine = play.queue
       ? t("Your level is unchanged", "Úroveň sa nemení", "Úroveň se nemění")
@@ -33740,6 +33808,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       case "confirm": {
         const slot = state.active[panel.slot] ? panel.slot : panel.id;
         const waiting = state.active[slot]?.waiting;
+        const cleared = waiting && panel.daily ? waiting : state.active[slot];
+        if (cleared) T.keepSeen(state, cleared);
         if (waiting && panel.daily) delete state.active[slot].waiting;
         else if (waiting) state.active[slot] = waiting;
         else delete state.active[slot];
