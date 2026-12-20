@@ -34,6 +34,9 @@ const context = {
   name: () => "",
   window: { PipExample: () => "" },
   instructions: () => "",
+  // The pause sheet says what leaving this game costs.
+  G: { pulse: { hidesTask: true } },
+  T: { unpaced: () => true },
   next: () => "",
   btn: () => "",
   exitButton: () => "",

@@ -557,6 +557,9 @@ function shell(env = browser()) {
     detail: null,
     page: "game",
     state: { mic: true },
+    // pause() reads the games and the training rules for what leaving costs.
+    G,
+    T,
     micNote: "",
     performance: { now: () => 0 },
     setTimeout: (fn, ms) => timers.push({ fn, ms }),

@@ -53,6 +53,40 @@ for (const language of ["en", "sk-SK", "cs-CZ"]) {
   }
   assert.match(html, /\$\{foot\("restartpick", t\("Play"/);
 }
+// A level slider that shows in a game's sheet rests whole above the pinned Play button, also when
+// the sheet opens with Choose a level already picked. After layout the sheet scrolls just enough
+// to lift the slider's box above the footer, and its scroll padding follows the footer's height.
+{
+  const rect = (top, bottom) => ({
+    offsetHeight: bottom - top,
+    getBoundingClientRect: () => ({ top, bottom }),
+    getClientRects: () => (bottom > top ? [{ top, bottom }] : []),
+  });
+  // The footer from 700 to 793; the shown slider's box ends at `end`; a hidden one has no box.
+  function laidOut(sheet, end) {
+    const foot = rect(700, 793);
+    Object.assign(sheet, {
+      style: {},
+      scrollTop: 0,
+      querySelector: (selector) => (selector === ".sheet-foot" ? foot : null),
+      querySelectorAll: () => [rect(0, 0), end ? rect(end - 110, end) : rect(0, 0)],
+    });
+  }
+  for (const [pick, end, lifted] of [
+    ["choose", 760, 68],
+    ["choose", 600, 0],
+    ["find", 0, 0],
+  ]) {
+    const { sheet, tap, frames } = await page("en", true, { ...T.profile("en"), newGame: pick });
+    tap("game-market");
+    assert.match(sheet.innerHTML, new RegExp(`data-action="pick-${pick}" aria-pressed="true"`));
+    assert.equal(frames.length, 1, `${pick}: the sheet does not wait for layout`);
+    laidOut(sheet, end);
+    frames.shift()();
+    assert.equal(sheet.scrollTop, lifted, `${pick}: slider ending at ${end} lifted by ${sheet.scrollTop}`);
+    assert.equal(sheet.style.scrollPaddingBottom, "101px");
+  }
+}
 // The unchosen way to start shows its title only, and the footer sticks to the sheet's bottom edge.
 assert.match(html, /\.start-pick \[aria-pressed="false"\] small \{\s*display: none;/);
 assert.match(html, /\.sheet-foot \{\s*position: sticky;\s*bottom: 0;/);
@@ -87,5 +121,5 @@ assert.match(html, /\.hero-plan i \{ white-space: nowrap; min-width: 2em; min-he
 assert.match(html, /\.st-bar > div \{ order: 4; flex: 1 0 100%;/);
 assert.match(html, /\[data-zapli-exit\]\s*\{\s*min-height: 48px; min-width: 48px;/);
 console.log(
-  "Passed home and settings controls, version, Exit support, readable session numbers, Play pinned in every game sheet and 48 px targets.",
+  "Passed home and settings controls, version, Exit support, readable session numbers, Play pinned in every game sheet, the level slider above it and 48 px targets.",
 );

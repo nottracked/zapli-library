@@ -817,7 +817,8 @@ dialog[open],
     margin: 4px 0;
 }
 /* A game's sheet keeps Play in view: its footer sticks to the sheet's bottom edge and the
-   content scrolls under a short fade. In place, the footer takes only the button's room. */
+   content scrolls under a short fade. In place, the footer takes only the button's room.
+   The sheet's scroll padding follows the footer's height, measured after layout. */
 .sheet-foot {
     position: sticky;
     bottom: 0;
@@ -829,9 +830,6 @@ dialog[open],
 }
 .sheet-foot > .primary {
     margin: 4px 0;
-}
-dialog:has(.sheet-foot) {
-    scroll-padding-bottom: 6em;
 }
 .result-art {
     display: grid;
@@ -12474,6 +12472,7 @@ dialog:has(.sheet-foot) {
 
   games.lake = {
     title: ["Pulse Trace", "Stopa pulzu", "Stopa pulzu"],
+    hidesTask: true,
     hint: ["Watch the circles, then tap them.", "Sleduj kruhy, potom na ne ťukaj.", "Sleduj kruhy, pak na ně klepej."],
     how: [
       "Tap the keys in the order they light up. If the cue says Backwards, start with the last pulse. Before your first tap you can watch the pattern once more, at full speed or slowly.",
@@ -12936,6 +12935,7 @@ dialog:has(.sheet-foot) {
   let nextPineRound;
   games.shift = {
     title: ["N-Back", "N-späť", "N-zpět"],
+    hidesTask: true,
     hint: ["Compare the first and last cards.", "Porovnaj prvú a poslednú kartu.", "Porovnej první a poslední kartu."],
     how: [
       "Remember the cards from left to right. Does the new card match the one hidden under the question mark? For 1 back compare with the previous card. For 2 back skip one card. Later the corner must match too.",
@@ -17613,6 +17613,7 @@ dialog:has(.sheet-foot) {
   window.PipGames.crew = {
     sampleFace: (i) => pictures[i],
     title: ["Introductions", "Zoznámenie", "Seznámení"],
+    hidesTask: true,
     hint: ["Remember each profile.", "Zapamätaj si profily.", "Zapamatuj si profily."],
     how: [
       "Study the portraits before you hide the labels. Choose the face that matches the prompt, even if the order changes. Later, match both a city and a field of work.",
@@ -20076,6 +20077,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   }
   games.brief = exercise(brief, {
     title: ["Brief Replay", "Stručný oznam", "Stručné oznámení"],
+    hidesTask: true,
     hint: ["Say a concise update.", "Povedz stručný oznam.", "Řekni stručné oznámení."],
     how: [
       "Say the facts in order. Show choices hides the list. Tap the original phrases in the same order, skip the extras and check your message.",
@@ -21097,6 +21099,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
 
   games.relay = {
     title: ["Room Relay", "Rozdelenie izieb", "Kam co patří"],
+    hidesTask: true,
     hint: [
       "Match every object to its final room.",
       "Priraď každý predmet k jeho poslednej izbe.",
@@ -21134,6 +21137,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   };
   games.queue = {
     title: ["Roll Call", "Poradovník", "Pořadník"],
+    hidesTask: true,
     hint: [
       "Tap the names in their final order.",
       "Ťukni na mená v konečnom poradí.",
@@ -21165,6 +21169,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   };
   games.dispatch = {
     title: ["On Air", "Hlásenie", "Hlášení"],
+    hidesTask: true,
     hint: ["Track the events in the question.", "Sleduj podujatia z otázky.", "Sleduj akce z otázky."],
     how: [
       "Read the question first. Listen or read, then tap one answer. Include time changes and delays in the final room. For a gap, count from the first event’s end to the second event’s start.",
@@ -21192,6 +21197,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   };
   games.echo = {
     title: ["Pitch Match", "Hra podľa sluchu", "Hra podle sluchu"],
+    hidesTask: true,
     hint: ["Play back the melody.", "Zopakuj melódiu.", "Zopakuj melodii."],
     how: [
       "Listen or tap Show keys to watch the melody. Wait for the numbered spaces, then play the notes in order and check. With sound on, Test keys lets you try notes without adding them.",
@@ -23193,6 +23199,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
 
   games.drift = {
     title: ["Motion Trace", "Sledovanie pohybu", "Sledování pohybu"],
+    hidesTask: true,
     hint: ["Keep track of the marked disks.", "Sleduj označené kotúče.", "Sleduj označené kotouče."],
     how: [
       "Remember the disks with bright rings. When the rings fade, follow the disks through each bounce and tap them after they stop. Step by step shows short trails at your own pace.",
@@ -23213,6 +23220,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   };
   games.mosaic = {
     title: ["Afterimage", "Dozvuk obrazu", "Dozvuk obrazu"],
+    hidesTask: true,
     hint: ["Watch the symbols and corners.", "Sleduj znaky a zrezané rohy.", "Sleduj znaky a seříznuté rohy."],
     how: [
       "Study the first grid. After it disappears, tap every position that looks different. Watch both the symbol and the clipped corner. Replay shows the original again.",
@@ -23284,6 +23292,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   };
   games.strata = {
     title: ["Layers", "Vrstvy", "Vrstvy"],
+    hidesTask: true,
     hint: ["At crossings, the unbroken strip is on top.", "Na krížení je súvislý pásik navrchu.", "V místě křížení je nepřerušený proužek nahoře."],
     how: [
       "At each crossing, the unbroken strip is above the other. Remember the stack as the image disappears. Tap the symbols in order, starting at the requested layer.",
@@ -27164,6 +27173,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
 
   games.orders = {
     title: ["Standing Orders", "Stále pokyny", "Stálé pokyny"],
+    hidesTask: true,
     hint: ["Two checks per receipt", "Dve kontroly každého dokladu", "Dvě kontroly každého dokladu"],
     howAt(rank, t) {
       if (rank < 11) return t(...this.how);
@@ -27649,6 +27659,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
 
   games.navigator = {
     title: ["Blind Navigator", "Navigácia naslepo", "Navigace naslepo"],
+    hidesTask: true,
     hint: ["Find the shortest way back.", "Nájdi najkratšiu cestu späť.", "Najdi nejkratší cestu zpět."],
     how: [
       "Tap each outward step. Remember places, directions and distances. You still face the way you arrived. Find a shortest route back on the street grid. Each tap turns you and moves one block. ↑ means straight ahead, ↓ turns you around. Red points north.",
@@ -29087,8 +29098,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const ratio = voice ? window.PipVoice.fluency(voice) : target / Math.max(0.25, active);
     // An answer given after the task or its answer was shown again earns the base 75
     // points only. Games without a clock and speed-free scoring get a fixed half bonus.
-    // A preview, a reminder or an extra test costs the speed bonus, so help never
-    // scores more than the same answer on the clock.
+    // A preview, an extra test or a question reopened in a game that hides nothing costs
+    // the speed bonus, so it never scores more than the same answer on the clock.
     const helped = !!measurement?.reshown;
     const fixed = !paced || (run.id === "shift" && !round);
     const speed = helped
@@ -29442,10 +29453,15 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
         if (closed) return;
         data.assisted = true;
         data.reason ||= reason || "help";
-        // Replaying the study phase, revealing a clue, a reminder of the rule or map, and
-        // reopening a puzzle already shown all show the task again. Skipping the listening
-        // the microphone was waiting for is help of the same weight.
-        if (["replay", "clue", "reminder", "resume", "unheard"].includes(reason)) data.reshown = true;
+        // Replaying the study phase, revealing a clue and a reminder of the rule or map show
+        // the task again; skipping the listening the microphone was waiting for is help of the
+        // same weight. Reopening a question starts it again, which shows the task again only
+        // in a game marked hidesTask: its question shows something (a pattern, cards, faces,
+        // motion, a rule, a route, facts, spoken lines or a melody) and hides it before the
+        // answer. Elsewhere it stays an ordinary answer: help on the clock, so a timed game
+        // drops its speed bonus and a game without a clock keeps its fixed bonus.
+        if (["replay", "clue", "reminder", "unheard"].includes(reason) || (reason === "resume" && window.PipGames[id]?.hidesTask))
+          data.reshown = true;
       },
       // What the microphone measured: when speaking started, the longest pause and the voiced
       // time of a spoken answer, or the notes sung into Pitch Match. Numbers only.
@@ -34124,6 +34140,23 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       ${close ? roundBtn("close", "close", t("Close", "Zatvoriť", "Zavřít")) : ""}</div>${body}</div>`;
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
+    fitSheet();
+  }
+  // A game's sheet pins Play to its bottom edge. After layout, the scroll padding takes the
+  // footer's real height at any text size, so scrolling into view stops above it, and a level
+  // slider that shows is lifted just enough to rest whole above the footer: when the sheet
+  // opens with it, when a pick or a mode shows it, and while it moves.
+  let fitting = 0;
+  function fitSheet() {
+    fitting ||= requestAnimationFrame(() => {
+      fitting = 0;
+      const foot = sheet.open && sheet.querySelector(".sheet-foot");
+      sheet.style.scrollPaddingBottom = foot ? foot.offsetHeight + 8 + "px" : "";
+      if (!foot) return;
+      const box = [...sheet.querySelectorAll(".start-level, .practice-controls")].find((b) => b.getClientRects().length);
+      const below = box ? box.getBoundingClientRect().bottom - foot.getBoundingClientRect().top + 8 : 0;
+      if (below > 0) sheet.scrollTop += below;
+    });
   }
   function hide() {
     if (sheet.open) sheet.close();
@@ -34246,7 +34279,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     modal(
       t("Adaptive training", "Prispôsobivý tréning", "Adaptivní trénink"),
       `<p>${t("Each game has its own level from 1 to 30. A new game starts with Find my level: a right answer jumps several levels ahead, a miss steps back, and the jumps get smaller until your level is clear. A set or two is usually enough.", "Každá hra má vlastnú úroveň od 1 do 30. Nová hra začína voľbou Zistiť moju úroveň: správna odpoveď ťa posunie o niekoľko úrovní vyššie, chyba nižšie a skoky sa zmenšujú, kým sa neukáže tvoja úroveň. Zvyčajne na to stačí jedna či dve série.", "Každá hra má vlastní úroveň od 1 do 30. Nová hra začíná volbou Zjistit mou úroveň: správná odpověď tě posune o několik úrovní výš, chyba níž a skoky se zmenšují, dokud se neukáže tvá úroveň. Obvykle stačí jedna nebo dvě série.")}</p>
-      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down. Help has a price. After Replay, Slow, Step by step, Show clue, Skip listening, a rule or map reminder, or in a puzzle you left and reopened, a right answer earns only the base 75 points. It does not raise your level, set a record or earn a badge, and a miss counts as usual. Each puzzle allows one Replay or Slow. A preview or an extra test only costs the speed bonus.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú. Pomoc niečo stojí. Po ťuknutí na Znova, Pomaly, Krok za krokom, Zobraziť pomôcku, Preskočiť počúvanie, po pripomenutí pravidla či mapy alebo v úlohe, ktorú si opustil a znova otvoril, získa správna odpoveď iba základných 75 bodov. Nezvýši úroveň, neprinesie rekord ani odznak a chyba sa počíta ako vždy. Každá úloha dovolí jedno Znova alebo Pomaly. Náhľad alebo pokus navyše stojí len bonus za rýchlosť.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují. Pomoc něco stojí. Po klepnutí na Znovu, Pomalu, Krok za krokem, Zobrazit nápovědu, Přeskočit poslech, po připomenutí pravidla či mapy nebo v úloze, kterou jsi opustil a znovu otevřel, získá správná odpověď jen základních 75 bodů. Nezvýší úroveň, nepřinese rekord ani odznak a chyba se počítá jako vždy. Každá úloha dovolí jedno Znovu nebo Pomalu. Náhled nebo pokus navíc stojí jen bonus za rychlost.")}</p>
+      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down. Help has a price. After Replay, Slow, Step by step, Show clue, Skip listening or a rule or map reminder, a right answer earns only the base 75 points. It does not raise your level, set a record or earn a badge, and a miss counts as usual. The same goes for a puzzle that hides what you must remember, such as a pattern, a melody or a route, when you leave it and come back, because it then shows everything again. Each puzzle allows one Replay or Slow. Any other puzzle you leave and reopen, a preview or an extra test only costs the speed bonus.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú. Pomoc niečo stojí. Po ťuknutí na Znova, Pomaly, Krok za krokom, Zobraziť pomôcku, Preskočiť počúvanie alebo po pripomenutí pravidla či mapy získa správna odpoveď iba základných 75 bodov. Nezvýši úroveň, neprinesie rekord ani odznak a chyba sa počíta ako vždy. Rovnako je to pri úlohe, ktorá skryje, čo si máš zapamätať, napríklad vzor, melódiu alebo trasu, keď ju opustíš a vrátiš sa k nej, lebo ti potom všetko ukáže znova. Každá úloha dovolí jedno Znova alebo Pomaly. Pri inej úlohe, ktorú opustíš a znova otvoríš, pri náhľade alebo pokuse navyše prídeš len o bonus za rýchlosť.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují. Pomoc něco stojí. Po klepnutí na Znovu, Pomalu, Krok za krokem, Zobrazit nápovědu, Přeskočit poslech nebo po připomenutí pravidla či mapy získá správná odpověď jen základních 75 bodů. Nezvýší úroveň, nepřinese rekord ani odznak a chyba se počítá jako vždy. Stejné je to u úlohy, která skryje, co si máš zapamatovat, například vzor, melodii nebo trasu, když ji opustíš a vrátíš se k ní, protože ti pak vše ukáže znovu. Každá úloha dovolí jedno Znovu nebo Pomalu. U jiné úlohy, kterou opustíš a znovu otevřeš, u náhledu nebo pokusu navíc přijdeš jen o bonus za rychlost.")}</p>
       <p>${t("Earn 75 points plus 5 per level for each hit, with a bonus of up to 25 for speed. There’s no deadline. Speaking, listening, Pulse Trace, Motion Trace, Afterimage, Layers, Standing Orders, Blind Navigator and Shift Plan use a fixed bonus. With the microphone on, a spoken answer earns its speed bonus by how soon you start to speak and how short your longest pause is. You can turn speed scoring off for all games. N-Back updates after the full set.", "Každá správna odpoveď znamená 75 bodov, 5 za každú úroveň a bonus do 25 za rýchlosť. Čas nie je obmedzený. Pevný bonus majú hry na reč a počúvanie, Stopa pulzu, Sledovanie pohybu, Dozvuk obrazu, Vrstvy, Stále pokyny, Navigácia naslepo a Plán rozvozu. So zapnutým mikrofónom získa vyslovená odpoveď bonus za rýchlosť podľa toho, ako skoro začneš hovoriť a aká krátka je tvoja najdlhšia pauza. Hodnotenie rýchlosti môžeš vypnúť pre všetky hry. N-späť upraví úroveň až po sérii.", "Za správnou odpověď získáš 75 bodů, 5 za každou úroveň a bonus až 25 za rychlost. Čas není omezen. Hry na řeč, poslech a vybrané úlohy s pohybem či pamětí mají pevný bonus. Se zapnutým mikrofonem získá vyslovená odpověď bonus za rychlost podle toho, jak brzy začneš mluvit a jak krátká je tvá nejdelší pauza. Hodnocení rychlosti můžeš vypnout pro všechny hry. U hry N zpět se úroveň mění až po celé sérii.")}</p>
       <p>${t("Daily sessions revisit weaker skills and games you haven’t played in a while. A corrected question comes back after 1, 3, 7 and 14 days. Open Progress to review missed questions. Practice and retries leave your level unchanged. Scores measure performance in these games.", "Denné tréningy kombinujú slabšie zručnosti s hrami, ktoré si dlhšie nehral. Opravená úloha sa vráti po 1, 3, 7 a 14 dňoch. Chyby si zopakuješ v časti Pokrok. Opakovanie ani cvičenie nemenia úroveň. Výsledky opisujú výkon v týchto hrách.", "Denní trénink střídá slabší dovednosti s hrami, které už nějakou dobu nehraješ. Opravená úloha se vrací po 1, 3, 7 a 14 dnech. Chyby si můžeš zopakovat v sekci Pokrok. Opakování ani cvičení nemění úroveň. Výsledky popisují výkon v těchto hrách.")}</p>`,
     );
@@ -34309,7 +34342,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       <input id="start-level" aria-label="${t("Starting level", "Počiatočná úroveň", "Počáteční úroveň")}" type="range" min="1" max="30" value="${level}"></div>`;
   }
   // Mark the chosen start in the open sheet. The slider shows only for a chosen level.
-  // What the tap revealed scrolls into view above the pinned Play button.
+  // What the tap revealed comes into view above the pinned Play button.
   function pickStart(pick) {
     panel.pick = pick;
     for (const option of sheet.querySelectorAll(".start-pick button"))
@@ -34317,7 +34350,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     const slider = sheet.querySelector(".start-level");
     if (slider) slider.hidden = pick !== "choose";
     showStart();
-    (pick === "choose" ? slider : sheet.querySelector(".start-pick"))?.scrollIntoView({ block: "nearest" });
+    if (pick === "choose") fitSheet();
+    else sheet.querySelector(".start-pick")?.scrollIntoView({ block: "nearest" });
   }
   // The instructions describe the level the next set opens at.
   function showStart() {
@@ -34538,10 +34572,17 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
         ${next("resume", t("Back to game", "Späť do hry", "Zpět do hry"))}`,
       );
     }
+    // What leaving costs in this game: a puzzle that hides its task shows it again when
+    // reopened, a timed one loses its speed bonus, one without a clock loses nothing.
+    const leaving = G[id].hidesTask
+      ? t("Your place is saved. This puzzle starts again when reopened and shows you everything again, so a right answer then earns base points only.", "Pozícia je uložená. Po návrate sa táto úloha spustí odznova a všetko ti ukáže ešte raz, preto správna odpoveď získa už len základné body.", "Pozice je uložená. Po návratu se tato úloha spustí znovu a vše ti ukáže ještě jednou, proto správná odpověď získá už jen základní body.")
+      : T.unpaced(id)
+        ? t("Your place is saved. A puzzle you leave starts again when reopened.", "Pozícia je uložená. Úloha, ktorú opustíš, sa po návrate spustí odznova.", "Pozice je uložená. Úloha, kterou opustíš, se po návratu spustí znovu.")
+        : t("Your place is saved. A puzzle you leave starts again when reopened, without its speed bonus.", "Pozícia je uložená. Úloha, ktorú opustíš, sa po návrate spustí odznova, už bez bonusu za rýchlosť.", "Pozice je uložená. Úloha, kterou opustíš, se po návratu spustí znovu, už bez bonusu za rychlost.");
     modal(
       t("Paused", "Prestávka", "Přestávka"),
       `<h3>${name(id)}</h3>${window.PipExample(id, t)}<p>${instructions(id, r)}</p>
-      <small>${t("Your place is saved. A puzzle you leave restarts when reopened and then earns base points only.", "Pozícia je uložená. Úloha, ktorú opustíš, sa po návrate spustí odznova a získa už len základné body.", "Pozice je uložená. Úloha, kterou opustíš, se po návratu spustí znovu a získá už jen základní body.")}</small>
+      <small>${leaving}</small>
       ${next("resume", t("Resume", "Pokračovať", "Pokračovat"))}${btn("play", t("Back to games", "Späť na hry", "Zpět na hry"), "text-button")}
       ${exitButton()}<small role="status" class="exit-status"></small>`,
       false,
@@ -35136,6 +35177,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
         sheet
           .querySelectorAll(".mode-pick button")
           .forEach((b) => b.classList.toggle("chosen", b.dataset.action === action));
+        fitSheet();
         break;
       }
       case "restart":
@@ -35217,13 +35259,15 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
         panel.level = Number(e.target.value);
         sheet.querySelector(".start-level label").textContent = grade(panel.level) + " / 30";
         sheet.querySelector(".start-level strong").textContent = stepPreview(panel.id, panel.level);
-        return showStart();
+        showStart();
+        return fitSheet();
       }
       if (e.target.id !== "level") return;
       panel.practiceLevel = Number(e.target.value);
       $(".game-instructions").textContent = instructions(panel.id, panel.practiceLevel);
       sheet.querySelector(".practice-controls label").textContent = grade(panel.practiceLevel) + " / 30";
       sheet.querySelector(".practice-controls strong").textContent = stepPreview(panel.id, panel.practiceLevel);
+      fitSheet();
     });
     sheet.addEventListener("close", () => {
       if (!sheet.open) resume();

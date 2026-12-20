@@ -1,5 +1,6 @@
 // Fair answers: no question grades a reading the player can defend, no wording gives the
-// answer away, and help that shows the answer again never raises the level.
+// answer away, help that shows the answer again never raises the level, and a question
+// reopened after leaving costs only what reopening gives away.
 import { games as dom, mount } from "./dom.mjs";
 import { gameModules, html } from "./page.mjs";
 
@@ -306,7 +307,18 @@ for (const [reason, shown] of [
   clock.api.assisted(reason);
   expect(!!clock.finish(true, 0).reshown === shown, `help: "${reason ?? "a preview"}" is${shown ? " not" : ""} shown again`);
 }
-expect(P.clock("sums", () => 0, true).finish(true, 0).reshown === true, "help: a reopened puzzle is not shown again");
+// Reopening a question starts it again. That shows the task again only in the games whose
+// question shows something and hides it before the answer: the pattern, cards, faces, motion,
+// tiles, layers, rule, route, facts, spoken lines or melody the player must hold in memory.
+const hiding = ["lake", "shift", "crew", "drift", "mosaic", "strata", "orders", "navigator", "brief", "relay", "queue", "dispatch", "echo"];
+const hides = T.ids.filter((id) => G[id].hidesTask === true);
+expect(hides.toSorted().join() === hiding.toSorted().join(), `reopen: the games that hide their task are ${hides.join(", ")}`);
+expect((html.match(/\bhidesTask: true,/g) || []).length === hiding.length, "reopen: hidesTask is not a property of each game");
+for (const id of T.ids) {
+  const reopened = P.clock(id, () => 0, true).finish(true, 0);
+  expect(reopened.assisted, `reopen: a reopened ${id} question keeps its speed bonus`);
+  expect(!!reopened.reshown === hiding.includes(id), `reopen: a reopened ${id} question is ${reopened.reshown ? "" : "not "}shown again`);
+}
 
 const day = T.today(new Date(2026, 11, 15));
 const help = { assisted: true, reshown: true, answerMs: 4000, readyMs: 0, studyMs: 0 };
@@ -342,6 +354,46 @@ for (const id of T.ids) {
   expect(first.flawless && clean.flawless && !helped.flawless, "badge: a set with help counted as flawless");
   expect(state.skills.sums.perfect === 2, `badge: ${state.skills.sums.perfect} flawless sets counted, not 2`);
   expect(!helped.record && clean.record, "record: a set with help set a personal best");
+}
+// A question reopened in a game that hides nothing is an ordinary answer without the speed bonus:
+// it raises the level, counts for the badge and a personal best, and moves the search for a level.
+const reopened = (id) => P.clock(id, () => 4000, true).finish(true, 0);
+for (const id of T.ids.filter((id) => !hiding.includes(id))) {
+  const back = playSet(chosen(id, 12), id, () => [true, reopened(id)]);
+  const bonus = T.unpaced(id) ? 13 : 0;
+  expect(back.run.answers.every((a) => a.points === 75 + 5 * a.r + bonus), `${id}: a reopened right answer earns ${back.points[0]} points`);
+  expect(back.result.rank > 12, `${id}: reopened right answers leave the level at ${back.result.rank}`);
+  expect(back.result.flawless, `${id}: a set of reopened right answers is not flawless`);
+}
+for (const id of hiding) {
+  const back = playSet(chosen(id, 12), id, () => [true, reopened(id)]);
+  expect(back.result.rank === 12 && !back.result.flawless, `${id}: a reopened question that shows its task again moved the level to ${back.result.rank}`);
+}
+// A set of Close Read left and reopened in its third question, all right: a badge, a personal
+// best and a higher level, as without leaving.
+{
+  const state = chosen("notes", 12);
+  playSet(state, "notes", (i) => [i === 0, null]);
+  const before = T.rank(state.skills.notes.rating);
+  const left = playSet(state, "notes", (i) => [true, i === 2 ? reopened("notes") : null]);
+  expect(left.result.flawless && state.skills.notes.perfect === 1, "notes: a set reopened once earned no badge");
+  expect(left.result.record, "notes: a set reopened once set no personal best");
+  expect(left.result.rank > before, `notes: a set reopened once left the level at ${left.result.rank}, from ${before}`);
+}
+// A personal best needs a set without help: reopening a game that hides its task is help.
+{
+  const state = chosen("lake", 12);
+  playSet(state, "lake", (i) => [i === 0, null]);
+  expect(!playSet(state, "lake", (i) => [true, i === 2 ? reopened("lake") : null]).result.record, "lake: a reopened set set a personal best");
+}
+// Find my level: a reopened question in a game that hides nothing climbs like any answer.
+{
+  const state = T.profile("en");
+  T.opening(state, "sums", "find", 12);
+  const run = T.start(state, "sums", "sums");
+  const { level } = run.placement;
+  T.assess(state, run, T.context(run, tFor("en")), true, 5, reopened("sums"));
+  expect(run.placement.level > level, "sums: a reopened right answer did not move the search for a level");
 }
 // Find my level: a right answer after help keeps the step; a miss after help steps down.
 for (const id of ["lake", "drift", "relay", "bridge", "sums"]) {
@@ -390,6 +442,37 @@ for (const id of ["reverse", "sums", "cipher"])
 for (const id of ["lake", "orders", "relay"])
   for (const how of [{}, { reason: "" }, { relaxed: true }])
     expect(scored(id, 60, how) === 138, `${id}: an unpaced answer lost its fixed bonus`);
+// What a reopened right answer earns at level 10: in a timed game 75 + 5 × 10 without the speed
+// bonus, in a game without a clock the same as unopened with its fixed bonus, and 75 where the
+// question shows its task again.
+for (const id of ["reverse", "sums", "cipher", "notes", "scale"])
+  for (const relaxed of [false, true]) expect(scored(id, 20, { resumed: true, relaxed }) === 125, `${id}: a reopened answer is not 125`);
+for (const id of ["shiftplan", "register", "recall", "bridge"])
+  expect(scored(id, 20, { resumed: true }) === scored(id, 20), `${id}: reopening an unpaced game cost points`);
+for (const id of hiding) expect(scored(id, 20, { resumed: true }) === 75, `${id}: a reopened answer is not the base 75`);
+
+// The comparison with the usual pace weighs each level by its own history: two sets with the
+// same answer times compare as the usual pace, and a reopened answer never enters it.
+{
+  const state = chosen("scale", 3);
+  const set = (ms, reopenedAt = -1) => {
+    T.opening(state, "scale", "choose", 3);
+    const run = T.start(state, "scale", "scale");
+    while (run.answers.length < G.scale.rounds) {
+      const back = run.answers.length === reopenedAt;
+      const clock = P.clock("scale", () => (back ? 9000 : ms), back);
+      T.assess(state, run, T.context(run, tFor("en")), true, ms / 1000, clock.finish(true, 0));
+    }
+    const comparison = P.compare(state, run);
+    T.record(state, "scale", day);
+    return comparison;
+  };
+  set(420);
+  const same = set(420);
+  const back = set(420, 2);
+  expect(same.samples === 7 && Math.abs(same.delta) === 0, `compare: equal times show ${same.delta} % over ${same.samples} answers`);
+  expect(back.samples === 6 && Math.abs(back.delta) === 0, `compare: a reopened answer shows ${back.delta} % over ${back.samples} answers`);
+}
 
 // The games: one Replay or Slow per question, the controls off after it, and the help marked.
 const D = dom();
@@ -498,9 +581,16 @@ expect(
   /Replay, Slow, Step by step, Show clue/.test(html) && /base 75 points/.test(html),
   "help: the Adaptive training sheet does not say what help costs",
 );
+expect(
+  /a puzzle that hides what you must remember/.test(html) && /Any other puzzle you leave and reopen/.test(html),
+  "reopen: the Adaptive training sheet does not say what reopening costs",
+);
+expect(/G\[id\]\.hidesTask\s*\?/.test(html), "reopen: the pause sheet does not say what leaving this game costs");
 
 if (failures.length) {
   console.error(failures.length + " unfair results:\n" + summary(failures));
   process.exit(1);
 }
-console.log("Passed fairness checks for 11 games and the price of help in all 44, in three languages.");
+console.log(
+  "Passed fairness checks for 11 games, the price of help in all 44 and of a reopened question in each, in three languages.",
+);
