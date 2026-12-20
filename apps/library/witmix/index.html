@@ -13,7 +13,7 @@
     "id": "library/witmix",
     "kind": "web",
     "name": "Witmix",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "GPL-3.0-or-later",
     "category": "game_puzzle",
     "icon": "psychology",
@@ -811,6 +811,21 @@ dialog[open],
 .sheet-inner > .primary {
     margin: 4px 0;
 }
+/* A game's sheet keeps Play in view: its footer sticks to the sheet's bottom edge and the
+   content scrolls under a short fade. In place, the footer takes only the button's room.
+   The sheet's scroll padding follows the footer's height, measured after layout. */
+.sheet-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    margin: -12px -24px;
+    padding: 12px 24px;
+    background: linear-gradient(transparent, var(--surface) 16px);
+}
+.sheet-foot > .primary {
+    margin: 4px 0;
+}
 .result-art {
     display: grid;
     place-items: center;
@@ -852,10 +867,140 @@ dialog[open],
     color: var(--dim);
     text-align: center;
 }
-.practice-controls input {
+.practice-controls input,
+.start-level input {
     width: 100%;
     min-height: 48px;
     accent-color: var(--accent);
+}
+/* Two ways to start a game: search for the level, or pick it. */
+.start-pick {
+    display: grid;
+    gap: 8px;
+}
+.start-pick button {
+    display: grid;
+    gap: 3px;
+    text-align: start;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+}
+.start-pick b {
+    font-size: 1rem;
+}
+.start-pick small {
+    color: var(--dim);
+    font-size: 0.86rem;
+    line-height: 1.3;
+}
+.start-pick [aria-pressed="true"] {
+    background: var(--soft);
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+.start-pick [aria-pressed="true"] b {
+    color: var(--accent);
+}
+/* The chosen way to start explains itself; the other shows its title only. */
+.start-pick [aria-pressed="false"] small {
+    display: none;
+}
+.start-level strong {
+    display: block;
+    color: var(--accent);
+    margin-top: 4px;
+}
+.adaptive-controls,
+.start-area {
+    display: grid;
+    gap: 12px;
+}
+.adaptive-controls[hidden],
+.start-area[hidden],
+.start-level[hidden] {
+    display: none;
+}
+.change-level {
+    align-self: center;
+    padding: 0 12px;
+}
+.start-offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 10px;
+    margin: -14px 0 -8px;
+    color: var(--dim);
+    font-size: 0.9rem;
+}
+.start-offer .text-button {
+    padding: 0 8px;
+}
+.place-note {
+    margin: 6px 0 0;
+    color: var(--dim);
+    font-size: 0.88rem;
+    line-height: 1.3;
+}
+.place-offer.text-button {
+    justify-content: flex-start;
+    padding: 0;
+    text-align: start;
+}
+/* The climb of a placement set: one dot per answer at the level it was asked. */
+.place-climb {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 4px 0 -4px;
+    overflow: visible;
+}
+.place-climb .grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+.place-climb .route {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    animation: climb-draw 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+.place-climb g {
+    animation: climb-dot 0.34s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    animation-delay: calc(var(--i) * 0.16s + 0.1s);
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
+.place-climb circle {
+    fill: var(--accent);
+    stroke: var(--surface);
+    stroke-width: 3;
+}
+.place-climb .miss circle {
+    fill: #ff8266;
+}
+.place-climb text {
+    fill: var(--ink);
+    font: 700 12px var(--head);
+    text-anchor: middle;
+}
+@keyframes climb-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+@keyframes climb-dot {
+    from {
+        opacity: 0;
+        transform: scale(0.2);
+    }
 }
 .toggle {
     text-align: left;
@@ -1252,6 +1397,10 @@ dialog[open],
 #feedback.timed.paused .primary:after {
     animation-play-state: paused;
 }
+/* The clock stops while paused, so the puzzle cannot be studied behind the sheet. */
+.game-shell.paused #board {
+    visibility: hidden;
+}
 @keyframes advance-bar {
     from {
         transform: scaleX(1);
@@ -1556,6 +1705,10 @@ dialog[open],
         padding: 15px 18px 20px;
         gap: 13px;
     }
+    .sheet-foot {
+        margin-inline: -18px;
+        padding-inline: 18px;
+    }
     .sheet-inner h2 {
         font-size: 1.4rem;
     }
@@ -1737,9 +1890,11 @@ dialog[open],
 .library-search input::-webkit-search-cancel-button {
     display: none;
 }
+/* A 48 px target that takes the room of a 44 px one. */
 .search-button {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
+    margin: -2px;
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -9196,7 +9351,7 @@ dialog[open],
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 46px;
+    min-height: 48px;
     padding: 8px 18px;
     font-size: 0.9rem;
     font-weight: 650;
@@ -9514,7 +9669,7 @@ dialog[open],
     }
     .hero-actions .focus-button {
         padding: 9px 12px;
-        min-height: 46px;
+        min-height: 48px;
         font-size: 0.82rem;
     }
     .mx-panel,
@@ -9723,8 +9878,10 @@ dialog[open],
     gap: 8px;
     flex-wrap: wrap;
 }
+/* 48 px targets in the room of 44 px ones, so the shelves stay where they were. */
 .shelf-toolbar button {
-    min-height: 44px;
+    min-height: 48px;
+    margin-block: -2px;
     font-size: 0.88rem;
     font-weight: 650;
     gap: 7px;
@@ -10621,11 +10778,15 @@ dialog[open],
     display: block;
     background: transparent;
     width: 100%;
-    min-height: 44px;
+    min-height: 48px;
     border-radius: 0;
     border-top: 1px solid var(--line);
     font-size: .9rem;
     font-weight: 650;
+}
+/* The 48 px review row takes 4 px from the space below the card, so what follows stays put. */
+.pt-recap:has(> .retry-button) + .pt-actions {
+    margin-top: calc(clamp(18px, 3svh, 32px) - 4px);
 }
 .pt-result .result-options button {
     padding-inline: 5px;
@@ -10681,6 +10842,12 @@ dialog[open],
     }
     .pt-actions {
         margin: 15px 0 9px;
+    }
+    .pt-recap:has(> .retry-button) {
+        margin-bottom: 0;
+    }
+    .pt-recap:has(> .retry-button) + .pt-actions {
+        margin-top: 11px;
     }
     .pt-actions h2 {
         font-size: 1rem;
@@ -11476,9 +11643,10 @@ dialog[open],
   // Each higher band introduces one idea. Let the player learn a new
   // operation with smaller numbers before increasing the mental load again.
   // Number of tiles, largest value, operators, expected seconds, smallest
-  // value. Non-overlapping ranges make the larger-number steps tangible.
+  // value. Higher ranges within an operation make the larger-number steps
+  // tangible, and the products grow from step to step without a jump.
   const arithmetic = [
-    [6, 7, "+", 5, 1],
+    [6, 9, "+", 5, 1],
     [6, 17, "+", 6, 8],
     [9, 21, "+", 8, 10],
     [9, 12, "++", 9, 1],
@@ -11490,7 +11658,7 @@ dialog[open],
     [9, 35, "++−", 22, 6],
     [9, 57, "+−−", 25, 12],
     [9, 12, "×+", 23, 1],
-    [9, 23, "×+", 27, 13],
+    [9, 17, "×+", 25, 7],
     [9, 24, "×+−", 31, 5],
     [9, 23, "×+×", 37, 5],
   ];
@@ -11543,7 +11711,10 @@ dialog[open],
       }
     }
     choose([]);
-    const sorted = [...totals.keys()].sort((a, b) => a - b);
+    // A single subtraction among additions keeps the target positive. Negative
+    // targets arrive with the second subtraction, under Signed arithmetic.
+    const positive = !signs.includes("×") && signs.split("−").length === 2;
+    const sorted = [...totals.keys()].filter((sum) => !positive || sum > 0).sort((a, b) => a - b);
     const trim = Math.floor(sorted.length * 0.18);
     const middle = sorted.slice(trim, sorted.length - trim);
     const preferred = middle.filter((sum) => {
@@ -11738,7 +11909,8 @@ dialog[open],
     const turns = masks.map(() => 0);
     const groups = masks.map(() => 0);
     const mixed = [path[1], ...shuffle(path.slice(2, -1)).slice(0, scramble - 1)];
-    const simpleTurns = rank <= (ctx.stepped === false ? 5 : 4);
+    // The first round of the first levels turns each tile once; later rounds vary the turns.
+    const simpleTurns = rank <= (ctx.stepped === false ? 5 : 4) && (ctx.stepped === false || !ctx.round);
     for (const i of mixed) turns[i] = masks[i] % 5 === 0 || simpleTurns ? 3 : 1 + Math.floor(random() * 3);
     // Matching tokens connect distant parts of the solution. Give both
     // members the same twist, so the inverse moves always remain legal.
@@ -12000,7 +12172,6 @@ dialog[open],
   }
 
   const pitches = [392, 440, 523, 587, 659, 784, 880, 1047, 1175];
-  let slowLake = false;
   function echoPattern({ rank, round, random, seen, stepped }) {
     const reverse = rank >= 13 && (round === 2 || (round > 0 && random() < (rank - 10) / 25));
     // Length belongs to the player's level. Starting another set, or switching
@@ -12025,10 +12196,11 @@ dialog[open],
 
   games.lake = {
     title: ["Pulse Trace", "Stopa pulzu", "Stopa pulzu"],
+    hidesTask: true,
     hint: ["Watch the circles, then tap them.", "Sleduj kruhy, potom na ne ťukaj.", "Sleduj kruhy, pak na ně klepej."],
     how: [
-      "Tap the keys in the order they light up. If the cue says Backwards, start with the last pulse. Before your first tap you can replay or slow the pattern down.",
-      "Ťukaj na kruhy v poradí, v akom sa rozsvietili. Pri pokyne Odzadu začni posledným pulzom. Pred prvým ťuknutím si môžeš ukážku zopakovať alebo spomaliť.", "Klepej na kruhy v pořadí, v jakém se rozsvítily. Při pokynu Pozpátku začni posledním pulzem. Před prvním klepnutím si můžeš ukázku zopakovat nebo zpomalit.",
+      "Tap the keys in the order they light up. If the cue says Backwards, start with the last pulse. Before your first tap you can watch the pattern once more, at full speed or slowly.",
+      "Ťukaj na kruhy v poradí, v akom sa rozsvietili. Pri pokyne Odzadu začni posledným pulzom. Pred prvým ťuknutím si môžeš ukážku raz zopakovať, normálne alebo pomaly.", "Klepej na kruhy v pořadí, v jakém se rozsvítily. Při pokynu Pozpátku začni posledním pulzem. Před prvním klepnutím si můžeš ukázku jednou zopakovat, normálně nebo pomalu.",
     ],
     rounds: 5,
     createPuzzle: echoPattern,
@@ -12077,7 +12249,7 @@ dialog[open],
               <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
                 <path d="M5 8a8 8 0 1 1-1 7M5 3v6h6"/></svg>
             </button>
-            <button type="button" class="fl-slow" aria-pressed="${slowLake}">
+            <button type="button" class="fl-slow" aria-pressed="false">
               <svg viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M3 18a10 10 0 1 1 18 0M12 14L7 9"/><circle cx="12" cy="14" r="1.6"/></svg>
               ${t("Slow", "Pomaly", "Pomalu")}
             </button>
@@ -12107,12 +12279,18 @@ dialog[open],
         pads.forEach((pad, j) => pad.classList.toggle("fl-open", i === j));
         if (i !== undefined) ctx.tone(pitches[i]);
       }
-      function play() {
+      // The first showing is at full speed. One replay a question, at full speed or slowly,
+      // shows the pattern again, so both buttons turn off after it.
+      function play(slowly = false) {
         // A replay cancels any in-flight highlights without touching the shell's pause-aware timers.
         const token = ++take;
-        if (token > 1 || slowLake) ctx.perf?.assisted();
+        if (token > 1) {
+          ctx.perf?.assisted("replay");
+          slow.disabled = again.disabled = true;
+          slow.setAttribute("aria-pressed", String(slowly));
+        }
         ctx.perf?.study();
-        const beat = (820 - 14 * rank) * (slowLake ? 1.65 : 1);
+        const beat = (820 - 14 * rank) * (slowly ? 1.65 : 1);
         const watch = t("Watch", "Sleduj", "Sleduj");
         turn(false);
         show();
@@ -12139,12 +12317,8 @@ dialog[open],
         }
         ctx.after(() => pulse(0), 630);
       }
-      again.addEventListener("click", play);
-      slow.addEventListener("click", () => {
-        slowLake = !slowLake;
-        slow.setAttribute("aria-pressed", String(slowLake));
-        play();
-      });
+      again.addEventListener("click", () => play());
+      slow.addEventListener("click", () => play(true));
       root.querySelector(".fl-pads").addEventListener("keydown", (event) => {
         const index = pads.indexOf(event.target);
         const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[event.key];
@@ -12485,6 +12659,7 @@ dialog[open],
   let nextPineRound;
   games.shift = {
     title: ["N-Back", "N-späť", "N-zpět"],
+    hidesTask: true,
     hint: ["Compare the first and last cards.", "Porovnaj prvú a poslednú kartu.", "Porovnej první a poslední kartu."],
     how: [
       "Remember the cards from left to right. Does the new card match the one hidden under the question mark? For 1 back compare with the previous card. For 2 back skip one card. Later the corner must match too.",
@@ -14106,7 +14281,7 @@ dialog[open],
     const bank = ctx.legacy ? groups[level] : groups[level].concat(families[level]);
     const indices = bank.map((_, i) => i);
     const fresh = indices.filter((i) => !ctx.seen.has(key(i)));
-    // The host remembers 30 clues. Once a tier is exhausted, revisit its
+    // The host remembers the last 30 items. Once a tier is exhausted, revisit its
     // oldest third, moving each new draw to the back of the queue.
     const age = [...ctx.seen];
     const oldest = indices.sort((a, b) => age.indexOf(key(a)) - age.indexOf(key(b))).slice(0, 8);
@@ -15755,7 +15930,8 @@ dialog[open],
       "Čti vlastním tempem nebo si pomocí tlačítka Číst v tempu postupně zvýrazňuj věty. Klepni na Zobrazit otázku a vyber jednu odpověď jen podle textu. Text zůstane viditelný.",
     ],
     rounds: 5,
-    demand: ({ rank }) => 10 + rank * 0.78,
+    // The passages grow with the level. The base gives the first passage the same reading pace.
+    demand: ({ rank }) => 17.5 + rank * 0.55,
     createPuzzle: puzzle,
     mount,
   };
@@ -15830,7 +16006,10 @@ dialog[open],
     const n = rank < 6 ? 3 : rank < 17 ? 4 : 5;
     const pool = orders[n - 3];
     const answer = pool[Math.floor(random() * pool.length)];
-    const items = t(["Bolt", "Cross", "Kite", "Grid", "Star"], ["Blesk", "Kríž", "Drak", "Sieť", "Hviezda"], ["Blesk","Kříž","Drak","Mřížka","Hvězda"]);
+    // With fewer than five tiles, draw which symbols appear.
+    const names = t(["Bolt", "Cross", "Kite", "Grid", "Star"], ["Blesk", "Kríž", "Drak", "Sieť", "Hviezda"], ["Blesk","Kříž","Drak","Mřížka","Hvězda"]);
+    const symbols = n < 5 ? shuffle([0, 1, 2, 3, 4]).slice(0, n) : [0, 1, 2, 3, 4];
+    const items = symbols.map((i) => names[i]);
     const clues = [];
     const add = (test, text, weight = 0, kind) => {
       if (test(answer)) clues.push(stepped ? { test, text, weight, kind } : { test, text, weight });
@@ -15883,7 +16062,7 @@ dialog[open],
       const selected = chooseClues(pool, both, patterns[step]);
       const distance = step < 1 ? 2 : step < 5 ? 3 : step < 11 ? 4 : 5;
       const start = shuffle(pool).find((p) => p.filter((j, i) => j !== answer[i]).length === distance);
-      return { answer, items, start: start.slice(), used: shuffle(selected), all: pool };
+      return { answer, items, symbols, start: start.slice(), used: shuffle(selected), all: pool };
     }
     if (rank >= 24) {
       // Start harder puzzles with relative constraints, then minimize simpler ones first.
@@ -15906,7 +16085,7 @@ dialog[open],
     const start = shuffle(pool)
       .find((p) => distance(p) >= (rank < 10 ? 2 : rank < 27 ? n - 1 : n))
       .slice();
-    return { answer, items, start, used, all: pool };
+    return { answer, items, symbols, start, used, all: pool };
   }
   window.PipGames.clues = {
     title: ["Order Logic", "Poradie", "Pořadí"],
@@ -15920,7 +16099,7 @@ dialog[open],
     createPuzzle: generate,
     mount(ctx) {
       const { t, root } = ctx;
-      const { answer, items, start, used } = generate(ctx);
+      const { answer, items, symbols, start, used } = generate(ctx);
       // Placing each displaced tile by a direct swap resolves one cycle of
       // length n in n - 1 moves. A tap pair and a drag are the same swap.
       const sample = start.slice();
@@ -15949,7 +16128,7 @@ dialog[open],
           const tile = start[i];
           b.setAttribute("aria-pressed", String(pick === i));
           b.setAttribute("aria-label", `${i + 1}, ${items[tile]}`);
-          b.querySelector("span").innerHTML = glyph(tile) + items[tile];
+          b.querySelector("span").innerHTML = glyph(symbols[tile]) + items[tile];
         });
       }
       function swap(a, b) {
@@ -16041,7 +16220,7 @@ dialog[open],
     const expr = (label, n, d = 1) => ({ label, n, d });
     const calc = (value) => {
       const k = int(2, rank < 4 ? 8 : 28);
-      return value < k || random() < 0.45 ? expr(`${value + k} − ${k}`, value) : expr(`${value - k} + ${k}`, value);
+      return value <= k || random() < 0.45 ? expr(`${value + k} − ${k}`, value) : expr(`${value - k} + ${k}`, value);
     };
     const delta = () => stepped && [2, 5, 7, 10, 12, 14].includes(step)
       ? int(-1, 1)
@@ -16209,29 +16388,29 @@ dialog[open],
       "Nejbližší autobus se vydá na cestu|Nejbližší autobus odjede|Poslední autobus odjede|Nejbližší autobus přijede",
     ],
     [
-      "The park will open once again|The park will reopen|The park may reopen|The park will close",
-      "Park bude opätovne otvorený|Park opäť otvoria|Park možno otvoria|Park zatvoria",
-      "Park bude opětovně otevřen|Park znovu otevřou|Park možná otevřou|Park zavřou",
+      "The park will open once again|The park will reopen|The park will close|The park may reopen",
+      "Park bude opätovne otvorený|Park opäť otvoria|Park zatvoria|Park možno otvoria",
+      "Park bude opětovně otevřen|Park znovu otevřou|Park zavřou|Park možná otevřou",
     ],
     [
-      "We will make an announcement of the results|We will announce the results|We may announce results|We will check the results",
-      "Uskutočníme vyhlásenie výsledkov|Vyhlásime výsledky|Možno oznámime výsledky|Overíme výsledky",
-      "Provedeme vyhlášení výsledků|Vyhlásíme výsledky|Možná oznámíme výsledky|Ověříme výsledky",
+      "We will make an announcement of the results|We will announce the results|We will check the results|We may announce results",
+      "Uskutočníme vyhlásenie výsledkov|Vyhlásime výsledky|Overíme výsledky|Možno oznámime výsledky",
+      "Provedeme vyhlášení výsledků|Vyhlásíme výsledky|Ověříme výsledky|Možná oznámíme výsledky",
     ],
     [
-      "The race is expected to come to an end|The race is expected to end|The race will end|The race should start",
-      "Očakáva sa ukončenie pretekov|Preteky by sa mali skončiť|Preteky sa skončia|Preteky by sa mali začať",
-      "Očekává se ukončení závodu|Závod by měl skončit|Závod skončí|Závod by měl začít",
+      "The race is expected to come to an end|The race is expected to end|The race should start|The race will end",
+      "Očakáva sa ukončenie pretekov|Preteky by sa mali skončiť|Preteky by sa mali začať|Preteky sa skončia",
+      "Očekává se ukončení závodu|Závod by měl skončit|Závod by měl začít|Závod skončí",
     ],
     [
-      "We will begin the sale of tickets|We will start selling tickets|We may sell tickets|Ticket sales end",
-      "Začneme s predajom vstupeniek|Začneme predávať vstupenky|Možno predáme lístky|Predaj lístkov končí",
-      "Zahájíme prodej vstupenek|Začneme prodávat lístky|Možná prodáme lístky|Prodej lístků končí",
+      "We will begin the sale of tickets|We will start selling tickets|Ticket sales end|We may sell tickets",
+      "Začneme s predajom vstupeniek|Začneme predávať vstupenky|Predaj lístkov končí|Možno predáme lístky",
+      "Zahájíme prodej vstupenek|Začneme prodávat lístky|Prodej lístků končí|Možná prodáme lístky",
     ],
     [
-      "The market will cease trading|The market will close|The market may close|The market opens",
-      "Trh ukončí prevádzku|Trh sa zatvorí|Trh sa možno zatvorí|Trh sa otvorí",
-      "Trh ukončí svůj provoz|Trh zavře|Trh možná zavře|Trh otevře",
+      "The market will cease trading|The market will close|The market opens|The market may close",
+      "Trh ukončí prevádzku|Trh sa zatvorí|Trh sa otvorí|Trh sa možno zatvorí",
+      "Trh ukončí svůj provoz|Trh zavře|Trh otevře|Trh možná zavře",
     ],
     [
       "We plan to make a visit to the mill|We plan to visit the mill|We visited the mill|We plan to leave the mill",
@@ -16267,14 +16446,14 @@ dialog[open],
 
   const times = [
     [
-      "at the hour of noon|at noon|by noon|after noon",
-      "o dvanástej na poludnie|na poludnie|do poludnia|po poludní",
-      "ve dvanáct hodin v poledne|v poledne|do poledne|po poledni",
+      "at the hour of noon|at noon|after noon|by noon",
+      "o dvanástej na poludnie|na poludnie|po poludní|do poludnia",
+      "ve dvanáct hodin v poledne|v poledne|po poledni|do poledne",
     ],
     [
-      "during the morning tomorrow|tomorrow morning|tomorrow|this morning",
-      "zajtra v ranných hodinách|zajtra ráno|zajtra|dnes ráno",
-      "zítra v ranních hodinách|zítra ráno|zítra|dnes ráno",
+      "during the morning tomorrow|tomorrow morning|this morning|tomorrow",
+      "zajtra v ranných hodinách|zajtra ráno|dnes ráno|zajtra",
+      "zítra v ranních hodinách|zítra ráno|dnes ráno|zítra",
     ],
     [
       "at some point this evening|this evening|today|tonight at nine",
@@ -16282,9 +16461,9 @@ dialog[open],
       "někdy v průběhu dnešního večera|dnes večer|dnes|dnes v devět",
     ],
     [
-      "at the same time as sunset|at sunset|by sunset|after sunset",
-      "v čase západu slnka|pri západe slnka|do západu slnka|po západe slnka",
-      "v době západu slunce|při západu slunce|do západu slunce|po západu slunce",
+      "at the same time as sunset|at sunset|after sunset|by sunset",
+      "v čase západu slnka|pri západe slnka|po západe slnka|do západu slnka",
+      "v době západu slunce|při západu slunce|po západu slunce|do západu slunce",
     ],
     [
       "at a time earlier than noon|before noon|at noon|by noon",
@@ -16297,9 +16476,9 @@ dialog[open],
       "v den následující po dnešku|zítra|dnes|do jednoho dne",
     ],
     [
-      "in two hours from now|in two hours|within two hours|in an hour",
-      "o dve hodiny odteraz|o dve hodiny|do dvoch hodín|o hodinu",
-      "za dvě hodiny od této chvíle|za dvě hodiny|do dvou hodin|za hodinu",
+      "in two hours from now|in two hours|in an hour|within two hours",
+      "o dve hodiny odteraz|o dve hodiny|o hodinu|do dvoch hodín",
+      "za dvě hodiny od této chvíle|za dvě hodiny|za hodinu|do dvou hodin",
     ],
     [
       "at approximately nine in the morning|around 9 am|at 9 am|by 9 am",
@@ -16307,9 +16486,9 @@ dialog[open],
       "přibližně v devět hodin ráno|kolem 9.00|v 9.00|do 9.00",
     ],
     [
-      "at six in the evening at the latest|by 6 pm|at 6 pm|after 6 pm",
-      "najneskôr o šiestej večer|do 18.00|o 18.00|po 18.00",
-      "nejpozději v šest hodin večer|do 18.00|v 18.00|po 18.00",
+      "at six in the evening at the latest|by 6 pm|after 6 pm|at 6 pm",
+      "najneskôr o šiestej večer|do 18.00|po 18.00|o 18.00",
+      "nejpozději v šest hodin večer|do 18.00|po 18.00|v 18.00",
     ],
     [
       "at some point after lunch|after lunch|at lunch|right after lunch",
@@ -16332,9 +16511,9 @@ dialog[open],
       "v čase, který bude teprve určen|v dosud neurčený čas|ještě dnes|podle plánu",
     ],
     [
-      "at some point during the coming weekend|this weekend|by the weekend|on Saturday",
-      "niekedy počas najbližšieho víkendu|tento víkend|do víkendu|v sobotu",
-      "někdy během nadcházejícího víkendu|tento víkend|do víkendu|v sobotu",
+      "at some point during the coming weekend|this weekend|on Saturday|by the weekend",
+      "niekedy počas najbližšieho víkendu|tento víkend|v sobotu|do víkendu",
+      "někdy během nadcházejícího víkendu|tento víkend|v sobotu|do víkendu",
     ],
     [
       "in the early part of the afternoon|early in the afternoon|this morning|late in the afternoon",
@@ -16342,9 +16521,9 @@ dialog[open],
       "v časných odpoledních hodinách|brzy odpoledne|dopoledne|pozdě odpoledne",
     ],
     [
-      "immediately following the speech|right after the speech|after the speech|during the speech",
-      "bezprostredne po skončení prejavu|hneď po prejave|po prejave|počas prejavu",
-      "bezprostředně po skončení projevu|hned po projevu|po projevu|během projevu",
+      "immediately following the speech|right after the speech|during the speech|after the speech",
+      "bezprostredne po skončení prejavu|hneď po prejave|počas prejavu|po prejave",
+      "bezprostředně po skončení projevu|hned po projevu|během projevu|po projevu",
     ],
   ];
 
@@ -17055,8 +17234,8 @@ dialog[open],
       if (rank >= 25 || round >= 3) keys = ["role", "item"];
     } else if (rank >= 19) keys = [["name"], ["item"], ["role"]][(round + 1) % 3];
     else if (rank >= 11 && round % 2 === 0) keys = ["item"];
-    const candidates = rank >= 29 ? [crew[attributes.indexOf(pairs[0])]]
-      : keys[0] === "name" && similar ? crew.slice(0, 2 * similar) : crew;
+    // Any face can be asked about. Look-alike names make some answers harder, not all.
+    const candidates = rank >= 29 ? [crew[attributes.indexOf(pairs[0])]] : crew;
     const correct = people.indexOf(candidates[Math.floor(random() * candidates.length)]);
     const question = keys.map((key) => people[correct][key]).join(" + ");
     return { study, people, correct, keys, question };
@@ -17158,6 +17337,7 @@ dialog[open],
   window.PipGames.crew = {
     sampleFace: (i) => pictures[i],
     title: ["Introductions", "Zoznámenie", "Seznámení"],
+    hidesTask: true,
     hint: ["Remember each profile.", "Zapamätaj si profily.", "Zapamatuj si profily."],
     how: [
       "Study the portraits before you hide the labels. Choose the face that matches the prompt, even if the order changes. Later, match both a city and a field of work.",
@@ -17341,9 +17521,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         t("Venue", "Miesto", "Místo"),
         translated(
           ctx,
-          "in Hall A|in Hall B|in Studio 2|in Studio 3|in the courtyard|in the garden|on the terrace|in Room 12|in Room 21|in the lobby|on the main stage|on the small stage",
-          "v sále A|v sále B|v štúdiu 2|v štúdiu 3|na nádvorí|v záhrade|na terase|v miestnosti 12|v miestnosti 21|vo vstupnej hale|na hlavnom pódiu|na malom pódiu",
-          "v sále A|v sále B|ve studiu 2|ve studiu 3|na nádvoří|na zahradě|na terase|v místnosti 12|v místnosti 21|ve vstupní hale|na hlavním pódiu|na malém pódiu",
+          "in Hall A|in Hall B|in Studio 2|in Studio 3|in the courtyard|in the garden|in Room 12|in Room 21|on the terrace|in the lobby|on the main stage|on the small stage",
+          "v sále A|v sále B|v štúdiu 2|v štúdiu 3|na nádvorí|v záhrade|v miestnosti 12|v miestnosti 21|na terase|vo vstupnej hale|na hlavnom pódiu|na malom pódiu",
+          "v sále A|v sále B|ve studiu 2|ve studiu 3|na nádvoří|na zahradě|v místnosti 12|v místnosti 21|na terase|ve vstupní hale|na hlavním pódiu|na malém pódiu",
         ),
       ],
       [
@@ -17368,9 +17548,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         t("Condition", "Podmienka", "Podmínka"),
         translated(
           ctx,
-          "if ten people sign up|if twelve people sign up|if funding arrives|if tickets sell out|unless the venue closes|unless the team cancels|if staff are available|if the guest accepts",
-          "ak sa prihlási desať ľudí|ak sa prihlási dvanásť ľudí|ak príde dotácia|ak sa vypredajú lístky|ak priestory nezatvoria|ak tím podujatie nezruší|ak bude k dispozícii personál|ak hosť prijme pozvanie",
-          "pokud se přihlásí deset lidí|pokud se přihlásí dvanáct lidí|pokud dorazí dotace|pokud se vyprodají lístky|pokud prostory nezavřou|pokud tým akci nezruší|pokud bude k dispozici personál|pokud host přijme pozvání",
+          "if ten people sign up|if twelve people sign up|if tickets sell out|if half the tickets sell|unless the venue closes|unless the team cancels|if staff are available|if volunteers are available",
+          "ak sa prihlási desať ľudí|ak sa prihlási dvanásť ľudí|ak sa vypredajú lístky|ak sa predá polovica lístkov|ak priestory nezatvoria|ak tím podujatie nezruší|ak bude k dispozícii personál|ak budú k dispozícii dobrovoľníci",
+          "pokud se přihlásí deset lidí|pokud se přihlásí dvanáct lidí|pokud se vyprodají lístky|pokud se prodá polovina lístků|pokud prostory nezavřou|pokud tým akci nezruší|pokud bude k dispozici personál|pokud budou k dispozici dobrovolníci",
         ),
       ],
     ].slice(0, ctx.stepped ? 3 + +(rank >= 9) + +(rank >= 17) + +(rank >= 25) : [3, 3, 4, 4, 5, 6][level - 1]);
@@ -18517,7 +18697,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   // at each transition, since natural prose often allows several readings.
   const links = {
     r: ["As a result,", "Preto", "Show a result", "Dôsledok", "Proto", "Důsledek"],
-    c: ["However,", "Napriek tomu", "Contrast", "Protiklad", "Přesto", "Protiklad"],
+    c: ["However,", "Avšak", "Contrast", "Protiklad", "Avšak", "Protiklad"],
     e: ["For example,", "Napríklad", "Give an example", "Príklad", "Například", "Uveď příklad"],
     m: ["Meanwhile,", "Medzitým", "At the same time", "Súbežne", "Mezitím", "Současně"],
     a: ["Instead,", "Namiesto toho", "Give an alternative", "Náhrada", "Místo toho", "Nabídni náhradu"],
@@ -18527,24 +18707,30 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     d: ["Specifically,", "Presnejšie", "Be more precise", "Spresnenie", "Přesněji", "Upřesni"],
     f: ["In addition,", "Okrem toho", "Add another point", "Ďalší bod", "Navíc", "Přidej další bod"],
   };
+  // A story's fifth field lists, gap by gap, the other links that also read naturally
+  // there in English, Slovak or Czech. They are never offered as wrong options.
+  // "Avšak" is a conjunction, so a clause after a contrast gap carries no clitic.
   const stories = [
     [
       "arc",
       "The lift was out|we took the stairs|the climb took longer|we arrived on time",
-      "Výťah nešiel|sme išli po schodoch|nám výstup trval dlhšie|sme prišli načas",
-      "Výtah nejel|jsme šli po schodech|nám výstup trval déle|jsme přišli včas",
+      "Výťah nešiel|sme išli po schodoch|nám výstup trval dlhšie|všetci dorazili načas",
+      "Výtah nejel|jsme šli po schodech|nám výstup trval déle|všichni dorazili včas",
+      "r||l",
     ],
     [
       "edr",
       "The kitchen needs repairs|one tap leaks|it loses a litre an hour|we called a plumber",
       "Kuchyňa potrebuje opravu|jeden kohútik tečie|z neho za hodinu vytečie liter|sme zavolali inštalatéra",
       "Kuchyň potřebuje opravit|jeden kohoutek teče|z něj za hodinu vyteče litr vody|jsme zavolali instalatéra",
+      "d|r|l",
     ],
     [
       "mcl",
       "Leo was making soup|Mia was setting the table|there were no bowls left|someone brought a stack",
       "Leo varil polievku|Mia prestierala|nezostala ani jedna miska|niekto priniesol celý stoh",
       "Leo vařil polévku|Mia prostírala|nezbyla ani jedna miska|někdo přinesl celý stoh",
+      "||r",
     ],
     [
       "prd",
@@ -18557,12 +18743,14 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "The shop advertised a sale|the price stayed the same|we skipped the purchase|we borrowed a tent",
       "Obchod ohlásil výpredaj|cena zostala rovnaká|sme stan nekúpili|sme si ho požičali",
       "Obchod ohlásil výprodej|cena zůstala stejná|jsme stan nekoupili|jsme si ho půjčili",
+      "||rl",
     ],
     [
       "fre",
       "The venue has more seats|it has a bigger stage|we can host larger groups|an orchestra will fit",
       "V sále je viac miest|má väčšie pódium|môžeme pozvať väčšie súbory|sa sem zmestí orchester",
       "V sále je víc míst|má větší jeviště|můžeme pozvat větší soubory|se sem vejde orchestr",
+      "||df",
     ],
     [
       "dor",
@@ -18575,30 +18763,34 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "The play could not run outside|we moved indoors|the hall was too small|we added a second show",
       "Hra sa vonku nedala uviesť|sme sa presunuli dnu|bola sála príliš malá|sme pridali ďalšie predstavenie",
       "Hru nešlo uvést venku|jsme se přesunuli dovnitř|byl sál příliš malý|jsme přidali další představení",
+      "r||l",
     ],
     [
       "rml",
       "The printer broke|Eva copied the signs by hand|Max repaired the printer|we printed extra copies",
       "Tlačiareň sa pokazila|Eva prepísala nápisy ručne|Max opravil tlačiareň|sme vytlačili ďalšie kópie",
       "Tiskárna se porouchala|Eva přepsala nápisy ručně|Max opravil tiskárnu|jsme vytiskli další kopie",
+      "a|l|r",
     ],
     [
       "efc",
       "Several services are free|you can borrow bikes|maps cost nothing|lunch costs extra",
-      "Viaceré služby sú zadarmo|si môžete požičať bicykle|sú aj mapy bezplatné|za obed si priplatíte",
-      "Několik služeb poskytujeme zdarma|si můžete půjčit kola|jsou zdarma i mapy|si za oběd připlatíte",
+      "Viaceré služby sú zadarmo|si môžete požičať bicykle|sú aj mapy bezplatné|obed je za príplatok",
+      "Několik služeb poskytujeme zdarma|si můžete půjčit kola|jsou zdarma i mapy|oběd je za příplatek",
+      "d||",
     ],
     [
       "cro",
       "The guide knew the route|the signs had changed|we must check the map|we might miss a turn",
-      "Sprievodca trasu poznal|značky sa zmenili|musíme pozrieť mapu|možno prehliadneme odbočku",
-      "Průvodce trasu znal|se značky změnily|se musíme podívat do mapy|možná přehlédneme odbočku",
+      "Sprievodca trasu poznal|značky boli nové|musíme pozrieť mapu|možno prehliadneme odbočku",
+      "Průvodce trasu znal|značky byly nové|se musíme podívat do mapy|možná přehlédneme odbočku",
     ],
     [
       "adr",
       "The tram is unavailable|a bus runs this route|it runs twice an hour|waits are longer than before",
       "Električka nepremáva|na trase jazdí autobus|chodí dvakrát za hodinu|čakáme dlhšie ako kedysi",
       "Tramvaj nejezdí|po trase jezdí autobus|jezdí dvakrát za hodinu|čekáme déle než dřív",
+      "r||",
     ],
     [
       "mrc",
@@ -18611,36 +18803,42 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "I needed a room|I needed space for twelve|all the rooms were booked|we met online",
       "Potrebovala som miestnosť|som potrebovala priestor pre dvanástich|boli všetky miestnosti obsadené|sme sa stretli online",
       "Potřebovala jsem místnost|jsem potřebovala prostor pro dvanáct lidí|byly všechny místnosti obsazené|jsme se sešli online",
+      "||r",
     ],
     [
       "prl",
       "The clock shows noon now|it was an hour slow|we missed the opening scene|we watched a replay",
       "Hodiny teraz ukazujú poludnie|meškali hodinu|sme zmeškali úvodnú scénu|sme si pozreli záznam",
       "Hodiny teď ukazují poledne|se o hodinu zpožďovaly|jsme zmeškali úvodní scénu|jsme se podívali na záznam",
+      "||ar",
     ],
     [
       "rfa",
       "The bridge closed|the bus stopped running|taxis could not cross|we took the ferry",
       "Most uzavreli|autobus prestal jazdiť|nemohli prejsť ani taxíky|sme sa odviezli trajektom",
       "Most uzavřeli|autobus přestal jezdit|nemohly projet ani taxíky|jsme se svezli trajektem",
+      "||r",
     ],
     [
       "lec",
       "We started with simple songs|we tried harder pieces|we sang a four-part canon|everyone kept up",
       "Začali sme jednoduchými piesňami|sme skúsili ťažšie skladby|sme spievali štvorhlasný kánon|všetci stačili tempu",
       "Začali jsme jednoduchými písněmi|jsme zkusili těžší skladby|jsme zpívali čtyřhlasý kánon|všichni udrželi tempo",
+      "|dl|",
     ],
     [
       "doc",
       "The paper needs a new title|we need a shorter one|it will not fit|the editor wants the original",
       "Článok potrebuje nový názov|potrebujeme kratší názov|sa nezmestí|redaktor chce pôvodný názov",
       "Článek potřebuje nový název|potřebujeme kratší název|se nevejde|chce redaktor ponechat původní název",
+      "||m",
     ],
     [
       "ref",
       "The club grew|we added activities|we now run a book circle|we offer weekly chess",
       "Klub sa rozrástol|sme pridali aktivity|teraz vedieme čitateľský krúžok|ponúkame každý týždeň šach",
       "Klub se rozrostl|jsme přidali nové aktivity|teď vedeme čtenářský kroužek|každý týden nabízíme šachy",
+      "|d|",
     ],
     [
       "par",
@@ -18653,18 +18851,20 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "The sky was clear at dawn|clouds gathered|the wind grew stronger|the pilot delayed takeoff",
       "Za úsvitu bolo jasno|sa zatiahlo|zosilnel vietor|pilot odložil štart",
       "Za úsvitu bylo jasno|se zatáhlo|zesílil vítr|pilot odložil start",
+      "c|fl|",
     ],
     [
       "fdr",
       "The old office was noisy|it was expensive|rent doubled in a year|we moved",
-      "Stará kancelária bola hlučná|bola drahá|nájom sa za rok zdvojnásobil|sme sa presťahovali",
+      "Stará kancelária bola hlučná|bola drahá|sa nájom za rok zdvojnásobil|sme sa presťahovali",
       "Stará kancelář byla hlučná|byla drahá|se nájem za rok zdvojnásobil|jsme se přestěhovali",
     ],
     [
       "ced",
       "We expected a quiet afternoon|there were several events|a race began nearby|it started at our gate",
-      "Čakali sme pokojné popoludnie|sa konalo viacero akcií|neďaleko odštartovali preteky|začali pri našej bráne",
-      "Čekali jsme klidné odpoledne|se konalo několik akcí|nedaleko odstartoval závod|začal u naší brány",
+      "Čakali sme pokojné popoludnie|v okolí bolo viacero podujatí|neďaleko odštartovali preteky|začali pri našej bráne",
+      "Čekali jsme klidné odpoledne|v okolí bylo několik akcí|nedaleko odstartoval závod|začal u naší brány",
+      "|d|",
     ],
     [
       "ore",
@@ -18676,7 +18876,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
 
   function bridge(ctx) {
     const { rank, level, t } = ctx;
-    const [pattern, en, sk, cs] = draw(ctx, "link", stories);
+    const [pattern, en, sk, cs, fits = ""] = draw(ctx, "link", stories);
+    const also = fits.split("|");
     const widths = ctx.stepped && [
       [2], [3], [4], [5],
       [3, 3], [4, 3], [4, 4], [5, 4], [5, 5],
@@ -18690,8 +18891,13 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const joiner = (r) => t(r[0], r[1], r[4]);
     const labels = rows.map((r) => t(r[2], r[3], r[5]));
     const answer = rows.map(joiner);
-    const all = Object.values(links).map(joiner);
-    const options = answer.map((a, i) => distractors(ctx, all, a, widths ? widths[i] : [2, 3, 3, 4, 4, 5][level - 1]));
+    const wrong = (i) =>
+      Object.keys(links)
+        .filter((code) => !(also[start + i] ?? "").includes(code))
+        .map((code) => joiner(links[code]));
+    const options = answer.map((a, i) =>
+      distractors(ctx, wrong(i), a, widths ? widths[i] : [2, 3, 3, 4, 4, 5][level - 1]),
+    );
     const model = line.map((s, i) => (i ? answer[i - 1] + " " : "") + s + ".").join(" ");
     return { id: "bridge", labels, line, answer, options, model };
   }
@@ -18811,7 +19017,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       else mark = select(ctx, p, stage, values, check, ready, infer);
       root.querySelector(".vo-reset").addEventListener("click", () => {
         if (done) return;
-        ctx.perf?.assisted();
+        // A brief's facts are hidden while answering, so starting over shows them again.
+        ctx.perf?.assisted(p.id === "brief" ? "replay" : undefined);
         if (ctx.hint) ctx.hint.textContent = t(...games[p.id].hint);
         rehearse();
       });
@@ -18935,7 +19142,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         const help = t("Show clue", "Zobraziť pomôcku", "Zobrazit nápovědu");
         step.insertAdjacentHTML("beforeend", button("vo-help", help, `aria-label="${help} · ${gapName(t, cursor)}"`));
         step.querySelector(".vo-help").addEventListener("click", () => {
-          ctx.perf?.assisted();
+          ctx.perf?.assisted("clue");
           revealed.add(cursor);
           paint();
           sentence.querySelectorAll(".vo-gap")[cursor].focus({ preventScroll: true });
@@ -18969,6 +19176,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   }
   games.brief = exercise(brief, {
     title: ["Brief Replay", "Stručný oznam", "Stručné oznámení"],
+    hidesTask: true,
     hint: ["Say a concise update.", "Povedz stručný oznam.", "Řekni stručné oznámení."],
     how: [
       "Say the facts in order. Show choices hides the list. Tap the original phrases in the same order, skip the extras and check your message.",
@@ -19006,6 +19214,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       [3, "Three ways to address someone", "Tri možnosti oslovenia", "Tři způsoby oslovení"],
       [7, "Separate similar requests", "Rozlíš podobné prosby", "Rozliš podobné žádosti"],
       [11, "Include a detail", "Pridaj údaj", "Přidej podrobnost"],
+      [17, "Same tone, another verb", "Rovnaký tón, iné sloveso", "Stejný tón, jiné sloveso"],
       [19, "Add a closing remark", "Pridaj záver", "Přidej závěr"],
       [23, "Four possible endings", "Štyri možné závery", "Čtyři možné závěry"],
       [27, "Six possible endings", "Šesť možných záverov", "Šest možných závěrů"],
@@ -19084,7 +19293,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   ];
   const objects = [
     ["Lamp", "Lampa", "Lampa", "lampu", "lampu"],
-    ["Clock", "Hodiny", "Hodiny", "hodiny", "hodiny"],
+    ["Clock", "Hodiny", "Hodiny", "hodiny", "hodiny", "patria"],
     ["Mirror", "Zrkadlo", "Zrcadlo", "zrkadlo", "zrcadlo"],
     ["Piano", "Klavír", "Klavír", "klavír", "klavír"],
     ["Chair", "Stolička", "Židle", "stoličku", "židli"],
@@ -19094,11 +19303,12 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     ["Sofa", "Pohovka", "Pohovka", "pohovku", "pohovku"],
     ["Painting", "Obraz", "Obraz", "obraz", "obraz"],
   ];
-  const placements = objects.map(([en, sk, cs, acc, csAcc]) =>
+  // A Slovak plural-only noun takes a plural verb.
+  const placements = objects.map(([en, sk, cs, acc, csAcc, belongs = "patrí"]) =>
     rooms.map(([, , , color, gen, csGen]) => [
       line(
         `The ${en.toLowerCase()} goes in the ${color} room.`,
-        `${sk} patrí do ${gen} izby.`,
+        `${sk} ${belongs} do ${gen} izby.`,
         `${cs} patří do ${csGen} místnosti.`,
       ),
       line(
@@ -19459,8 +19669,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   ];
   function echo(ctx) {
     const { rank: r, t } = ctx;
+    // The first levels play three keys a third apart, from one of four chords.
     const keys =
-      r < 5 ? [0, 2, 4] : r < 9 ? [0, 1, 2, 4] : r < 14 ? [0, 1, 2, 4, 5] : range(r < 18 ? 6 : r < 22 ? 7 : 8);
+      r < 5
+        ? sample(ctx, [[0, 2, 4], [1, 3, 5], [2, 4, 6], [3, 5, 7]])
+        : r < 9 ? [0, 1, 2, 4] : r < 14 ? [0, 1, 2, 4, 5] : range(r < 18 ? 6 : r < 22 ? 7 : 8);
     const answer = [],
       count = ctx.stepped ? window.PipTraining.spanLength(r) : 3 + Math.floor((r - 1) / 4);
     for (const i of range(count)) {
@@ -19563,7 +19776,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     let active = false,
       audition = false;
     const choice = notes ? puzzle.keys : puzzle.choices;
-    const label = (id) => (notes ? (id === 6 ? t("B", "B", "H") : pitches[id][0]) : names[id]);
+    const label = (id) => (notes ? (id === 6 ? t("B", "H", "H") : pitches[id][0]) : names[id]);
     const keys = choice
       .map((id, i) =>
         button(notes ? "ear-key" : "ear-name", notes ? `<span style="--i:${i}">${label(id)}</span>` : label(id)),
@@ -19689,6 +19902,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       ready = false,
       busy = false,
       slow = false,
+      plays = 0,
+      helped = false,
       cancel = null;
     const visualLabel = notes ? t("Show keys", "Ukázať tóny", "Ukázat tóny") : t("Read", "Čítať", "Číst");
     const action = {
@@ -19739,7 +19954,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       caption.hidden = true;
       caption.textContent = "";
       wave.hidden = false;
-      text.disabled = pace.disabled = false;
+      // After the one replay, nothing plays the lines again.
+      text.disabled = pace.disabled = hear.disabled = helped;
       text.hidden = false;
       text.innerHTML = silent
         ? play + (ready ? t("Replay", "Znova", "Znovu") : visualLabel)
@@ -19767,21 +19983,26 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     }
     function start(asText) {
       if (busy) {
-        ctx.perf?.assisted();
+        // Stopping the one replay opens the answers, so a question never ends in a dead end.
         const cleanup = cancel;
-        reset(false);
+        reset(helped);
         cleanup?.();
         return;
       }
+      if (helped) return;
       const token = ++generation;
-      if (ready || slow) ctx.perf?.assisted();
+      // A second play, or a slow one, is the question's one replay.
+      if (plays++ || slow) {
+        helped = true;
+        ctx.perf?.assisted("replay");
+      }
       ctx.perf?.ready();
       cancel = null;
       busy = true;
       stage.classList.add("ear-playing");
       status.textContent = t("Loading…", "Načítava sa…", "Načítání…");
       hear.innerHTML = stop + t("Stop", "Zastaviť", "Zastavit");
-      hear.hidden = false;
+      hear.hidden = hear.disabled = false;
       if (silent && document.activeElement === text) hear.focus({ preventScroll: true });
       text.hidden = !!silent;
       text.disabled = pace.disabled = true;
@@ -19834,6 +20055,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
 
   games.relay = {
     title: ["Room Relay", "Rozdelenie izieb", "Kam co patří"],
+    hidesTask: true,
     hint: [
       "Match every object to its final room.",
       "Priraď každý predmet k jeho poslednej izbe.",
@@ -19871,6 +20093,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   };
   games.queue = {
     title: ["Roll Call", "Poradovník", "Pořadník"],
+    hidesTask: true,
     hint: [
       "Tap the names in their final order.",
       "Ťukni na mená v konečnom poradí.",
@@ -19902,6 +20125,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   };
   games.dispatch = {
     title: ["On Air", "Hlásenie", "Hlášení"],
+    hidesTask: true,
     hint: ["Track the events in the question.", "Sleduj podujatia z otázky.", "Sleduj akce z otázky."],
     how: [
       "Read the question first. Listen or read, then tap one answer. Include time changes and delays in the final room. For a gap, count from the first event’s end to the second event’s start.",
@@ -19929,6 +20153,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   };
   games.echo = {
     title: ["Pitch Match", "Hra podľa sluchu", "Hra podle sluchu"],
+    hidesTask: true,
     hint: ["Play back the melody.", "Zopakuj melódiu.", "Zopakuj melodii."],
     how: [
       "Listen or tap Show keys to watch the melody. Wait for the numbered spaces, then play the notes in order and check. With sound on, Test keys lets you try notes without adding them.",
@@ -20000,9 +20225,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       [`${big} × ${b} − ${mid}`, big * b - mid],
       [`${big} × ${a} + ${mid} × ${d} − ${b}`, big * a + mid * d - b],
     ][band];
+    // The accepted band is about spread / 84 of the answer: 17 % on level 1, 2 % on level 29.
+    // A wider band on level 1 would accept the slider's starting point.
     const spread = ctx.stepped
-      ? [10, 9, 8, 7, 6, 5.5, 5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1][ctx.step]
-      : 8.5 - (r - 1) * 0.25;
+      ? [14.5, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4.25, 3.5, 2.75, 2.25, 1.75][ctx.step]
+      : 14 - (r - 1) * 0.42;
     // Vary both ends of the scale. Never award a point for leaving the cursor at center.
     const desired = answer < 64 || ctx.random() < 0.5 ? value(17, 36) : value(64, 84);
     // At the larger scales keep half-tick tolerances exact, even after rounding.
@@ -20011,7 +20238,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const min = Math.max(0, Math.round((answer / step - desired) / 5) * 5 * step);
     const max = min + 100 * step;
     const tick = Math.round((answer - min) / step);
-    const tolerance = Math.floor(step * spread);
+    // Scale the band with the answer's place on the scale, never with the random
+    // tick size. Half a tick is the least, so some position is always accepted.
+    const tolerance = Math.max(Math.ceil(step / 2), Math.round((step * spread * tick) / 84));
     return { formula, answer, min, max, tick, step, tolerance };
   }
   function mountEstimate(ctx) {
@@ -20189,6 +20418,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     while (b) [a, b] = [b, a % b];
     return (whole ? whole + " " : "") + rem / a + "⁄" + d / a;
   }
+  // Every way to take `count` items from a list, in the list's order.
+  const subsets = (list, count) =>
+    count ? list.flatMap((x, i) => subsets(list.slice(i + 1), count - 1).map((rest) => [x, ...rest])) : [[]];
   function ratio(ctx) {
     const recipe = nextTopic(ctx, "blend", blends.length);
     if (ctx.stepped) {
@@ -20200,8 +20432,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         [6, 8, 7], [7, 9, 8], [8, 10, 9], [9, 11, 10], [11, 14, 12],
       ][ctx.step];
       const [from, to] = (ctx.seed + ctx.round) % 2 ? [a, b] : [b, a];
-      const amounts = ctx.shuffle([1, 2, 3, 4]).slice(0, ctx.step < 5 ? 2 : 3);
-      if (ctx.step === 14 && !amounts.includes(1)) amounts[2] = 1;
+      // Draw different amounts from one to six, and keep the whole recipe within 24 taps.
+      const taps = (list) => list.reduce((s, n) => s + n, 0) * Math.abs(to - from);
+      const amounts = subsets(ctx.shuffle([1, 2, 3, 4, 5, 6]), ctx.step < 5 ? 2 : 3).find((list) => taps(list) <= 24);
       return { recipe, from, to, den, base: amounts.map((n) => n * from), answer: amounts.map((n) => n * to) };
     }
     // Original servings, new servings, scoops in one cup.
@@ -20383,8 +20616,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       [7, "Half cups", "Polovice šálok", "Poloviny šálků"],
       [11, "Three ingredients", "Tri suroviny", "Tři suroviny"],
       [17, "Smaller scoops", "Menšie odmerky", "Menší odměrky"],
-      [21, "Mixed numbers", "Zmiešané čísla", "Smíšená čísla"],
-      [27, "Multi-step fractions", "Zložité zlomky", "Složitější zlomky"],
+      [21, "Sevenths to ninths", "Sedminy až deviatiny", "Sedminy až devítiny"],
+      [27, "Tenths and twelfths", "Desatiny a dvanástiny", "Desetiny a dvanáctiny"],
     ],
     example: (t, key, pair) => [
       t("2 servings become 3", "Z 2 porcií na 3", "Ze 2 porcí na 3"),
@@ -20448,7 +20681,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "A pair of [gloves|glove] [was|were] left [behind|behinde] in the hall.",
       "[Does|Do] anyone [know|no] [whose|who’s] they are?",
       "Na chodbe [zostal|zostali] [jeden|jedna] pár [rukavíc|rukavice].",
-      "[Nikto|Nykto] nevie, [komu|kto] [patria|patrí].",
+      "[Nikto|Nykto] nevie, [komu|kto] tie rukavice [patria|patrí].",
       "Na chodbě [zůstal|zůstali] [jeden|jedna] pár [rukavic|rukavice].",
       "[Nikdo|Nykdo] neví, [komu|kdo] [patří|patřý].",
     ],
@@ -20674,7 +20907,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     [
       "The editor [asked|ask] [whether|weather] we [had|has] a map.",
       "We [sent|send] [her|hers] a copy [immediately|immediatly].",
-      "Redaktorka sa [spýtala|spítala], či [máme|má] [mapu|mapou].",
+      "Redaktorka sa [spýtala|spítala], či my dvaja [máme|má] [mapu|mapou].",
       "[Hneď|Hneť] sme [jej|ju] [poslali|poslaly] kópiu.",
       "Redaktorka se [zeptala|septala], zda my dva [máme|má] [mapu|mapou].",
       "[Hned|Hnet] jsme [jí|ji] s kolegou [poslali|poslaly] kopii.",
@@ -20716,7 +20949,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "„Na patře“ označuje místo. K jednomu kabátu patří jednotné číslo „každý“.",
     ],
     [
-      "The [woman|women] [whose|who’s] bag [was|were] lost just called.",
+      "The [woman|women] [whose|who’s] bag [was|were] lost has just called.",
       "We [found|finded] it [beside|besyde] the [stairs|stares] yesterday.",
       "Žena, [ktorej|ktorú] sa [stratila|stratili] taška, práve [zavolala|zavolali].",
       "[Včera|Fčera] sme [ju|jej] našli pri [schodoch|schody].",
@@ -20773,9 +21006,14 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const count = ctx.stepped
       ? perRound([10, 12, 15, 15, 17, 20, 20, 22, 25, 25, 27, 30, 30, 30, 30])
       : Math.min(6, 2 + Math.floor((rank - 1) / 5));
-    const slots = count <= 3 ? 3 : 6;
-    const text = slots === 3 ? passages[start + roll(ctx, 0, 1)] : passages.slice(start, start + 2).join(" ");
-    const selected = ctx.shuffle(indices(slots)).slice(0, count);
+    // Always show both sentences: a form in one sentence can depend on the other.
+    // Up to three candidates come from one sentence, more from both.
+    const half = count <= 3 ? roll(ctx, 0, 1) : 0;
+    const text = passages.slice(start, start + 2).join(" ");
+    const selected = ctx
+      .shuffle(indices(count <= 3 ? 3 : 6))
+      .slice(0, count)
+      .map((i) => i + 3 * half);
     const errors = ctx.stepped
       ? perRound([5, 5, 5, 7, 8, 8, 10, 10, 10, 12, 13, 13, 15, 17, 20])
       : rank < 8 ? 1 : rank < 13 ? 2 : rank < 21 ? roll(ctx, 2, 3) : rank < 26 ? 3 : roll(ctx, 3, 4);
@@ -20792,7 +21030,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       return mark;
     });
     const puzzle = { parts, marks, errors, topic };
-    if (slots === 6 && passages.length > 6) puzzle.rule = t(passages[6], passages[7], passages[8]);
+    if (count > 3 && passages.length > 6) puzzle.rule = t(passages[6], passages[7], passages[8]);
     return puzzle;
   }
   function mountProof(ctx) {
@@ -20900,8 +21138,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   }
   function steppedOrbit(ctx, initial) {
     const steps = [1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6][ctx.step];
-    const hiddenStart = ![0, 2, 4, 7, 10].includes(ctx.step);
-    const hiddenEnd = [6, 9, 12, 14].includes(ctx.step);
+    // Hidden faces start on level 3 and hidden targets on level 13. Once a rule has
+    // started it stays, eased to half the puzzles on a step that adds a turn.
+    const easing = [2, 4, 7, 10].includes(ctx.step);
+    const hiddenStart = ctx.step > 0 && (!easing || ctx.random() < 0.5);
+    const hiddenEnd = ctx.step >= 6 && ([6, 9, 12, 14].includes(ctx.step) || ctx.random() < 0.5);
     const symbol = initial[roll(ctx, 0, 2) + (hiddenStart ? 3 : 0)];
     // Search only moves that advance the symbol. Exclude immediate inverses
     // and a return to the original face, including on the very last move.
@@ -21375,9 +21616,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   // unfolding work itself, since folds can cover very different areas.
   const foldSteps = [
     [4, 1, 1, false, 2], [4, 1, 2, false, 4], [5, 1, 2, false, 4],
-    [5, 2, 2, false, 4], [5, 2, 2, false, 5], [5, 2, 2, true, 5], [5, 2, 2, true, 6],
+    [5, 2, 2, false, 4], [5, 2, 2, false, 5], [5, 2, 2, true, 5], [5, 2, 2, true, null],
     [6, 2, 2, true, 6], [6, 3, 2, true, 6], [6, 3, 2, true, 7],
-    [6, 3, 3, true, 7], [6, 3, 3, true, 8], [6, 4, 3, true, 8], [6, 4, 3, true, 10], [6, 4, 3, true, 12],
+    [6, 3, 3, true, 7], [6, 3, 3, true, 8], [6, 4, 3, true, 9], [6, 4, 3, true, 10], [6, 4, 3, true, 12],
   ];
   function fold(ctx) {
     const r = ctx.rank;
@@ -21492,11 +21733,12 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     el.classList.add(ok ? "si-good" : "si-bad");
     el.insertAdjacentHTML("beforeend", `<i class="si-mark">${ok ? "✓" : "×"}</i>`);
   }
-  function multi(ctx, ui, p, caption, { label = (i) => pos(i, p.n), miss, replay } = {}) {
+  function multi(ctx, ui, p, caption, { label = (i) => pos(i, p.n), miss, replay, replayed = false } = {}) {
     const { t } = ctx,
       chosen = new Set();
     const keys = [...ui.stage.querySelectorAll(".si-cell")];
-    ui.actions.innerHTML = (replay ? button("replay", t("Replay", "Znova", "Znovu")) : "") + checkButton(t);
+    ui.actions.innerHTML =
+      (replay ? button("replay", t("Replay", "Znova", "Znovu"), replayed ? "disabled" : "") : "") + checkButton(t);
     if (replay) ui.get("replay").addEventListener("click", replay);
     const verify = ui.get("check");
     function paint() {
@@ -21556,7 +21798,14 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const { frames, order, targets, steps } = p;
     const final = frames.length - 1,
       still = reduce();
-    let tokens, paths;
+    let tokens,
+      paths,
+      helped = false;
+    // One help a question: a Replay, or the trails of Step by step at your own pace.
+    function help() {
+      helped = true;
+      ctx.perf?.assisted("replay");
+    }
     function place(el, [x, y]) {
       el.style.left = x / 3 + "%";
       el.style.top = y / 3 + "%";
@@ -21570,7 +21819,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       tokens = [...ui.stage.querySelectorAll(".si-ball")];
       paths = ui.stage.querySelector("svg");
       tokens.forEach((el, i) => place(el, frames[0][i]));
-      ui.actions.innerHTML = button("walk", t("Step by step", "Krok za krokom", "Krok za krokem")) + button("begin", t("Start", "Štart", "Start"));
+      ui.actions.innerHTML =
+        button("walk", t("Step by step", "Krok za krokom", "Krok za krokem"), helped ? "disabled" : "") +
+        button("begin", t("Start", "Štart", "Start"));
       ui.get("begin").addEventListener("click", () => start(false));
       ui.get("walk").addEventListener("click", () => start(true));
     }
@@ -21582,9 +21833,10 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       ctx.perf?.respond();
       multi(ctx, ui, p, t("Tap the disks you tracked", "Ťukni na sledované kotúče", "Klepni na sledované kotouče"), {
         replay: () => {
-          ctx.perf?.assisted();
+          help();
           setup();
         },
+        replayed: helped,
         miss: (list, ok) =>
           ok
             ? t("Every target tracked.", "Všetky ciele sú správne.", "Všechny cíle jsou správně.")
@@ -21594,7 +21846,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     function start(manual) {
       let frame = 0;
       const discrete = manual || still;
-      if (discrete) ctx.perf?.assisted();
+      if (manual) help();
+      else if (still) ctx.perf?.assisted();
       tokens.forEach((el) => el.classList.remove("si-target"));
       ui.actions.innerHTML = manual ? button("step", t("Next step", "Ďalší krok", "Další krok")) : "";
       ui.say(t("Follow the disks", "Sleduj kotúče", "Sleduj kotouče"));
@@ -21636,6 +21889,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   // actual study image isn't present in the DOM before or after exposure.
   function study(ctx, ui, p, { prompt, preview, scene, ask }) {
     const { t, after } = ctx;
+    // One replay a question; its button stays, turned off, after it.
+    let replayed = false;
     ctx.perf?.ready();
     function start() {
       ctx.perf?.study();
@@ -21652,9 +21907,10 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
           after(() => {
             ui.meter(null);
             ask(() => {
-              ctx.perf?.assisted();
+              replayed = true;
+              ctx.perf?.assisted("replay");
               start();
-            });
+            }, replayed);
             ctx.perf?.respond();
           }, 330);
         } else {
@@ -21694,10 +21950,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
           n,
           before.map((v) => `<div class="si-face">${tile(v)}</div>`),
         ),
-      ask(replay) {
+      ask(replay, replayed) {
         ui.stage.innerHTML = grid(n, after, tile, label);
         multi(ctx, ui, p, t("Tap the changed tiles", "Ťukni na zmenené dieliky", "Klepni na změněné dílky"), {
           replay,
+          replayed,
           miss: (missing, ok) => {
             if (!ok) {
               const keys = ui.stage.querySelectorAll(".si-cell");
@@ -21847,13 +22104,15 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       prompt,
       preview: `<div class="si-sleeves">${p.choices.map((id) => `<div style="--hue:${hue[id]}">${stamp(id)}</div>`).join("")}</div>`,
       scene,
-      ask(replay) {
+      ask(replay, replayed) {
         const selected = [];
         ctx.hint.textContent = t("Tap the symbols in order.", "Ťukaj na znaky v poradí.", "Klepej na znaky v pořadí.");
         ui.stage.innerHTML = `<div class="si-row" role="status"></div>
           <div class="si-options">${p.choices.map((id) => button("strip", token(id), `aria-label="${terms[id]}"`)).join("")}</div>`;
         ui.actions.innerHTML =
-          button("replay", t("Replay", "Znova", "Znovu")) + button("undo", t("Undo", "Späť", "Zpět")) + checkButton(t);
+          button("replay", t("Replay", "Znova", "Znovu"), replayed ? "disabled" : "") +
+          button("undo", t("Undo", "Späť", "Zpět")) +
+          checkButton(t);
         const row = ui.get("row"),
           buttons = [...ui.stage.querySelectorAll(".si-strip")];
         const undo = ui.get("undo"),
@@ -21896,6 +22155,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
 
   games.drift = {
     title: ["Motion Trace", "Sledovanie pohybu", "Sledování pohybu"],
+    hidesTask: true,
     hint: ["Keep track of the marked disks.", "Sleduj označené kotúče.", "Sleduj označené kotouče."],
     how: [
       "Remember the disks with bright rings. When the rings fade, follow the disks through each bounce and tap them after they stop. Step by step shows short trails at your own pace.",
@@ -21916,6 +22176,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   };
   games.mosaic = {
     title: ["Afterimage", "Dozvuk obrazu", "Dozvuk obrazu"],
+    hidesTask: true,
     hint: ["Watch the symbols and corners.", "Sleduj znaky a zrezané rohy.", "Sleduj znaky a seříznuté rohy."],
     how: [
       "Study the first grid. After it disappears, tap every position that looks different. Watch both the symbol and the clipped corner. Replay shows the original again.",
@@ -21987,6 +22248,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   };
   games.strata = {
     title: ["Layers", "Vrstvy", "Vrstvy"],
+    hidesTask: true,
     hint: ["At crossings, the unbroken strip is on top.", "Na krížení je súvislý pásik navrchu.", "V místě křížení je nepřerušený proužek nahoře."],
     how: [
       "At each crossing, the unbroken strip is above the other. Remember the stack as the image disappears. Tap the symbols in order, starting at the requested layer.",
@@ -22050,8 +22312,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   const name = (t, id) =>
     t(
       ["Diamond", "Ring", "Triangle", "Plus", "Bars", "Star", "Square", "Chevrons"],
-      ["Kosoštvorec", "Kruh", "Trojuholník", "Plus", "Pruhy", "Hviezda", "Štvorec", "Šípky"],
-      ["Kosočtverec", "Kruh", "Trojúhelník", "Plus", "Pruhy", "Hvězda", "Čtverec", "Šipky"],
+      ["Kosoštvorec", "Kruh", "Trojuholník", "Plus", "Pruhy", "Hviezda", "Štvorec", "Striešky"],
+      ["Kosočtverec", "Kruh", "Trojúhelník", "Plus", "Pruhy", "Hvězda", "Čtverec", "Stříšky"],
     )[id];
   const glyph = (id) =>
     `<svg class="wx-glyph" style="--hue:${paint[id]}" viewBox="0 0 24 24" fill-rule="evenodd" aria-hidden="true"><path d="${paths[id]}"/></svg>`;
@@ -22175,7 +22437,13 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   function parcel(ctx) {
     // Choose recipes with strictly increasing areas, keeping the six-cell
     // footprint so the smallest phone still has room for anchor taps.
-    const rank = ctx.stepped ? [1, 3, 4, 7, 9, 11, 13, 15, 17, 19, 21, 24, 26, 28, 30][ctx.step] : ctx.rank;
+    // The first three steps draw from two neighbouring recipes for more outlines.
+    const early = [[1, 2], [2, 3], [4, 5]][ctx.step];
+    const rank = !ctx.stepped
+      ? ctx.rank
+      : early
+        ? pick(ctx, early)
+        : [1, 3, 4, 7, 9, 11, 13, 15, 17, 19, 21, 24, 26, 28, 30][ctx.step];
     const sizes = [...parcelSizes[rank - 1]].map(Number);
     const area = sizes.reduce((a, b) => a + b, 0);
     const width = area <= 7 ? 4 : area <= 15 ? 5 : 6;
@@ -22613,7 +22881,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       depth = (r - 1) % 5;
     const n = [1, 2, 2, 3, 3, 4][band];
     const symbols = ctx.shuffle(range(paths.length)).slice(0, n);
-    const weights = ctx.shuffle(range(3 + r).map((i) => 2 + i)).slice(0, n);
+    // One symbol alone has few puzzles, so it draws from a wider range of weights.
+    const weights = ctx.shuffle(range(n === 1 ? 9 + r : 3 + r).map((i) => 2 + i)).slice(0, n);
     const big = 2 + Math.floor(depth / 2);
     const coefficient = () =>
       pick(
@@ -22824,12 +23093,14 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const target = ctx.stepped ? [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19][ctx.step] : [
       2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 8, 9, 10, 10, 11, 11, 11, 12, 12, 13, 14, 14, 15, 16, 16, 17, 18, 18, 19,
     ][r - 1];
-    const arrows = r < 5 ? 0 : 1 + Math.floor((r - 5) / 4);
+    // A 3 × 3 board is always solved without its arrows, so they start on the 4 × 4 board.
+    const arrows = r < 7 ? 0 : 1 + Math.floor((r - 5) / 4);
     const symbols = ctx.shuffle(range(paths.length)).slice(0, n);
     const ids = range(n * n);
     let candidate,
       quality = -1;
-    for (let trial = 0; trial < 8; trial++) {
+    // Few 4 × 4 boards need their arrows, so try more of them before settling.
+    for (let trial = 0; trial < (arrows && n < 5 ? 160 : 8); trial++) {
       // Build a randomized Latin square. A consecutive dimension supplies
       // sufficient legal directed links even at the largest grid size.
       const dimensions = ctx.shuffle([ctx.shuffle(range(n)), ctx.random() < 0.5 ? range(n) : range(n).reverse()]);
@@ -23000,8 +23271,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     ],
     rules: [
       [1, "3 × 3 grid", "Mriežka 3 × 3", "Mřížka 3 × 3"],
-      [5, "Directed links", "Šípky medzi znakmi", "Šipky mezi znaky"],
-      [7, "4 × 4 grid", "Mriežka 4 × 4", "Mřížka 4 × 4"],
+      [5, "Four gaps", "Štyri medzery", "Čtyři mezery"],
+      [7, "4 × 4 grid and arrows", "Mriežka 4 × 4 a šípky", "Mřížka 4 × 4 a šipky"],
       [11, "At least eight gaps", "Aspoň osem medzier", "Alespoň osm mezer"],
       [19, "5 × 5 grid", "Mriežka 5 × 5", "Mřížka 5 × 5"],
       [25, "Six or more links", "Aspoň šesť šípok", "Alespoň šest šipek"],
@@ -23297,7 +23568,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     createPuzzle: cipher,
     mount: mountCipher,
     rounds: 3,
-    demand: ({ rank }) => 13 + rank * 2.42,
+    // Five-symbol codes from level 27 take longer to narrow down.
+    demand: ({ rank }) => 13 + rank * 2.42 + (rank >= 27 ? 30 + (rank - 27) * 10 : 0),
   };
 })();
 
@@ -23466,8 +23738,12 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     }
     const numbers = [value];
     const stepSize = level >= 4 ? [20, 10, 5, 2, 1][step] : ctx.stepped ? 1 : 1 + Math.floor(r / 7);
+    // Choose first where the answer sits among the four options, so its place in
+    // the sorted list gives nothing away. Closer offsets fill in when one is out of range.
     const offsets = ctx.shuffle([-4, -3, -2, -1, 1, 2, 3, 4]);
-    if (ctx.stepped && level >= 4) offsets.sort((a, b) => Math.abs(a) - Math.abs(b));
+    const below = roll(ctx, 0, 3);
+    const inside = (offset) => offset >= -below && offset <= 3 - below;
+    offsets.sort((a, b) => inside(b) - inside(a) || Math.abs(a) - Math.abs(b));
     for (const offset of offsets) {
       const n = value + offset * stepSize;
       if (n >= 0 && (level < 4 || n <= 100) && numbers.length < 4) numbers.push(n);
@@ -23591,7 +23867,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const participants = ctx.stepped ? [2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5, 6][ctx.step] : 2 + Math.floor((r - 1) / 7);
     const people = ctx.shuffle(team).slice(0, participants);
     const duration = [1, 2, 2, 3, 3, 4][level - 1];
-    const before = level >= 3 ? 1 + Number(level === 6 && k >= 2) : 0;
+    // Stepped play lengthens the setup on level 27 and the handover on level 29.
+    const before = level >= 3 ? 1 + Number(level === 6 && k >= (ctx.stepped ? 1 : 2)) : 0;
     const after = level >= 4 ? 1 + Number(level === 6 && k >= (ctx.stepped ? 3 : 4)) : 0;
     const n = ctx.stepped ? [5, 6, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 13, 14][ctx.step] : 5 + Math.floor((r - 1) / 3);
     const length = n + before + duration + after - 1;
@@ -23873,7 +24150,7 @@ PES|Domáce zviera, ktoré šteká
 VOSK|Hmota, z ktorej sa vyrába sviečka
 SEN|Príbeh, ktorý prežívaš počas spánku
 DEŇ|Čas od východu po západ slnka
-SÔL|Biele korenie z morskej vody
+
 MED|Sladká zásoba z včelieho úľa
 NOS|Časť tváre, ktorou cítime vône
 ĽAD|Voda v pevnom skupenstve
@@ -24224,7 +24501,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     const spare = ctx.shuffle(tiles.filter((i) => !cells[i]));
     const alphabet = t("ETAOINSHRDLUCMFWYGPBVK", "AIOENRTVSLMKDPHUBZČÁŠJ", "AEIOUNSTRVKLPMDČŘŽŠÁĚY");
     const letters = targets.map((x) => x.word).join("");
-    const decoys = ctx.stepped ? [0, 1, 3, 3, 5, 5, 7, 9, 9, 10, 10, 10, 11, 11, 12][ctx.step] : Math.floor((spare.length * (r - 1)) / 30);
+    const decoys = ctx.stepped ? [0, 1, 3, 3, 5, 6, 7, 9, 9, 10, 10, 10, 11, 11, 12][ctx.step] : Math.floor((spare.length * (r - 1)) / 30);
     const filler = ctx.stepped ? [...alphabet].filter((letter) => !letters.includes(letter)) : alphabet;
     spare.forEach((tile, i) => {
       const pool = i < decoys ? letters : filler;
@@ -24435,19 +24712,18 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     if (!positive && !negative) throw Error("Inconsistent card rules");
     return !negative ? 0 : !positive ? 1 : 2;
   }
-  // Chain depth, competing facts, and required form of reasoning. A fork
-  // follows the same example card down both arms of the proof.
+  // Chain depth and competing facts on each step.
   const premiseSteps = [
-    [2, 0, "chain"], [2, 0, "exclude"], [2, 1, "mix"], [2, 1, "fork"], [2, 2, "fork"],
-    [3, 1, "mix"], [3, 1, "fork"], [3, 1, "both"], [3, 2, "mix"], [3, 3, "mix"],
-    [4, 2, "fork"], [4, 2, "both"], [4, 3, "mix"], [5, 2, "mix"], [5, 3, "mix"],
+    [2, 0], [2, 0], [2, 1], [2, 1], [2, 2],
+    [3, 1], [3, 1], [3, 1], [3, 2], [3, 3],
+    [4, 2], [4, 2], [4, 3], [5, 2], [5, 3],
   ];
   function premise(ctx) {
     const { t } = ctx;
     const r = ctx.stepped ? 2 * ctx.step + 1 : ctx.rank;
     const level = Math.ceil(r / 5);
     const k = (r - 1) % 5;
-    const [depth, sides, mode] = ctx.stepped ? premiseSteps[ctx.step] : [[2, 2, 3, 3, 4, 5][level - 1]];
+    const [depth, sides] = ctx.stepped ? premiseSteps[ctx.step] : [[2, 2, 3, 3, 4, 5][level - 1]];
     const count = depth + 2 + Number(ctx.stepped ? sides > 0 : level > 1);
     const marks = [
       ...fresh(
@@ -24467,12 +24743,13 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
       t("Uncertain", "Neisté", "Nejisté"),
     ];
     const wanted = roll(ctx, 0, 2);
-    const witness = ctx.stepped
-      ? mode === "fork" || mode === "both" || (mode === "mix" && depth > 3 && ctx.random() < 0.5)
-      : level >= 3 && roll(ctx, 0, 4) <= Math.min(3, k + 1);
-    const exclusion = ctx.stepped
-      ? mode === "exclude" || mode === "both" || (mode === "mix" && ctx.random() < 0.5)
-      : r >= 3 && ctx.random() < 0.5;
+    // The claim's wording follows the form of the conclusion, so draw that form for
+    // each puzzle: an exclusion half the time from level 3, a conclusion about some
+    // cards half the time. From level 7 most of those follow one example card down
+    // both arms of the proof. Then the wording does not predict the answer.
+    const exclusion = r >= 3 && ctx.random() < 0.5;
+    const particular = ctx.random() < 0.5;
+    const witness = particular && r >= 7 && !(exclusion && depth === 2) && ctx.random() < 0.6;
     // A fork at an existential relation requires carrying the same witness
     // along both arms. An exclusion reverses the remaining implications.
     const hinge = witness ? roll(ctx, 0, depth - 2) : -1;
@@ -24482,7 +24759,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
       if (i === split) return [1, i, i + 1];
       return i < hinge || i > split ? [0, i + 1, i] : [0, i, i + 1];
     });
-    const kind = witness || (r > 4 && ctx.random() < 0.45) ? (exclusion ? 3 : 2) : exclusion ? 1 : 0;
+    const kind = particular ? (exclusion ? 3 : 2) : exclusion ? 1 : 0;
     const query = [wanted === 1 ? 3 - kind : kind, 0, depth];
     let reversed;
     if (wanted === 2) {
@@ -24635,7 +24912,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     rounds: 5,
     createPuzzle: premise,
     mount: mountPremise,
-    demand: ({ rank }) => 7 + rank * 0.68,
+    // About three seconds a rule, and more for the long proofs from level 21.
+    demand: ({ rank }) => 10 + rank * 0.6 + Math.max(0, rank - 20) * 1.9,
     rules: [
       [1, "Link two conditions", "Dve prepojené podmienky", "Dvě propojené podmínky"],
       [3, "Account for an exclusion", "Zohľadni vylúčenie", "Zohledni vyloučení"],
@@ -25023,6 +25301,39 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     return { frames, issue: null };
   }
 
+  // Count the plans that solve a puzzle, as simulate() judges them. Plans that reach
+  // the same cells with the gate and the handoff in the same state count together.
+  function solutions(p, ordered = p.ordered) {
+    const cells = p.n * p.n,
+      at = (a, b, open, hand) => ((a * cells + b) * 2 + open) * 2 + hand;
+    let counts = new Float64Array(cells * cells * 4);
+    counts[at(p.start[0], p.start[1], Number(!p.gate), Number(!p.meet))] = 1;
+    for (let beat = 0; beat < p.beats; beat++) {
+      const next = new Float64Array(counts.length);
+      counts.forEach((count, key) => {
+        if (!count) return;
+        const [a, b] = [Math.floor((key >> 2) / cells), (key >> 2) % cells];
+        for (let da = 0; da < arrows.length; da++)
+          for (let db = 0; db < arrows.length; db++) {
+            const [x, y] = [step(a, da, p.n), step(b, db, p.n)];
+            if (x < 0 || y < 0 || x === y || (x === b && y === a)) continue;
+            if (p.blocked.includes(x) || p.blocked.includes(y)) continue;
+            let [open, hand] = [(key >> 1) & 1, key & 1];
+            if (p.gate && !open && (x === p.gate[0] || y === p.gate[0])) {
+              if (x !== p.gate[1] && y !== p.gate[1]) continue;
+              open = 1;
+            }
+            if (p.meet && together([x, y], p.meet)) {
+              if (ordered && !open) continue;
+              hand = 1;
+            }
+            next[at(x, y, open, hand)] += count;
+          }
+      });
+      counts = next;
+    }
+    return counts[at(p.goals[0], p.goals[1], 1, 1)];
+  }
   function shiftplan(ctx) {
     const { rank, level, shuffle, stepped } = ctx;
     const classic = stepped === false;
@@ -25050,7 +25361,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
       }
       return path;
     }
-    function make(paths, mid) {
+    // Where the order rule applies, keep only plans it decides: without it, more plans would work.
+    function make(paths, mid, decided = true) {
       const pairs = span(beats + 1).map((i) => paths.map((path) => path[i]));
       const start = pairs[0],
         goals = pairs.at(-1);
@@ -25078,7 +25390,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         blocked: shuffle(available).slice(0, blocks),
         commands,
       };
-      return simulate(p, commands).issue ? null : p;
+      if (simulate(p, commands).issue) return null;
+      return ordered && decided && solutions(p) === solutions(p, false) ? null : p;
     }
     for (let attempt = 0; attempt < 60; attempt++) {
       const mid = ordered ? 3 + Math.floor(ctx.random() * 3) : 1 + Math.floor(ctx.random() * (beats - 1));
@@ -25113,7 +25426,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         )
         .slice(0, beats + 1);
     });
-    return make(lanes, Math.min(3, beats - 1));
+    return make(lanes, Math.min(3, beats - 1), false);
   }
 
   function mountPlan(ctx) {
@@ -25350,8 +25663,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     simulate,
     demand: ({ rank }) => 11 + rank * 1.1,
     rules: [
-      [1, "Two simultaneous moves", "Dva spoločné kroky", "Dva společné kroky"],
-      [5, "Wait and avoid walls", "Čakanie a steny", "Čekání a zdi"],
+      [1, "Two moves at once around a wall", "Dva spoločné kroky okolo steny", "Dva společné kroky kolem zdi"],
+      [5, "Wait on a larger board", "Čakanie na väčšej ploche", "Čekání na větší ploše"],
       [11, "Open the gate together", "Spoločné otvorenie brány", "Společné otevření brány"],
       [17, "Gate and handoff", "Brána aj odovzdanie", "Brána i předání"],
       [21, "Plan six steps together", "Naplánuj šesť spoločných krokov", "Naplánuj šest společných kroků"],
@@ -25515,7 +25828,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     // boundary close enough that simply looking for large prices fails.
     const items = yes ? quantity - roll(ctx, 0, Math.min(2, quantity - 2)) : quantity + roll(ctx, 1, 3);
     const difference = roll(ctx, 1, rank > 20 ? 2 : 5);
-    const cash = yes ? cost + roll(ctx, 0, 4) : Math.max(0, cost - difference);
+    const cash = yes ? cost + roll(ctx, 0, 4) : Math.max(1, cost - difference);
     const limit = yes ? Math.max(1, cost - roll(ctx, 0, 3)) : cost + difference;
     const claim = yes ? cost : cost + difference * (cost > difference && ctx.random() < 0.5 ? -1 : 1);
     switch (kind) {
@@ -25523,7 +25836,11 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         return {
           kind,
           value: items,
-          prompt: t(`At least ${items} items?`, `Aspoň ${items} kusov?`, `Počet kusů alespoň ${items}?`),
+          prompt: t(
+            `At least ${items} items?`,
+            `Aspoň ${items} ${items < 5 ? "kusy" : "kusov"}?`,
+            `Počet kusů alespoň ${items}?`,
+          ),
           answer: Number(quantity >= items),
         };
       case 1:
@@ -25729,7 +26046,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         <small>${answerTip}</small></div>`,
       );
       ctx.perf?.respond();
-      on(root, "help", () => ctx.perf?.assisted());
+      // The reminder shows the rule to remember again.
+      on(root, "help", () => ctx.perf?.assisted("reminder"));
       on(root, "mark", (j, el) => {
         selected[j] = !selected[j];
         el.setAttribute("aria-pressed", String(selected[j]));
@@ -25811,6 +26129,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
 
   games.orders = {
     title: ["Standing Orders", "Stále pokyny", "Stálé pokyny"],
+    hidesTask: true,
     hint: ["Two checks per receipt", "Dve kontroly každého dokladu", "Dvě kontroly každého dokladu"],
     howAt(rank, t) {
       if (rank < 11) return t(...this.how);
@@ -25908,6 +26227,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
   const same = (a, b) => !!b && a[0] === b[0] && a[1] === b[1];
   const distance = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
   const along = (a, b, c) => distance(a, b) + distance(b, c) === distance(a, c);
+  // A junction strictly between two others on one street: every shortest way passes it.
+  const inLine = (a, b, c) => (a[0] === c[0] || a[1] === c[1]) && along(a, b, c) && !same(b, a) && !same(b, c);
   const tipArrow = ["↑", "→", "↓", "←"];
 
   // Every shortest leg is a permutation of horizontal and vertical steps.
@@ -25947,11 +26268,13 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         const goal = nodes[target].pos;
         const length = distance(prev.pos, first) + distance(first, goal);
         if (length < Math.min(steps - target, 5) || length > 9) return null;
-        if (level === 5 && !nodes.slice(target + 1, -1).some((v) => along(prev.pos, v.pos, first))) return null;
+        if (level === 5 && !nodes.slice(target + 1, -1).some((v) => inLine(prev.pos, v.pos, first))) return null;
         if (level === 6 && distance(goal, first) < 3) return null;
         return nodes;
       }
-      const choices = !i ? [0] : i === 1 ? [-1, 1] : level === 6 && i === steps - 1 ? [0] : [0, -1, 1];
+      // The first levels may also start with a straight street.
+      const second = !classic && rank < 7 ? [-1, 0, 1] : [-1, 1];
+      const choices = !i ? [0] : i === 1 ? second : level === 6 && i === steps - 1 ? [0] : [0, -1, 1];
       for (const turn of shuffle(choices)) {
         const dir = bearing(prev.dir, turn);
         let pos = shift(prev.pos, dir);
@@ -25967,7 +26290,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     const end = path[steps].pos,
       origin = path[target].pos;
     let closed = null;
-    if (level === 5) closed = shuffle(ids(steps).filter((i) => i > target && along(end, path[i].pos, origin)))[0];
+    if (level === 5) closed = shuffle(ids(steps).filter((i) => i > target && inLine(end, path[i].pos, origin)))[0];
     if (level === 6) closed = steps - 1;
     const shut = path[closed]?.pos;
     const destination = path[via]?.pos ?? origin;
@@ -26237,7 +26560,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         </div>`,
       );
       ctx.perf?.respond();
-      on(root, "help", () => ctx.perf?.assisted());
+      // The map shows the route walked and the goal.
+      on(root, "help", () => ctx.perf?.assisted("reminder"));
       on(root, "turn", (j) => {
         moves.push(j);
         navigate();
@@ -26291,6 +26615,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
 
   games.navigator = {
     title: ["Blind Navigator", "Navigácia naslepo", "Navigace naslepo"],
+    hidesTask: true,
     hint: ["Find the shortest way back.", "Nájdi najkratšiu cestu späť.", "Najdi nejkratší cestu zpět."],
     how: [
       "Tap each outward step. Remember places, directions and distances. You still face the way you arrived. Find a shortest route back on the street grid. Each tap turns you and moves one block. ↑ means straight ahead, ↓ turns you around. Red points north.",
@@ -26597,13 +26922,10 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
       [7, "Four machines to choose from", "Výber zo štyroch strojov", "Výběr ze čtyř strojů"],
       [11, "Three steps on five slots", "Tri kroky na piatich pozíciách", "Tři kroky na pěti pozicích"],
       [15, "Overwrite a tile", "Prepíš dlaždicu", "Přepiš dílek"],
-      [21, "Four steps and six machines", "Štyri kroky a šesť strojov", "Čtyři kroky a šest strojů"],
-      [
-        27,
-        "Five steps with two copy machines",
-        "Päť krokov a dva kopírovacie stroje",
-        "Pět kroků a dva kopírovací stroje",
-      ],
+      [17, "Four steps", "Štyri kroky", "Čtyři kroky"],
+      [21, "Six machines", "Šesť strojov", "Šest strojů"],
+      [23, "A second copy machine", "Druhý kopírovací stroj", "Druhý kopírovací stroj"],
+      [27, "Five steps", "Päť krokov", "Pět kroků"],
       [29, "Use both copy machines", "Použi oba kopírovacie stroje", "Použij oba kopírovací stroje"],
     ],
     example: (t, key, pair) => [
@@ -26744,7 +27066,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
   }
   const route = (p) => p.path.map((v, i) => (v === p.rows[i].length - 1 ? "–" : letter(v))).join(" → ");
   function offerName(t, types, offer) {
-    if (!offer) return t("Pass", "Vynechaj", "Vynechat");
+    if (!offer) return t("Pass", "Vynechať", "Vynechat");
     const [a, c, b, d] = offer;
     return c + " × " + t(...names[types[a]]) + " → " + d + " × " + t(...names[types[b]]);
   }
@@ -26770,7 +27092,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
       <div class="fg-market">
         <div class="fg-row fg-header"><span>#</span>${indices(width - 1)
           .map((i) => `<b>${letter(i)}</b>`)
-          .join("")}<span>${t("Pass", "Pauza", "Pauza")}</span></div>
+          .join("")}<span>${t("Pass", "Vynechať", "Vynechat")}</span></div>
         ${p.rows.map((row, k) => `<div class="fg-row fg-turn"><b>${k + 1}</b>${row.map((offer, j) => `<button class="fg-deal" aria-label="${t("Turn ", "Ťah ", "Tah ")}${k + 1}, ${offer ? letter(j) + ", " : ""}${offerName(t, p.types, offer)}">${choice(offer)}</button>`).join("")}</div>`).join("")}
       </div>
       ${actions(t)}</div>`;
@@ -27135,7 +27457,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       [7, "Add three numbers", "Súčet troch čísel", "Součet tří čísel"],
       [11, "Add, then subtract", "Súčet a rozdiel", "Součet a rozdíl"],
       [15, "Four numbers", "Štyri čísla", "Čtyři čísla"],
-      [19, "Signed arithmetic", "Počítanie so znamienkami", "Počítání se znaménky"],
+      [21, "Signed arithmetic", "Počítanie so znamienkami", "Počítání se znaménky"],
       [23, "Multiply first", "Najprv násob", "Nejdřív násob"],
       [29, "Sum of two products", "Súčet dvoch súčinov", "Součet dvou součinů"],
     ],
@@ -27161,7 +27483,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     clues: [
       [1, "Three symbols", "Tri symboly", "Tři symboly"],
       [7, "Four symbols and neighbors", "Štyri symboly a susedia", "Čtyři symboly a sousedé"],
-      [17, "Five symbols and gaps", "Päť symbolov a odstupy", "Pět symbolů a odstupy"],
+      [15, "Gaps between symbols", "Odstupy medzi symbolmi", "Odstupy mezi symboly"],
+      [17, "Five symbols", "Päť symbolov", "Pět symbolů"],
       [23, "Overlapping clues", "Prepojené indície", "Propojené indicie"],
     ],
     notes: [
@@ -27205,7 +27528,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       [1, "Change for one item", "Výdavok za jeden nákup", "Vrácení peněz za jeden nákup"],
       [7, "Two purchases", "Dve položky", "Dvě položky"],
       [11, "Quantity and price", "Počet a cena", "Počet a cena"],
-      [17, "Three items and a coupon", "Tri položky a kupón", "Tři položky a kupon"],
+      [15, "Three items", "Tri položky", "Tři položky"],
+      [17, "Coupons", "Kupóny", "Kupony"],
       [21, "Three for two", "Tri za cenu dvoch", "Tři za cenu dvou"],
       [25, "Percentage discounts", "Percentuálne zľavy", "Procentní slevy"],
       [29, "Combined offers", "Kombinované zľavy", "Kombinované slevy"],
@@ -27334,7 +27658,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
   }
   const clamp = (v) => Math.min(30, Math.max(1, v));
   const rank = (v) => Math.round(clamp(v));
-  const contentVersion = "2.3";
+  const contentVersion = "2.4";
   const spanLength = (level) => 3 + Math.floor((level - 1) / 2);
   function newSkill() {
     return {
@@ -27352,6 +27676,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       review: [],
       scheduled: [],
       history: {},
+      // An unfinished search for the player's level between two sets: { level, step, sets }.
+      placement: null,
     };
   }
   function profile(language) {
@@ -27369,6 +27695,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       pins: [],
       still: false,
       relaxed: false,
+      // How a game never played starts: "find" searches for the level, "choose" starts at a picked one.
+      newGame: "find",
       trek: null,
       active: {},
       days: [],
@@ -27388,9 +27716,12 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       throw new Error("Unrecognized save");
     // The original nine skills used the same storage key. Extend their profile in place.
     const legacy = !saved.contentVersion || parseFloat(saved.contentVersion) < 1.4;
+    // From 2.4 a player can choose any starting level, 3 included.
+    const choosable = !legacy && parseFloat(saved.contentVersion) >= 2.4;
     if (!saved.skills.edit && saved.theme === "system") saved.theme = "dark";
     saved.manual ??= false;
     saved.visual ??= false;
+    if (!["find", "choose"].includes(saved.newGame)) saved.newGame = "find";
     for (const field of ["libraryBand", "sessionBand"]) if (!Object.hasOwn(buckets, saved[field])) saved[field] = "all";
     if (!Object.hasOwn(categories, saved.focus)) saved.focus = "all";
     saved.pins = Array.isArray(saved.pins) ? [...new Set(saved.pins.filter((id) => ids.includes(id)))] : [];
@@ -27401,7 +27732,10 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       if (!s || !Number.isFinite(s.rating) || !Array.isArray(s.trend) || !Array.isArray(s.seen))
         throw new Error("Missing skill");
       // Only untouched defaults migrate. A partially played set retains its exact inputs.
-      if (!s.plays && !s.count && s.rating === 3 && !saved.active[id] && saved.active.daily?.id !== id) s.rating = 1;
+      if (!choosable && !s.plays && !s.count && s.rating === 3 && !saved.active[id] && saved.active.daily?.id !== id)
+        s.rating = 1;
+      // A damaged search is dropped. The skill keeps its level and plays on adaptively.
+      if (!staircase(s.placement)) s.placement = null;
       s.review ??= [];
       s.scheduled ??= [];
       s.mechanics ??= {};
@@ -27436,6 +27770,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       }
       run.stepped ??= false;
       for (const entry of run.misses || []) entry.stepped ??= false;
+      if ("placement" in run && !staircase(run.placement)) delete run.placement;
       if (run.waiting) restoreRun(run.waiting);
     }
     for (const run of Object.values(saved.active)) restoreRun(run);
@@ -27465,7 +27800,10 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const focus = pool.filter((id) => group(id) === state.focus);
     if (!state.log.length && !focus.length && pool.includes("lake")) legs.push("lake", "sums", "words");
     else {
-      legs.push((focus.length ? focus : pool.slice()).sort((a, b) => priority(b) - priority(a))[0]);
+      // The game that led the last session does not lead this one, so a game the player
+      // keeps missing comes back often but cannot hold the first place every day.
+      const lead = (focus.length ? focus : pool.slice()).sort((a, b) => priority(b) - priority(a));
+      legs.push(lead.find((id) => id !== state.trek?.legs?.[0]) ?? lead[0]);
       legs.push(
         choose(pool)
           .filter((id) => group(id) !== group(legs[0]))
@@ -27488,6 +27826,54 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     for (let d = played.has(day) ? day : day - 1; played.has(d); d--) count++;
     return count;
   }
+  // Placement is a staircase over the game's own questions. It starts at the
+  // current level with a step of 8. A right answer raises the level by the step.
+  // A miss lowers it by the step and halves the step (8, 4, 2, 1). The search ends
+  // with the set in which the step fell to 2 or less, or a question at level 30
+  // was answered right, or with the third set.
+  // N-Back keeps one level for a whole set, so there the set counts as one answer
+  // (right with 80 % right). Three sets give it only three answers, so its first
+  // step is 12 (1, 13, 25, 30), and a missed set at level 1 ends the search.
+  const steady = (id) => id === "shift";
+  const firstStep = (id) => (steady(id) ? 12 : 8);
+  const searchSets = 3;
+  function staircase(p) {
+    if (p == null) return false;
+    const whole = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
+    return whole(p.level, 1, 30) && whole(p.step, 1, 12) && whole(p.sets, 0, searchSets - 1);
+  }
+  function climb(p, ok) {
+    if (ok) {
+      if (p.level === 30) p.done = true;
+      p.level = Math.min(30, p.level + p.step);
+      return;
+    }
+    p.level = Math.max(1, p.level - p.step);
+    p.step = Math.max(1, Math.floor(p.step / 2));
+    if (p.step <= 2) p.done = true;
+  }
+  // Search again from the level the player has now.
+  function place(state, id) {
+    const s = state.skills[id];
+    s.placement = { level: rank(s.rating), step: firstStep(id), sets: 0 };
+  }
+  // A chosen level becomes the skill's level, and adaptive play goes on from it.
+  function choose(state, id, level) {
+    const s = state.skills[id];
+    s.rating = rank(level);
+    s.placement = null;
+  }
+  // Start a game the way the player picked and remember the pick for the next new game.
+  function opening(state, id, pick, level = 1) {
+    if (pick === "find") place(state, id);
+    else choose(state, id, level);
+    state.newGame = pick === "find" ? "find" : "choose";
+  }
+  // A game never played: no rated set and no saved set that counts. Practice never counts.
+  function fresh(state, id) {
+    const runs = Object.values(state.active).flatMap((run) => [run, run.waiting]);
+    return !state.skills[id].plays && !runs.some((run) => run?.id === id && !run.practice);
+  }
   function start(state, key, id, practiceLevel = 0) {
     const s = state.skills[id];
     const active = state.active;
@@ -27503,8 +27889,9 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       delete active[id];
       return active.daily;
     }
-    const rating = practiceLevel || s.rating;
-    return (active[key] = {
+    const search = !practiceLevel && s.placement;
+    const rating = practiceLevel || (search ? s.placement.level : s.rating);
+    const run = (active[key] = {
       id,
       practice: !!practiceLevel,
       entryHelp: true,
@@ -27517,11 +27904,14 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       answers: [],
       elapsed: 0,
     });
+    // The set carries its own copy of the staircase, so a set left half way resumes exactly.
+    if (search) run.placement = { ...s.placement, done: false };
+    return run;
   }
   function context(run, t) {
     const { id, answers, seed } = run,
       round = answers.length;
-    const current = id === "shift" ? run.initial : rank(run.rating);
+    const current = steady(id) ? run.initial : rank(run.rating);
     const random = seedRandom((seed ^ Math.imul(round + 1, 0x9e3779b9)) >>> 0);
     return {
       rank: current,
@@ -27588,7 +27978,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const weight = Math.min(12, count + 4);
     return tenths(((previous ?? 75) * weight + 100 * hits(answers)) / (weight + answers.length));
   }
-  function adapt(s, run) {
+  // The skill as it was when the set began, for the set's mastery and best score.
+  function baseline(s, run) {
     // Continue an interrupted 1.3 set at its saved rating. Its earlier answers
     // have already affected that rating, but still count for accuracy and history.
     if (!run.baseline) {
@@ -27604,8 +27995,14 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
         step: 1.25 + 0.75 / (1 + s.plays / 4) + 0.5 / (1 + samples / 8),
       };
     }
-    const base = run.baseline;
-    const responses = run.answers.slice(base.offset);
+    return run.baseline;
+  }
+  // A right answer given after the task was shown again keeps the level where it is.
+  // A miss counts whatever help came before it.
+  const counted = (answers) => answers.filter((a) => !(a.helped && a.ok));
+  function adapt(s, run) {
+    const base = baseline(s, run);
+    const responses = counted(run.answers.slice(base.offset));
     const rounds = window.PipGames[run.id].rounds;
     // Always calculate from the start. Clamping a running sum after each
     // answer would erase early mistakes at level 1 or early successes at 30.
@@ -27613,6 +28010,29 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const speeds = paces(responses);
     const pace = speeds.length && evidence > 0 ? (mean(speeds) - 50) / 250 : 0;
     run.rating = clamp(base.rating + evidence * (base.step + pace));
+  }
+  // Each answer moves the staircase, and the next question is made at its level.
+  // A right answer after help keeps the level where it is. A miss still counts.
+  function search(s, run, ok, helped) {
+    baseline(s, run);
+    const p = run.placement,
+      set = run.answers;
+    if (steady(run.id)) {
+      if (set.length < window.PipGames[run.id].rounds) return;
+      ok = hits(set) >= 0.8 * set.length;
+      // A set that passes only with answers given after help leaves the search where it is.
+      helped = ok && hits(counted(set)) < 0.8 * set.length;
+      if (!ok && p.level === 1) p.done = true;
+    }
+    if (!(ok && helped)) climb(p, ok);
+    run.rating = p.level;
+  }
+  // Keep searching in the next set of this game, or settle at the level found.
+  function conclude(s, p) {
+    const sets = p.sets + 1,
+      done = p.done || sets >= searchSets;
+    s.placement = done ? null : { level: p.level, step: p.step, sets };
+    return { done, sets };
   }
   function assess(state, run, ctx, ok, seconds, measurement) {
     const { rank: r, round } = ctx;
@@ -27622,17 +28042,33 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const untimed = run.relaxed || unpaced(run.id) || measurement?.assisted || (run.id === "shift" && !round);
     const active = measurement && run.id !== "notes" ? measurement.answerMs / 1000 : seconds;
     const ratio = target / Math.max(0.25, active);
-    const speed = untimed ? 0.5 : Math.min(1, ratio * 0.65);
+    // An answer given after the task or its answer was shown again earns the base 75
+    // points only. Games without a clock and speed-free scoring get a fixed half bonus.
+    // A preview, an extra test or a question reopened in a game that hides nothing costs
+    // the speed bonus, so it never scores more than the same answer on the clock.
+    const helped = !!measurement?.reshown;
+    const fixed = unpaced(run.id) || (run.id === "shift" && !round);
+    const speed = helped
+      ? 0
+      : fixed
+        ? 0.5
+        : measurement?.assisted
+          ? 0
+          : run.relaxed
+            ? 0.5
+            : Math.min(1, ratio * 0.65);
     const pace = !untimed && ok ? Math.round(100 * Math.min(1, ratio)) : null;
-    const points = ok ? Math.round(75 + 5 * r + speed * 25) : 0;
+    const points = ok ? (helped ? 75 : Math.round(75 + 5 * r + speed * 25)) : 0;
     const answer = { r, ok, sec: tenths(seconds), points, speed: pace };
+    if (helped) answer.helped = true;
     if (measurement) {
       answer.performance = measurement;
       if (measurement.targetMs) measurement.bonus = ok && !untimed ? points - 75 - 5 * r : 0;
     }
     run.answers.push(answer);
     if (!run.practice) {
-      adapt(state.skills[run.id], run);
+      if (run.placement) search(state.skills[run.id], run, ok, answer.helped);
+      else adapt(state.skills[run.id], run);
       if (!ok) {
         run.misses ??= [];
         // Store the inputs, never a copy of the rendered board or its answer.
@@ -27644,8 +28080,16 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       }
     }
     run.elapsed = 0;
-    run.seen = [...ctx.seen].slice(-30);
+    run.seen = [...ctx.seen].slice(-remember(run.id));
     return points;
+  }
+  // Remember the last 30 items so banks cycle before an item returns. The word grid
+  // uses two words a round and keeps 60. Each saved miss keeps a copy; the storage
+  // check covers the largest profile, which is written after every answer.
+  const remember = (id) => (id === "weave" ? 60 : 30);
+  // A set cleared before its end keeps the items it showed, so they don't return at once.
+  function keepSeen(state, run) {
+    if (!run.practice) state.skills[run.id].seen = run.seen.slice(-remember(run.id));
   }
   function summary(run) {
     const a = run.answers;
@@ -27665,6 +28109,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       points: a.reduce((s, r) => s + r.points, 0),
       acc: accuracy(a),
       hits: hits(a),
+      helped: a.filter((r) => r.helped).length,
       total: a.length,
       time: mean(a.map((r) => r.sec)),
     };
@@ -27807,6 +28252,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const result = { ...summary(run), day };
     if (!run.practice) {
       s.rating = run.rating;
+      if (run.placement) result.placement = conclude(s, run.placement);
       window.PipPerformance?.record(state, run, day);
       s.mastery = result.mastery;
       recordMechanics(s, run);
@@ -27816,9 +28262,11 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       s.last = day;
       s.seen = run.seen;
       s.review = s.review.concat(run.misses || []).slice(-5);
-      if (result.acc === 100) s.perfect++;
-      result.record = result.points > s.best && s.best > 0;
-      s.best = Math.max(s.best, result.points);
+      // A set with help is neither a flawless set for the badge nor a personal best.
+      result.flawless = result.acc === 100 && !result.helped;
+      if (result.flawless) s.perfect++;
+      result.record = !result.helped && result.points > s.best && s.best > 0;
+      if (!result.helped) s.best = Math.max(s.best, result.points);
       const { acc, rank: level, rankDelta, speed, mastery, mechanic, points, previousBest } = result;
       s.trend.push({
         acc,
@@ -27867,7 +28315,13 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     daily,
     profile,
     restore,
+    steady,
+    place,
+    choose,
+    opening,
+    fresh,
     start,
+    keepSeen,
     context,
     reviewContext,
     assess,
@@ -27945,6 +28399,14 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
         if (closed) return;
         data.assisted = true;
         data.reason ||= reason || "help";
+        // Replaying the study phase, revealing a clue and a reminder of the rule or map show
+        // the task again. Reopening a question starts it again, which shows the task again
+        // only in a game marked hidesTask: its question shows something (a pattern, cards,
+        // faces, motion, a rule, a route, facts, spoken lines or a melody) and hides it
+        // before the answer. Elsewhere it stays an ordinary answer: help on the clock, so a
+        // timed game drops its speed bonus and a game without a clock keeps its fixed bonus.
+        if (["replay", "clue", "reminder"].includes(reason) || (reason === "resume" && window.PipGames[id]?.hidesTask))
+          data.reshown = true;
       },
     };
     if (resumed) api.assisted("resume");
@@ -29204,8 +29666,8 @@ window.PipExample = function PipExample(id, t) {
         0,
         t(
           "The chevrons move from first place to second.",
-          "Šípky sa presunú z prvého miesta na druhé.",
-          "Šipky se přesunou z prvního místa na druhé.",
+          "Striešky sa presunú z prvého miesta na druhé.",
+          "Stříšky se přesunou z prvního místa na druhé.",
         ),
       ],
       [
@@ -31377,7 +31839,7 @@ window.PipStories.train = {
               )),
         t(
           "Which wall has the least spare room and still fits?",
-          "Na ktorej stene zostane po zavesení najmenej voľného miesta?",
+          "Na ktorú stenu sa dielo zmestí tak, aby zostalo najmenej voľného miesta?",
           "Na kterou stěnu se dílo vejde tak, aby zbylo co nejméně volného místa?",
         ),
         `<div class="mu-easel">${artwork()}</div>` +
@@ -32259,6 +32721,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     `<button data-action="${action}" class="${cls}" ${label ? `aria-label="${label}"` : ""}>${body}</button>`;
   const roundBtn = (action, id, label) => btn(action, icon(id), "circle", label);
   const next = (action, title) => btn(action, `${title} ${icon("right")}`, "primary");
+  // A game's sheet pins its Play button to the sheet's bottom edge; the rest scrolls above it.
+  const foot = (action, title) => `<div class="sheet-foot">${next(action, title)}</div>`;
   function appearance() {
     document.documentElement.lang = state.language;
     document.documentElement.dataset.theme = state.theme === "system" ? (dark.matches ? "dark" : "light") : state.theme;
@@ -32581,6 +33045,23 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       ${close ? roundBtn("close", "close", t("Close", "Zatvoriť", "Zavřít")) : ""}</div>${body}</div>`;
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
+    fitSheet();
+  }
+  // A game's sheet pins Play to its bottom edge. After layout, the scroll padding takes the
+  // footer's real height at any text size, so scrolling into view stops above it, and a level
+  // slider that shows is lifted just enough to rest whole above the footer: when the sheet
+  // opens with it, when a pick or a mode shows it, and while it moves.
+  let fitting = 0;
+  function fitSheet() {
+    fitting ||= requestAnimationFrame(() => {
+      fitting = 0;
+      const foot = sheet.open && sheet.querySelector(".sheet-foot");
+      sheet.style.scrollPaddingBottom = foot ? foot.offsetHeight + 8 + "px" : "";
+      if (!foot) return;
+      const box = [...sheet.querySelectorAll(".start-level, .practice-controls")].find((b) => b.getClientRects().length);
+      const below = box ? box.getBoundingClientRect().bottom - foot.getBoundingClientRect().top + 8 : 0;
+      if (below > 0) sheet.scrollTop += below;
+    });
   }
   function hide() {
     if (sheet.open) sheet.close();
@@ -32617,13 +33098,14 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       <small>${t("Beat your pace target for more bonus points. Keep solving after zero. Practice and speed-free scoring hide the clock.", "Rýchlejšie riešenie získa viac bodov. Po nule môžeš pokračovať. Pri cvičení a bez hodnotenia rýchlosti sa čas nezobrazuje.", "Za rychlejší řešení získáš víc bodů. Po nule můžeš pokračovat. Při cvičení a bez hodnocení rychlosti se čas nezobrazuje.")}</small>
       <small>${t("Changes to scoring apply to new games. Progress stays on this device.", "Zmeny bodovania platia pre nové hry. Pokrok ostáva v tomto zariadení.", "Změny bodování platí pro nové hry. Pokrok zůstává v tomto zařízení.")}</small>
       ${btn("levels", t("How training works", "Ako funguje tréning", "Jak funguje trénink") + icon("next"), "text-button")}
-      <small>Witmix · 1.0.0</small>`,
+      <small>Witmix · 1.1.0</small>`,
     );
   }
   function levels() {
     modal(
       t("Adaptive training", "Prispôsobivý tréning", "Adaptivní trénink"),
-      `<p>${t("Each game has its own level from 1 to 30. Your first few answers help find a starting point. Correct answers raise the challenge. Misses bring it back down.", "Každá hra má vlastnú úroveň od 1 do 30. Prvé odpovede určia štartovaciu úroveň. Správne odpovede zvyšujú náročnosť, chyby ju znižujú.", "Každá hra má vlastní úroveň od 1 do 30. První odpovědi pomohou určit počáteční úroveň. Správné odpovědi zvyšují obtížnost a chyby ji snižují.")}</p>
+      `<p>${t("Each game has its own level from 1 to 30. A new game starts with Find my level: a right answer jumps several levels ahead, a miss steps back, and the jumps get smaller until your level is clear. A set or two is usually enough.", "Každá hra má vlastnú úroveň od 1 do 30. Nová hra začína voľbou Zistiť moju úroveň: správna odpoveď ťa posunie o niekoľko úrovní vyššie, chyba nižšie a skoky sa zmenšujú, kým sa neukáže tvoja úroveň. Zvyčajne na to stačí jedna či dve série.", "Každá hra má vlastní úroveň od 1 do 30. Nová hra začíná volbou Zjistit mou úroveň: správná odpověď tě posune o několik úrovní výš, chyba níž a skoky se zmenšují, dokud se neukáže tvá úroveň. Obvykle stačí jedna nebo dvě série.")}</p>
+      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down. Help has a price. After Replay, Slow, Step by step, Show clue or a rule or map reminder, a right answer earns only the base 75 points. It does not raise your level, set a record or earn a badge, and a miss counts as usual. The same goes for a puzzle that hides what you must remember, such as a pattern, a melody or a route, when you leave it and come back, because it then shows everything again. Each puzzle allows one Replay or Slow. Any other puzzle you leave and reopen, a preview or an extra test only costs the speed bonus.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú. Pomoc niečo stojí. Po ťuknutí na Znova, Pomaly, Krok za krokom, Zobraziť pomôcku alebo po pripomenutí pravidla či mapy získa správna odpoveď iba základných 75 bodov. Nezvýši úroveň, neprinesie rekord ani odznak a chyba sa počíta ako vždy. Rovnako je to pri úlohe, ktorá skryje, čo si máš zapamätať, napríklad vzor, melódiu alebo trasu, keď ju opustíš a vrátiš sa k nej, lebo ti potom všetko ukáže znova. Každá úloha dovolí jedno Znova alebo Pomaly. Pri inej úlohe, ktorú opustíš a znova otvoríš, pri náhľade alebo pokuse navyše prídeš len o bonus za rýchlosť.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují. Pomoc něco stojí. Po klepnutí na Znovu, Pomalu, Krok za krokem, Zobrazit nápovědu nebo po připomenutí pravidla či mapy získá správná odpověď jen základních 75 bodů. Nezvýší úroveň, nepřinese rekord ani odznak a chyba se počítá jako vždy. Stejné je to u úlohy, která skryje, co si máš zapamatovat, například vzor, melodii nebo trasu, když ji opustíš a vrátíš se k ní, protože ti pak vše ukáže znovu. Každá úloha dovolí jedno Znovu nebo Pomalu. U jiné úlohy, kterou opustíš a znovu otevřeš, u náhledu nebo pokusu navíc přijdeš jen o bonus za rychlost.")}</p>
       <p>${t("Earn 75 points plus 5 per level for each hit, with a bonus of up to 25 for speed. There’s no deadline. Speaking, listening, Pulse Trace, Motion Trace, Afterimage, Layers, Standing Orders, Blind Navigator and Shift Plan use a fixed bonus. You can turn speed scoring off for all games. N-Back updates after the full set.", "Každá správna odpoveď znamená 75 bodov, 5 za každú úroveň a bonus do 25 za rýchlosť. Čas nie je obmedzený. Pevný bonus majú hry na reč a počúvanie, Stopa pulzu, Sledovanie pohybu, Dozvuk obrazu, Vrstvy, Stále pokyny, Navigácia naslepo a Plán rozvozu. Hodnotenie rýchlosti môžeš vypnúť pre všetky hry. N-späť upraví úroveň až po sérii.", "Za správnou odpověď získáš 75 bodů, 5 za každou úroveň a bonus až 25 za rychlost. Čas není omezen. Hry na řeč, poslech a vybrané úlohy s pohybem či pamětí mají pevný bonus. Hodnocení rychlosti můžeš vypnout pro všechny hry. U hry N zpět se úroveň mění až po celé sérii.")}</p>
       <p>${t("Daily sessions revisit weaker skills and games you haven’t played in a while. A corrected question comes back after 1, 3, 7 and 14 days. Open Progress to review missed questions. Practice and retries leave your level unchanged. Scores measure performance in these games.", "Denné tréningy kombinujú slabšie zručnosti s hrami, ktoré si dlhšie nehral. Opravená úloha sa vráti po 1, 3, 7 a 14 dňoch. Chyby si zopakuješ v časti Pokrok. Opakovanie ani cvičenie nemenia úroveň. Výsledky opisujú výkon v týchto hrách.", "Denní trénink střídá slabší dovednosti s hrami, které už nějakou dobu nehraješ. Opravená úloha se vrací po 1, 3, 7 a 14 dnech. Chyby si můžeš zopakovat v sekci Pokrok. Opakování ani cvičení nemění úroveň. Výsledky popisují výkon v těchto hrách.")}</p>`,
     );
@@ -32674,6 +33156,34 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     const step = Math.ceil(r / 2);
     return `${t("Step", "Stupeň", "Stupeň")} ${step}/15 · ${challenge(id, r)}`;
   }
+  const finding = () => t("Finding your level", "Hľadanie úrovne", "Hledání úrovně");
+  // The two ways to start: search for the level, or pick one on the slider.
+  function startPick(id, pick, level) {
+    const option = (value, title, note) =>
+      `<button data-action="pick-${value}" aria-pressed="${pick === value}"><b>${title}</b><small>${note}</small></button>`;
+    return `<div class="start-pick" role="group" aria-label="${t("How to start", "Ako začať", "Jak začít")}">
+      ${option("find", t("Find my level", "Zistiť moju úroveň", "Zjistit mou úroveň"), t("Questions get harder after each right answer and easier after a miss, until your level is clear.", "Po správnej odpovedi príde ťažšia otázka, po chybe ľahšia, kým sa neukáže tvoja úroveň.", "Po správné odpovědi přijde těžší otázka, po chybě lehčí, dokud se neukáže tvá úroveň."))}
+      ${option("choose", t("Choose a level", "Vybrať úroveň", "Vybrat úroveň"), t("Start at the level you pick. It still adjusts as you play.", "Začneš na úrovni, ktorú si vyberieš. Potom sa mení podľa tvojich odpovedí.", "Začneš na úrovni, kterou si vybereš. Pak se mění podle tvých odpovědí."))}</div>
+      <div class="start-level" ${pick === "choose" ? "" : "hidden"}><label for="start-level">${grade(level)} / 30</label><strong>${stepPreview(id, level)}</strong>
+      <input id="start-level" aria-label="${t("Starting level", "Počiatočná úroveň", "Počáteční úroveň")}" type="range" min="1" max="30" value="${level}"></div>`;
+  }
+  // Mark the chosen start in the open sheet. The slider shows only for a chosen level.
+  // What the tap revealed comes into view above the pinned Play button.
+  function pickStart(pick) {
+    panel.pick = pick;
+    for (const option of sheet.querySelectorAll(".start-pick button"))
+      option.setAttribute("aria-pressed", String(option.dataset.action === "pick-" + pick));
+    const slider = sheet.querySelector(".start-level");
+    if (slider) slider.hidden = pick !== "choose";
+    showStart();
+    if (pick === "choose") fitSheet();
+    else sheet.querySelector(".start-pick")?.scrollIntoView({ block: "nearest" });
+  }
+  // The instructions describe the level the next set opens at.
+  function showStart() {
+    const text = sheet.querySelector(".game-instructions");
+    if (text) text.textContent = instructions(panel.id, panel.pick === "choose" ? panel.level : T.rank(state.skills[panel.id].rating));
+  }
   function intro(id, daily = false) {
     const fromDaily = state.active.daily?.id === id && !state.active[id];
     const slot = daily || fromDaily ? "daily" : id;
@@ -32682,8 +33192,11 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       (daily ? state.active[id]?.waiting : null) ||
       (daily && !state.active[id]?.practice ? state.active[id] : null);
     const game = G[id],
-      r = run?.initial || T.rank(state.skills[id].rating);
-    panel = { id, daily, slot, practiceLevel: r };
+      s = state.skills[id],
+      r = run?.initial || T.rank(s.rating);
+    // A game never played asks how to start. The last answer is the default.
+    const fresh = !run && T.fresh(state, id);
+    panel = { id, daily, slot, practiceLevel: r, pick: fresh ? state.newGame : null, level: r };
     const set = run ? run.answers.length + 1 : 1;
     modal(
       name(id),
@@ -32693,14 +33206,20 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       ${T.group(id) === "speaking" ? `<small class="voice-note">${t("Say your answer aloud. Only your on-screen choices are scored. No microphone is used.", "Povedz odpoveď nahlas. Hodnotí sa iba tvoj výber na obrazovke. Mikrofón sa nepoužíva.", "Řekni odpověď nahlas. Hodnotí se jen tvůj výběr na obrazovce. Mikrofon se nepoužívá.")}</small>` : ""}
       ${
         run
-          ? `<b>${run.practice ? t("Practice", "Cvičenie", "Cvičení") : t("Adaptive", "Adaptívne", "Adaptivně")} · ${grade(T.context(run, t).rank)}</b>`
+          ? `<b>${run.practice ? t("Practice", "Cvičenie", "Cvičení") : run.placement ? finding() : t("Adaptive", "Adaptívne", "Adaptivně")} · ${grade(T.context(run, t).rank)}</b>`
           : `${slot !== "daily" ? `<div class="mode-pick">${btn("adaptive", t("Adaptive", "Adaptívne", "Adaptivně"), "chosen")}${btn("practice", t("Practice", "Cvičenie", "Cvičení"))}</div>` : ""}
-        <div class="mode-note">${grade(r)} · ${t("Adjusts as you play", "Mení sa počas hry", "Mění se během hry")}</div>
+        <div class="adaptive-controls">${
+          fresh
+            ? startPick(id, panel.pick, r)
+            : `<div class="mode-note">${grade(r)} · ${s.placement ? finding() : t("Adjusts as you play", "Mení sa počas hry", "Mění se během hry")}</div>
+          <button data-action="changelevel" class="text-button change-level" aria-expanded="false">${t("Change my level", "Zmeniť úroveň", "Změnit úroveň")}</button>
+          <div class="start-area" hidden>${startPick(id, null, r)}</div>`
+        }</div>
         <div class="practice-controls" hidden><label for="level">${grade(r)} / 30</label><strong>${stepPreview(id, r)}</strong>
         <input id="level" aria-label="${t("Practice level", "Úroveň cvičenia", "Úroveň cvičení")}" type="range" min="1" max="30" value="${r}">
         <small>${t("Fixed level. No effect on your stats.", "Pevná úroveň. Bez vplyvu na štatistiky.", "Pevná úroveň. Bez vlivu na statistiky.")}</small></div>`
       }
-      ${next("begin", run ? t("Resume", "Pokračovať", "Pokračovat") : t("Play", "Hrať", "Hrát"))}
+      ${foot("begin", run ? t("Resume", "Pokračovať", "Pokračovat") : t("Play", "Hrať", "Hrát"))}
       ${!run && window.PipCoach?.has(id) ? btn("learn", icon("play") + t("Try a guided round", "Vyskúšať ukážkové kolo", "Vyzkoušet ukázkové kolo"), "text-button") : ""}
       ${run ? btn("restart", t("Restart this game", "Začať hru odznova", "Začít hru znovu"), "text-button") : ""}`,
       true,
@@ -32798,6 +33317,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     play.paused = true;
     play.narration?.pause();
     $("#feedback")?.classList.add("paused");
+    // The clock stops, so the puzzle hides until play resumes.
+    $(".game-shell")?.classList.add("paused");
     for (const job of play.jobs) {
       clearTimeout(job.handle);
       job.left = Math.max(0, job.left - (performance.now() - job.start));
@@ -32805,6 +33326,15 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     save();
     const id = play.run.id;
     const r = play.currentRank;
+    if (showRules === "start") {
+      // Nothing is answered yet, so the set can start again another way.
+      panel = { id, slot: key, pick: "choose", level: r, returnDaily: play.returnDaily };
+      return modal(
+        t("How to start", "Ako začať", "Jak začít"),
+        `<p>${t("Nothing is scored yet. Pick how this game starts.", "Zatiaľ sa nič nehodnotí. Vyber si, ako sa hra začne.", "Zatím se nic nehodnotí. Vyber si, jak hra začne.")}</p>
+        ${startPick(id, "choose", r)}${foot("restartpick", t("Play", "Hrať", "Hrát"))}`,
+      );
+    }
     if (showRules) {
       return modal(
         t("How to play", "Ako hrať", "Jak hrát"),
@@ -32813,10 +33343,17 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
         ${next("resume", t("Back to game", "Späť do hry", "Zpět do hry"))}`,
       );
     }
+    // What leaving costs in this game: a puzzle that hides its task shows it again when
+    // reopened, a timed one loses its speed bonus, one without a clock loses nothing.
+    const leaving = G[id].hidesTask
+      ? t("Your place is saved. This puzzle starts again when reopened and shows you everything again, so a right answer then earns base points only.", "Pozícia je uložená. Po návrate sa táto úloha spustí odznova a všetko ti ukáže ešte raz, preto správna odpoveď získa už len základné body.", "Pozice je uložená. Po návratu se tato úloha spustí znovu a vše ti ukáže ještě jednou, proto správná odpověď získá už jen základní body.")
+      : T.unpaced(id)
+        ? t("Your place is saved. A puzzle you leave starts again when reopened.", "Pozícia je uložená. Úloha, ktorú opustíš, sa po návrate spustí odznova.", "Pozice je uložená. Úloha, kterou opustíš, se po návratu spustí znovu.")
+        : t("Your place is saved. A puzzle you leave starts again when reopened, without its speed bonus.", "Pozícia je uložená. Úloha, ktorú opustíš, sa po návrate spustí odznova, už bez bonusu za rýchlosť.", "Pozice je uložená. Úloha, kterou opustíš, se po návratu spustí znovu, už bez bonusu za rychlost.");
     modal(
       t("Paused", "Prestávka", "Přestávka"),
       `<h3>${name(id)}</h3>${window.PipExample(id, t)}<p>${instructions(id, r)}</p>
-      <small>${t("Your place is saved. An unfinished puzzle restarts when reopened.", "Pozícia je uložená. Nedokončená úloha sa po návrate spustí odznova.", "Pozice je uložená. Nedokončená úloha se po návratu spustí znovu.")}</small>
+      <small>${leaving}</small>
       ${next("resume", t("Resume", "Pokračovať", "Pokračovat"))}${btn("play", t("Back to games", "Späť na hry", "Zpět na hry"), "text-button")}
       ${exitButton()}<small role="status" class="exit-status"></small>`,
       false,
@@ -32828,6 +33365,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     play.start = performance.now();
     play.jobs.forEach(timer);
     $("#feedback")?.classList.remove("paused");
+    $(".game-shell")?.classList.remove("paused");
     play.narration?.resume();
   }
   function workout() {
@@ -32882,12 +33420,27 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       return guide(start);
     key = slot;
     hide();
+    // A game starts the way the player picked in its sheet. A game never played that starts
+    // without the sheet, from a daily session or Next game, searches for its level. The last
+    // pick stays remembered for the next new game's sheet.
+    const fresh = !fixed && T.fresh(state, id);
+    if (!fixed && start.pick)
+      T.opening(state, id, start.pick, start.level ?? T.rank(state.skills[id].rating));
+    else if (fresh) T.place(state, id);
     const run = T.start(state, key, id, fixed ? practiceLevel : 0);
     if (start.returnDaily) run.returnDay = state.trek.day;
     save();
     showRoute("game");
     page = "game";
-    play = { run, jobs: new Set(), paused: false, answered: false, returnDaily: run.returnDay === state.trek.day };
+    play = {
+      run,
+      jobs: new Set(),
+      paused: false,
+      answered: false,
+      returnDaily: run.returnDay === state.trek.day,
+      // Started without the question, as from a daily session: offer it on the first round.
+      offer: fresh && !start.pick,
+    };
     detail = null;
     round();
   }
@@ -32968,8 +33521,9 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     el.innerHTML = `<main class="game-shell" ${attrs(run)}>
       <div class="game-top">${roundBtn("pause", "pause", t("Pause", "Pauza", "Pauza"))}<div class="game-info"><h2>${name(run.id)}${icon("help")}</h2>
         ${btn("rules", "", "rules-open", t("How to play", "Ako hrať", "Jak hrát") + " · " + name(run.id))}
-        <small>${lesson ? t("Guided round", "Ukážkové kolo", "Ukázkové kolo") : retry ? t("Review", "Opakovanie", "Opakování") + " · " + lang.toUpperCase() : run.practice ? t("Practice", "Cvičenie", "Cvičení") : skill(run.id)} · ${grade(ctx.rank)}</small></div>${lesson ? btn("skip", t("Skip", "Preskočiť", "Přeskočit"), "skip-guide") : ""}<b ${lesson ? "hidden" : ""}><span>${index + 1}/${count}</span><small class="score">${run.answers.reduce((sum, a) => sum + a.points, 0)} ${t("pts", "b.", "b.")}</small></b></div>
+        <small>${lesson ? t("Guided round", "Ukážkové kolo", "Ukázkové kolo") : retry ? t("Review", "Opakovanie", "Opakování") + " · " + lang.toUpperCase() : run.practice ? t("Practice", "Cvičenie", "Cvičení") : run.placement ? finding() : skill(run.id)} · ${grade(ctx.rank)}</small></div>${lesson ? btn("skip", t("Skip", "Preskočiť", "Přeskočit"), "skip-guide") : ""}<b ${lesson ? "hidden" : ""}><span>${index + 1}/${count}</span><small class="score">${run.answers.reduce((sum, a) => sum + a.points, 0)} ${t("pts", "b.", "b.")}</small></b></div>
       <div class="rounds" ${lesson ? "hidden" : ""} aria-hidden="true">${Array.from({ length: count }, (_, i) => `<i class="${i < index ? (run.answers[i].ok ? "good" : "miss") : i === index ? "here" : ""}"></i>`).join("")}</div>
+      ${play.offer && !index && !lesson ? `<div class="start-offer"><span>${t("New game", "Nová hra", "Nová hra")}</span>${btn("startchoice", t("Choose a level", "Vybrať úroveň", "Vybrat úroveň"), "text-button")}</div>` : ""}
       <h1 class="hint" tabindex="-1">${roundText(...game.hint)}</h1>
       <section id="board" lang="${lang}"></section><div id="feedback" aria-live="polite"></div></main>`;
     const root = $("#board"),
@@ -33061,6 +33615,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       ? t("Resume", "Rozohrané", "Rozehráno")
       : toDaily
         ? t("Daily", "Tréning", "Trénink") + " " + (state.trek.results.length + 1) + "/3"
+        : !fixedLevel && state.skills[id].placement
+          ? finding()
         : inSession && state.trek.results.length < 3
           ? t("Extra set", "Séria navyše", "Série navíc")
           : play.queue
@@ -33071,11 +33627,30 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       <span class="choice-copy"><span class="choice-title">${label}${mode ? `<span class="choice-mode">${mode}</span>` : ""}</span>
       <span class="choice-destination">${name(id)} · ${grade(level)}</span></span>${icon("right")}</button>`;
   }
+  // A small chart of a placement set: each answer at the level it was asked.
+  // The route draws in once; reduced motion shows it finished.
+  function climb(run) {
+    const levels = run.answers.map((a) => a.r);
+    if (new Set(levels).size < 2) return "";
+    const x = (i) => 14 + (i * 272) / Math.max(1, levels.length - 1);
+    const y = (r) => 74 - ((r - 1) * 56) / 29;
+    const points = levels.map((r, i) => `${x(i).toFixed(1)},${y(r).toFixed(1)}`);
+    const label = t("Levels asked", "Úrovne otázok", "Úrovně otázek") + ": " + levels.join(", ");
+    return `<svg class="place-climb" viewBox="0 0 300 84" role="img" aria-label="${label}">
+      ${[1, 10, 20, 30].map((r) => `<line class="grid" x1="0" x2="300" y1="${y(r)}" y2="${y(r)}"/>`).join("")}
+      <polyline class="route" pathLength="1" points="${points.join(" ")}"/>
+      ${run.answers
+        .map(
+          (a, i) =>
+            `<g class="${a.ok ? "hit" : "miss"}" style="--i:${i}"><circle cx="${x(i).toFixed(1)}" cy="${y(a.r).toFixed(1)}" r="6"/><text x="${x(i).toFixed(1)}" y="${(y(a.r) - 11).toFixed(1)}">${a.r}</text></g>`,
+        )
+        .join("")}</svg>`;
+  }
   function advance() {
     if (!play?.answered || play.paused) return;
     clearJobs();
     if (!detail) return round();
-    const { id, initial, rank, acc, time, hits, total, points, record, practice } = detail;
+    const { id, initial, rank, acc, time, hits, total, points, record, practice, placement, flawless } = detail;
     const daily = key === "daily" || !!play.returnDaily,
       more = daily && state.trek.results.length < 3;
     recent.unshift(id);
@@ -33085,18 +33660,34 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     const toDaily = !!leg && leg !== id;
     const nextId = toDaily ? leg : T.following(state, id, recent, daily ? state.sessionBand : state.libraryBand);
     const primary = `<div class="result-choices">${resultChoice(id, fixedLevel, true, play.returnDaily && leg === id, daily)}${resultChoice(nextId, fixedLevel, false, toDaily, daily)}</div>`;
-    const earned = acc === 100 && !practice && state.skills[id].perfect === 1;
+    const earned = flawless && !practice && state.skills[id].perfect === 1;
     const status = play.queue ? t("Review complete", "Opakovanie hotové", "Opakování hotovo")
       : practice ? t("Practice complete", "Cvičenie hotové", "Cvičení hotovo")
       : earned ? t("Badge earned", "Nový odznak", "Nový odznak")
+      : placement?.done ? t("Level found", "Úroveň zistená", "Úroveň zjištěna")
+      : placement ? finding()
       : record ? t("Personal best", "Osobný rekord", "Osobní rekord")
-      : acc === 100 ? t("Perfect set", "Bez chyby", "Bez chyby")
+      : flawless ? t("Perfect set", "Bez chyby", "Bez chyby")
       : t("Set complete", "Séria hotová", "Série hotová");
     const levelLine = play.queue
       ? t("Your level is unchanged", "Úroveň sa nemení", "Úroveň se nemění")
       : practice
         ? t(`Fixed at level ${initial}`, `Pevná úroveň ${initial}`, `Pevná úroveň ${initial}`)
         : grade(initial) + (rank !== initial ? ` ${icon("right")} ${grade(rank)}` : "");
+    // A placement set says what comes next. An ordinary set far off the player's
+    // level offers a new search from the level just reached.
+    const placeNote = placement
+      ? `<p class="place-note">${placement.done ? t("From here the level adjusts as you play.", "Odteraz sa úroveň mení podľa tvojich odpovedí.", "Od teď se úroveň mění podle tvých odpovědí.") : t("Your next set of this game continues the search.", "Ďalšia séria tejto hry v hľadaní pokračuje.", "Další série této hry v hledání pokračuje.")}</p>`
+      : "";
+    const unsaved = !state.active[id] && state.active.daily?.id !== id;
+    const offer =
+      practice || play.queue || placement || !unsaved
+        ? ""
+        : acc === 100 && rank < 30
+          ? t("Too easy? Find my level", "Príliš ľahké? Zistiť moju úroveň", "Příliš snadné? Zjistit mou úroveň")
+          : acc <= 40 && rank > 1
+            ? t("Too hard? Find my level", "Príliš ťažké? Zistiť moju úroveň", "Příliš těžké? Zjistit mou úroveň")
+            : "";
     const complete = daily && !more;
     const nextTitle = complete ? t("Session complete", "Tréning je hotový", "Trénink je hotový")
       : more ? t("Daily session", "Denný tréning", "Denní trénink") + " · " + state.trek.results.length + "/3"
@@ -33109,7 +33700,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       <div class="result-art">${A.illustration(id)}</div>
       <div><div class="eyebrow">${icon(earned || record ? "badge" : "check")} ${status}</div>
       <h1>${name(id)}</h1>
-      <div class="pt-level">${levelLine}</div></div></header>
+      <div class="pt-level">${levelLine}</div>${placeNote}${offer ? btn("place", offer, "text-button place-offer") : ""}</div></header>
+      ${placement ? climb(play.run) : ""}
       ${statsRow([
         [`${hits}/${total}`, t("Correct", "Správne", "Správně")],
         [points, t("Points", "Body", "Body")],
@@ -33234,6 +33826,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       refreshCards();
       return;
     }
+    if (verb === "pick") return pickStart(id);
     if (verb === "stat") return skillDetail(id);
     if (verb === "review") return review(id);
     if (verb === "game") return intro(id);
@@ -33304,15 +33897,46 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
         return intro(state.trek.legs[state.trek.results.length], true);
       case "begin":
         return begin();
+      case "changelevel": {
+        // Open or close the two choices for a game already played.
+        const area = sheet.querySelector(".start-area"),
+          open = area.hidden;
+        area.hidden = !open;
+        sheet.querySelector(".change-level").setAttribute("aria-expanded", String(open));
+        if (open) return pickStart("find");
+        panel.pick = null;
+        return showStart();
+      }
+      case "startchoice":
+        return pause("start");
+      case "restartpick": {
+        if (!play || play.run.answers.length) return hide();
+        const start = { ...panel };
+        clearJobs();
+        if (state.active[key] === play.run) delete state.active[key];
+        return begin(start, true);
+      }
+      case "place":
+        T.place(state, detail.id);
+        return begin(
+          {
+            id: detail.id,
+            slot: detail.id,
+            returnDaily: (key === "daily" || play.returnDaily) && state.trek.results.length < 3,
+          },
+          true,
+        );
       case "practice":
       case "adaptive": {
         panel.fixed = action === "practice";
-        $(".game-instructions").textContent = instructions(panel.id, panel.fixed ? panel.practiceLevel : T.rank(state.skills[panel.id].rating));
+        if (panel.fixed) $(".game-instructions").textContent = instructions(panel.id, panel.practiceLevel);
+        else showStart();
         $(".practice-controls").hidden = !panel.fixed;
-        $(".mode-note").hidden = panel.fixed;
+        $(".adaptive-controls").hidden = panel.fixed;
         sheet
           .querySelectorAll(".mode-pick button")
           .forEach((b) => b.classList.toggle("chosen", b.dataset.action === action));
+        fitSheet();
         break;
       }
       case "restart":
@@ -33323,6 +33947,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       case "confirm": {
         const slot = state.active[panel.slot] ? panel.slot : panel.id;
         const waiting = state.active[slot]?.waiting;
+        const cleared = waiting && panel.daily ? waiting : state.active[slot];
+        if (cleared) T.keepSeen(state, cleared);
         if (waiting && panel.daily) delete state.active[slot].waiting;
         else if (waiting) state.active[slot] = waiting;
         else delete state.active[slot];
@@ -33388,11 +34014,19 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       if (e.target.id === "library-query") searchLibrary();
     });
     sheet.addEventListener("input", (e) => {
+      if (e.target.id === "start-level") {
+        panel.level = Number(e.target.value);
+        sheet.querySelector(".start-level label").textContent = grade(panel.level) + " / 30";
+        sheet.querySelector(".start-level strong").textContent = stepPreview(panel.id, panel.level);
+        showStart();
+        return fitSheet();
+      }
       if (e.target.id !== "level") return;
       panel.practiceLevel = Number(e.target.value);
       $(".game-instructions").textContent = instructions(panel.id, panel.practiceLevel);
-      sheet.querySelector("label").textContent = grade(panel.practiceLevel) + " / 30";
+      sheet.querySelector(".practice-controls label").textContent = grade(panel.practiceLevel) + " / 30";
       sheet.querySelector(".practice-controls strong").textContent = stepPreview(panel.id, panel.practiceLevel);
+      fitSheet();
     });
     sheet.addEventListener("close", () => {
       if (!sheet.open) resume();

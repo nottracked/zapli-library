@@ -13,7 +13,8 @@ export function gameModules(document) {
   return window;
 }
 
-export async function page(language, bridge = true) {
+// `saved` is a stored profile the page finds at start, as after an earlier visit.
+export async function page(language, bridge = true, saved = null) {
   function element() {
     return {
       dataset: {},
@@ -58,7 +59,9 @@ export async function page(language, bridge = true) {
       window.handlers.hashchange();
     },
   };
-  const writes = new Map();
+  const writes = new Map(saved ? [[ui.match(/const storageKey = "([^"]+)";/)[1], saved]] : []);
+  // Work the page leaves for after layout; a check runs it with the boxes it lays out itself.
+  const frames = [];
   if (bridge)
     window.zapli = {
       ready: Promise.resolve(),
@@ -73,6 +76,7 @@ export async function page(language, bridge = true) {
     history,
     navigator: { language },
     scrollTo() {},
+    requestAnimationFrame: (fn) => frames.push(fn),
     matchMedia: () => element(),
     localStorage: { getItem: () => null, setItem() {} },
   });
@@ -80,9 +84,11 @@ export async function page(language, bridge = true) {
   return {
     main,
     sheet,
+    window,
     document,
     location,
     entries,
+    frames,
     history,
     tap(action) {
       document.handlers.click({ target: { closest: () => ({ dataset: { action } }) } });
