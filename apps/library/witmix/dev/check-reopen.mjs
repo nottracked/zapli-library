@@ -61,8 +61,13 @@ for (const id of T.ids) {
   assert.equal(seen.ctx.voice, null, `${id}: the microphone is used while off`);
   await tick();
   const stored = p.stored();
-  assert.equal(stored.onScreen, id);
+  // Opened afresh, the question has no way home behind it. Until the player touches it, it is not kept: leaving
+  // untouched and opening the app again starts on the home, with the set among the saved ones.
+  assert.equal(stored.onScreen, null, `${id}: an untouched reopened question is kept`);
   assert.equal(stored.active[id].answers.length, 1, `${id}: the set changed`);
+  p.tap("pause");
+  await tick();
+  assert.equal(p.stored().onScreen, id, `${id}: the first tap does not keep the question`);
 }
 
 // The daily session's set and a practice set open the same way; a practice set starts no search for a level.
@@ -124,6 +129,8 @@ for (const id of T.ids) {
   assert.equal(p.stored().onScreen, null, "Back leaves the marker");
 
   const kept = await page("en", true, profile("sums"), { hash: "#/game", state: { returnHome: true }, entries: ["#/play"] });
+  await tick();
+  assert.equal(kept.stored().onScreen, "sums", "a reload that kept its way home keeps the question too");
   onQuestion(kept, "sums", 2);
   kept.tap("pause");
   assert.deepEqual(kept.entries, ["#/play"]);

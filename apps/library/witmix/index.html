@@ -34474,14 +34474,25 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     appearance();
     begin({ id: run.id, slot, fixed: !!run.practice }, true);
     homeless = !history.state?.returnHome;
+    // With no way home behind it, Back leaves the app from here. An untouched question is therefore not kept:
+    // opening the app again starts on the home, with the set among the saved ones.
+    if (homeless) {
+      state.onScreen = null;
+      save();
+    }
   }
-  // From a tap only: the home goes under the reopened question, so Back leads there as it did before.
+  // From a tap only: the home goes under the reopened question, so Back leads there as it did before, and the
+  // question the player took up is kept again.
   function underHome() {
     if (!homeless) return;
     homeless = false;
     if (page !== "game" || !play) return;
     history.replaceState(null, "", "#/play");
     history.pushState({ returnHome: true }, "", "#/game");
+    if (!play.lesson && state.active[key] === play.run) {
+      state.onScreen = key;
+      save();
+    }
   }
   function render() {
     page = location.hash.slice(2);
