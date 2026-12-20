@@ -503,4 +503,4 @@ if (failures.length) {
   console.error(failures.length + " unfair results:\n" + summary(failures));
   process.exit(1);
 }
-console.log("Passed fairness checks for 11 games in three languages.");
+console.log("Passed fairness checks for 11 games and the price of help in all 44, in three languages.");

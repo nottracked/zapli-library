@@ -11606,9 +11606,10 @@ dialog[open],
   // Each higher band introduces one idea. Let the player learn a new
   // operation with smaller numbers before increasing the mental load again.
   // Number of tiles, largest value, operators, expected seconds, smallest
-  // value. Non-overlapping ranges make the larger-number steps tangible.
+  // value. Higher ranges within an operation make the larger-number steps
+  // tangible, and the products grow from step to step without a jump.
   const arithmetic = [
-    [6, 7, "+", 5, 1],
+    [6, 9, "+", 5, 1],
     [6, 17, "+", 6, 8],
     [9, 21, "+", 8, 10],
     [9, 12, "++", 9, 1],
@@ -11620,7 +11621,7 @@ dialog[open],
     [9, 35, "++−", 22, 6],
     [9, 57, "+−−", 25, 12],
     [9, 12, "×+", 23, 1],
-    [9, 23, "×+", 27, 13],
+    [9, 17, "×+", 25, 7],
     [9, 24, "×+−", 31, 5],
     [9, 23, "×+×", 37, 5],
   ];
@@ -11673,7 +11674,10 @@ dialog[open],
       }
     }
     choose([]);
-    const sorted = [...totals.keys()].sort((a, b) => a - b);
+    // A single subtraction among additions keeps the target positive. Negative
+    // targets arrive with the second subtraction, under Signed arithmetic.
+    const positive = !signs.includes("×") && signs.split("−").length === 2;
+    const sorted = [...totals.keys()].filter((sum) => !positive || sum > 0).sort((a, b) => a - b);
     const trim = Math.floor(sorted.length * 0.18);
     const middle = sorted.slice(trim, sorted.length - trim);
     const preferred = middle.filter((sum) => {
@@ -11868,7 +11872,8 @@ dialog[open],
     const turns = masks.map(() => 0);
     const groups = masks.map(() => 0);
     const mixed = [path[1], ...shuffle(path.slice(2, -1)).slice(0, scramble - 1)];
-    const simpleTurns = rank <= (ctx.stepped === false ? 5 : 4);
+    // The first round of the first levels turns each tile once; later rounds vary the turns.
+    const simpleTurns = rank <= (ctx.stepped === false ? 5 : 4) && (ctx.stepped === false || !ctx.round);
     for (const i of mixed) turns[i] = masks[i] % 5 === 0 || simpleTurns ? 3 : 1 + Math.floor(random() * 3);
     // Matching tokens connect distant parts of the solution. Give both
     // members the same twist, so the inverse moves always remain legal.
@@ -14237,7 +14242,7 @@ dialog[open],
     const bank = ctx.legacy ? groups[level] : groups[level].concat(families[level]);
     const indices = bank.map((_, i) => i);
     const fresh = indices.filter((i) => !ctx.seen.has(key(i)));
-    // The host remembers 30 clues. Once a tier is exhausted, revisit its
+    // The host remembers the last 30 items. Once a tier is exhausted, revisit its
     // oldest third, moving each new draw to the back of the queue.
     const age = [...ctx.seen];
     const oldest = indices.sort((a, b) => age.indexOf(key(a)) - age.indexOf(key(b))).slice(0, 8);
@@ -22384,7 +22389,13 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   function parcel(ctx) {
     // Choose recipes with strictly increasing areas, keeping the six-cell
     // footprint so the smallest phone still has room for anchor taps.
-    const rank = ctx.stepped ? [1, 3, 4, 7, 9, 11, 13, 15, 17, 19, 21, 24, 26, 28, 30][ctx.step] : ctx.rank;
+    // The first three steps draw from two neighbouring recipes for more outlines.
+    const early = [[1, 2], [2, 3], [4, 5]][ctx.step];
+    const rank = !ctx.stepped
+      ? ctx.rank
+      : early
+        ? pick(ctx, early)
+        : [1, 3, 4, 7, 9, 11, 13, 15, 17, 19, 21, 24, 26, 28, 30][ctx.step];
     const sizes = [...parcelSizes[rank - 1]].map(Number);
     const area = sizes.reduce((a, b) => a + b, 0);
     const width = area <= 7 ? 4 : area <= 15 ? 5 : 6;
@@ -25242,6 +25253,39 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     return { frames, issue: null };
   }
 
+  // Count the plans that solve a puzzle, as simulate() judges them. Plans that reach
+  // the same cells with the gate and the handoff in the same state count together.
+  function solutions(p, ordered = p.ordered) {
+    const cells = p.n * p.n,
+      at = (a, b, open, hand) => ((a * cells + b) * 2 + open) * 2 + hand;
+    let counts = new Float64Array(cells * cells * 4);
+    counts[at(p.start[0], p.start[1], Number(!p.gate), Number(!p.meet))] = 1;
+    for (let beat = 0; beat < p.beats; beat++) {
+      const next = new Float64Array(counts.length);
+      counts.forEach((count, key) => {
+        if (!count) return;
+        const [a, b] = [Math.floor((key >> 2) / cells), (key >> 2) % cells];
+        for (let da = 0; da < arrows.length; da++)
+          for (let db = 0; db < arrows.length; db++) {
+            const [x, y] = [step(a, da, p.n), step(b, db, p.n)];
+            if (x < 0 || y < 0 || x === y || (x === b && y === a)) continue;
+            if (p.blocked.includes(x) || p.blocked.includes(y)) continue;
+            let [open, hand] = [(key >> 1) & 1, key & 1];
+            if (p.gate && !open && (x === p.gate[0] || y === p.gate[0])) {
+              if (x !== p.gate[1] && y !== p.gate[1]) continue;
+              open = 1;
+            }
+            if (p.meet && together([x, y], p.meet)) {
+              if (ordered && !open) continue;
+              hand = 1;
+            }
+            next[at(x, y, open, hand)] += count;
+          }
+      });
+      counts = next;
+    }
+    return counts[at(p.goals[0], p.goals[1], 1, 1)];
+  }
   function shiftplan(ctx) {
     const { rank, level, shuffle, stepped } = ctx;
     const classic = stepped === false;
@@ -25269,7 +25313,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
       }
       return path;
     }
-    function make(paths, mid) {
+    // Where the order rule applies, keep only plans it decides: without it, more plans would work.
+    function make(paths, mid, decided = true) {
       const pairs = span(beats + 1).map((i) => paths.map((path) => path[i]));
       const start = pairs[0],
         goals = pairs.at(-1);
@@ -25297,7 +25342,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         blocked: shuffle(available).slice(0, blocks),
         commands,
       };
-      return simulate(p, commands).issue ? null : p;
+      if (simulate(p, commands).issue) return null;
+      return ordered && decided && solutions(p) === solutions(p, false) ? null : p;
     }
     for (let attempt = 0; attempt < 60; attempt++) {
       const mid = ordered ? 3 + Math.floor(ctx.random() * 3) : 1 + Math.floor(ctx.random() * (beats - 1));
@@ -25332,7 +25378,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         )
         .slice(0, beats + 1);
     });
-    return make(lanes, Math.min(3, beats - 1));
+    return make(lanes, Math.min(3, beats - 1), false);
   }
 
   function mountPlan(ctx) {
@@ -25569,8 +25615,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     simulate,
     demand: ({ rank }) => 11 + rank * 1.1,
     rules: [
-      [1, "Two simultaneous moves", "Dva spoločné kroky", "Dva společné kroky"],
-      [5, "Wait and avoid walls", "Čakanie a steny", "Čekání a zdi"],
+      [1, "Two moves at once around a wall", "Dva spoločné kroky okolo steny", "Dva společné kroky kolem zdi"],
+      [5, "Wait on a larger board", "Čakanie na väčšej ploche", "Čekání na větší ploše"],
       [11, "Open the gate together", "Spoločné otvorenie brány", "Společné otevření brány"],
       [17, "Gate and handoff", "Brána aj odovzdanie", "Brána i předání"],
       [21, "Plan six steps together", "Naplánuj šesť spoločných krokov", "Naplánuj šest společných kroků"],
@@ -25734,7 +25780,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     // boundary close enough that simply looking for large prices fails.
     const items = yes ? quantity - roll(ctx, 0, Math.min(2, quantity - 2)) : quantity + roll(ctx, 1, 3);
     const difference = roll(ctx, 1, rank > 20 ? 2 : 5);
-    const cash = yes ? cost + roll(ctx, 0, 4) : Math.max(0, cost - difference);
+    const cash = yes ? cost + roll(ctx, 0, 4) : Math.max(1, cost - difference);
     const limit = yes ? Math.max(1, cost - roll(ctx, 0, 3)) : cost + difference;
     const claim = yes ? cost : cost + difference * (cost > difference && ctx.random() < 0.5 ? -1 : 1);
     switch (kind) {
@@ -25742,7 +25788,11 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         return {
           kind,
           value: items,
-          prompt: t(`At least ${items} items?`, `Aspoň ${items} kusov?`, `Počet kusů alespoň ${items}?`),
+          prompt: t(
+            `At least ${items} items?`,
+            `Aspoň ${items} ${items < 5 ? "kusy" : "kusov"}?`,
+            `Počet kusů alespoň ${items}?`,
+          ),
           answer: Number(quantity >= items),
         };
       case 1:
@@ -26128,6 +26178,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
   const same = (a, b) => !!b && a[0] === b[0] && a[1] === b[1];
   const distance = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
   const along = (a, b, c) => distance(a, b) + distance(b, c) === distance(a, c);
+  // A junction strictly between two others on one street: every shortest way passes it.
+  const inLine = (a, b, c) => (a[0] === c[0] || a[1] === c[1]) && along(a, b, c) && !same(b, a) && !same(b, c);
   const tipArrow = ["↑", "→", "↓", "←"];
 
   // Every shortest leg is a permutation of horizontal and vertical steps.
@@ -26167,11 +26219,13 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
         const goal = nodes[target].pos;
         const length = distance(prev.pos, first) + distance(first, goal);
         if (length < Math.min(steps - target, 5) || length > 9) return null;
-        if (level === 5 && !nodes.slice(target + 1, -1).some((v) => along(prev.pos, v.pos, first))) return null;
+        if (level === 5 && !nodes.slice(target + 1, -1).some((v) => inLine(prev.pos, v.pos, first))) return null;
         if (level === 6 && distance(goal, first) < 3) return null;
         return nodes;
       }
-      const choices = !i ? [0] : i === 1 ? [-1, 1] : level === 6 && i === steps - 1 ? [0] : [0, -1, 1];
+      // The first levels may also start with a straight street.
+      const second = !classic && rank < 7 ? [-1, 0, 1] : [-1, 1];
+      const choices = !i ? [0] : i === 1 ? second : level === 6 && i === steps - 1 ? [0] : [0, -1, 1];
       for (const turn of shuffle(choices)) {
         const dir = bearing(prev.dir, turn);
         let pos = shift(prev.pos, dir);
@@ -26187,7 +26241,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     const end = path[steps].pos,
       origin = path[target].pos;
     let closed = null;
-    if (level === 5) closed = shuffle(ids(steps).filter((i) => i > target && along(end, path[i].pos, origin)))[0];
+    if (level === 5) closed = shuffle(ids(steps).filter((i) => i > target && inLine(end, path[i].pos, origin)))[0];
     if (level === 6) closed = steps - 1;
     const shut = path[closed]?.pos;
     const destination = path[via]?.pos ?? origin;
@@ -26818,13 +26872,10 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
       [7, "Four machines to choose from", "Výber zo štyroch strojov", "Výběr ze čtyř strojů"],
       [11, "Three steps on five slots", "Tri kroky na piatich pozíciách", "Tři kroky na pěti pozicích"],
       [15, "Overwrite a tile", "Prepíš dlaždicu", "Přepiš dílek"],
-      [21, "Four steps and six machines", "Štyri kroky a šesť strojov", "Čtyři kroky a šest strojů"],
-      [
-        27,
-        "Five steps with two copy machines",
-        "Päť krokov a dva kopírovacie stroje",
-        "Pět kroků a dva kopírovací stroje",
-      ],
+      [17, "Four steps", "Štyri kroky", "Čtyři kroky"],
+      [21, "Six machines", "Šesť strojov", "Šest strojů"],
+      [23, "A second copy machine", "Druhý kopírovací stroj", "Druhý kopírovací stroj"],
+      [27, "Five steps", "Päť krokov", "Pět kroků"],
       [29, "Use both copy machines", "Použi oba kopírovacie stroje", "Použij oba kopírovací stroje"],
     ],
     example: (t, key, pair) => [
@@ -26965,7 +27016,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
   }
   const route = (p) => p.path.map((v, i) => (v === p.rows[i].length - 1 ? "–" : letter(v))).join(" → ");
   function offerName(t, types, offer) {
-    if (!offer) return t("Pass", "Vynechaj", "Vynechat");
+    if (!offer) return t("Pass", "Vynechať", "Vynechat");
     const [a, c, b, d] = offer;
     return c + " × " + t(...names[types[a]]) + " → " + d + " × " + t(...names[types[b]]);
   }
@@ -26991,7 +27042,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
       <div class="fg-market">
         <div class="fg-row fg-header"><span>#</span>${indices(width - 1)
           .map((i) => `<b>${letter(i)}</b>`)
-          .join("")}<span>${t("Pass", "Pauza", "Pauza")}</span></div>
+          .join("")}<span>${t("Pass", "Vynechať", "Vynechat")}</span></div>
         ${p.rows.map((row, k) => `<div class="fg-row fg-turn"><b>${k + 1}</b>${row.map((offer, j) => `<button class="fg-deal" aria-label="${t("Turn ", "Ťah ", "Tah ")}${k + 1}, ${offer ? letter(j) + ", " : ""}${offerName(t, p.types, offer)}">${choice(offer)}</button>`).join("")}</div>`).join("")}
       </div>
       ${actions(t)}</div>`;
@@ -27356,7 +27407,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       [7, "Add three numbers", "Súčet troch čísel", "Součet tří čísel"],
       [11, "Add, then subtract", "Súčet a rozdiel", "Součet a rozdíl"],
       [15, "Four numbers", "Štyri čísla", "Čtyři čísla"],
-      [19, "Signed arithmetic", "Počítanie so znamienkami", "Počítání se znaménky"],
+      [21, "Signed arithmetic", "Počítanie so znamienkami", "Počítání se znaménky"],
       [23, "Multiply first", "Najprv násob", "Nejdřív násob"],
       [29, "Sum of two products", "Súčet dvoch súčinov", "Součet dvou součinů"],
     ],
@@ -31733,7 +31784,7 @@ window.PipStories.train = {
               )),
         t(
           "Which wall has the least spare room and still fits?",
-          "Na ktorej stene zostane po zavesení najmenej voľného miesta?",
+          "Na ktorú stenu sa dielo zmestí tak, aby zostalo najmenej voľného miesta?",
           "Na kterou stěnu se dílo vejde tak, aby zbylo co nejméně volného místa?",
         ),
         `<div class="mu-easel">${artwork()}</div>` +
