@@ -4,9 +4,9 @@
   "replaces": "Daily puzzle collection",
   "title": "Witmix",
   "summary": "Play 44 short games, follow four stories or try a daily set of three",
-  "description": "**Witmix** gives you a different mix of three games each day. Remember the order of lights, find the odd word out or race to a target number. Pick a game yourself and practice at your own pace. Each game keeps its own level: find yours in a few quick questions or choose where to start.\n\n**Four stories** take you through six decisions each. In The Last Train, you have a film reel to deliver and a choice of trains. Your decisions change what happens next.\n\nPlay offline in English, Slovak or Czech. Listening exercises use a local voice when available. You can also read along. Progress stays on your device.",
+  "description": "**Witmix** gives you a different mix of three games each day. Remember the order of lights, find the odd word out or race to a target number. Pick a game yourself and practice at your own pace. Each game keeps its own level: find yours in a few quick questions or choose where to start.\n\n**Four stories** take you through six decisions each. In The Last Train, you have a film reel to deliver and a choice of trains. Your decisions change what happens next.\n\nPlay offline in English, Slovak or Czech. Listening exercises use a local voice when available. You can also read along. Progress stays on your device.\n\n**The microphone is optional.** Turn it on in Settings and the speaking games hear that you speak and how fluently, never your words: the choices open once you have spoken, and a quick start with short pauses earns the speed bonus. In Pitch Match you can hum, sing or whistle the melody back and watch each note land on its key. The sound is analysed on your phone while you play; nothing is recorded or sent. Without the microphone every game plays as before.",
   "license": "GPL-3.0-or-later",
-  "tags": ["puzzles", "memory", "attention", "logic", "math", "stories", "daily", "words", "offline"],
+  "tags": ["puzzles", "memory", "attention", "logic", "math", "daily", "words", "offline", "speaking", "optional microphone"],
   "screenshots": [
     {
       "file": "screenshots/01-daily-dark.webp",
