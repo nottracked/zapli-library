@@ -557,9 +557,10 @@ function shell(env = browser()) {
     detail: null,
     page: "game",
     state: { mic: true },
-    // pause() reads the games and the training rules for what leaving costs.
+    // pause() reads the games, the training rules and the microphone for what leaving costs.
     G,
     T,
+    micReady: () => true,
     micNote: "",
     performance: { now: () => 0 },
     setTimeout: (fn, ms) => timers.push({ fn, ms }),
@@ -766,6 +767,107 @@ assert.match(ui, /window\.zapli\?\.app\?\.on\?\.\("pause", suspend\);/);
   const odd = JSON.parse(JSON.stringify(profile));
   odd.mic = "yes";
   assert.equal(T.restore(odd).mic, false);
+}
+
+// 16. A question reopened after leaving, with the microphone on. Of the speaking games only Brief Replay hides its
+// task, and Pitch Match hides its melody: reopened there, a right answer earns the base 75 points. Register, Recall
+// and Bridge listen again, and a heard answer is an ordinary answer without its speed bonus: the voice's pace earns
+// nothing, sets no pace for the level and never beats the same answer unopened. Skip listening still costs the bonus
+// and names the answer. The pause sheet says what leaving costs with the microphone on and off.
+{
+  const speaking = T.ids.filter((id) => T.group(id) === "speaking");
+  assert.equal(speaking.toSorted().join(), "bridge,brief,recall,register", "the speaking games");
+  assert.equal(speaking.filter((id) => G[id].hidesTask).join(), "brief", "the speaking games that hide their task");
+  assert.equal(G.echo.hidesTask, true, "Pitch Match no longer hides its melody");
+  const S = D.window.PipScorecard;
+  const score = (id, measurement) => {
+    const s = T.profile("en");
+    s.skills[id].rating = 9;
+    const run = T.start(s, id, id, 0);
+    const ctx = T.context(run, tEn);
+    const points = T.assess(s, run, ctx, true, 8, measurement);
+    return { points, answer: run.answers[0], base: 75 + 5 * ctx.rank };
+  };
+  const spoken = async (id, resumed, sound, skip = false) => {
+    const env = browser();
+    const run = { id, seed: 31, initial: 9, rating: 9, answers: [], seen: [], stepped: true };
+    const g = mount(D.window, D.document, id, run, tEn, { voice: env.voice, resumed });
+    assert.equal(state(g), "listening", `${id}: a ${resumed ? "reopened" : "new"} question does not listen`);
+    await tick();
+    if (skip) g.$(".vo-skip").click();
+    else env.feed(sound);
+    g.$(".vo-start").click();
+    assert.ok(env.allStopped(), `${id}: the microphone stays on`);
+    return g.measure();
+  };
+  const voices = [
+    ["fluent", speech()],
+    ["halting", speech({ lead: 2400, phrases: [2, 3, 4], pauses: [700, 500], seed: 5 })],
+  ];
+  for (const id of speaking) {
+    for (const [how, s] of voices) {
+      const fresh = score(id, await spoken(id, false, s.sound));
+      const m = await spoken(id, true, s.sound);
+      const again = score(id, m);
+      assert.ok(Number.isFinite(m.voice?.startMs), `${id}, ${how}: a reopened question kept no voice numbers`);
+      assert.ok(m.assisted && m.reason === "resume", `${id}, ${how}: a reopened question is not marked`);
+      assert.equal(again.answer.speed, null, `${id}, ${how}: a reopened answer sets a pace`);
+      assert.ok(again.points <= fresh.points, `${id}, ${how}: reopened ${again.points} beats unopened ${fresh.points}`);
+      if (G[id].hidesTask) {
+        assert.ok(m.reshown && again.answer.helped && again.points === 75, `${id}, ${how}: reopened earns ${again.points}`);
+      } else {
+        assert.ok(!m.reshown && !again.answer.helped, `${id}, ${how}: a reopened question counts as shown again`);
+        assert.equal(again.points, again.base, `${id}, ${how}: a reopened heard answer earns a speed bonus`);
+      }
+    }
+    // Skip listening on a reopened question: base points, and the note says why.
+    const skipped = await spoken(id, true, null, true);
+    const after = score(id, skipped);
+    assert.ok(skipped.reshown && after.answer.helped && after.points === 75, `${id}: Skip listening after reopening earns ${after.points}`);
+    assert.equal(skipped.reason, G[id].hidesTask ? "resume" : "unheard", `${id}: the note after Skip listening`);
+    const note = S.recap({ id, answers: [after.answer] }, {}, tEn, "en-GB", () => "", (r) => "Level " + r);
+    assert.match(note, G[id].hidesTask ? /Restarted/ : /Listening skipped/, `${id}: the recap names the wrong help`);
+  }
+  // Pitch Match sung back after reopening: the melody is heard again, so a right answer earns the base points.
+  {
+    const env = browser();
+    const run = { id: "echo", seed: 12, initial: 3, rating: 3, answers: [], seen: [], stepped: true };
+    const g = mount(D.window, D.document, "echo", run, tEn, { voice: env.voice, sing: true, resumed: true });
+    g.$(".ear-hear").click();
+    g.flush();
+    g.$(".ear-sing").click();
+    await tick();
+    const p = G.echo.createPuzzle(T.context({ ...run, answers: [], seen: [] }, tEn));
+    env.feed(melody(p.answer.map((key) => pitchMidi[key])));
+    g.flush();
+    assert.equal(g.result.ok, true, "a reopened Pitch Match refuses the right melody");
+    const m = g.measure();
+    assert.ok(m.voice?.notes >= p.answer.length && m.reshown, "a reopened Pitch Match is not shown again");
+    assert.equal(score("echo", m).points, 75);
+  }
+  // The pause sheet: with the microphone on, leaving a speaking game that hides nothing costs its speed bonus.
+  for (const [mic, ready] of [
+    [true, true],
+    [false, true],
+    [true, false],
+  ]) {
+    for (const id of ["brief", "register", "recall", "bridge", "echo", "shiftplan", "sums"]) {
+      const s = shell();
+      let sheet = "";
+      s.context.modal = (title, body) => (sheet = body);
+      s.context.state.mic = mic;
+      s.context.micReady = () => ready;
+      s.context.play = { run: { id, elapsed: 0 }, paused: false, answered: false, start: 0, jobs: new Set(), round: 1 };
+      s.context.pause();
+      const label = `${id} with the microphone ${mic ? (ready ? "on" : "on but missing") : "off"}`;
+      const expected = G[id].hidesTask
+        ? /shows you everything again/
+        : !T.unpaced(id) || (mic && ready && speaking.includes(id))
+          ? /without its speed bonus/
+          : /starts again when reopened\.</;
+      assert.match(sheet, expected, `${label}: the pause sheet says the wrong cost`);
+    }
+  }
 }
 
 const width = Math.max(...rows.map(([what]) => what.length));

@@ -29460,8 +29460,12 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
         // motion, a rule, a route, facts, spoken lines or a melody) and hides it before the
         // answer. Elsewhere it stays an ordinary answer: help on the clock, so a timed game
         // drops its speed bonus and a game without a clock keeps its fixed bonus.
-        if (["replay", "clue", "reminder", "unheard"].includes(reason) || (reason === "resume" && window.PipGames[id]?.hidesTask))
+        if (["replay", "clue", "reminder", "unheard"].includes(reason) || (reason === "resume" && window.PipGames[id]?.hidesTask)) {
+          // The answer's note names the help that cost its bonus, not an earlier reopening that
+          // kept it (a question reopened where nothing hides, then Skip listening or a clue).
+          if (!data.reshown) data.reason = reason;
           data.reshown = true;
+        }
       },
       // What the microphone measured: when speaking started, the longest pause and the voiced
       // time of a spoken answer, or the notes sung into Pitch Match. Numbers only.
@@ -34573,10 +34577,12 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       );
     }
     // What leaving costs in this game: a puzzle that hides its task shows it again when
-    // reopened, a timed one loses its speed bonus, one without a clock loses nothing.
+    // reopened, a timed one loses its speed bonus, one without a clock loses nothing. With
+    // the microphone on, a speaking game has a clock too: a heard answer is paced by the voice.
+    const voiced = state.mic && micReady() && T.group(id) === "speaking";
     const leaving = G[id].hidesTask
       ? t("Your place is saved. This puzzle starts again when reopened and shows you everything again, so a right answer then earns base points only.", "Pozícia je uložená. Po návrate sa táto úloha spustí odznova a všetko ti ukáže ešte raz, preto správna odpoveď získa už len základné body.", "Pozice je uložená. Po návratu se tato úloha spustí znovu a vše ti ukáže ještě jednou, proto správná odpověď získá už jen základní body.")
-      : T.unpaced(id)
+      : T.unpaced(id) && !voiced
         ? t("Your place is saved. A puzzle you leave starts again when reopened.", "Pozícia je uložená. Úloha, ktorú opustíš, sa po návrate spustí odznova.", "Pozice je uložená. Úloha, kterou opustíš, se po návratu spustí znovu.")
         : t("Your place is saved. A puzzle you leave starts again when reopened, without its speed bonus.", "Pozícia je uložená. Úloha, ktorú opustíš, sa po návrate spustí odznova, už bez bonusu za rýchlosť.", "Pozice je uložená. Úloha, kterou opustíš, se po návratu spustí znovu, už bez bonusu za rychlost.");
     modal(
