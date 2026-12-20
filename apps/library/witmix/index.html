@@ -15881,7 +15881,8 @@ dialog[open],
       "Čti vlastním tempem nebo si pomocí tlačítka Číst v tempu postupně zvýrazňuj věty. Klepni na Zobrazit otázku a vyber jednu odpověď jen podle textu. Text zůstane viditelný.",
     ],
     rounds: 5,
-    demand: ({ rank }) => 10 + rank * 0.78,
+    // The passages grow with the level. The base gives the first passage the same reading pace.
+    demand: ({ rank }) => 17.5 + rank * 0.55,
     createPuzzle: puzzle,
     mount,
   };
@@ -15956,7 +15957,10 @@ dialog[open],
     const n = rank < 6 ? 3 : rank < 17 ? 4 : 5;
     const pool = orders[n - 3];
     const answer = pool[Math.floor(random() * pool.length)];
-    const items = t(["Bolt", "Cross", "Kite", "Grid", "Star"], ["Blesk", "Kríž", "Drak", "Sieť", "Hviezda"], ["Blesk","Kříž","Drak","Mřížka","Hvězda"]);
+    // With fewer than five tiles, draw which symbols appear.
+    const names = t(["Bolt", "Cross", "Kite", "Grid", "Star"], ["Blesk", "Kríž", "Drak", "Sieť", "Hviezda"], ["Blesk","Kříž","Drak","Mřížka","Hvězda"]);
+    const symbols = n < 5 ? shuffle([0, 1, 2, 3, 4]).slice(0, n) : [0, 1, 2, 3, 4];
+    const items = symbols.map((i) => names[i]);
     const clues = [];
     const add = (test, text, weight = 0, kind) => {
       if (test(answer)) clues.push(stepped ? { test, text, weight, kind } : { test, text, weight });
@@ -16009,7 +16013,7 @@ dialog[open],
       const selected = chooseClues(pool, both, patterns[step]);
       const distance = step < 1 ? 2 : step < 5 ? 3 : step < 11 ? 4 : 5;
       const start = shuffle(pool).find((p) => p.filter((j, i) => j !== answer[i]).length === distance);
-      return { answer, items, start: start.slice(), used: shuffle(selected), all: pool };
+      return { answer, items, symbols, start: start.slice(), used: shuffle(selected), all: pool };
     }
     if (rank >= 24) {
       // Start harder puzzles with relative constraints, then minimize simpler ones first.
@@ -16032,7 +16036,7 @@ dialog[open],
     const start = shuffle(pool)
       .find((p) => distance(p) >= (rank < 10 ? 2 : rank < 27 ? n - 1 : n))
       .slice();
-    return { answer, items, start, used, all: pool };
+    return { answer, items, symbols, start, used, all: pool };
   }
   window.PipGames.clues = {
     title: ["Order Logic", "Poradie", "Pořadí"],
@@ -16046,7 +16050,7 @@ dialog[open],
     createPuzzle: generate,
     mount(ctx) {
       const { t, root } = ctx;
-      const { answer, items, start, used } = generate(ctx);
+      const { answer, items, symbols, start, used } = generate(ctx);
       // Placing each displaced tile by a direct swap resolves one cycle of
       // length n in n - 1 moves. A tap pair and a drag are the same swap.
       const sample = start.slice();
@@ -16075,7 +16079,7 @@ dialog[open],
           const tile = start[i];
           b.setAttribute("aria-pressed", String(pick === i));
           b.setAttribute("aria-label", `${i + 1}, ${items[tile]}`);
-          b.querySelector("span").innerHTML = glyph(tile) + items[tile];
+          b.querySelector("span").innerHTML = glyph(symbols[tile]) + items[tile];
         });
       }
       function swap(a, b) {
@@ -16167,7 +16171,7 @@ dialog[open],
     const expr = (label, n, d = 1) => ({ label, n, d });
     const calc = (value) => {
       const k = int(2, rank < 4 ? 8 : 28);
-      return value < k || random() < 0.45 ? expr(`${value + k} − ${k}`, value) : expr(`${value - k} + ${k}`, value);
+      return value <= k || random() < 0.45 ? expr(`${value + k} − ${k}`, value) : expr(`${value - k} + ${k}`, value);
     };
     const delta = () => stepped && [2, 5, 7, 10, 12, 14].includes(step)
       ? int(-1, 1)
@@ -16335,29 +16339,29 @@ dialog[open],
       "Nejbližší autobus se vydá na cestu|Nejbližší autobus odjede|Poslední autobus odjede|Nejbližší autobus přijede",
     ],
     [
-      "The park will open once again|The park will reopen|The park may reopen|The park will close",
-      "Park bude opätovne otvorený|Park opäť otvoria|Park možno otvoria|Park zatvoria",
-      "Park bude opětovně otevřen|Park znovu otevřou|Park možná otevřou|Park zavřou",
+      "The park will open once again|The park will reopen|The park will close|The park may reopen",
+      "Park bude opätovne otvorený|Park opäť otvoria|Park zatvoria|Park možno otvoria",
+      "Park bude opětovně otevřen|Park znovu otevřou|Park zavřou|Park možná otevřou",
     ],
     [
-      "We will make an announcement of the results|We will announce the results|We may announce results|We will check the results",
-      "Uskutočníme vyhlásenie výsledkov|Vyhlásime výsledky|Možno oznámime výsledky|Overíme výsledky",
-      "Provedeme vyhlášení výsledků|Vyhlásíme výsledky|Možná oznámíme výsledky|Ověříme výsledky",
+      "We will make an announcement of the results|We will announce the results|We will check the results|We may announce results",
+      "Uskutočníme vyhlásenie výsledkov|Vyhlásime výsledky|Overíme výsledky|Možno oznámime výsledky",
+      "Provedeme vyhlášení výsledků|Vyhlásíme výsledky|Ověříme výsledky|Možná oznámíme výsledky",
     ],
     [
-      "The race is expected to come to an end|The race is expected to end|The race will end|The race should start",
-      "Očakáva sa ukončenie pretekov|Preteky by sa mali skončiť|Preteky sa skončia|Preteky by sa mali začať",
-      "Očekává se ukončení závodu|Závod by měl skončit|Závod skončí|Závod by měl začít",
+      "The race is expected to come to an end|The race is expected to end|The race should start|The race will end",
+      "Očakáva sa ukončenie pretekov|Preteky by sa mali skončiť|Preteky by sa mali začať|Preteky sa skončia",
+      "Očekává se ukončení závodu|Závod by měl skončit|Závod by měl začít|Závod skončí",
     ],
     [
-      "We will begin the sale of tickets|We will start selling tickets|We may sell tickets|Ticket sales end",
-      "Začneme s predajom vstupeniek|Začneme predávať vstupenky|Možno predáme lístky|Predaj lístkov končí",
-      "Zahájíme prodej vstupenek|Začneme prodávat lístky|Možná prodáme lístky|Prodej lístků končí",
+      "We will begin the sale of tickets|We will start selling tickets|Ticket sales end|We may sell tickets",
+      "Začneme s predajom vstupeniek|Začneme predávať vstupenky|Predaj lístkov končí|Možno predáme lístky",
+      "Zahájíme prodej vstupenek|Začneme prodávat lístky|Prodej lístků končí|Možná prodáme lístky",
     ],
     [
-      "The market will cease trading|The market will close|The market may close|The market opens",
-      "Trh ukončí prevádzku|Trh sa zatvorí|Trh sa možno zatvorí|Trh sa otvorí",
-      "Trh ukončí svůj provoz|Trh zavře|Trh možná zavře|Trh otevře",
+      "The market will cease trading|The market will close|The market opens|The market may close",
+      "Trh ukončí prevádzku|Trh sa zatvorí|Trh sa otvorí|Trh sa možno zatvorí",
+      "Trh ukončí svůj provoz|Trh zavře|Trh otevře|Trh možná zavře",
     ],
     [
       "We plan to make a visit to the mill|We plan to visit the mill|We visited the mill|We plan to leave the mill",
@@ -16393,14 +16397,14 @@ dialog[open],
 
   const times = [
     [
-      "at the hour of noon|at noon|by noon|after noon",
-      "o dvanástej na poludnie|na poludnie|do poludnia|po poludní",
-      "ve dvanáct hodin v poledne|v poledne|do poledne|po poledni",
+      "at the hour of noon|at noon|after noon|by noon",
+      "o dvanástej na poludnie|na poludnie|po poludní|do poludnia",
+      "ve dvanáct hodin v poledne|v poledne|po poledni|do poledne",
     ],
     [
-      "during the morning tomorrow|tomorrow morning|tomorrow|this morning",
-      "zajtra v ranných hodinách|zajtra ráno|zajtra|dnes ráno",
-      "zítra v ranních hodinách|zítra ráno|zítra|dnes ráno",
+      "during the morning tomorrow|tomorrow morning|this morning|tomorrow",
+      "zajtra v ranných hodinách|zajtra ráno|dnes ráno|zajtra",
+      "zítra v ranních hodinách|zítra ráno|dnes ráno|zítra",
     ],
     [
       "at some point this evening|this evening|today|tonight at nine",
@@ -16408,9 +16412,9 @@ dialog[open],
       "někdy v průběhu dnešního večera|dnes večer|dnes|dnes v devět",
     ],
     [
-      "at the same time as sunset|at sunset|by sunset|after sunset",
-      "v čase západu slnka|pri západe slnka|do západu slnka|po západe slnka",
-      "v době západu slunce|při západu slunce|do západu slunce|po západu slunce",
+      "at the same time as sunset|at sunset|after sunset|by sunset",
+      "v čase západu slnka|pri západe slnka|po západe slnka|do západu slnka",
+      "v době západu slunce|při západu slunce|po západu slunce|do západu slunce",
     ],
     [
       "at a time earlier than noon|before noon|at noon|by noon",
@@ -16423,9 +16427,9 @@ dialog[open],
       "v den následující po dnešku|zítra|dnes|do jednoho dne",
     ],
     [
-      "in two hours from now|in two hours|within two hours|in an hour",
-      "o dve hodiny odteraz|o dve hodiny|do dvoch hodín|o hodinu",
-      "za dvě hodiny od této chvíle|za dvě hodiny|do dvou hodin|za hodinu",
+      "in two hours from now|in two hours|in an hour|within two hours",
+      "o dve hodiny odteraz|o dve hodiny|o hodinu|do dvoch hodín",
+      "za dvě hodiny od této chvíle|za dvě hodiny|za hodinu|do dvou hodin",
     ],
     [
       "at approximately nine in the morning|around 9 am|at 9 am|by 9 am",
@@ -16433,9 +16437,9 @@ dialog[open],
       "přibližně v devět hodin ráno|kolem 9.00|v 9.00|do 9.00",
     ],
     [
-      "at six in the evening at the latest|by 6 pm|at 6 pm|after 6 pm",
-      "najneskôr o šiestej večer|do 18.00|o 18.00|po 18.00",
-      "nejpozději v šest hodin večer|do 18.00|v 18.00|po 18.00",
+      "at six in the evening at the latest|by 6 pm|after 6 pm|at 6 pm",
+      "najneskôr o šiestej večer|do 18.00|po 18.00|o 18.00",
+      "nejpozději v šest hodin večer|do 18.00|po 18.00|v 18.00",
     ],
     [
       "at some point after lunch|after lunch|at lunch|right after lunch",
@@ -16458,9 +16462,9 @@ dialog[open],
       "v čase, který bude teprve určen|v dosud neurčený čas|ještě dnes|podle plánu",
     ],
     [
-      "at some point during the coming weekend|this weekend|by the weekend|on Saturday",
-      "niekedy počas najbližšieho víkendu|tento víkend|do víkendu|v sobotu",
-      "někdy během nadcházejícího víkendu|tento víkend|do víkendu|v sobotu",
+      "at some point during the coming weekend|this weekend|on Saturday|by the weekend",
+      "niekedy počas najbližšieho víkendu|tento víkend|v sobotu|do víkendu",
+      "někdy během nadcházejícího víkendu|tento víkend|v sobotu|do víkendu",
     ],
     [
       "in the early part of the afternoon|early in the afternoon|this morning|late in the afternoon",
@@ -16468,9 +16472,9 @@ dialog[open],
       "v časných odpoledních hodinách|brzy odpoledne|dopoledne|pozdě odpoledne",
     ],
     [
-      "immediately following the speech|right after the speech|after the speech|during the speech",
-      "bezprostredne po skončení prejavu|hneď po prejave|po prejave|počas prejavu",
-      "bezprostředně po skončení projevu|hned po projevu|po projevu|během projevu",
+      "immediately following the speech|right after the speech|during the speech|after the speech",
+      "bezprostredne po skončení prejavu|hneď po prejave|počas prejavu|po prejave",
+      "bezprostředně po skončení projevu|hned po projevu|během projevu|po projevu",
     ],
   ];
 
@@ -17181,8 +17185,8 @@ dialog[open],
       if (rank >= 25 || round >= 3) keys = ["role", "item"];
     } else if (rank >= 19) keys = [["name"], ["item"], ["role"]][(round + 1) % 3];
     else if (rank >= 11 && round % 2 === 0) keys = ["item"];
-    const candidates = rank >= 29 ? [crew[attributes.indexOf(pairs[0])]]
-      : keys[0] === "name" && similar ? crew.slice(0, 2 * similar) : crew;
+    // Any face can be asked about. Look-alike names make some answers harder, not all.
+    const candidates = rank >= 29 ? [crew[attributes.indexOf(pairs[0])]] : crew;
     const correct = people.indexOf(candidates[Math.floor(random() * candidates.length)]);
     const question = keys.map((key) => people[correct][key]).join(" + ");
     return { study, people, correct, keys, question };
@@ -17467,9 +17471,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         t("Venue", "Miesto", "Místo"),
         translated(
           ctx,
-          "in Hall A|in Hall B|in Studio 2|in Studio 3|in the courtyard|in the garden|on the terrace|in Room 12|in Room 21|in the lobby|on the main stage|on the small stage",
-          "v sále A|v sále B|v štúdiu 2|v štúdiu 3|na nádvorí|v záhrade|na terase|v miestnosti 12|v miestnosti 21|vo vstupnej hale|na hlavnom pódiu|na malom pódiu",
-          "v sále A|v sále B|ve studiu 2|ve studiu 3|na nádvoří|na zahradě|na terase|v místnosti 12|v místnosti 21|ve vstupní hale|na hlavním pódiu|na malém pódiu",
+          "in Hall A|in Hall B|in Studio 2|in Studio 3|in the courtyard|in the garden|in Room 12|in Room 21|on the terrace|in the lobby|on the main stage|on the small stage",
+          "v sále A|v sále B|v štúdiu 2|v štúdiu 3|na nádvorí|v záhrade|v miestnosti 12|v miestnosti 21|na terase|vo vstupnej hale|na hlavnom pódiu|na malom pódiu",
+          "v sále A|v sále B|ve studiu 2|ve studiu 3|na nádvoří|na zahradě|v místnosti 12|v místnosti 21|na terase|ve vstupní hale|na hlavním pódiu|na malém pódiu",
         ),
       ],
       [
@@ -17494,9 +17498,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         t("Condition", "Podmienka", "Podmínka"),
         translated(
           ctx,
-          "if ten people sign up|if twelve people sign up|if funding arrives|if tickets sell out|unless the venue closes|unless the team cancels|if staff are available|if the guest accepts",
-          "ak sa prihlási desať ľudí|ak sa prihlási dvanásť ľudí|ak príde dotácia|ak sa vypredajú lístky|ak priestory nezatvoria|ak tím podujatie nezruší|ak bude k dispozícii personál|ak hosť prijme pozvanie",
-          "pokud se přihlásí deset lidí|pokud se přihlásí dvanáct lidí|pokud dorazí dotace|pokud se vyprodají lístky|pokud prostory nezavřou|pokud tým akci nezruší|pokud bude k dispozici personál|pokud host přijme pozvání",
+          "if ten people sign up|if twelve people sign up|if tickets sell out|if half the tickets sell|unless the venue closes|unless the team cancels|if staff are available|if volunteers are available",
+          "ak sa prihlási desať ľudí|ak sa prihlási dvanásť ľudí|ak sa vypredajú lístky|ak sa predá polovica lístkov|ak priestory nezatvoria|ak tím podujatie nezruší|ak bude k dispozícii personál|ak budú k dispozícii dobrovoľníci",
+          "pokud se přihlásí deset lidí|pokud se přihlásí dvanáct lidí|pokud se vyprodají lístky|pokud se prodá polovina lístků|pokud prostory nezavřou|pokud tým akci nezruší|pokud bude k dispozici personál|pokud budou k dispozici dobrovolníci",
         ),
       ],
     ].slice(0, ctx.stepped ? 3 + +(rank >= 9) + +(rank >= 17) + +(rank >= 25) : [3, 3, 4, 4, 5, 6][level - 1]);
@@ -18643,7 +18647,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   // at each transition, since natural prose often allows several readings.
   const links = {
     r: ["As a result,", "Preto", "Show a result", "Dôsledok", "Proto", "Důsledek"],
-    c: ["However,", "Napriek tomu", "Contrast", "Protiklad", "Přesto", "Protiklad"],
+    c: ["However,", "Avšak", "Contrast", "Protiklad", "Avšak", "Protiklad"],
     e: ["For example,", "Napríklad", "Give an example", "Príklad", "Například", "Uveď příklad"],
     m: ["Meanwhile,", "Medzitým", "At the same time", "Súbežne", "Mezitím", "Současně"],
     a: ["Instead,", "Namiesto toho", "Give an alternative", "Náhrada", "Místo toho", "Nabídni náhradu"],
@@ -18653,24 +18657,30 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     d: ["Specifically,", "Presnejšie", "Be more precise", "Spresnenie", "Přesněji", "Upřesni"],
     f: ["In addition,", "Okrem toho", "Add another point", "Ďalší bod", "Navíc", "Přidej další bod"],
   };
+  // A story's fifth field lists, gap by gap, the other links that also read naturally
+  // there in English, Slovak or Czech. They are never offered as wrong options.
+  // "Avšak" is a conjunction, so a clause after a contrast gap carries no clitic.
   const stories = [
     [
       "arc",
       "The lift was out|we took the stairs|the climb took longer|we arrived on time",
-      "Výťah nešiel|sme išli po schodoch|nám výstup trval dlhšie|sme prišli načas",
-      "Výtah nejel|jsme šli po schodech|nám výstup trval déle|jsme přišli včas",
+      "Výťah nešiel|sme išli po schodoch|nám výstup trval dlhšie|všetci dorazili načas",
+      "Výtah nejel|jsme šli po schodech|nám výstup trval déle|všichni dorazili včas",
+      "r||l",
     ],
     [
       "edr",
       "The kitchen needs repairs|one tap leaks|it loses a litre an hour|we called a plumber",
       "Kuchyňa potrebuje opravu|jeden kohútik tečie|z neho za hodinu vytečie liter|sme zavolali inštalatéra",
       "Kuchyň potřebuje opravit|jeden kohoutek teče|z něj za hodinu vyteče litr vody|jsme zavolali instalatéra",
+      "d|r|l",
     ],
     [
       "mcl",
       "Leo was making soup|Mia was setting the table|there were no bowls left|someone brought a stack",
       "Leo varil polievku|Mia prestierala|nezostala ani jedna miska|niekto priniesol celý stoh",
       "Leo vařil polévku|Mia prostírala|nezbyla ani jedna miska|někdo přinesl celý stoh",
+      "||r",
     ],
     [
       "prd",
@@ -18683,12 +18693,14 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "The shop advertised a sale|the price stayed the same|we skipped the purchase|we borrowed a tent",
       "Obchod ohlásil výpredaj|cena zostala rovnaká|sme stan nekúpili|sme si ho požičali",
       "Obchod ohlásil výprodej|cena zůstala stejná|jsme stan nekoupili|jsme si ho půjčili",
+      "||rl",
     ],
     [
       "fre",
       "The venue has more seats|it has a bigger stage|we can host larger groups|an orchestra will fit",
       "V sále je viac miest|má väčšie pódium|môžeme pozvať väčšie súbory|sa sem zmestí orchester",
       "V sále je víc míst|má větší jeviště|můžeme pozvat větší soubory|se sem vejde orchestr",
+      "||df",
     ],
     [
       "dor",
@@ -18701,30 +18713,34 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "The play could not run outside|we moved indoors|the hall was too small|we added a second show",
       "Hra sa vonku nedala uviesť|sme sa presunuli dnu|bola sála príliš malá|sme pridali ďalšie predstavenie",
       "Hru nešlo uvést venku|jsme se přesunuli dovnitř|byl sál příliš malý|jsme přidali další představení",
+      "r||l",
     ],
     [
       "rml",
       "The printer broke|Eva copied the signs by hand|Max repaired the printer|we printed extra copies",
       "Tlačiareň sa pokazila|Eva prepísala nápisy ručne|Max opravil tlačiareň|sme vytlačili ďalšie kópie",
       "Tiskárna se porouchala|Eva přepsala nápisy ručně|Max opravil tiskárnu|jsme vytiskli další kopie",
+      "a|l|r",
     ],
     [
       "efc",
       "Several services are free|you can borrow bikes|maps cost nothing|lunch costs extra",
-      "Viaceré služby sú zadarmo|si môžete požičať bicykle|sú aj mapy bezplatné|za obed si priplatíte",
-      "Několik služeb poskytujeme zdarma|si můžete půjčit kola|jsou zdarma i mapy|si za oběd připlatíte",
+      "Viaceré služby sú zadarmo|si môžete požičať bicykle|sú aj mapy bezplatné|obed je za príplatok",
+      "Několik služeb poskytujeme zdarma|si můžete půjčit kola|jsou zdarma i mapy|oběd je za příplatek",
+      "d||",
     ],
     [
       "cro",
       "The guide knew the route|the signs had changed|we must check the map|we might miss a turn",
-      "Sprievodca trasu poznal|značky sa zmenili|musíme pozrieť mapu|možno prehliadneme odbočku",
-      "Průvodce trasu znal|se značky změnily|se musíme podívat do mapy|možná přehlédneme odbočku",
+      "Sprievodca trasu poznal|značky boli nové|musíme pozrieť mapu|možno prehliadneme odbočku",
+      "Průvodce trasu znal|značky byly nové|se musíme podívat do mapy|možná přehlédneme odbočku",
     ],
     [
       "adr",
       "The tram is unavailable|a bus runs this route|it runs twice an hour|waits are longer than before",
       "Električka nepremáva|na trase jazdí autobus|chodí dvakrát za hodinu|čakáme dlhšie ako kedysi",
       "Tramvaj nejezdí|po trase jezdí autobus|jezdí dvakrát za hodinu|čekáme déle než dřív",
+      "r||",
     ],
     [
       "mrc",
@@ -18737,36 +18753,42 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "I needed a room|I needed space for twelve|all the rooms were booked|we met online",
       "Potrebovala som miestnosť|som potrebovala priestor pre dvanástich|boli všetky miestnosti obsadené|sme sa stretli online",
       "Potřebovala jsem místnost|jsem potřebovala prostor pro dvanáct lidí|byly všechny místnosti obsazené|jsme se sešli online",
+      "||r",
     ],
     [
       "prl",
       "The clock shows noon now|it was an hour slow|we missed the opening scene|we watched a replay",
       "Hodiny teraz ukazujú poludnie|meškali hodinu|sme zmeškali úvodnú scénu|sme si pozreli záznam",
       "Hodiny teď ukazují poledne|se o hodinu zpožďovaly|jsme zmeškali úvodní scénu|jsme se podívali na záznam",
+      "||ar",
     ],
     [
       "rfa",
       "The bridge closed|the bus stopped running|taxis could not cross|we took the ferry",
       "Most uzavreli|autobus prestal jazdiť|nemohli prejsť ani taxíky|sme sa odviezli trajektom",
       "Most uzavřeli|autobus přestal jezdit|nemohly projet ani taxíky|jsme se svezli trajektem",
+      "||r",
     ],
     [
       "lec",
       "We started with simple songs|we tried harder pieces|we sang a four-part canon|everyone kept up",
       "Začali sme jednoduchými piesňami|sme skúsili ťažšie skladby|sme spievali štvorhlasný kánon|všetci stačili tempu",
       "Začali jsme jednoduchými písněmi|jsme zkusili těžší skladby|jsme zpívali čtyřhlasý kánon|všichni udrželi tempo",
+      "|dl|",
     ],
     [
       "doc",
       "The paper needs a new title|we need a shorter one|it will not fit|the editor wants the original",
       "Článok potrebuje nový názov|potrebujeme kratší názov|sa nezmestí|redaktor chce pôvodný názov",
       "Článek potřebuje nový název|potřebujeme kratší název|se nevejde|chce redaktor ponechat původní název",
+      "||m",
     ],
     [
       "ref",
       "The club grew|we added activities|we now run a book circle|we offer weekly chess",
       "Klub sa rozrástol|sme pridali aktivity|teraz vedieme čitateľský krúžok|ponúkame každý týždeň šach",
       "Klub se rozrostl|jsme přidali nové aktivity|teď vedeme čtenářský kroužek|každý týden nabízíme šachy",
+      "|d|",
     ],
     [
       "par",
@@ -18779,18 +18801,20 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "The sky was clear at dawn|clouds gathered|the wind grew stronger|the pilot delayed takeoff",
       "Za úsvitu bolo jasno|sa zatiahlo|zosilnel vietor|pilot odložil štart",
       "Za úsvitu bylo jasno|se zatáhlo|zesílil vítr|pilot odložil start",
+      "c|fl|",
     ],
     [
       "fdr",
       "The old office was noisy|it was expensive|rent doubled in a year|we moved",
-      "Stará kancelária bola hlučná|bola drahá|nájom sa za rok zdvojnásobil|sme sa presťahovali",
+      "Stará kancelária bola hlučná|bola drahá|sa nájom za rok zdvojnásobil|sme sa presťahovali",
       "Stará kancelář byla hlučná|byla drahá|se nájem za rok zdvojnásobil|jsme se přestěhovali",
     ],
     [
       "ced",
       "We expected a quiet afternoon|there were several events|a race began nearby|it started at our gate",
-      "Čakali sme pokojné popoludnie|sa konalo viacero akcií|neďaleko odštartovali preteky|začali pri našej bráne",
-      "Čekali jsme klidné odpoledne|se konalo několik akcí|nedaleko odstartoval závod|začal u naší brány",
+      "Čakali sme pokojné popoludnie|v okolí bolo viacero podujatí|neďaleko odštartovali preteky|začali pri našej bráne",
+      "Čekali jsme klidné odpoledne|v okolí bylo několik akcí|nedaleko odstartoval závod|začal u naší brány",
+      "|d|",
     ],
     [
       "ore",
@@ -18802,7 +18826,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
 
   function bridge(ctx) {
     const { rank, level, t } = ctx;
-    const [pattern, en, sk, cs] = draw(ctx, "link", stories);
+    const [pattern, en, sk, cs, fits = ""] = draw(ctx, "link", stories);
+    const also = fits.split("|");
     const widths = ctx.stepped && [
       [2], [3], [4], [5],
       [3, 3], [4, 3], [4, 4], [5, 4], [5, 5],
@@ -18816,8 +18841,13 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const joiner = (r) => t(r[0], r[1], r[4]);
     const labels = rows.map((r) => t(r[2], r[3], r[5]));
     const answer = rows.map(joiner);
-    const all = Object.values(links).map(joiner);
-    const options = answer.map((a, i) => distractors(ctx, all, a, widths ? widths[i] : [2, 3, 3, 4, 4, 5][level - 1]));
+    const wrong = (i) =>
+      Object.keys(links)
+        .filter((code) => !(also[start + i] ?? "").includes(code))
+        .map((code) => joiner(links[code]));
+    const options = answer.map((a, i) =>
+      distractors(ctx, wrong(i), a, widths ? widths[i] : [2, 3, 3, 4, 4, 5][level - 1]),
+    );
     const model = line.map((s, i) => (i ? answer[i - 1] + " " : "") + s + ".").join(" ");
     return { id: "bridge", labels, line, answer, options, model };
   }
@@ -19061,7 +19091,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         const help = t("Show clue", "Zobraziť pomôcku", "Zobrazit nápovědu");
         step.insertAdjacentHTML("beforeend", button("vo-help", help, `aria-label="${help} · ${gapName(t, cursor)}"`));
         step.querySelector(".vo-help").addEventListener("click", () => {
-          ctx.perf?.assisted();
+          ctx.perf?.assisted("clue");
           revealed.add(cursor);
           paint();
           sentence.querySelectorAll(".vo-gap")[cursor].focus({ preventScroll: true });
@@ -19132,6 +19162,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       [3, "Three ways to address someone", "Tri možnosti oslovenia", "Tři způsoby oslovení"],
       [7, "Separate similar requests", "Rozlíš podobné prosby", "Rozliš podobné žádosti"],
       [11, "Include a detail", "Pridaj údaj", "Přidej podrobnost"],
+      [17, "Same tone, another verb", "Rovnaký tón, iné sloveso", "Stejný tón, jiné sloveso"],
       [19, "Add a closing remark", "Pridaj záver", "Přidej závěr"],
       [23, "Four possible endings", "Štyri možné závery", "Čtyři možné závěry"],
       [27, "Six possible endings", "Šesť možných záverov", "Šest možných závěrů"],
@@ -19210,7 +19241,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   ];
   const objects = [
     ["Lamp", "Lampa", "Lampa", "lampu", "lampu"],
-    ["Clock", "Hodiny", "Hodiny", "hodiny", "hodiny"],
+    ["Clock", "Hodiny", "Hodiny", "hodiny", "hodiny", "patria"],
     ["Mirror", "Zrkadlo", "Zrcadlo", "zrkadlo", "zrcadlo"],
     ["Piano", "Klavír", "Klavír", "klavír", "klavír"],
     ["Chair", "Stolička", "Židle", "stoličku", "židli"],
@@ -19220,11 +19251,12 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     ["Sofa", "Pohovka", "Pohovka", "pohovku", "pohovku"],
     ["Painting", "Obraz", "Obraz", "obraz", "obraz"],
   ];
-  const placements = objects.map(([en, sk, cs, acc, csAcc]) =>
+  // A Slovak plural-only noun takes a plural verb.
+  const placements = objects.map(([en, sk, cs, acc, csAcc, belongs = "patrí"]) =>
     rooms.map(([, , , color, gen, csGen]) => [
       line(
         `The ${en.toLowerCase()} goes in the ${color} room.`,
-        `${sk} patrí do ${gen} izby.`,
+        `${sk} ${belongs} do ${gen} izby.`,
         `${cs} patří do ${csGen} místnosti.`,
       ),
       line(
@@ -19585,8 +19617,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   ];
   function echo(ctx) {
     const { rank: r, t } = ctx;
+    // The first levels play three keys a third apart, from one of four chords.
     const keys =
-      r < 5 ? [0, 2, 4] : r < 9 ? [0, 1, 2, 4] : r < 14 ? [0, 1, 2, 4, 5] : range(r < 18 ? 6 : r < 22 ? 7 : 8);
+      r < 5
+        ? sample(ctx, [[0, 2, 4], [1, 3, 5], [2, 4, 6], [3, 5, 7]])
+        : r < 9 ? [0, 1, 2, 4] : r < 14 ? [0, 1, 2, 4, 5] : range(r < 18 ? 6 : r < 22 ? 7 : 8);
     const answer = [],
       count = ctx.stepped ? window.PipTraining.spanLength(r) : 3 + Math.floor((r - 1) / 4);
     for (const i of range(count)) {
@@ -19689,7 +19724,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     let active = false,
       audition = false;
     const choice = notes ? puzzle.keys : puzzle.choices;
-    const label = (id) => (notes ? (id === 6 ? t("B", "B", "H") : pitches[id][0]) : names[id]);
+    const label = (id) => (notes ? (id === 6 ? t("B", "H", "H") : pitches[id][0]) : names[id]);
     const keys = choice
       .map((id, i) =>
         button(notes ? "ear-key" : "ear-name", notes ? `<span style="--i:${i}">${label(id)}</span>` : label(id)),
@@ -20126,9 +20161,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       [`${big} × ${b} − ${mid}`, big * b - mid],
       [`${big} × ${a} + ${mid} × ${d} − ${b}`, big * a + mid * d - b],
     ][band];
+    // The accepted band is about spread / 84 of the answer: 17 % on level 1, 2 % on level 29.
+    // A wider band on level 1 would accept the slider's starting point.
     const spread = ctx.stepped
-      ? [10, 9, 8, 7, 6, 5.5, 5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1][ctx.step]
-      : 8.5 - (r - 1) * 0.25;
+      ? [14.5, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4.25, 3.5, 2.75, 2.25, 1.75][ctx.step]
+      : 14 - (r - 1) * 0.42;
     // Vary both ends of the scale. Never award a point for leaving the cursor at center.
     const desired = answer < 64 || ctx.random() < 0.5 ? value(17, 36) : value(64, 84);
     // At the larger scales keep half-tick tolerances exact, even after rounding.
@@ -20137,7 +20174,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const min = Math.max(0, Math.round((answer / step - desired) / 5) * 5 * step);
     const max = min + 100 * step;
     const tick = Math.round((answer - min) / step);
-    const tolerance = Math.floor(step * spread);
+    // Scale the band with the answer's place on the scale, never with the random
+    // tick size. Half a tick is the least, so some position is always accepted.
+    const tolerance = Math.max(Math.ceil(step / 2), Math.round((step * spread * tick) / 84));
     return { formula, answer, min, max, tick, step, tolerance };
   }
   function mountEstimate(ctx) {
@@ -20315,6 +20354,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     while (b) [a, b] = [b, a % b];
     return (whole ? whole + " " : "") + rem / a + "⁄" + d / a;
   }
+  // Every way to take `count` items from a list, in the list's order.
+  const subsets = (list, count) =>
+    count ? list.flatMap((x, i) => subsets(list.slice(i + 1), count - 1).map((rest) => [x, ...rest])) : [[]];
   function ratio(ctx) {
     const recipe = nextTopic(ctx, "blend", blends.length);
     if (ctx.stepped) {
@@ -20326,8 +20368,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         [6, 8, 7], [7, 9, 8], [8, 10, 9], [9, 11, 10], [11, 14, 12],
       ][ctx.step];
       const [from, to] = (ctx.seed + ctx.round) % 2 ? [a, b] : [b, a];
-      const amounts = ctx.shuffle([1, 2, 3, 4]).slice(0, ctx.step < 5 ? 2 : 3);
-      if (ctx.step === 14 && !amounts.includes(1)) amounts[2] = 1;
+      // Draw different amounts from one to six, and keep the whole recipe within 24 taps.
+      const taps = (list) => list.reduce((s, n) => s + n, 0) * Math.abs(to - from);
+      const amounts = subsets(ctx.shuffle([1, 2, 3, 4, 5, 6]), ctx.step < 5 ? 2 : 3).find((list) => taps(list) <= 24);
       return { recipe, from, to, den, base: amounts.map((n) => n * from), answer: amounts.map((n) => n * to) };
     }
     // Original servings, new servings, scoops in one cup.
@@ -20509,8 +20552,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       [7, "Half cups", "Polovice šálok", "Poloviny šálků"],
       [11, "Three ingredients", "Tri suroviny", "Tři suroviny"],
       [17, "Smaller scoops", "Menšie odmerky", "Menší odměrky"],
-      [21, "Mixed numbers", "Zmiešané čísla", "Smíšená čísla"],
-      [27, "Multi-step fractions", "Zložité zlomky", "Složitější zlomky"],
+      [21, "Sevenths to ninths", "Sedminy až deviatiny", "Sedminy až devítiny"],
+      [27, "Tenths and twelfths", "Desatiny a dvanástiny", "Desetiny a dvanáctiny"],
     ],
     example: (t, key, pair) => [
       t("2 servings become 3", "Z 2 porcií na 3", "Ze 2 porcí na 3"),
@@ -20574,7 +20617,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "A pair of [gloves|glove] [was|were] left [behind|behinde] in the hall.",
       "[Does|Do] anyone [know|no] [whose|who’s] they are?",
       "Na chodbe [zostal|zostali] [jeden|jedna] pár [rukavíc|rukavice].",
-      "[Nikto|Nykto] nevie, [komu|kto] [patria|patrí].",
+      "[Nikto|Nykto] nevie, [komu|kto] tie rukavice [patria|patrí].",
       "Na chodbě [zůstal|zůstali] [jeden|jedna] pár [rukavic|rukavice].",
       "[Nikdo|Nykdo] neví, [komu|kdo] [patří|patřý].",
     ],
@@ -20800,7 +20843,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     [
       "The editor [asked|ask] [whether|weather] we [had|has] a map.",
       "We [sent|send] [her|hers] a copy [immediately|immediatly].",
-      "Redaktorka sa [spýtala|spítala], či [máme|má] [mapu|mapou].",
+      "Redaktorka sa [spýtala|spítala], či my dvaja [máme|má] [mapu|mapou].",
       "[Hneď|Hneť] sme [jej|ju] [poslali|poslaly] kópiu.",
       "Redaktorka se [zeptala|septala], zda my dva [máme|má] [mapu|mapou].",
       "[Hned|Hnet] jsme [jí|ji] s kolegou [poslali|poslaly] kopii.",
@@ -20842,7 +20885,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       "„Na patře“ označuje místo. K jednomu kabátu patří jednotné číslo „každý“.",
     ],
     [
-      "The [woman|women] [whose|who’s] bag [was|were] lost just called.",
+      "The [woman|women] [whose|who’s] bag [was|were] lost has just called.",
       "We [found|finded] it [beside|besyde] the [stairs|stares] yesterday.",
       "Žena, [ktorej|ktorú] sa [stratila|stratili] taška, práve [zavolala|zavolali].",
       "[Včera|Fčera] sme [ju|jej] našli pri [schodoch|schody].",
@@ -20899,9 +20942,14 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const count = ctx.stepped
       ? perRound([10, 12, 15, 15, 17, 20, 20, 22, 25, 25, 27, 30, 30, 30, 30])
       : Math.min(6, 2 + Math.floor((rank - 1) / 5));
-    const slots = count <= 3 ? 3 : 6;
-    const text = slots === 3 ? passages[start + roll(ctx, 0, 1)] : passages.slice(start, start + 2).join(" ");
-    const selected = ctx.shuffle(indices(slots)).slice(0, count);
+    // Always show both sentences: a form in one sentence can depend on the other.
+    // Up to three candidates come from one sentence, more from both.
+    const half = count <= 3 ? roll(ctx, 0, 1) : 0;
+    const text = passages.slice(start, start + 2).join(" ");
+    const selected = ctx
+      .shuffle(indices(count <= 3 ? 3 : 6))
+      .slice(0, count)
+      .map((i) => i + 3 * half);
     const errors = ctx.stepped
       ? perRound([5, 5, 5, 7, 8, 8, 10, 10, 10, 12, 13, 13, 15, 17, 20])
       : rank < 8 ? 1 : rank < 13 ? 2 : rank < 21 ? roll(ctx, 2, 3) : rank < 26 ? 3 : roll(ctx, 3, 4);
@@ -20918,7 +20966,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       return mark;
     });
     const puzzle = { parts, marks, errors, topic };
-    if (slots === 6 && passages.length > 6) puzzle.rule = t(passages[6], passages[7], passages[8]);
+    if (count > 3 && passages.length > 6) puzzle.rule = t(passages[6], passages[7], passages[8]);
     return puzzle;
   }
   function mountProof(ctx) {
@@ -21026,8 +21074,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   }
   function steppedOrbit(ctx, initial) {
     const steps = [1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6][ctx.step];
-    const hiddenStart = ![0, 2, 4, 7, 10].includes(ctx.step);
-    const hiddenEnd = [6, 9, 12, 14].includes(ctx.step);
+    // Hidden faces start on level 3 and hidden targets on level 13. Once a rule has
+    // started it stays, eased to half the puzzles on a step that adds a turn.
+    const easing = [2, 4, 7, 10].includes(ctx.step);
+    const hiddenStart = ctx.step > 0 && (!easing || ctx.random() < 0.5);
+    const hiddenEnd = ctx.step >= 6 && ([6, 9, 12, 14].includes(ctx.step) || ctx.random() < 0.5);
     const symbol = initial[roll(ctx, 0, 2) + (hiddenStart ? 3 : 0)];
     // Search only moves that advance the symbol. Exclude immediate inverses
     // and a return to the original face, including on the very last move.
@@ -21501,9 +21552,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   // unfolding work itself, since folds can cover very different areas.
   const foldSteps = [
     [4, 1, 1, false, 2], [4, 1, 2, false, 4], [5, 1, 2, false, 4],
-    [5, 2, 2, false, 4], [5, 2, 2, false, 5], [5, 2, 2, true, 5], [5, 2, 2, true, 6],
+    [5, 2, 2, false, 4], [5, 2, 2, false, 5], [5, 2, 2, true, 5], [5, 2, 2, true, null],
     [6, 2, 2, true, 6], [6, 3, 2, true, 6], [6, 3, 2, true, 7],
-    [6, 3, 3, true, 7], [6, 3, 3, true, 8], [6, 4, 3, true, 8], [6, 4, 3, true, 10], [6, 4, 3, true, 12],
+    [6, 3, 3, true, 7], [6, 3, 3, true, 8], [6, 4, 3, true, 9], [6, 4, 3, true, 10], [6, 4, 3, true, 12],
   ];
   function fold(ctx) {
     const r = ctx.rank;
@@ -21708,7 +21759,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       ctx.perf?.respond();
       multi(ctx, ui, p, t("Tap the disks you tracked", "Ťukni na sledované kotúče", "Klepni na sledované kotouče"), {
         replay: () => {
-          ctx.perf?.assisted();
+          ctx.perf?.assisted("replay");
           setup();
         },
         miss: (list, ok) =>
@@ -21778,7 +21829,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
           after(() => {
             ui.meter(null);
             ask(() => {
-              ctx.perf?.assisted();
+              ctx.perf?.assisted("replay");
               start();
             });
             ctx.perf?.respond();
@@ -22176,8 +22227,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   const name = (t, id) =>
     t(
       ["Diamond", "Ring", "Triangle", "Plus", "Bars", "Star", "Square", "Chevrons"],
-      ["Kosoštvorec", "Kruh", "Trojuholník", "Plus", "Pruhy", "Hviezda", "Štvorec", "Šípky"],
-      ["Kosočtverec", "Kruh", "Trojúhelník", "Plus", "Pruhy", "Hvězda", "Čtverec", "Šipky"],
+      ["Kosoštvorec", "Kruh", "Trojuholník", "Plus", "Pruhy", "Hviezda", "Štvorec", "Striešky"],
+      ["Kosočtverec", "Kruh", "Trojúhelník", "Plus", "Pruhy", "Hvězda", "Čtverec", "Stříšky"],
     )[id];
   const glyph = (id) =>
     `<svg class="wx-glyph" style="--hue:${paint[id]}" viewBox="0 0 24 24" fill-rule="evenodd" aria-hidden="true"><path d="${paths[id]}"/></svg>`;
@@ -22739,7 +22790,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       depth = (r - 1) % 5;
     const n = [1, 2, 2, 3, 3, 4][band];
     const symbols = ctx.shuffle(range(paths.length)).slice(0, n);
-    const weights = ctx.shuffle(range(3 + r).map((i) => 2 + i)).slice(0, n);
+    // One symbol alone has few puzzles, so it draws from a wider range of weights.
+    const weights = ctx.shuffle(range(n === 1 ? 9 + r : 3 + r).map((i) => 2 + i)).slice(0, n);
     const big = 2 + Math.floor(depth / 2);
     const coefficient = () =>
       pick(
@@ -22950,12 +23002,14 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const target = ctx.stepped ? [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19][ctx.step] : [
       2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 8, 9, 10, 10, 11, 11, 11, 12, 12, 13, 14, 14, 15, 16, 16, 17, 18, 18, 19,
     ][r - 1];
-    const arrows = r < 5 ? 0 : 1 + Math.floor((r - 5) / 4);
+    // A 3 × 3 board is always solved without its arrows, so they start on the 4 × 4 board.
+    const arrows = r < 7 ? 0 : 1 + Math.floor((r - 5) / 4);
     const symbols = ctx.shuffle(range(paths.length)).slice(0, n);
     const ids = range(n * n);
     let candidate,
       quality = -1;
-    for (let trial = 0; trial < 8; trial++) {
+    // Few 4 × 4 boards need their arrows, so try more of them before settling.
+    for (let trial = 0; trial < (arrows && n < 5 ? 160 : 8); trial++) {
       // Build a randomized Latin square. A consecutive dimension supplies
       // sufficient legal directed links even at the largest grid size.
       const dimensions = ctx.shuffle([ctx.shuffle(range(n)), ctx.random() < 0.5 ? range(n) : range(n).reverse()]);
@@ -23126,8 +23180,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     ],
     rules: [
       [1, "3 × 3 grid", "Mriežka 3 × 3", "Mřížka 3 × 3"],
-      [5, "Directed links", "Šípky medzi znakmi", "Šipky mezi znaky"],
-      [7, "4 × 4 grid", "Mriežka 4 × 4", "Mřížka 4 × 4"],
+      [5, "Four gaps", "Štyri medzery", "Čtyři mezery"],
+      [7, "4 × 4 grid and arrows", "Mriežka 4 × 4 a šípky", "Mřížka 4 × 4 a šipky"],
       [11, "At least eight gaps", "Aspoň osem medzier", "Alespoň osm mezer"],
       [19, "5 × 5 grid", "Mriežka 5 × 5", "Mřížka 5 × 5"],
       [25, "Six or more links", "Aspoň šesť šípok", "Alespoň šest šipek"],
@@ -23423,7 +23477,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     createPuzzle: cipher,
     mount: mountCipher,
     rounds: 3,
-    demand: ({ rank }) => 13 + rank * 2.42,
+    // Five-symbol codes from level 27 take longer to narrow down.
+    demand: ({ rank }) => 13 + rank * 2.42 + (rank >= 27 ? 30 + (rank - 27) * 10 : 0),
   };
 })();
 
@@ -23592,8 +23647,12 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     }
     const numbers = [value];
     const stepSize = level >= 4 ? [20, 10, 5, 2, 1][step] : ctx.stepped ? 1 : 1 + Math.floor(r / 7);
+    // Choose first where the answer sits among the four options, so its place in
+    // the sorted list gives nothing away. Closer offsets fill in when one is out of range.
     const offsets = ctx.shuffle([-4, -3, -2, -1, 1, 2, 3, 4]);
-    if (ctx.stepped && level >= 4) offsets.sort((a, b) => Math.abs(a) - Math.abs(b));
+    const below = roll(ctx, 0, 3);
+    const inside = (offset) => offset >= -below && offset <= 3 - below;
+    offsets.sort((a, b) => inside(b) - inside(a) || Math.abs(a) - Math.abs(b));
     for (const offset of offsets) {
       const n = value + offset * stepSize;
       if (n >= 0 && (level < 4 || n <= 100) && numbers.length < 4) numbers.push(n);
@@ -23717,7 +23776,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const participants = ctx.stepped ? [2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5, 6][ctx.step] : 2 + Math.floor((r - 1) / 7);
     const people = ctx.shuffle(team).slice(0, participants);
     const duration = [1, 2, 2, 3, 3, 4][level - 1];
-    const before = level >= 3 ? 1 + Number(level === 6 && k >= 2) : 0;
+    // Stepped play lengthens the setup on level 27 and the handover on level 29.
+    const before = level >= 3 ? 1 + Number(level === 6 && k >= (ctx.stepped ? 1 : 2)) : 0;
     const after = level >= 4 ? 1 + Number(level === 6 && k >= (ctx.stepped ? 3 : 4)) : 0;
     const n = ctx.stepped ? [5, 6, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 13, 14][ctx.step] : 5 + Math.floor((r - 1) / 3);
     const length = n + before + duration + after - 1;
@@ -23999,7 +24059,7 @@ PES|Domáce zviera, ktoré šteká
 VOSK|Hmota, z ktorej sa vyrába sviečka
 SEN|Príbeh, ktorý prežívaš počas spánku
 DEŇ|Čas od východu po západ slnka
-SÔL|Biele korenie z morskej vody
+
 MED|Sladká zásoba z včelieho úľa
 NOS|Časť tváre, ktorou cítime vône
 ĽAD|Voda v pevnom skupenstve
@@ -24350,7 +24410,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     const spare = ctx.shuffle(tiles.filter((i) => !cells[i]));
     const alphabet = t("ETAOINSHRDLUCMFWYGPBVK", "AIOENRTVSLMKDPHUBZČÁŠJ", "AEIOUNSTRVKLPMDČŘŽŠÁĚY");
     const letters = targets.map((x) => x.word).join("");
-    const decoys = ctx.stepped ? [0, 1, 3, 3, 5, 5, 7, 9, 9, 10, 10, 10, 11, 11, 12][ctx.step] : Math.floor((spare.length * (r - 1)) / 30);
+    const decoys = ctx.stepped ? [0, 1, 3, 3, 5, 6, 7, 9, 9, 10, 10, 10, 11, 11, 12][ctx.step] : Math.floor((spare.length * (r - 1)) / 30);
     const filler = ctx.stepped ? [...alphabet].filter((letter) => !letters.includes(letter)) : alphabet;
     spare.forEach((tile, i) => {
       const pool = i < decoys ? letters : filler;
@@ -24561,19 +24621,18 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     if (!positive && !negative) throw Error("Inconsistent card rules");
     return !negative ? 0 : !positive ? 1 : 2;
   }
-  // Chain depth, competing facts, and required form of reasoning. A fork
-  // follows the same example card down both arms of the proof.
+  // Chain depth and competing facts on each step.
   const premiseSteps = [
-    [2, 0, "chain"], [2, 0, "exclude"], [2, 1, "mix"], [2, 1, "fork"], [2, 2, "fork"],
-    [3, 1, "mix"], [3, 1, "fork"], [3, 1, "both"], [3, 2, "mix"], [3, 3, "mix"],
-    [4, 2, "fork"], [4, 2, "both"], [4, 3, "mix"], [5, 2, "mix"], [5, 3, "mix"],
+    [2, 0], [2, 0], [2, 1], [2, 1], [2, 2],
+    [3, 1], [3, 1], [3, 1], [3, 2], [3, 3],
+    [4, 2], [4, 2], [4, 3], [5, 2], [5, 3],
   ];
   function premise(ctx) {
     const { t } = ctx;
     const r = ctx.stepped ? 2 * ctx.step + 1 : ctx.rank;
     const level = Math.ceil(r / 5);
     const k = (r - 1) % 5;
-    const [depth, sides, mode] = ctx.stepped ? premiseSteps[ctx.step] : [[2, 2, 3, 3, 4, 5][level - 1]];
+    const [depth, sides] = ctx.stepped ? premiseSteps[ctx.step] : [[2, 2, 3, 3, 4, 5][level - 1]];
     const count = depth + 2 + Number(ctx.stepped ? sides > 0 : level > 1);
     const marks = [
       ...fresh(
@@ -24593,12 +24652,13 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
       t("Uncertain", "Neisté", "Nejisté"),
     ];
     const wanted = roll(ctx, 0, 2);
-    const witness = ctx.stepped
-      ? mode === "fork" || mode === "both" || (mode === "mix" && depth > 3 && ctx.random() < 0.5)
-      : level >= 3 && roll(ctx, 0, 4) <= Math.min(3, k + 1);
-    const exclusion = ctx.stepped
-      ? mode === "exclude" || mode === "both" || (mode === "mix" && ctx.random() < 0.5)
-      : r >= 3 && ctx.random() < 0.5;
+    // The claim's wording follows the form of the conclusion, so draw that form for
+    // each puzzle: an exclusion half the time from level 3, a conclusion about some
+    // cards half the time. From level 7 most of those follow one example card down
+    // both arms of the proof. Then the wording does not predict the answer.
+    const exclusion = r >= 3 && ctx.random() < 0.5;
+    const particular = ctx.random() < 0.5;
+    const witness = particular && r >= 7 && !(exclusion && depth === 2) && ctx.random() < 0.6;
     // A fork at an existential relation requires carrying the same witness
     // along both arms. An exclusion reverses the remaining implications.
     const hinge = witness ? roll(ctx, 0, depth - 2) : -1;
@@ -24608,7 +24668,7 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
       if (i === split) return [1, i, i + 1];
       return i < hinge || i > split ? [0, i + 1, i] : [0, i, i + 1];
     });
-    const kind = witness || (r > 4 && ctx.random() < 0.45) ? (exclusion ? 3 : 2) : exclusion ? 1 : 0;
+    const kind = particular ? (exclusion ? 3 : 2) : exclusion ? 1 : 0;
     const query = [wanted === 1 ? 3 - kind : kind, 0, depth];
     let reversed;
     if (wanted === 2) {
@@ -24761,7 +24821,8 @@ ZÁCLONA|Průsvitná textilie zavěšená před oknem`;
     rounds: 5,
     createPuzzle: premise,
     mount: mountPremise,
-    demand: ({ rank }) => 7 + rank * 0.68,
+    // About three seconds a rule, and more for the long proofs from level 21.
+    demand: ({ rank }) => 10 + rank * 0.6 + Math.max(0, rank - 20) * 1.9,
     rules: [
       [1, "Link two conditions", "Dve prepojené podmienky", "Dvě propojené podmínky"],
       [3, "Account for an exclusion", "Zohľadni vylúčenie", "Zohledni vyloučení"],
@@ -27287,7 +27348,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     clues: [
       [1, "Three symbols", "Tri symboly", "Tři symboly"],
       [7, "Four symbols and neighbors", "Štyri symboly a susedia", "Čtyři symboly a sousedé"],
-      [17, "Five symbols and gaps", "Päť symbolov a odstupy", "Pět symbolů a odstupy"],
+      [15, "Gaps between symbols", "Odstupy medzi symbolmi", "Odstupy mezi symboly"],
+      [17, "Five symbols", "Päť symbolov", "Pět symbolů"],
       [23, "Overlapping clues", "Prepojené indície", "Propojené indicie"],
     ],
     notes: [
@@ -27331,7 +27393,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       [1, "Change for one item", "Výdavok za jeden nákup", "Vrácení peněz za jeden nákup"],
       [7, "Two purchases", "Dve položky", "Dvě položky"],
       [11, "Quantity and price", "Počet a cena", "Počet a cena"],
-      [17, "Three items and a coupon", "Tri položky a kupón", "Tři položky a kupon"],
+      [15, "Three items", "Tri položky", "Tři položky"],
+      [17, "Coupons", "Kupóny", "Kupony"],
       [21, "Three for two", "Tri za cenu dvoch", "Tři za cenu dvou"],
       [25, "Percentage discounts", "Percentuálne zľavy", "Procentní slevy"],
       [29, "Combined offers", "Kombinované zľavy", "Kombinované slevy"],
@@ -27796,9 +27859,11 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     }
     return run.baseline;
   }
+  // An answer given after the task was shown again keeps its points but moves no level.
+  const counted = (answers) => answers.filter((a) => !a.helped);
   function adapt(s, run) {
     const base = baseline(s, run);
-    const responses = run.answers.slice(base.offset);
+    const responses = counted(run.answers.slice(base.offset));
     const rounds = window.PipGames[run.id].rounds;
     // Always calculate from the start. Clamping a running sum after each
     // answer would erase early mistakes at level 1 or early successes at 30.
@@ -27808,7 +27873,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     run.rating = clamp(base.rating + evidence * (base.step + pace));
   }
   // Each answer moves the staircase, and the next question is made at its level.
-  function search(s, run, ok) {
+  // A right answer after help keeps the level where it is. A miss still counts.
+  function search(s, run, ok, helped) {
     baseline(s, run);
     const p = run.placement,
       set = run.answers;
@@ -27817,7 +27883,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       ok = hits(set) >= 0.8 * set.length;
       if (!ok && p.level === 1) p.done = true;
     }
-    climb(p, ok);
+    if (!(ok && helped)) climb(p, ok);
     run.rating = p.level;
   }
   // Keep searching in the next set of this game, or settle at the level found.
@@ -27839,13 +27905,14 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const pace = !untimed && ok ? Math.round(100 * Math.min(1, ratio)) : null;
     const points = ok ? Math.round(75 + 5 * r + speed * 25) : 0;
     const answer = { r, ok, sec: tenths(seconds), points, speed: pace };
+    if (measurement?.reshown) answer.helped = true;
     if (measurement) {
       answer.performance = measurement;
       if (measurement.targetMs) measurement.bonus = ok && !untimed ? points - 75 - 5 * r : 0;
     }
     run.answers.push(answer);
     if (!run.practice) {
-      if (run.placement) search(state.skills[run.id], run, ok);
+      if (run.placement) search(state.skills[run.id], run, ok, answer.helped);
       else adapt(state.skills[run.id], run);
       if (!ok) {
         run.misses ??= [];
@@ -27858,7 +27925,9 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       }
     }
     run.elapsed = 0;
-    run.seen = [...ctx.seen].slice(-30);
+    // Remember the last 100 items so larger banks cycle before an item returns.
+    // Each saved miss keeps a copy; the storage check covers the largest profile.
+    run.seen = [...ctx.seen].slice(-100);
     return points;
   }
   function summary(run) {
@@ -28165,6 +28234,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
         if (closed) return;
         data.assisted = true;
         data.reason ||= reason || "help";
+        // Replaying the study phase or revealing the clue shows the task again.
+        if (reason === "replay" || reason === "clue") data.reshown = true;
       },
     };
     if (resumed) api.assisted("resume");
@@ -29424,8 +29495,8 @@ window.PipExample = function PipExample(id, t) {
         0,
         t(
           "The chevrons move from first place to second.",
-          "Šípky sa presunú z prvého miesta na druhé.",
-          "Šipky se přesunou z prvního místa na druhé.",
+          "Striešky sa presunú z prvého miesta na druhé.",
+          "Stříšky se přesunou z prvního místa na druhé.",
         ),
       ],
       [
@@ -32844,7 +32915,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     modal(
       t("Adaptive training", "Prispôsobivý tréning", "Adaptivní trénink"),
       `<p>${t("Each game has its own level from 1 to 30. A new game starts with Find my level: a right answer jumps several levels ahead, a miss steps back, and the jumps get smaller until your level is clear. A set or two is usually enough.", "Každá hra má vlastnú úroveň od 1 do 30. Nová hra začína voľbou Zistiť moju úroveň: správna odpoveď ťa posunie o niekoľko úrovní vyššie, chyba nižšie a skoky sa zmenšujú, kým sa neukáže tvoja úroveň. Zvyčajne na to stačí jedna či dve série.", "Každá hra má vlastní úroveň od 1 do 30. Nová hra začíná volbou Zjistit mou úroveň: správná odpověď tě posune o několik úrovní výš, chyba níž a skoky se zmenšují, dokud se neukáže tvá úroveň. Obvykle stačí jedna nebo dvě série.")}</p>
-      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují.")}</p>
+      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down. An answer given after Replay or Show clue keeps its points but does not raise your level.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú. Odpoveď po ťuknutí na Znova alebo Zobraziť pomôcku získa body, ale úroveň nezvýši.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují. Odpověď po klepnutí na Znovu nebo Zobrazit nápovědu získá body, ale úroveň nezvýší.")}</p>
       <p>${t("Earn 75 points plus 5 per level for each hit, with a bonus of up to 25 for speed. There’s no deadline. Speaking, listening, Pulse Trace, Motion Trace, Afterimage, Layers, Standing Orders, Blind Navigator and Shift Plan use a fixed bonus. You can turn speed scoring off for all games. N-Back updates after the full set.", "Každá správna odpoveď znamená 75 bodov, 5 za každú úroveň a bonus do 25 za rýchlosť. Čas nie je obmedzený. Pevný bonus majú hry na reč a počúvanie, Stopa pulzu, Sledovanie pohybu, Dozvuk obrazu, Vrstvy, Stále pokyny, Navigácia naslepo a Plán rozvozu. Hodnotenie rýchlosti môžeš vypnúť pre všetky hry. N-späť upraví úroveň až po sérii.", "Za správnou odpověď získáš 75 bodů, 5 za každou úroveň a bonus až 25 za rychlost. Čas není omezen. Hry na řeč, poslech a vybrané úlohy s pohybem či pamětí mají pevný bonus. Hodnocení rychlosti můžeš vypnout pro všechny hry. U hry N zpět se úroveň mění až po celé sérii.")}</p>
       <p>${t("Daily sessions revisit weaker skills and games you haven’t played in a while. A corrected question comes back after 1, 3, 7 and 14 days. Open Progress to review missed questions. Practice and retries leave your level unchanged. Scores measure performance in these games.", "Denné tréningy kombinujú slabšie zručnosti s hrami, ktoré si dlhšie nehral. Opravená úloha sa vráti po 1, 3, 7 a 14 dňoch. Chyby si zopakuješ v časti Pokrok. Opakovanie ani cvičenie nemenia úroveň. Výsledky opisujú výkon v týchto hrách.", "Denní trénink střídá slabší dovednosti s hrami, které už nějakou dobu nehraješ. Opravená úloha se vrací po 1, 3, 7 a 14 dnech. Chyby si můžeš zopakovat v sekci Pokrok. Opakování ani cvičení nemění úroveň. Výsledky popisují výkon v těchto hrách.")}</p>`,
     );

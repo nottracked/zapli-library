@@ -67,6 +67,19 @@ T.assess(
   true,
   5,
 );
+// Every game at its largest: 100 remembered items, copied into each saved question
+// and into an unfinished set that missed every round.
+const seen = Array.from({ length: 100 }, (_, i) => "story-5-" + String(i).padStart(14, "0"));
+const miss = (round) => ({ seed: 2147483646, rank: 30, round, seen, language: "en", stepped: true, entryHelp: true });
+for (const id of T.ids) {
+  const s = state.skills[id];
+  s.seen = seen;
+  s.review = Array.from({ length: 5 }, (_, i) => miss(i));
+  s.scheduled = Array.from({ length: 20 }, (_, i) => ({ ...miss(i), stage: 3, due: 20500 + i }));
+  const run = T.start(state, id, id);
+  run.seen = seen;
+  run.misses = Array.from({ length: window.PipGames[id].rounds }, (_, i) => miss(i));
+}
 const raw = JSON.stringify(state);
 assert.ok(Buffer.byteLength(raw) > 1048576);
 await store.write(raw);
