@@ -811,6 +811,23 @@ dialog[open],
 .sheet-inner > .primary {
     margin: 4px 0;
 }
+/* A game's sheet keeps Play in view: its footer sticks to the sheet's bottom edge and the
+   content scrolls under a short fade. In place, the footer takes only the button's room. */
+.sheet-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    margin: -12px -24px;
+    padding: 12px 24px;
+    background: linear-gradient(transparent, var(--surface) 16px);
+}
+.sheet-foot > .primary {
+    margin: 4px 0;
+}
+dialog:has(.sheet-foot) {
+    scroll-padding-bottom: 6em;
+}
 .result-art {
     display: grid;
     place-items: center;
@@ -888,6 +905,10 @@ dialog[open],
 }
 .start-pick [aria-pressed="true"] b {
     color: var(--accent);
+}
+/* The chosen way to start explains itself; the other shows its title only. */
+.start-pick [aria-pressed="false"] small {
+    display: none;
 }
 .start-level strong {
     display: block;
@@ -1686,6 +1707,10 @@ dialog[open],
         padding: 15px 18px 20px;
         gap: 13px;
     }
+    .sheet-foot {
+        margin-inline: -18px;
+        padding-inline: 18px;
+    }
     .sheet-inner h2 {
         font-size: 1.4rem;
     }
@@ -1867,9 +1892,11 @@ dialog[open],
 .library-search input::-webkit-search-cancel-button {
     display: none;
 }
+/* A 48 px target that takes the room of a 44 px one. */
 .search-button {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
+    margin: -2px;
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -9326,7 +9353,7 @@ dialog[open],
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 46px;
+    min-height: 48px;
     padding: 8px 18px;
     font-size: 0.9rem;
     font-weight: 650;
@@ -9644,7 +9671,7 @@ dialog[open],
     }
     .hero-actions .focus-button {
         padding: 9px 12px;
-        min-height: 46px;
+        min-height: 48px;
         font-size: 0.82rem;
     }
     .mx-panel,
@@ -9853,8 +9880,10 @@ dialog[open],
     gap: 8px;
     flex-wrap: wrap;
 }
+/* 48 px targets in the room of 44 px ones, so the shelves stay where they were. */
 .shelf-toolbar button {
-    min-height: 44px;
+    min-height: 48px;
+    margin-block: -2px;
     font-size: 0.88rem;
     font-weight: 650;
     gap: 7px;
@@ -10751,11 +10780,15 @@ dialog[open],
     display: block;
     background: transparent;
     width: 100%;
-    min-height: 44px;
+    min-height: 48px;
     border-radius: 0;
     border-top: 1px solid var(--line);
     font-size: .9rem;
     font-weight: 650;
+}
+/* The 48 px review row takes 4 px from the space below the card, so what follows stays put. */
+.pt-recap:has(> .retry-button) + .pt-actions {
+    margin-top: calc(clamp(18px, 3svh, 32px) - 4px);
 }
 .pt-result .result-options button {
     padding-inline: 5px;
@@ -10811,6 +10844,12 @@ dialog[open],
     }
     .pt-actions {
         margin: 15px 0 9px;
+    }
+    .pt-recap:has(> .retry-button) {
+        margin-bottom: 0;
+    }
+    .pt-recap:has(> .retry-button) + .pt-actions {
+        margin-top: 11px;
     }
     .pt-actions h2 {
         font-size: 1rem;
@@ -32666,6 +32705,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     `<button data-action="${action}" class="${cls}" ${label ? `aria-label="${label}"` : ""}>${body}</button>`;
   const roundBtn = (action, id, label) => btn(action, icon(id), "circle", label);
   const next = (action, title) => btn(action, `${title} ${icon("right")}`, "primary");
+  // A game's sheet pins its Play button to the sheet's bottom edge; the rest scrolls above it.
+  const foot = (action, title) => `<div class="sheet-foot">${next(action, title)}</div>`;
   function appearance() {
     document.documentElement.lang = state.language;
     document.documentElement.dataset.theme = state.theme === "system" ? (dark.matches ? "dark" : "light") : state.theme;
@@ -33094,6 +33135,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       <input id="start-level" aria-label="${t("Starting level", "Počiatočná úroveň", "Počáteční úroveň")}" type="range" min="1" max="30" value="${level}"></div>`;
   }
   // Mark the chosen start in the open sheet. The slider shows only for a chosen level.
+  // What the tap revealed scrolls into view above the pinned Play button.
   function pickStart(pick) {
     panel.pick = pick;
     for (const option of sheet.querySelectorAll(".start-pick button"))
@@ -33101,6 +33143,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     const slider = sheet.querySelector(".start-level");
     if (slider) slider.hidden = pick !== "choose";
     showStart();
+    (pick === "choose" ? slider : sheet.querySelector(".start-pick"))?.scrollIntoView({ block: "nearest" });
   }
   // The instructions describe the level the next set opens at.
   function showStart() {
@@ -33142,7 +33185,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
         <input id="level" aria-label="${t("Practice level", "Úroveň cvičenia", "Úroveň cvičení")}" type="range" min="1" max="30" value="${r}">
         <small>${t("Fixed level. No effect on your stats.", "Pevná úroveň. Bez vplyvu na štatistiky.", "Pevná úroveň. Bez vlivu na statistiky.")}</small></div>`
       }
-      ${next("begin", run ? t("Resume", "Pokračovať", "Pokračovat") : t("Play", "Hrať", "Hrát"))}
+      ${foot("begin", run ? t("Resume", "Pokračovať", "Pokračovat") : t("Play", "Hrať", "Hrát"))}
       ${!run && window.PipCoach?.has(id) ? btn("learn", icon("play") + t("Try a guided round", "Vyskúšať ukážkové kolo", "Vyzkoušet ukázkové kolo"), "text-button") : ""}
       ${run ? btn("restart", t("Restart this game", "Začať hru odznova", "Začít hru znovu"), "text-button") : ""}`,
       true,
@@ -33255,7 +33298,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       return modal(
         t("How to start", "Ako začať", "Jak začít"),
         `<p>${t("Nothing is scored yet. Pick how this game starts.", "Zatiaľ sa nič nehodnotí. Vyber si, ako sa hra začne.", "Zatím se nic nehodnotí. Vyber si, jak hra začne.")}</p>
-        ${startPick(id, "choose", r)}${next("restartpick", t("Play", "Hrať", "Hrát"))}`,
+        ${startPick(id, "choose", r)}${foot("restartpick", t("Play", "Hrať", "Hrát"))}`,
       );
     }
     if (showRules) {
@@ -33336,10 +33379,13 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       return guide(start);
     key = slot;
     hide();
-    // A new game starts the way the player picked, or the way they picked last time.
+    // A game starts the way the player picked in its sheet. A game never played that starts
+    // without the sheet, from a daily session or Next game, searches for its level. The last
+    // pick stays remembered for the next new game's sheet.
     const fresh = !fixed && T.fresh(state, id);
-    if (!fixed && (start.pick || fresh))
-      T.opening(state, id, start.pick || state.newGame, start.level ?? T.rank(state.skills[id].rating));
+    if (!fixed && start.pick)
+      T.opening(state, id, start.pick, start.level ?? T.rank(state.skills[id].rating));
+    else if (fresh) T.place(state, id);
     const run = T.start(state, key, id, fixed ? practiceLevel : 0);
     if (start.returnDaily) run.returnDay = state.trek.day;
     save();

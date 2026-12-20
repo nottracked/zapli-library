@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { html, page } from "./page.mjs";
+import { gameModules, html, page } from "./page.mjs";
+
+const { PipTraining: T } = gameModules();
+const t = (en) => en;
 for (const language of ["en", "sk-SK", "cs-CZ"]) {
   const { main, sheet, tap } = await page(language);
   assert.ok(main.innerHTML.includes("Witmix"));
@@ -23,7 +26,60 @@ for (const language of ["en", "sk-SK", "cs-CZ"]) {
   }
   assert.ok(!(await page(language, false)).main.innerHTML.includes("data-zapli-exit"));
 }
+
+// Play sits in the sheet's pinned footer in every state of a game's sheet: a new game, a new
+// game with Choose a level remembered, a played game, an unfinished set and How to start.
+{
+  const saved = T.profile("en");
+  T.opening(saved, "sums", "choose", 9);
+  const run = T.start(saved, "sums", "sums");
+  while (run.answers.length < 5) T.assess(saved, run, T.context(run, t), true, 5);
+  T.record(saved, "sums", T.today());
+  T.opening(saved, "parcel", "find");
+  T.start(saved, "parcel", "parcel");
+  for (const language of ["en", "sk"]) {
+    const { sheet, tap } = await page(language, true, { ...structuredClone(saved), language });
+    for (const id of ["lake", "sums", "parcel"]) {
+      tap("game-" + id);
+      assert.match(sheet.innerHTML, /<div class="sheet-foot"><button data-action="begin" class="primary"/, id);
+      assert.equal(sheet.innerHTML.match(/data-action="begin"/g).length, 1, id);
+    }
+  }
+  assert.match(html, /\$\{foot\("restartpick", t\("Play"/);
+}
+// The unchosen way to start shows its title only, and the footer sticks to the sheet's bottom edge.
+assert.match(html, /\.start-pick \[aria-pressed="false"\] small \{\s*display: none;/);
+assert.match(html, /\.sheet-foot \{\s*position: sticky;\s*bottom: 0;/);
+
+// Targets: every size given to these controls is at least 48 px, in every rule that names them.
+const css = Array.from(html.matchAll(/<style>([\s\S]*?)<\/style>/g), (m) => m[1])
+  .join("\n")
+  .replace(/\/\*[\s\S]*?\*\//g, "");
+const rules = Array.from(css.matchAll(/([^{}]+)\{([^{}]*)\}/g), ([, selectors, body]) => ({
+  selectors: selectors.split(",").map((s) => s.trim().replace(/\s+/g, " ")),
+  body,
+}));
+for (const [selector, round] of [
+  [".search-button", true],
+  [".shelf-toolbar button", false],
+  [".hero-actions .focus-button", false],
+  [".pt-recap .retry-button", false],
+]) {
+  const sizes = rules
+    .filter((rule) => rule.selectors.includes(selector))
+    .flatMap((rule) => Array.from(rule.body.matchAll(/(?:^|[;\s])((?:min-)?(?:height|width)):\s*(\d+(?:\.\d+)?)px/g)));
+  const heights = sizes.filter((m) => m[1].endsWith("height"));
+  assert.ok(heights.length, selector + " has a height");
+  if (round)
+    assert.ok(
+      sizes.some((m) => m[1].endsWith("width")),
+      selector + " has a width",
+    );
+  for (const [, property, px] of sizes) assert.ok(Number(px) >= 48, `${selector} ${property}: ${px}px`);
+}
 assert.match(html, /\.hero-plan i \{ white-space: nowrap; min-width: 2em; min-height: 2em;/);
 assert.match(html, /\.st-bar > div \{ order: 4; flex: 1 0 100%;/);
 assert.match(html, /\[data-zapli-exit\]\s*\{\s*min-height: 48px; min-width: 48px;/);
-console.log("Passed home and settings controls, version, Exit support and readable session numbers.");
+console.log(
+  "Passed home and settings controls, version, Exit support, readable session numbers, Play pinned in every game sheet and 48 px targets.",
+);
