@@ -81,6 +81,7 @@ export async function page(language, bridge = true, saved = null) {
   return {
     main,
     sheet,
+    window,
     document,
     location,
     entries,

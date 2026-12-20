@@ -189,7 +189,7 @@ for (const [id, stop] of [
   assert.equal(T.fresh(state, "lake"), false);
 }
 
-// A chosen level starts adaptive play there, and the last choice becomes the default for the next new game.
+// A chosen level starts adaptive play there, and the last choice is remembered for the next new game's sheet.
 {
   const state = T.profile("cs");
   assert.equal(state.newGame, "find");
@@ -205,9 +205,7 @@ for (const [id, stop] of [
   const result = T.record(state, "sums", day);
   assert.ok(result.rankDelta > 0 && result.rankDelta <= 3);
   assert.equal(result.placement, undefined);
-  T.opening(state, "words", state.newGame);
-  assert.equal(state.skills.words.placement, null);
-  assert.equal(T.start(state, "words", "words").initial, 1);
+  assert.equal(state.newGame, "choose");
   T.opening(state, "trail", "find");
   assert.equal(state.newGame, "find");
   assert.equal(T.start(state, "trail", "trail").placement.step, 8);
@@ -277,6 +275,57 @@ for (const [id, stop] of [
   assert.equal(T.restore(damaged).skills.crew.placement, null);
 }
 
+// Run one tap of the interface up to the moment its set would start, and report how the
+// game was set up then: the staircase, the level and the remembered pick for new games.
+function startOf(window, tap) {
+  const stop = new Error("the set starts here");
+  let seen = null;
+  window.PipTraining.start = (state, key, id) => {
+    const s = state.skills[id];
+    seen = { id, key, placement: clone(s.placement), rating: s.rating, newGame: state.newGame };
+    throw stop;
+  };
+  assert.throws(tap, (error) => error === stop);
+  return seen;
+}
+
+// A game never played that starts without its sheet, from a daily session or from Next game
+// on a result, always searches for its level from 1, also when the last pick was Choose a
+// level. That pick stays remembered: it only preselects the option in a new game's sheet,
+// where Play starts the way the sheet shows.
+for (const language of ["en", "sk", "cs"]) {
+  const saved = T.profile(language);
+  Object.assign(saved, { guides: false, guided: [] });
+  T.opening(saved, "parcel", "choose", 12);
+  T.start(saved, "parcel", "parcel");
+  assert.equal(saved.newGame, "choose");
+  saved.trek = { legs: ["sums", "lake", "words"], day: T.today(), results: [] };
+  for (const [action, id, key] of [
+    ["playdaily", "sums", "daily"],
+    ["follow-lake-0", "lake", "lake"],
+  ]) {
+    const { tap, window } = await page(language, true, clone(saved));
+    const seen = startOf(window, () => tap(action));
+    assert.deepEqual(
+      seen,
+      { id, key, placement: { level: 1, step: 8, sets: 0 }, rating: 1, newGame: "choose" },
+      action,
+    );
+  }
+  const { tap, window, sheet } = await page(language, true, clone(saved));
+  tap("game-words");
+  assert.match(sheet.innerHTML, /data-action="pick-choose" aria-pressed="true"/);
+  assert.match(sheet.innerHTML, /data-action="pick-find" aria-pressed="false"/);
+  const chosen = startOf(window, () => tap("begin"));
+  assert.deepEqual(chosen, { id: "words", key: "words", placement: null, rating: 1, newGame: "choose" });
+  // An unfinished set opens its sheet from Next game and goes on as it was saved.
+  const resumed = await page(language, true, clone(saved));
+  resumed.tap("follow-parcel-0");
+  assert.ok(resumed.sheet.open);
+  const again = startOf(resumed.window, () => resumed.tap("begin"));
+  assert.deepEqual(again, { id: "parcel", key: "parcel", placement: null, rating: 12, newGame: "choose" });
+}
+
 // The game sheet offers the two starts for a new game, Change my level for a played one.
 const words = {
   en: ["Find my level", "Choose a level", "Change my level", "Finding your level"],
@@ -312,5 +361,5 @@ for (const [language, [find, choose, change, finding]] of Object.entries(words))
 console.log(
   "Passed placement for all 44 games in",
   sets,
-  "sets: staircase, N-Back sets, saves, 1.0.0 profiles, chosen levels and practice.",
+  "sets: staircase, N-Back sets, saves, 1.0.0 profiles, chosen levels, practice and new games started without their sheet.",
 );
