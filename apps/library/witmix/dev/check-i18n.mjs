@@ -20,4 +20,27 @@ for (const [locale, language, session, exit, pause, story, find] of [
   assert.ok(main.innerHTML.includes(story));
   assert.ok(main.innerHTML.includes(">" + exit + "</button>"));
 }
-console.log("Passed English, Slovak, Czech and English fallback.");
+// A refused microphone: the switch stays off and its sentence says where to allow it, without a menu path that
+// differs between phones.
+const refused = {
+  mediaDevices: {
+    getUserMedia: async () => {
+      throw Object.assign(new Error("refused"), { name: "NotAllowedError" });
+    },
+  },
+};
+for (const [locale, where] of [
+  ["en-GB", "To use it, allow the microphone for Witmix in Zapli’s permissions for this tool."],
+  ["sk-SK", "Ak ho chceš používať, povoľ mikrofón pre Witmix v povoleniach tohto nástroja v Zapli."],
+  ["cs-CZ", "Pokud ho chceš používat, povol mikrofon pro Witmix v oprávněních tohoto nástroje v Zapli."],
+]) {
+  const { tap, sheet } = await page(locale, true, null, { navigator: refused, AudioContext: function () {} });
+  tap("settings");
+  assert.match(sheet.innerHTML, /<button data-action="mic" role="switch" aria-checked="false" class="toggle">/);
+  tap("mic");
+  for (let i = 0; i < 4; i++) await new Promise((resolve) => setImmediate(resolve));
+  tap("settings");
+  assert.match(sheet.innerHTML, /<button data-action="mic" role="switch" aria-checked="false" class="toggle">/);
+  assert.ok(sheet.innerHTML.includes(where), locale);
+}
+console.log("Passed English, Slovak, Czech, English fallback and where to allow a refused microphone.");

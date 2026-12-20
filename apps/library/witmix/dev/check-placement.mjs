@@ -243,6 +243,7 @@ for (const [id, stop] of [
   delete old.newGame;
   delete old.mic;
   delete old.sing;
+  delete old.onScreen;
   const run = T.start(old, "lake", "lake");
   T.assess(old, run, T.context(run, t), false, 5);
   for (const s of Object.values(old.skills)) delete s.placement;
@@ -250,12 +251,14 @@ for (const [id, stop] of [
   old.skills.orbit.rating = 7;
   const restored = T.restore(clone(old));
   assert.equal(restored.newGame, "find");
-  assert.equal(restored.contentVersion, "2.5");
-  // 2.5 adds the microphone switch and the singing choice, both off.
+  assert.equal(restored.contentVersion, "2.6");
+  // 2.5 adds the microphone switch and the singing choice, both off; 2.6 the set on screen, none.
   assert.equal(restored.mic, false);
   assert.equal(restored.sing, false);
+  assert.equal(restored.onScreen, null);
   delete restored.mic;
   delete restored.sing;
+  delete restored.onScreen;
   for (const s of Object.values(restored.skills)) assert.equal(s.placement, null);
   assert.equal(restored.active.lake.placement, undefined);
   assert.equal(restored.skills.crew.rating, 1);
@@ -273,6 +276,9 @@ for (const [id, stop] of [
   const damaged = clone(current);
   damaged.skills.crew.placement = { level: 40, step: 8, sets: 0 };
   assert.equal(T.restore(damaged).skills.crew.placement, null);
+  // The set on screen is kept by its slot; anything else is dropped and the page starts on the home.
+  for (const [value, kept] of [["daily", "daily"], ["lake", "lake"], ["ghost", null], [3, null], [undefined, null]])
+    assert.equal(T.restore({ ...clone(current), onScreen: value }).onScreen, kept, String(value));
 }
 
 // Run one tap of the interface up to the moment its set would start, and report how the

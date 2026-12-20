@@ -809,6 +809,19 @@ dialog[open],
 }
 .sheet-heading h2 {
     font-size: 1.55rem;
+    /* At least its longest word wide: a one-word title that does not fit beside the buttons
+       puts them on a row of their own instead of breaking inside the word. */
+    flex: 1 1 0;
+    overflow-wrap: break-word;
+}
+/* When the title needs the whole row, the buttons go together to a row above it, at its end. */
+.sheet-heading {
+    flex-wrap: wrap-reverse;
+}
+.sheet-tools {
+    display: flex;
+    gap: 12px;
+    margin-inline-start: auto;
 }
 .sheet-heading .circle {
     flex-shrink: 0;
@@ -856,6 +869,8 @@ dialog[open],
 .options button,
 .mode-pick button {
     flex: 1 1 4em;
+    /* Never breaks inside a word: an option wider than its share moves to another row. */
+    overflow-wrap: break-word;
     font-size: 0.96rem;
     font-weight: 700;
     min-height: 48px;
@@ -1085,7 +1100,7 @@ dialog[open],
     position: relative;
     display: grid;
     align-content: center;
-    min-height: 44px;
+    min-height: 48px;
 }
 .game-info .icon.help {
     display: inline-block;
@@ -1100,6 +1115,7 @@ dialog[open],
     inset: 0;
     width: 100%;
     height: 100%;
+    min-height: 48px;
     border-radius: 12px;
 }
 .rules-title small {
@@ -1438,6 +1454,12 @@ dialog[open],
 .voice-note {
     border-left: 3px solid var(--speech);
     padding-left: 12px;
+}
+/* The microphone switch spans its row like the other switches, its notes above and below it. */
+.mic-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 [data-theme="dark"] #feedback.no {
     background: #41272a;
@@ -4990,6 +5012,7 @@ dialog[open],
 .ear-controls button,
 .ear-actions button {
     flex: 1 1 auto;
+    min-height: 48px;
     padding: 11px 9px;
     border-radius: 14px;
     font-size: 0.95rem;
@@ -28702,7 +28725,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
   }
   const clamp = (v) => Math.min(30, Math.max(1, v));
   const rank = (v) => Math.round(clamp(v));
-  const contentVersion = "2.5";
+  const contentVersion = "2.6";
   const spanLength = (level) => 3 + Math.floor((level - 1) / 2);
   function newSkill() {
     return {
@@ -28744,6 +28767,9 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       // The microphone switch, and Pitch Match answered by singing. Only these settings are kept, never sound.
       mic: false,
       sing: false,
+      // The slot ("daily" or a game's id) of the set whose question is on screen, so a page the phone closes in
+      // the middle of a set opens again at that question. It goes when the player leaves the game.
+      onScreen: null,
       trek: null,
       active: {},
       days: [],
@@ -28771,6 +28797,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     if (!["find", "choose"].includes(saved.newGame)) saved.newGame = "find";
     saved.mic = saved.mic === true;
     saved.sing = saved.sing === true;
+    // From 2.6 the set on screen is kept. Older saves, and anything else, start on the home.
+    if (saved.onScreen !== "daily" && !ids.includes(saved.onScreen)) saved.onScreen = null;
     for (const field of ["libraryBand", "sessionBand"]) if (!Object.hasOwn(buckets, saved[field])) saved[field] = "all";
     if (!Object.hasOwn(categories, saved.focus)) saved.focus = "all";
     saved.pins = Array.isArray(saved.pins) ? [...new Set(saved.pins.filter((id) => ids.includes(id)))] : [];
@@ -33918,6 +33946,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
   async function requestExit() {
     if (!canExit || askingExit || document.hidden) return;
     askingExit = true;
+    let left = null;
     try {
       // The pause sheet has already stopped the clock. Wait for its save, including any queued pages.
       const source = $("[data-zapli-exit]");
@@ -33935,8 +33964,20 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       if (source !== $("[data-zapli-exit]") || paused !== sheet.open || document.hidden) return;
       exitNotice("");
       if (!(await window.confirmToolExit(state.language)) || document.hidden) return;
+      // Leaving by Exit: the next start opens on the home, not at this question.
+      left = state.onScreen;
+      if (left) {
+        state.onScreen = null;
+        save();
+        await saveQueue;
+      }
       await window.zapli.app.close();
     } catch {
+      // Still here, so the question on screen stays the one to open again.
+      if (left && !state.onScreen) {
+        state.onScreen = left;
+        save();
+      }
       exitNotice(t("Couldn’t close. Try again.", "Hru sa nepodarilo zavrieť. Skús to znova.", "Hru se nepodařilo zavřít. Zkus to znovu."));
     } finally {
       askingExit = false;
@@ -34139,9 +34180,11 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
   }
 
   function modal(title, body, close = true, pinId = "") {
+    const tools =
+      (pinId ? `<button data-action="pin-${pinId}" class="circle pin-game" aria-label="${t("Pin to top of library", "Pripnúť navrch knižnice", "Připnout na začátek knihovny")}" aria-pressed="${state.pins.includes(pinId)}">${icon("pin")}</button>` : "") +
+      (close ? roundBtn("close", "close", t("Close", "Zatvoriť", "Zavřít")) : "");
     sheet.innerHTML = `<div class="sheet-inner"><div class="sheet-heading"><h2 id="sheet-title">${title}</h2>
-      ${pinId ? `<button data-action="pin-${pinId}" class="circle pin-game" aria-label="${t("Pin to top of library", "Pripnúť navrch knižnice", "Připnout na začátek knihovny")}" aria-pressed="${state.pins.includes(pinId)}">${icon("pin")}</button>` : ""}
-      ${close ? roundBtn("close", "close", t("Close", "Zatvoriť", "Zavřít")) : ""}</div>${body}</div>`;
+      ${tools ? `<div class="sheet-tools">${tools}</div>` : ""}</div>${body}</div>`;
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
     fitSheet();
@@ -34210,7 +34253,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     const note = can ? micNote : "unsupported";
     const sentence = {
       unsupported: t("Witmix gets no microphone here, so the games work without it.", "Witmix tu nemá prístup k mikrofónu, hry fungujú bez neho.", "Witmix tu nemá přístup k mikrofonu, hry fungují bez něj."),
-      denied: t("The microphone was not allowed, so the games work without it.", "Mikrofón nebol povolený, hry fungujú bez neho.", "Mikrofon nebyl povolen, hry fungují bez něj."),
+      denied: t("The microphone was not allowed, so the games work without it. To use it, allow the microphone for Witmix in Zapli’s permissions for this tool.", "Mikrofón nebol povolený, hry fungujú bez neho. Ak ho chceš používať, povoľ mikrofón pre Witmix v povoleniach tohto nástroja v Zapli.", "Mikrofon nebyl povolen, hry fungují bez něj. Pokud ho chceš používat, povol mikrofon pro Witmix v oprávněních tohoto nástroje v Zapli."),
       failed: t("The microphone did not start. Try again later.", "Mikrofón sa nezapol. Skús to neskôr.", "Mikrofon se nezapnul. Zkus to později."),
       asking: t("Waiting for the microphone…", "Čaká sa na mikrofón…", "Čeká se na mikrofon…"),
       on: t("Witmix hears that you speak and how fluently. It does not recognise words. You can also sing melodies back. No sound is saved or sent.", "Witmix počuje, že hovoríš a ako plynulo. Slová nerozpoznáva. Melódie môžeš aj zaspievať. Žiadny zvuk sa neukladá ani neodosiela.", "Witmix slyší, že mluvíš a jak plynule. Slova nerozpoznává. Melodie můžeš i zazpívat. Žádný zvuk se neukládá ani neodesílá."),
@@ -34421,6 +34464,25 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     showRoute(route);
     render();
   }
+  // A set whose question was on screen when the page went away opens again at that question, as Resume leaves it:
+  // the question starts again and nothing listens before a tap. The phone closes a page that listens when it leaves
+  // the screen, and a rotation or a theme change reloads the page. Nothing is added to the history here: a reload
+  // that kept the page's history keeps its way home, and a page opened afresh gets it from the player's first tap.
+  let homeless = false;
+  function reopen(slot) {
+    const run = state.active[slot];
+    appearance();
+    begin({ id: run.id, slot, fixed: !!run.practice }, true);
+    homeless = !history.state?.returnHome;
+  }
+  // From a tap only: the home goes under the reopened question, so Back leads there as it did before.
+  function underHome() {
+    if (!homeless) return;
+    homeless = false;
+    if (page !== "game" || !play) return;
+    history.replaceState(null, "", "#/play");
+    history.pushState({ returnHome: true }, "", "#/game");
+  }
   function render() {
     page = location.hash.slice(2);
     if (page === "game" && play) return;
@@ -34536,9 +34598,11 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       play.start = performance.now();
     }
   }
+  // The player leaves the game, so the next start opens on the home.
   function detach() {
     stopTime();
     clearJobs();
+    state.onScreen = null;
     save();
     play = null;
     detail = null;
@@ -34754,6 +34818,13 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     clearJobs();
     play.answered = false;
     play.round = (play.round || 0) + 1;
+    // The set on screen opens again at this question if the page goes away. A review or a guided round is not
+    // saved, so it is not kept either.
+    const shown = !lesson && state.active[key] === run ? key : null;
+    if (state.onScreen !== shown) {
+      state.onScreen = shown;
+      save();
+    }
     el.innerHTML = `<main class="game-shell" ${attrs(run)}>
       <div class="game-top">${roundBtn("pause", "pause", t("Pause", "Pauza", "Pauza"))}<div class="game-info"><h2>${name(run.id)}${icon("help")}</h2>
         ${btn("rules", "", "rules-open", t("How to play", "Ako hrať", "Jak hrát") + " · " + name(run.id))}
@@ -34787,6 +34858,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       if (run.answers.length === count) {
         play.comparison = P.compare(state, run);
         detail = retry ? T.summary(run) : T.record(state, key, T.today());
+        // The set is complete and its result comes next: the next start opens on the home.
+        state.onScreen = null;
       }
       save();
       root.setAttribute("inert", "");
@@ -35250,8 +35323,13 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     state.stories ??= {};
     state.guides ??= true;
     state.guided ??= [];
-    render();
+    if (state.onScreen && state.trek && state.active[state.onScreen]) reopen(state.onScreen);
+    else {
+      state.onScreen = null;
+      render();
+    }
     document.addEventListener("click", (e) => {
+      underHome();
       const button = e.target.closest("button[data-action]");
       if (!button || button.disabled) return;
       audioOn();

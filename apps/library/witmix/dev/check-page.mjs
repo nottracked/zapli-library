@@ -104,6 +104,11 @@ for (const [selector, round] of [
   [".shelf-toolbar button", false],
   [".hero-actions .focus-button", false],
   [".pt-recap .retry-button", false],
+  // Pitch Match's Sing and Stop, Replay, Show keys and the speed, and How to play over a game's title.
+  [".ear-controls button", false],
+  [".ear-actions button", false],
+  [".game-info", false],
+  [".rules-open", false],
 ]) {
   const sizes = rules
     .filter((rule) => rule.selectors.includes(selector))
@@ -120,6 +125,17 @@ for (const [selector, round] of [
 assert.match(html, /\.hero-plan i \{ white-space: nowrap; min-width: 2em; min-height: 2em;/);
 assert.match(html, /\.st-bar > div \{ order: 4; flex: 1 0 100%;/);
 assert.match(html, /\[data-zapli-exit\]\s*\{\s*min-height: 48px; min-width: 48px;/);
+// A segmented choice never breaks inside a word: a word may only wrap when it alone is wider than the row, and an
+// option that does not fit moves to another row. So does a sheet's one-word title beside its buttons.
+const rule = (selector) => rules.filter((r) => r.selectors.includes(selector)).map((r) => r.body).join(";");
+for (const selector of [".options button", ".mode-pick button", ".sheet-heading h2"])
+  assert.match(rule(selector), /overflow-wrap: break-word/, selector);
+assert.match(rule(".options"), /flex-wrap: wrap/);
+assert.match(rule(".sheet-heading"), /flex-wrap: wrap-reverse/);
+assert.match(rule(".sheet-tools"), /margin-inline-start: auto/);
+assert.match(rule(".sheet-heading h2"), /flex: 1 1 0/);
+// The microphone switch spans its row like the other switches, with its switch at the end.
+assert.match(rule(".mic-row"), /flex-direction: column/);
 console.log(
-  "Passed home and settings controls, version, Exit support, readable session numbers, Play pinned in every game sheet, the level slider above it and 48 px targets.",
+  "Passed home and settings controls, version, Exit support, readable session numbers, Play pinned in every game sheet, the level slider above it, 48 px targets, whole words in choices and the microphone switch's row.",
 );

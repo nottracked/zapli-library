@@ -763,7 +763,7 @@ assert.match(ui, /window\.zapli\?\.app\?\.on\?\.\("pause", suspend\);/);
   const restored = T.restore(old);
   assert.equal(restored.mic, false);
   assert.equal(restored.sing, false);
-  assert.equal(restored.contentVersion, "2.5");
+  assert.equal(restored.contentVersion, "2.6");
   const odd = JSON.parse(JSON.stringify(profile));
   odd.mic = "yes";
   assert.equal(T.restore(odd).mic, false);
