@@ -1,5 +1,6 @@
 // The microphone: the voice detector, the pitch detector and the note segmenter on generated sounds, the fluency
-// numbers, Skip listening as help, the paths without a microphone, and that every track stops on every way out.
+// numbers, Skip listening as help, the paths without a microphone, that every track stops on every way out, that
+// a kept answer and its playback go with it, and that listening stops by itself.
 import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
 import { games as dom, mount } from "./dom.mjs";
@@ -213,8 +214,10 @@ for (const [label, v] of variants) {
 }
 
 // Stand-ins for the browser: a microphone with tracks, and an audio context with a script processor.
-function browser({ media = true, refuse = null } = {}) {
-  const env = { tracks: [], contexts: [], asks: 0, played: [] };
+// `hold`: the microphone answers only when the check calls `env.answer()`. `stuck`: the audio context starts
+// suspended and its resume never settles. `lasting`: a playback runs until it is stopped, as a real one does.
+function browser({ media = true, refuse = null, hold = false, stuck = false, lasting = false } = {}) {
+  const env = { tracks: [], contexts: [], asks: 0, played: [], playing: [] };
   const track = () => {
     const t = { kind: "audio", stopped: false, stop() { t.stopped = true; }, onended: null };
     env.tracks.push(t);
@@ -228,7 +231,9 @@ function browser({ media = true, refuse = null } = {}) {
             assert.deepEqual(Object.keys(constraints), ["audio"]);
             if (refuse) return Promise.reject(Object.assign(new Error(refuse), { name: refuse }));
             const list = [track()];
-            return Promise.resolve({ getTracks: () => list });
+            const stream = { getTracks: () => list };
+            if (hold) return new Promise((resolve) => (env.answer = () => resolve(stream)));
+            return Promise.resolve(stream);
           },
         },
       }
@@ -236,7 +241,7 @@ function browser({ media = true, refuse = null } = {}) {
   env.AudioContext = class {
     constructor() {
       this.sampleRate = RATE;
-      this.state = "running";
+      this.state = stuck ? "suspended" : "running";
       this.destination = {};
       env.contexts.push(this);
     }
@@ -248,7 +253,7 @@ function browser({ media = true, refuse = null } = {}) {
       return this.node;
     }
     resume() {
-      return Promise.resolve();
+      return stuck ? new Promise(() => {}) : Promise.resolve();
     }
     close() {
       this.state = "closed";
@@ -271,8 +276,13 @@ function browser({ media = true, refuse = null } = {}) {
     capture: (onChunk, onEnd) => V.capture({ navigator: env.navigator, AudioContext: env.AudioContext, onChunk, onEnd }),
     play(clip, rate, done) {
       env.played.push(clip.reduce((n, c) => n + c.length, 0));
-      done?.();
-      return () => {};
+      const playing = { clip, stopped: false };
+      env.playing.push(playing);
+      if (!lasting) done?.();
+      return () => {
+        playing.stopped = true;
+        done?.();
+      };
     },
   };
   return env;
@@ -315,11 +325,13 @@ const state = (g) => g.$(".vo-listen")?.getAttribute("data-state");
   for (const id of ["brief", "register", "recall", "bridge"]) {
     const env = browser();
     const g = speak(id, env);
+    // Listening that starts without a fresh tap says so from the first frame.
+    assert.equal(state(g), "listening", `${id}: the microphone opens before the orb says it listens`);
     await tick();
     assert.equal(state(g), "listening", id);
     assert.ok(g.$(".vo-start").disabled, `${id}: the choices open before speech`);
     assert.ok(!g.$(".vo-skip").hidden, `${id}: no Skip listening`);
-    assert.match(g.$(".vo-privacy").textContent, /not your words/);
+    assert.match(g.$(".vo-privacy").textContent, /does not recognise words\. No sound is saved or sent\./);
     const s = speech();
     env.feed(s.sound.slice(0, Math.round(RATE * 1.2)));
     assert.ok(g.$(".vo-start").disabled, `${id}: half a second of speech opens the choices`);
@@ -351,6 +363,29 @@ const state = (g) => g.$(".vo-listen")?.getAttribute("data-state");
   skip.feed(speech().sound.slice(0, RATE));
   s.$(".vo-skip").click();
   assert.ok(skip.allStopped(), "Skip listening leaves the microphone on");
+  // Once the choices are open, about 4 s without a voice end the listening; what was kept can still be heard.
+  const hush = browser();
+  const h = speak("register", hush);
+  await tick();
+  hush.feed(speech().sound);
+  hush.feed(render([{ ms: 3000 }]));
+  assert.equal(state(h), "heard", "3.6 s of quiet after speech end the listening");
+  assert.ok(!hush.allStopped());
+  hush.feed(render([{ ms: 1000 }]));
+  assert.equal(state(h), "stopped", "the microphone listens on in silence after the choices opened");
+  assert.ok(hush.allStopped(), "the quiet stop leaves the microphone on");
+  assert.match(h.$(".vo-status").textContent, /^Stopped listening$/);
+  assert.equal(h.$(".vo-note").textContent, "Now show the choices");
+  assert.ok(!h.$(".vo-start").disabled, "the quiet stop shuts the choices");
+  assert.ok(!h.$(".vo-hear").hidden && h.$(".vo-again").hidden);
+  h.$(".vo-hear").click();
+  assert.ok(hush.played[0] > RATE * 3, "Hear yourself lost the kept answer");
+  // Quiet before any speech does not stop it: the person may still be reading.
+  const reading = browser();
+  const rd = speak("bridge", reading);
+  await tick();
+  reading.feed(render([{ ms: 8000 }]));
+  assert.equal(state(rd), "listening", "quiet before speech ends the listening");
   assert.ok(!s.$(".vo-start").disabled);
   const helped = s.measure();
   assert.ok(helped.reshown && helped.reason === "unheard", "Skip listening is not help");
@@ -505,43 +540,207 @@ for (const [label, env, words] of [
   assert.ok(!keysOnly.$(".ear-sing") || keysOnly.$(".ear-sing").hidden, "Sing shows without the choice");
 }
 
-// 14. The shell lets go of the microphone on pause, on leaving the game and when a question ends; a capture
-// that opens after the question moved on is closed at once.
-{
-  const jobs = ui.slice(ui.indexOf("  function timer(job)"), ui.indexOf("  function workout()"));
-  const stops = [];
+// 14. The shell lets go of the microphone and of a kept answer on pause, on leaving the game and when a question
+// ends; a capture that opens after the question moved on is closed at once; listening has a limit.
+// The shell's own code runs here: the round clock and its jobs, pause, leaving, a question's voice and the page's
+// pause events, with stand-ins around it.
+const shellCode =
+  ui.slice(ui.indexOf("  function timer(job)"), ui.indexOf("  function workout()")) +
+  ui.slice(ui.indexOf("  function voiceFor("), ui.indexOf("  function levels()")) +
+  ui.slice(ui.indexOf("    const suspend = () => {"), ui.indexOf("    dark.addEventListener"));
+function shell(env = browser()) {
+  const events = {};
+  const timers = [];
+  const on = (prefix) => (name, fn) => (events[prefix + name] = fn);
   const context = {
     play: null,
     detail: null,
+    page: "game",
+    state: { mic: true },
+    micNote: "",
     performance: { now: () => 0 },
-    setTimeout: () => 0,
-    clearTimeout() {},
+    setTimeout: (fn, ms) => timers.push({ fn, ms }),
+    clearTimeout(handle) {
+      if (timers[handle - 1]) timers[handle - 1].cleared = true;
+    },
     $: () => null,
     save() {},
     modal() {},
     t: (a) => a,
     name: () => "",
-    window: { PipExample: () => "" },
     instructions: () => "",
     next: () => "",
     btn: () => "",
     exitButton: () => "",
+    navigator: env.navigator,
+    document: { hidden: false, addEventListener: on("") },
+    window: {
+      PipExample: () => "",
+      PipVoice: { ...V, play: (clip, rate, AudioContext, done) => env.voice.play(clip, rate, done) },
+      AudioContext: env.AudioContext,
+      addEventListener: on(""),
+      zapli: { app: { on: on("zapli ") } },
+    },
   };
-  runInNewContext(jobs, context);
-  const fresh = () => ({ run: { id: "brief", elapsed: 0 }, paused: false, start: 0, jobs: new Set(), capture: { stop: (why) => stops.push(why) } });
-  context.play = fresh();
-  context.pause();
-  assert.deepEqual(stops, ["pause"]);
-  assert.equal(context.play.capture, null);
-  context.play = fresh();
-  context.clearJobs();
-  assert.deepEqual(stops, ["pause", "done"]);
-  context.play = fresh();
-  context.detach();
-  assert.deepEqual(stops, ["pause", "done", "done"]);
-  assert.match(ui, /if \(document\.hidden\) suspend\(\);/);
-  assert.match(ui, /function finish\(ok, message\) \{[\s\S]{0,200}play\.answered = true;[\s\S]{0,120}clearJobs\(\);/);
+  runInNewContext(shellCode, context);
+  context.play = { run: { id: "brief", elapsed: 0 }, paused: false, answered: false, start: 0, jobs: new Set(), round: 1 };
+  // Fires the round clock's timers of `ms` that are still set.
+  const fire = (ms) => timers.filter((t) => t.ms === ms && !t.cleared).forEach((t) => ((t.cleared = true), t.fn()));
+  return { context, events, timers, fire, owner: context.play };
 }
+// A speaking question on screen with the shell's voice; the page has transient activation unless `tapped` is false.
+async function shellGame(env, tapped = true) {
+  const s = shell(env);
+  env.navigator.userActivation = { isActive: tapped };
+  const run = { id: "brief", seed: 31, initial: 9, rating: 9, answers: [], seen: [], stepped: true };
+  const g = mount(D.window, D.document, "brief", run, tEn, { voice: s.context.voiceFor(s.owner, 1) });
+  await tick();
+  return { ...s, g };
+}
+const leaving = [
+  ["Pause", (s) => s.context.pause()],
+  ["a hidden page", (s) => ((s.context.document.hidden = true), s.events.visibilitychange())],
+  ["pagehide", (s) => s.events.pagehide()],
+  ["the app's pause event", (s) => s.events["zapli pause"]()],
+  ["leaving the game", (s) => s.context.detach()],
+  ["a new question", (s) => s.context.clearJobs()],
+];
+{
+  const stops = [];
+  const s = shell();
+  const fresh = () => ({ run: { id: "brief", elapsed: 0 }, paused: false, start: 0, jobs: new Set(), capture: { stop: (why) => stops.push(why) } });
+  s.context.play = fresh();
+  s.context.pause();
+  assert.deepEqual(stops, ["pause"]);
+  assert.equal(s.context.play.capture, null);
+  s.context.play = fresh();
+  s.context.clearJobs();
+  assert.deepEqual(stops, ["pause", "done"]);
+  s.context.play = fresh();
+  s.context.detach();
+  assert.deepEqual(stops, ["pause", "done", "done"]);
+  assert.match(ui, /function finish\(ok, message\) \{[\s\S]{0,200}play\.answered = true;[\s\S]{0,120}clearJobs\(\);/);
+  assert.match(ui, /function round\(\) \{[\s\S]{0,700}clearJobs\(\);\n\s+play\.answered = false;\n\s+play\.round =/);
+}
+// A playback of Hear yourself stops at once on every way out of the question, and the kept answer goes.
+for (const [label, leave] of leaving) {
+  const env = browser({ lasting: true });
+  const s = await shellGame(env);
+  env.feed(speech().sound);
+  assert.equal(state(s.g), "heard", label);
+  s.g.$(".vo-hear").click();
+  const [playing] = env.playing;
+  assert.ok(playing && !playing.stopped && playing.clip.length > 0, `${label}: nothing plays`);
+  leave(s);
+  assert.ok(playing.stopped, `${label}: the playback goes on`);
+  assert.equal(playing.clip.length, 0, `${label}: the kept answer stays in memory`);
+  assert.ok(s.g.$(".vo-hear").hidden, `${label}: Hear yourself is offered with nothing kept`);
+  assert.ok(env.allStopped(), label);
+}
+// The same while it still listens: the microphone stops and nothing is left to hear.
+for (const [label, leave] of leaving) {
+  const env = browser();
+  const s = await shellGame(env);
+  env.feed(speech().sound);
+  leave(s);
+  assert.ok(env.allStopped(), `${label}: the microphone stays on`);
+  assert.ok(s.g.$(".vo-hear").hidden, `${label}: Hear yourself is offered with nothing kept`);
+  s.g.$(".vo-hear").click();
+  assert.equal(env.played.length, 0, label);
+}
+// An audio context whose resume never settles: the shell still gets the capture, so every track stops.
+{
+  const env = browser({ stuck: true });
+  const waiting = await Promise.race([
+    V.capture({ navigator: env.navigator, AudioContext: env.AudioContext, onChunk() {} }),
+    tick().then(() => "waiting"),
+  ]);
+  assert.notEqual(waiting, "waiting", "a resume that never settles holds the capture back");
+  waiting.stop();
+  assert.ok(env.allStopped());
+  for (const [label, leave] of leaving) {
+    const stuck = browser({ stuck: true });
+    const s = await shellGame(stuck);
+    assert.equal(stuck.tracks.length, 1, label);
+    leave(s);
+    assert.ok(stuck.allStopped(), `${label}: a resume that never settles keeps a track open`);
+  }
+}
+// Listening stops by itself after a minute however the question goes; the choices stay as they are.
+{
+  const env = browser();
+  const s = await shellGame(env);
+  env.feed(speech().sound);
+  assert.equal(s.timers.filter((t) => t.ms === 60000).length, 1, "listening has no limit");
+  s.fire(60000);
+  assert.ok(env.allStopped(), "a minute of listening leaves the microphone on");
+  assert.equal(state(s.g), "stopped");
+  assert.equal(s.g.$(".vo-status").textContent, "Stopped listening");
+  assert.ok(!s.g.$(".vo-start").disabled && !s.g.$(".vo-hear").hidden);
+  s.g.$(".vo-hear").click();
+  assert.ok(env.played[0] > RATE * 3, "Hear yourself lost the kept answer");
+  // Before any speech the choices stay shut, and Listen to me and Skip listening are offered.
+  const silent = browser();
+  const q = await shellGame(silent);
+  silent.feed(render([{ ms: 2000 }]));
+  q.fire(60000);
+  assert.ok(silent.allStopped(), "a minute without speech leaves the microphone on");
+  assert.equal(state(q.g), "stopped");
+  assert.equal(q.g.$(".vo-note").textContent, "Tap Listen to me, then speak");
+  assert.ok(q.g.$(".vo-start").disabled && !q.g.$(".vo-again").hidden && !q.g.$(".vo-skip").hidden);
+  q.g.$(".vo-again").click();
+  await tick();
+  assert.equal(state(q.g), "listening", "Listen to me does not listen again");
+  assert.equal(silent.tracks.length, 2);
+  // The limit of an earlier capture leaves a later one alone.
+  const ended = browser();
+  const e = await shellGame(ended);
+  ended.tracks[0].onended();
+  e.g.$(".vo-again").click();
+  await tick();
+  const [first, second] = e.timers.filter((t) => t.ms === 60000);
+  first.fn();
+  assert.ok(!ended.tracks[1].stopped, "an earlier capture's limit stopped the next one");
+  second.fn();
+  assert.ok(ended.allStopped());
+  // Pitch Match sung back has the same limit; Sing is offered again.
+  const sung = browser();
+  const p = shell(sung);
+  const echoRun = { id: "echo", seed: 12, initial: 3, rating: 3, answers: [], seen: [], stepped: true };
+  const m = mount(D.window, D.document, "echo", echoRun, tEn, { voice: p.context.voiceFor(p.owner, 1), sing: true });
+  m.$(".ear-hear").click();
+  m.flush();
+  m.$(".ear-sing").click();
+  await tick();
+  assert.equal(sung.tracks.length, 1);
+  p.fire(60000);
+  assert.ok(sung.allStopped(), "a minute of singing leaves the microphone on");
+  assert.ok(!m.$(".ear-sing").hidden && !m.$(".ear-sing").disabled, "Sing is not offered after the limit");
+}
+// A capture that opens after a pause, a new question or leaving the game stops at once and reaches no one.
+for (const [label, move] of [
+  ["a pause", (s) => s.context.pause()],
+  ["a new question", (s) => (s.context.clearJobs(), (s.owner.round = 2))],
+  ["leaving the game", (s) => s.context.detach()],
+]) {
+  const env = browser({ hold: true });
+  const s = shell(env);
+  const ends = [];
+  const opened = s.context.openVoice(s.owner, 1, () => {}, (why) => ends.push(why));
+  await tick();
+  assert.equal(env.tracks.length, 1, label);
+  move(s);
+  env.answer();
+  await assert.rejects(opened, { reason: "pause" }, label);
+  assert.ok(env.allStopped(), `${label}: a microphone that opened late stays on`);
+  assert.deepEqual(ends, ["pause"], label);
+  assert.equal(s.owner.capture ?? null, null, `${label}: a late capture is kept`);
+}
+// The page's own pause events reach pause().
+assert.match(ui, /const suspend = \(\) => \{\s+if \(play\) pause\(\);\s+\};/);
+assert.match(ui, /if \(document\.hidden\) suspend\(\);/);
+assert.match(ui, /window\.addEventListener\("pagehide", suspend\);/);
+assert.match(ui, /window\.zapli\?\.app\?\.on\?\.\("pause", suspend\);/);
 
 // 15. The manifest, the stored profile and the page: one declared capability with a purpose, no recorder, no
 // sound in storage, only the switch, the choice and the numbers.
@@ -568,4 +767,4 @@ for (const [label, env, words] of [
 
 const width = Math.max(...rows.map(([what]) => what.length));
 for (const [what, value] of rows) console.log(what.padEnd(width), " ", value);
-console.log("Passed the voice and pitch detectors, the note segmenter, fluency, help, fallbacks and every exit path.");
+console.log("Passed the voice and pitch detectors, the note segmenter, fluency, help, fallbacks, every exit path, the kept answer and the listening limits.");

@@ -34,7 +34,7 @@
   },
   "permissions": {
     "audio.record": {
-      "purpose": "Hears that you speak in the speaking games and the notes you sing in Pitch Match. Nothing is kept or sent.",
+      "purpose": "Hears that you speak in the speaking games and the notes you sing in Pitch Match. No sound is saved or sent.",
       "optional": true
     }
   }
@@ -4761,7 +4761,8 @@ dialog:has(.sheet-foot) {
 }
 .vo-listen[data-state="off"] .vo-orb,
 .vo-listen[data-state="skipped"] .vo-orb,
-.vo-listen[data-state="idle"] .vo-glow {
+.vo-listen[data-state="idle"] .vo-glow,
+.vo-listen[data-state="stopped"] .vo-glow {
     opacity: 0.45;
 }
 .vo-burst i {
@@ -18080,7 +18081,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       };
       source.connect(node);
       node.connect(context.destination);
-      if (context.state === "suspended") await context.resume().catch(() => {});
+      // Resumed without waiting: the tracks are open now, and a resume that never settles must not keep `stop`
+      // from the caller, who closes them on pause and when the game is left.
+      if (context.state === "suspended") context.resume().catch(() => {});
     } catch {
       stop("failed");
       throw refusal("failed");
@@ -19618,13 +19621,16 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
 
   // The listening step with the microphone on: an orb that follows the voice and a ring that fills with about a
   // second of speech, then the choices open. Skip listening opens them as help. The answer can be heard once;
-  // its samples stay in memory and go with the step. `open(true)` unlocks the choices.
+  // its samples stay in memory until the step ends or the shell lets go of the microphone. `open(true)` unlocks
+  // the choices.
   function hearing(ctx, box, open) {
     const { t, voice } = ctx;
     const V = window.PipVoice;
     const listener = V.speech();
     const clip = [];
     const limit = 48000 * 30;
+    // Once the choices are open, listening stops by itself after this long without a voice.
+    const QUIET_MS = 4000;
     const panel = box.querySelector(".vo-listen"),
       status = panel.querySelector(".vo-status"),
       note = panel.querySelector(".vo-note"),
@@ -19645,6 +19651,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       level = 0,
       shown = 0,
       loop = 0,
+      lastVoice = 0,
       stopPlay = null;
     const words = {
       idle: [t("Tap Listen to me, then speak", "Ťukni na Počúvaj ma a hovor", "Klepni na Poslouchej mě a mluv"), ""],
@@ -19662,15 +19669,18 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       denied: [t("The microphone is not allowed, so answer with your choices as before.", "Mikrofón nie je povolený, odpovedaj výberom ako doteraz.", "Mikrofon není povolený, odpovídej výběrem jako dosud."), ""],
       failed: [t("The microphone did not start. Try again or go on.", "Mikrofón sa nezapol. Skús to znova alebo pokračuj.", "Mikrofon se nezapnul. Zkus to znovu nebo pokračuj."), ""],
       ended: [t("The microphone stopped. Try again or go on.", "Mikrofón sa vypol. Skús to znova alebo pokračuj.", "Mikrofon se vypnul. Zkus to znovu nebo pokračuj."), ""],
+      // After the quiet stop or the shell's limit; the note says what comes next.
+      stopped: [t("Stopped listening", "Už nepočúvam", "Už neposlouchám"), ""],
     };
     function show(mode) {
       const off = ["unsupported", "denied", "failed", "ended"].includes(mode);
+      const waiting = mode === "stopped" && !unlocked;
       panel.setAttribute("data-state", off ? "off" : mode);
       status.textContent = words[mode][0];
-      note.textContent = words[mode][1];
-      note.hidden = !words[mode][1];
-      again.hidden = !(mode === "idle" || mode === "failed" || mode === "ended");
-      skip.hidden = !["idle", "opening", "listening"].includes(mode);
+      note.textContent = mode === "stopped" ? (unlocked ? words.heard[1] : words.idle[0]) : words[mode][1];
+      note.hidden = !note.textContent;
+      again.hidden = !(mode === "idle" || mode === "failed" || mode === "ended" || waiting);
+      skip.hidden = !(["idle", "opening", "listening"].includes(mode) || waiting);
       hear.hidden = !(unlocked && kept && voice.play && !skipped);
       if (mode === "unsupported" || mode === "denied")
         privacy.textContent = t("No microphone. Only your selections are scored.", "Bez mikrofónu. Hodnotí sa iba tvoj výber.", "Bez mikrofonu. Hodnotí se jen tvůj výběr.");
@@ -19692,7 +19702,13 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         clip.push(copy);
         kept += copy.length;
       }
-      for (const f of analyser.push(data)) level = listener.frame(f).level;
+      for (const f of analyser.push(data)) {
+        const heard = listener.frame(f);
+        level = heard.level;
+        if (heard.voiced) lastVoice = f.t;
+        // Frames carry the capture's own sample time, so the quiet is measured on the sound itself.
+        if (unlocked && f.t - lastVoice >= QUIET_MS) return capture?.stop("limit");
+      }
       if (!unlocked && listener.heardMs >= V.HEARD_MS) {
         unlocked = true;
         orb.style.setProperty("--heard", "1");
@@ -19705,6 +19721,12 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       if (closed || reason === "done") return;
       // Paused: listening goes on from a tap when the game is back.
       if (reason === "pause") return show(unlocked ? "heard" : "idle");
+      // Quiet after the choices opened, or the shell's limit on listening: what was kept can still be heard.
+      if (reason === "limit") {
+        level = 0;
+        orb.style.setProperty("--level", "0");
+        return show("stopped");
+      }
       fail(reason === "ended" ? "ended" : "failed");
     }
     // Without a microphone the question works as it does without one, at no cost.
@@ -19712,16 +19734,19 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       show(reason);
       open(true);
     }
-    function begin() {
+    // `auto`: listening starts by itself, without a tap on Listen to me, so the orb says it listens from the first
+    // frame and never listens unannounced.
+    function begin(auto = false) {
       if (opening || capture || closed || skipped) return;
       opening = true;
-      show("opening");
+      show(auto ? "listening" : "opening");
       voice.capture(receive, ended).then(
         (c) => {
           opening = false;
           if (closed || skipped) return c.stop("done");
           capture = c;
           rate = c.rate;
+          lastVoice = 0;
           analyser = V.analyser(rate, { maxHz: 500 });
           if (started) listener.resume();
           started = true;
@@ -19737,7 +19762,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         },
       );
     }
-    again.addEventListener("click", begin);
+    again.addEventListener("click", () => begin());
     skip.addEventListener("click", () => {
       if (unlocked || skipped || closed) return;
       skipped = true;
@@ -19746,6 +19771,15 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       show("skipped");
       open(true);
     });
+    // Stops a playback at once and lets the kept answer go. The shell calls it on pause, on a hidden page, at a
+    // new question and when the game is left; the step's end calls it too.
+    function drop() {
+      stopPlay?.();
+      stopPlay = null;
+      clip.length = kept = 0;
+      hear.hidden = true;
+    }
+    voice.onRelease?.(drop);
     hear.addEventListener("click", () => {
       if (hear.disabled || !kept) return;
       capture?.stop("done");
@@ -19756,7 +19790,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         hear.textContent = t("Played", "Prehrané", "Přehráno");
       });
     });
-    if (voice.gesture()) begin();
+    // While the page has transient activation from the person's last tap, listening starts at once; otherwise
+    // it waits for Listen to me.
+    if (voice.gesture()) begin(true);
     else show("idle");
     return {
       // The step ends: the microphone goes, the kept answer goes, and a heard answer keeps its three numbers.
@@ -19764,8 +19800,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         if (closed) return;
         capture?.stop("done");
         closed = true;
-        stopPlay?.();
-        clip.length = kept = 0;
+        drop();
         if (unlocked && !skipped) ctx.perf?.voice(listener.numbers());
       },
     };
@@ -19842,9 +19877,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         <small class="vo-privacy">${
           ctx.voice
             ? t(
-                "Witmix hears that you speak and how fluently, not your words. Nothing is saved or sent.",
-                "Witmix počuje, že hovoríš a ako plynulo, nie tvoje slová. Nič sa neukladá ani neodosiela.",
-                "Witmix slyší, že mluvíš a jak plynule, ne tvá slova. Nic se neukládá ani neodesílá.",
+                "Witmix hears that you speak and how fluently. It does not recognise words. No sound is saved or sent.",
+                "Witmix počuje, že hovoríš a ako plynulo. Slová nerozpoznáva. Žiadny zvuk sa neukladá ani neodosiela.",
+                "Witmix slyší, že mluvíš a jak plynule. Slova nerozpoznává. Žádný zvuk se neukládá ani neodesílá.",
               )
             : t("No microphone. Only your selections are scored.", "Bez mikrofónu. Hodnotí sa iba tvoj výber.", "Bez mikrofonu. Hodnotí se jen tvůj výběr.")
         }</small>
@@ -34141,13 +34176,13 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       denied: t("The microphone was not allowed, so the games work without it.", "Mikrofón nebol povolený, hry fungujú bez neho.", "Mikrofon nebyl povolen, hry fungují bez něj."),
       failed: t("The microphone did not start. Try again later.", "Mikrofón sa nezapol. Skús to neskôr.", "Mikrofon se nezapnul. Zkus to později."),
       asking: t("Waiting for the microphone…", "Čaká sa na mikrofón…", "Čeká se na mikrofon…"),
-      on: t("Speaking games hear that you speak and how fluently, not your words. You can also sing melodies back. Nothing is saved or sent.", "Hry na reč počujú, že hovoríš a ako plynulo, nie tvoje slová. Melódie môžeš aj zaspievať. Nič sa neukladá ani neodosiela.", "Hry na řeč slyší, že mluvíš a jak plynule, ne tvá slova. Melodie můžeš i zazpívat. Nic se neukládá ani neodesílá."),
-      off: t("Let speaking games hear that you speak, and sing melodies back. Witmix hears sound, not words, and saves or sends nothing.", "Hry na reč môžu počuť, že hovoríš, a melódie môžeš zaspievať. Witmix počuje zvuk, nie slová, a nič neukladá ani neodosiela.", "Hry na řeč mohou slyšet, že mluvíš, a melodie můžeš zazpívat. Witmix slyší zvuk, ne slova, a nic neukládá ani neodesílá."),
+      on: t("Witmix hears that you speak and how fluently. It does not recognise words. You can also sing melodies back. No sound is saved or sent.", "Witmix počuje, že hovoríš a ako plynulo. Slová nerozpoznáva. Melódie môžeš aj zaspievať. Žiadny zvuk sa neukladá ani neodosiela.", "Witmix slyší, že mluvíš a jak plynule. Slova nerozpoznává. Melodie můžeš i zazpívat. Žádný zvuk se neukládá ani neodesílá."),
+      off: t("Turn it on to answer speaking games aloud and sing melodies back. Witmix hears that you speak and how fluently. It does not recognise words. No sound is saved or sent.", "Zapni ho a v hrách na reč odpovedaj nahlas alebo zaspievaj melódiu. Witmix počuje, že hovoríš a ako plynulo. Slová nerozpoznáva. Žiadny zvuk sa neukladá ani neodosiela.", "Zapni ho a ve hrách na řeč odpovídej nahlas nebo zazpívej melodii. Witmix slyší, že mluvíš a jak plynule. Slova nerozpoznává. Žádný zvuk se neukládá ani neodesílá."),
     }[note || (game ? "" : state.mic ? "on" : "off")];
     const truth = game
       ? `<small class="voice-note">${
           state.mic && can
-            ? t("Say your answer aloud. Witmix hears that you speak and how fluently, not your words. Nothing is saved or sent.", "Povedz odpoveď nahlas. Witmix počuje, že hovoríš a ako plynulo, nie tvoje slová. Nič sa neukladá ani neodosiela.", "Řekni odpověď nahlas. Witmix slyší, že mluvíš a jak plynule, ne tvá slova. Nic se neukládá ani neodesílá.")
+            ? t("Say your answer aloud. Witmix hears that you speak and how fluently. It does not recognise words. No sound is saved or sent.", "Povedz odpoveď nahlas. Witmix počuje, že hovoríš a ako plynulo. Slová nerozpoznáva. Žiadny zvuk sa neukladá ani neodosiela.", "Řekni odpověď nahlas. Witmix slyší, že mluvíš a jak plynule. Slova nerozpoznává. Žádný zvuk se neukládá ani neodesílá.")
             : t("Say your answer aloud. Only your on-screen choices are scored. No microphone is used.", "Povedz odpoveď nahlas. Hodnotí sa iba tvoj výber na obrazovke. Mikrofón sa nepoužíva.", "Řekni odpověď nahlas. Hodnotí se jen tvůj výběr na obrazovce. Mikrofon se nepoužívá.")
         }</small>`
       : "";
@@ -34194,11 +34229,17 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
   // What a question gets when the microphone is on: opening it, and playing a kept answer back once.
   function voiceFor(owner, round) {
     return {
-      // A question the player's tap just opened may listen at once; otherwise it waits for a tap.
+      // True while the page has transient activation: within a short window after the person's last tap. That
+      // covers the tap that opened the question and an auto-advance that reached it within the window. Listening
+      // then starts by itself and the orb says so from its first frame; otherwise it waits for a tap.
       gesture: () => !!navigator.userActivation?.isActive,
       capture: (onChunk, onEnd) => openVoice(owner, round, onChunk, onEnd),
       play: (clip, rate, done) =>
         window.PipVoice.play(clip, rate, window.AudioContext || window.webkitAudioContext, done),
+      // The question's kept answer: releaseVoice calls `drop` whenever it lets go of the microphone.
+      onRelease: (drop) => {
+        owner.drop = drop;
+      },
     };
   }
   function levels() {
@@ -34391,17 +34432,27 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     play.jobs.add(job);
     if (!play.paused) timer(job);
   }
-  // The microphone belongs to one question: it goes when the question ends, on pause and when the game is left.
-  function releaseVoice(reason = "done") {
+  function stopCapture(reason) {
     const capture = play?.capture;
     if (!capture) return;
     play.capture = null;
     capture.stop(reason);
   }
+  // The microphone and a kept answer belong to one question: they go when the question ends, on pause and when
+  // the game is left, and a playback of the kept answer stops at once. After a pause the same question keeps its
+  // `drop`, because listening may start again from a tap.
+  function releaseVoice(reason = "done") {
+    stopCapture(reason);
+    const drop = play?.drop;
+    if (play && reason !== "pause") play.drop = null;
+    drop?.();
+  }
+  // However the question goes, one capture listens at most this long; its owner hears the end as "limit".
+  const LISTEN_MS = 60000;
   // Opens the microphone for the question on screen. The set is saved first, so it resumes at this question if
   // the phone closes the page while it listens. A capture that opens after the question moved on closes at once.
   function openVoice(owner, round, onChunk, onEnd) {
-    releaseVoice();
+    stopCapture("done");
     stopTime();
     save();
     const silence = new Float32Array(4096);
@@ -34418,6 +34469,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
           throw Object.assign(new Error("microphone late"), { reason: "pause" });
         }
         owner.capture = capture;
+        // On the round clock, which stops with pause; a later capture of the same question has its own limit.
+        after(() => owner.capture === capture && stopCapture("limit"), LISTEN_MS);
         return capture;
       },
       (error) => {
