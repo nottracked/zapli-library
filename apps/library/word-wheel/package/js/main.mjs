@@ -536,7 +536,7 @@ function renderStart() {
   showLang();
   const k = { t, tn, number: formatNumber, clock: clockText, timer: settings.timer, longDate: fullDate, shortDay };
   const p = progressOf(lang);
-  const c = continueCard(k, p, journeys[`${lang}:${settings.size}`] || null);
+  const c = continueCard(k, p, journeys[`${lang}:${settings.size}`] || null, settings.size);
   $("cont-title").textContent = c.title;
   $("cont-of").textContent = c.of;
   $("cont-meta").textContent = c.meta;
@@ -575,8 +575,9 @@ function renderStart() {
   }
 }
 
-/** Asks the puzzle source once how big a language's journey is under the wheel-size setting, for "of N". */
+/** Asks the puzzle source once how big a language's growing journey is, for "of N"; fixed sizes show no total. */
 function askJourney(lang) {
+  if (settings.size !== "grow") return;
   const key = `${lang}:${settings.size}`;
   if (key in journeys) return;
   journeys[key] = null;

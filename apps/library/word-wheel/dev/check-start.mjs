@@ -251,6 +251,19 @@ const saved = {
   eq(continueCard(kit("cs"), saved.sk, 430).of, "z 430", "Czech: z 430");
   // The language decides whose journey the card shows.
   ok(continueCard(kit("en"), saved.sk, 430).title !== continueCard(kit("en"), saved.en, 430).title, "each language keeps its own journey");
+  // A fixed wheel size has no journey: the card shows the wheel's number alone, with no total, line or round, however
+  // the size of its letter sets compares with the wheel's number. The growing journey keeps all three.
+  for (const size of [5, 6, 7]) {
+    for (const level of [38, 599]) {
+      const c = continueCard(kit("cs"), { level, endless: wheelOf(0, 7), open: {} }, 93, size);
+      eq([c.title, c.of, c.round, c.share], [`Kolo ${level + 1}`, "", "", null], `${size} letters, wheel ${level + 1}: the number alone`);
+      ok(!c.label.includes("93") && !c.label.includes(kit("cs").t("journeyRound", { round: 7 })), `${size} letters: the card's name has no total or round`);
+    }
+  }
+  eq(continueCard(kit("cs"), saved.sk, 93, "grow").of, "z 93", "Growing keeps its total");
+  ok(continueCard(kit("cs"), { level: 599, endless: wheelOf(0, 7), open: {} }, 93, "grow").round !== "", "and its round");
+  ok(/continueCard\(k, p, [^;]*, settings\.size\)/.test(main), "the start screen tells the card the wheel-size setting");
+  ok(/function askJourney\(lang\) \{\s*if \(settings\.size !== "grow"\) return;/.test(main), "the journey's size is counted only for Growing");
 }
 {
   const today = "2026-12-21";

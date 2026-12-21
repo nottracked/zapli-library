@@ -17,9 +17,12 @@ export function journeyText(k, level, size) {
   return { title, of: "", round: k.t("journeyRound", { round: k.number(round) }), share: ((level % size) + 1) / size };
 }
 
-/** The Continue card: the endless wheel a language is on, how far it is played, and the journey's size. */
-export function continueCard(k, progress, size) {
-  const line = journeyText(k, progress.level, size);
+/**
+ * The Continue card: the endless wheel a language is on, how far it is played, and the journey's size. Only the
+ * growing journey (`setting` "grow") has a size; with a fixed wheel size the card shows the wheel's number alone.
+ */
+export function continueCard(k, progress, size, setting = "grow") {
+  const line = journeyText(k, progress.level, setting === "grow" ? size : null);
   const wheel = progress.endless;
   let meta = k.t("contNew");
   if (wheel) {

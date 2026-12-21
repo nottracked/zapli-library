@@ -74,7 +74,7 @@
         "sha256": "f221e9f90ffdd35172306acdbc6fdcf0a1026aa622f3abb711fab488da0c0892",
         "size": 1673
       },
-      "js/main.mjs": { "sha256": "dfa4bf8b07329c8e44b6b1e3e9bf73e0b2425e27936b1b88eb10ff69991cfa62", "size": 67422 },
+      "js/main.mjs": { "sha256": "cd4c37b7ec79b0c468f3154e9b1276801051c5f70d94ed276eac45695bec9010", "size": 67483 },
       "js/ui/calendar-view.mjs": {
         "sha256": "bacdc7ebc30f1e8574bb26aa47e873f26fe638e969ce8c115b2dd37589bc73d3",
         "size": 2535
@@ -94,8 +94,8 @@
         "size": 3616
       },
       "js/ui/start-model.mjs": {
-        "sha256": "b4259318884385c9d6a2f1d693f1f9860a20b5c51efac7d7d14d534d82b06abf",
-        "size": 3222
+        "sha256": "9230c7b2e2ea679076d812db0194500e289422d86b2620b8a41cdc653f24267a",
+        "size": 3396
       },
       "js/ui/title.mjs": { "sha256": "2983bb1784a6bb3f7a52ef14462bf496be4de078d44705c62e230450a2b9e811", "size": 5048 },
       "js/ui/wheel-view.mjs": {
