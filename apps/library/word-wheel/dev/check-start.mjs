@@ -16,6 +16,7 @@ import { STRINGS } from "../package/js/wheel/strings.mjs";
 import { createScreens, PLAY_HASH } from "../package/js/ui/screens.mjs";
 import { continueCard, todayCard } from "../package/js/ui/start-model.mjs";
 import { refusal, baseFormsExample } from "../package/js/wheel/refusal.mjs";
+import { nextCue } from "../package/js/ui/cue.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = join(here, "..", "package");
@@ -264,6 +265,26 @@ for (const ui of ["en", "sk", "cs"]) {
 }
 ok(/refusal\(t, shown, baseFormsExample\(game\.lang, game\.puzzle\.letters\), game\.told\)/.test(main), "the game asks for the refusal with the wheel's own flag");
 ok(/saved\.told = true/.test(main) && /told: Boolean\(/.test(main), "the flag is saved with the wheel and read back");
+
+// The Next wheel button's cue: it pulses only while it is the next step and the finish has settled, keeps a steady
+// ring with reduced motion, stops when tapped, and the pulse is bounded so the page goes quiet.
+for (const show of ["word", "notice", "empty"]) {
+  for (const still of [false, true]) eq(nextCue({ show, settled: true, still }), "", `no cue while the line shows ${show}`);
+}
+eq(nextCue({ show: "next", settled: false, still: false }), "", "no pulse on top of the finish");
+eq(nextCue({ show: "next", settled: true, still: false }), "pulse", "the way on pulses once the finish has settled");
+eq(nextCue({ show: "next", settled: false, still: true }), "steady", "reduced motion: a steady ring, no pulse");
+eq(nextCue({ show: "next", settled: true, still: true }), "steady", "reduced motion: still a steady ring");
+const css = readFileSync(join(pkg, "css", "app.css"), "utf8");
+const pulseRules = css.match(/\.next-btn\.pulse::(?:before|after) \{[^}]*\}/g) || [];
+eq(pulseRules.length, 2, "the pulse draws a ring and a breath");
+ok(pulseRules.every((r) => /animation: cue-\w+ 1800ms \S+ 600ms 8;/.test(r)), "the pulse runs 8 beats of 1.8 s, so it ends");
+for (const name of ["cue-ring", "cue-breath"]) {
+  const body = (css.match(new RegExp(`@keyframes ${name} \\{([\\s\\S]*?)\\n\\}`)) || [])[1] || "";
+  ok(body && !/(width|height|margin|inset|left|top|box-shadow|border)/.test(body), `${name} moves only transform and opacity`);
+}
+ok(/on\("btn-next", \(\) => \{\s*showCue\(""\);/.test(main), "a tap on Next wheel stops the pulse at once");
+ok(/showCue\(nextCue\(\{ show, settled: !finishing && performance\.now\(\) >= settleUntil, still: fx\.still\(\) \}\)\)/.test(main), "the line's state decides the cue");
 
 if (problems.length) {
   for (const p of problems) console.error(`  ${p}`);

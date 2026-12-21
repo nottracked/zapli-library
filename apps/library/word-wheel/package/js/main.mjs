@@ -41,6 +41,8 @@ import { createCalendar } from "./ui/calendar-view.mjs";
 import { createFx } from "./ui/fx.mjs";
 import { createScreens } from "./ui/screens.mjs";
 import { continueCard, todayCard } from "./ui/start-model.mjs";
+import { drawJourney, drawToday } from "./ui/card-art.mjs";
+import { nextCue, PULSE_MS, PULSE_BEATS, PULSE_DELAY } from "./ui/cue.mjs";
 import { refusal, baseFormsExample } from "./wheel/refusal.mjs";
 
 const host = window.zapli;
@@ -376,6 +378,11 @@ function longDate(day) {
 // has found a word, a line says how to make one. The buttons keep their place and dim while there is no word.
 let wordLit = false;
 let lastLit = false;
+// A crossword just solved whose finish has not played yet (its squares turn green with it), and until when the
+// finish is still settling (the Next wheel button waits for it before it pulses).
+let finishing = false;
+let settleUntil = 0;
+let pulseFrom = 0;
 
 function showCurrent(word, how) {
   const out = $("current");
@@ -412,9 +419,18 @@ function showField() {
   $("word-row").dataset.show = show;
   $("btn-next").hidden = show !== "next";
   $("next-note").textContent = show === "next" ? $("notice").textContent : "";
+  showCue(nextCue({ show, settled: !finishing && performance.now() >= settleUntil, still: fx.still() }));
   $("current").classList.toggle("empty", !$("current").querySelector(".cl"));
   $("word-row").classList.toggle("lit", wordLit);
   fitField();
+}
+
+// The Next wheel button's cue (js/ui/cue.mjs): a pulse, or a steady ring with reduced motion.
+function showCue(cue) {
+  const b = $("btn-next");
+  if (cue === "pulse" && !b.classList.contains("pulse")) pulseFrom = performance.now();
+  b.classList.toggle("pulse", cue === "pulse");
+  b.classList.toggle("steady", cue === "steady");
 }
 
 let noticeCount = 0;
@@ -522,6 +538,15 @@ function renderStart() {
   $("cont-bar").hidden = c.share === null;
   $("cont-bar").style.setProperty("--share", String(c.share || 0));
   $("btn-continue").setAttribute("aria-label", c.label);
+  const e = p.endless;
+  drawJourney($("cont-art"), {
+    n: p.level + 1,
+    letters: e ? e.puzzle.letters.map((l) => l.toUpperCase()) : [],
+    found: e ? e.state.found.length : 0,
+    total: e ? e.puzzle.words.length : 0,
+    number: formatNumber,
+  });
+  drawToday($("today-art"), { day: today(), lang: i18n.lang });
   const d = todayCard(k, today(), dailyOf(lang), p.open);
   $("today-date").textContent = d.date;
   $("today-meta").textContent = d.meta;
@@ -572,6 +597,14 @@ function showScreen(name) {
   $("start").hidden = !onStart;
   $("play").hidden = onStart;
   $("app").dataset.screen = name;
+  // The screen that comes in moves in: the start screen's cards rise, the crossword's squares are dealt.
+  const shown = onStart ? $("start") : $("play");
+  if (!fx.still()) {
+    shown.classList.remove("enter");
+    void shown.offsetWidth;
+    shown.classList.add("enter");
+    window.setTimeout(() => shown.classList.remove("enter"), 1000);
+  }
   if (onStart) {
     hideAsk();
     document.querySelectorAll("dialog[open]").forEach((dlg) => closeDialog(dlg));
@@ -615,15 +648,17 @@ function refresh() {
     segs.replaceChildren(...puzzle.words.map(() => document.createElement("i")));
   }
   Array.from(segs.children).forEach((seg, i) => seg.classList.toggle("on", i < state.found.length));
-  segs.classList.toggle("solved", state.done);
+  segs.classList.toggle("solved", state.done && !finishing);
   // Solved: the badge stays in sight and the word line becomes the way on, "Next wheel".
   $("solved-badge").hidden = !state.done;
   $("progress").hidden = state.done;
-  grid.setSolved(state.done, false);
+  grid.setSolved(state.done && !finishing, false);
   showField();
   const left = hintsLeft(state);
   $("hint-count").textContent = String(left);
   $("btn-hint").disabled = state.done;
+  // The bulb glows while there are hints to take.
+  $("btn-hint").classList.toggle("lit", left > 0 && !state.done);
   $("btn-hint").setAttribute("aria-label", `${t("hint")}. ${tn("hintsLeft", left)}`);
   showJar();
   showLang();
@@ -646,8 +681,8 @@ function showJar() {
   const total = hiddenOf(puzzle).length;
   const found = hiddenFound(puzzle, state);
   const level = jarLevel(state);
-  $("jar-fill").setAttribute("y", String(46 - (level / EXTRAS_PER_HINT) * 32));
-  $("jar-fill").setAttribute("height", String((level / EXTRAS_PER_HINT) * 32));
+  // The honey's height (css/app.css, .jar-honey); a find's letters raise it as they land (flyToJar).
+  $("jar").style.setProperty("--fill", String(level / EXTRAS_PER_HINT));
   $("jar").classList.toggle("all", total > 0 && found >= total);
   $("jar-count").textContent = total ? `${found}/${total}` : "";
   $("jar-count").hidden = !total;
@@ -708,6 +743,8 @@ async function load(lang, request) {
 function show(g) {
   window.clearTimeout(nextTimer);
   clockFrom = 0;
+  finishing = false;
+  settleUntil = 0;
   game = g;
   setLoading(false);
   setNotice("", "");
@@ -972,7 +1009,7 @@ function submitWord(tiles, how) {
     const text = t(hidden ? "foundHidden" : "foundBonus", { word: shown });
     notice(r.earnedHint ? `${text} ${t("earnedHint")}` : text, hidden ? "good hidden" : "good", explain(r.word));
     buzz("heavy");
-    afterChange(before, () => flyToJar(letters, from, !hidden, r.earnedHint));
+    afterChange(before, () => flyToJar(letters, from, !hidden, r.earnedHint, before));
     return;
   }
   if (r.result === "again") {
@@ -999,13 +1036,43 @@ function submitWord(tiles, how) {
   afterChange(before);
 }
 
-// A grid word's letters fly from the word into their squares; each square pops as its letter lands. Squares that
-// showed already only pop.
+// The box around some squares, in the page's coordinates.
+function boxOf(els) {
+  const boxes = els.filter(Boolean).map((el) => el.getBoundingClientRect());
+  if (!boxes.length) return null;
+  const left = Math.min(...boxes.map((b) => b.left));
+  const top = Math.min(...boxes.map((b) => b.top));
+  const right = Math.max(...boxes.map((b) => b.right));
+  const bottom = Math.max(...boxes.map((b) => b.bottom));
+  return { left, top, width: right - left, height: bottom - top };
+}
+
+// The count of words found ticks up with a "+1" beside it.
+function tickCount() {
+  if (fx.still()) return;
+  fx.flash($("progress"), "tick", 700);
+  const plus = $("plus1");
+  const row = $("toprow").getBoundingClientRect();
+  const count = $("progress").getBoundingClientRect();
+  plus.style.left = `${Math.round(count.right - row.left - 10)}px`;
+  plus.hidden = false;
+  fx.flash(plus, "rise", 1000);
+  window.setTimeout(() => {
+    plus.hidden = true;
+  }, 1000);
+}
+
+// A grid word's letters fly from the word into their squares; each square flips in as its letter lands, a burst of
+// light goes up behind the word with the first one, and the count ticks up with the last. Squares that showed
+// already only flip. With reduced motion, the squares fade in and light up instead.
 function flyToGrid(word, letters, from, shownBefore) {
   if (!word) return;
   const keys = cellsOf(word);
   if (fx.still()) {
-    keys.forEach((key) => fx.flash(grid.cellEl(key)));
+    keys.forEach((key) => {
+      fx.flash(grid.cellEl(key));
+      if (!shownBefore.has(key)) fx.flash(grid.cellEl(key), "calm-in", 400);
+    });
     return;
   }
   keys.filter((key) => !shownBefore.has(key)).forEach((key) => grid.hold(key));
@@ -1013,14 +1080,27 @@ function flyToGrid(word, letters, from, shownBefore) {
     const el = grid.cellEl(key);
     return el ? el.getBoundingClientRect() : null;
   });
-  return fx.fly(letters, from, to, { land: (i) => grid.land(keys[i]) });
+  const area = boxOf(keys.map((key) => grid.cellEl(key)));
+  return fx.fly(letters, from, to, {
+    land: (i) => {
+      grid.land(keys[i]);
+      if (i === 0) fx.burst($("grid"), area);
+      if (i === keys.length - 1) tickCount();
+    },
+  });
 }
 
-// A hidden word's letters fly into the jar, which pops; a bonus word's do the same, smaller and fainter.
-function flyToJar(letters, from, light, earnedHint) {
+// A hidden word's letters fly into the jar, which pops as the honey rises; a bonus word's do the same, smaller and
+// fainter. The honey stays at its old height until they land; a find that earns a hint fills the jar to the top
+// before it empties into the hint.
+function flyToJar(letters, from, light, earnedHint, before) {
   const jar = $("jar");
+  const target = jar.style.getPropertyValue("--fill");
+  if (before && !fx.still()) jar.style.setProperty("--fill", String(jarLevel(before) / EXTRAS_PER_HINT));
   const pop = () => {
-    fx.flash(jar, light ? "pop-light" : "pop");
+    fx.flash(jar, light ? "pop-light" : "pop", 900);
+    jar.style.setProperty("--fill", earnedHint ? "1" : target);
+    if (earnedHint) window.setTimeout(() => jar.style.setProperty("--fill", target), 750);
     if (earnedHint) {
       const plus = $("jar-plus");
       plus.hidden = false;
@@ -1075,6 +1155,8 @@ function afterChange(before, effect) {
   }
   // The time it took, after the message that says the crossword is solved.
   const took = solvedNow && settings.timer && ms !== null ? ` ${t("solvedIn", { time: clockText(ms) })}` : "";
+  // The squares stay copper until the last letter lands; the finish turns them green.
+  if (solvedNow && !fx.still()) finishing = true;
   refresh();
   // The effect says how long its letters fly; the celebration waits until the last one has landed.
   const flight = (effect && effect()) || 0;
@@ -1082,7 +1164,17 @@ function afterChange(before, effect) {
     window.setTimeout(
       () => {
         if (game !== g) return;
+        finishing = false;
         grid.setSolved(true, true);
+        $("segs").classList.add("solved");
+        // The finish: a big burst behind the whole crossword, and the way on arrives; once it has settled, the way
+        // on pulses (showField).
+        fx.burst($("grid"), $("grid").querySelector(".board").getBoundingClientRect(), { big: true });
+        fx.flash($("btn-next"), "arrive", 1200);
+        settleUntil = performance.now() + 1400;
+        window.setTimeout(() => {
+          if (game === g) showField();
+        }, 1450);
         if (completeNow) {
           buzzPattern(["heavy", "success", "heavy"], 130);
           finishWheel(g, took);
@@ -1486,7 +1578,20 @@ on("btn-today", () => {
 });
 on("btn-earlier", openCalendar);
 on("btn-back", () => screens.leave());
-on("btn-next", () => nextWheel());
+on("btn-next", () => {
+  showCue("");
+  nextWheel();
+});
+// A touch after the pulse's beats have ended starts them again: the cue stays alive while someone is there, and the
+// page goes quiet when nobody is.
+$("play").addEventListener("pointerdown", () => {
+  const b = $("btn-next");
+  if (!b.classList.contains("pulse") || performance.now() - pulseFrom < PULSE_DELAY + PULSE_MS * PULSE_BEATS) return;
+  b.classList.remove("pulse");
+  void b.offsetWidth;
+  b.classList.add("pulse");
+  pulseFrom = performance.now();
+});
 on("btn-book", openBook);
 on("btn-jar", openBook);
 $("dlg-book").addEventListener("click", (e) => {
