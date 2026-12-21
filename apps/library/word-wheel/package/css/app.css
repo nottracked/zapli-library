@@ -886,7 +886,7 @@ input:focus-visible + span,
     filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35));
 }
 /* Today's wheel: its date, whether it is played, the streak and the last seven days, beside a calendar leaf. */
-.today {
+.card.today {
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -1295,7 +1295,7 @@ input:focus-visible + span,
 }
 .plus1 {
     position: absolute;
-    top: 2px;
+    top: 16px;
     z-index: 3;
     padding: 1px 7px;
     border-radius: 999px;
@@ -1890,11 +1890,11 @@ input:focus-visible + span,
     content: "";
     position: absolute;
     z-index: -1;
-    left: 50%;
+    left: 0;
+    right: 0;
     top: 50%;
-    width: calc(var(--size) * 1.7);
-    height: calc(var(--size) * 1.7);
-    margin: calc(var(--size) * -0.85) 0 0 calc(var(--size) * -0.85);
+    height: calc(var(--size) * 1.5);
+    margin-top: calc(var(--size) * -0.75);
     border-radius: 50%;
     background: radial-gradient(closest-side, var(--disc-glow), transparent);
     pointer-events: none;
@@ -2115,8 +2115,7 @@ input:focus-visible + span,
     content: "";
     position: absolute;
     z-index: -1;
-    inset: -1.5px;
-    border: 1.5px solid var(--on-line);
+    inset: 0;
     border-radius: 50%;
     background: radial-gradient(circle at 40% 28%, var(--on-a) 0%, var(--on-b) 42%, var(--on-c) 100%);
     box-shadow:
@@ -2128,6 +2127,7 @@ input:focus-visible + span,
     transition: opacity 120ms;
 }
 .tile.on {
+    border-color: var(--on-line);
     color: var(--on-ink);
     text-shadow: var(--on-ts);
     transform: translate(-50%, -50%) scale(1.07);
@@ -2427,9 +2427,11 @@ input:focus-visible + span,
         grid-column: 2;
         grid-row: 3;
     }
+    /* Rows as tall as their cards: a card clips its picture, so an automatic row could shrink it under the next. */
     .start-body {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-auto-rows: max-content;
         align-items: start;
     }
     .entries {
