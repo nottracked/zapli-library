@@ -329,6 +329,22 @@ function solvedAt(lang, level) {
   eq(page.$("mode-label").textContent, "Wheel 42", "and show the next wheel");
 }
 {
+  // Five quick taps while the next wheel is made (a slow phone): one wheel on. When it cannot be made, Try again
+  // makes it, and the wheel after it moves on once too.
+  const page = createPage({ saved: { settings: settings("en"), "progress-en": solvedAt("en", 40) } });
+  await page.start();
+  await page.tap("btn-continue");
+  for (let i = 0; i < 5; i++) await page.tap("btn-next");
+  eq([page.asked("endless").map((m) => m.level), page.saved("progress-en").level], [[41], 41], "five taps on Next wheel while it is made move on one wheel");
+  await page.answer(failing, endless);
+  eq(page.$("btn-retry").hidden, false, "a next wheel that cannot be made offers Try again");
+  await page.tap("btn-next");
+  await page.tap("btn-retry");
+  eq(page.open().filter(endless).map((m) => m.level), [41], "Try again asks for the same next wheel");
+  await page.answer(made, endless);
+  eq([page.saved("progress-en").level, page.$("mode-label").textContent], [41, "Wheel 42"], "and shows it");
+}
+{
   // A tap on Next wheel, the back arrow before the next wheel shows, then Continue: the solved wheel is behind the
   // player, so Continue brings the next one, and its Next wheel cannot move on a second time.
   const page = createPage({ saved: { settings: settings("en"), "progress-en": solvedAt("en", 40) } });
