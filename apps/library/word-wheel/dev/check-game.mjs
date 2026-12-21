@@ -3,6 +3,7 @@
 // Exits with 1 and a list of problems when anything fails.
 
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { tiles, normalise, ALPHABETS } from "../package/js/core/letters.mjs";
@@ -12,6 +13,8 @@ import {
   buildIndex,
   dailyPuzzle,
   endlessPuzzle,
+  growingSize,
+  journeySize,
   EASY_LEVELS,
   seedsOf,
   SIZES,
@@ -191,6 +194,19 @@ function solve(p, what) {
   eq(jarLevel(s), s.extras.length % EXTRAS_PER_HINT, `${what}: the jar's level`);
 }
 
+// ---- the growing journey: 5 letters for wheels 1 to 10, 6 for 11 to 30, then 7, 6, 7, 7, 6, 7, 5 over and over
+eq(
+  Array.from({ length: 51 }, (_, level) => growingSize(level)).join(""),
+  "5555555555" + "66666666666666666666" + "7677675" + "7677675" + "7677675",
+  "growing sizes by wheel number",
+);
+// The released game's growing wheels before the pattern: 5 letters up to wheel 10, 6 up to 30, then 7.
+const releasedGrowing = (level) => (level < 10 ? 5 : level < 30 ? 6 : 7);
+// Fixed-size endless wheels 1 to 60 as the released game makes them from today's word lists. A rebuilt word list
+// changes them (and every wheel not yet played); then this check prints the new value to put here.
+const FIXED_WHEELS = { sk: "adef0c45a3b28582", en: "f52f4570721415d6", cs: "2974107b8ea93292" };
+const letterSet = (p) => p.letters.slice().sort().join("|");
+
 // The first endless wheels of a list with common words ask only for those.
 function checkEasy(lists, p, level, what) {
   if (!p || !lists.common.length || level >= EASY_LEVELS) return;
@@ -237,6 +253,32 @@ for (const lang of ["sk", "en", "cs"]) {
       checkEasy(lists, p, level, `${lang} endless ${size}/${level}`);
     }
   }
+  // Growing wheels 1 to 31 are the ones the released game made (a player's early wheels never change), and fixed
+  // sizes are as they were.
+  for (let level = 0; level <= 30; level++) {
+    eq(endlessPuzzle(index, "grow", level), endlessPuzzle(index, releasedGrowing(level), level), `${lang} growing wheel ${level + 1}`);
+  }
+  const fixed = [5, 6, 7].flatMap((size) => Array.from({ length: 60 }, (_, level) => endlessPuzzle(index, size, level)));
+  eq(createHash("sha256").update(JSON.stringify(fixed)).digest("hex").slice(0, 16), FIXED_WHEELS[lang], `${lang} fixed-size wheels 1 to 60`);
+  // The journey's size under each setting: no set of letters comes back within it, and the wheel after it repeats one.
+  const journey = {};
+  for (const setting of ["grow", ...SIZES]) {
+    const n = journeySize(index, setting);
+    journey[setting] = n;
+    const seen = new Set();
+    for (let level = 0; level < n; level++) {
+      const p = endlessPuzzle(index, setting, level);
+      if (!p) {
+        fail(`${lang} ${setting}: no wheel ${level + 1}`);
+        break;
+      }
+      if (setting === "grow" && p.size !== growingSize(level)) fail(`${lang} growing wheel ${level + 1}: ${p.size} letters`);
+      if (seen.has(letterSet(p))) fail(`${lang} ${setting}: wheel ${level + 1} repeats a set of letters within ${n}`);
+      seen.add(letterSet(p));
+    }
+    if (!seen.has(letterSet(endlessPuzzle(index, setting, n)))) fail(`${lang} ${setting}: wheel ${n + 1} is new, so ${n} is short`);
+  }
+  if (journey.grow <= 30) fail(`${lang}: the growing journey ends within its first 30 wheels`);
   // The last easy wheels and the first ones after them.
   for (let level = EASY_LEVELS - 3; level < EASY_LEVELS + 3; level++) {
     const p = endlessPuzzle(index, 7, level);
@@ -246,7 +288,8 @@ for (const lang of ["sk", "en", "cs"]) {
   const avg = (a) => (a.reduce((x, y) => x + y, 0) / Math.max(1, a.length)).toFixed(1);
   report.push(
     `${lang}: ${lists.answers.length} answer + ${lists.accepted.length} accepted words; good wheels by size ` +
-      `${JSON.stringify(seeds)} (index ${t1 - t0} ms); ${DAYS} daily wheels: ${avg(grids)} grid words ` +
+      `${JSON.stringify(seeds)} (index ${t1 - t0} ms); journey before a set of letters comes back ` +
+      `${JSON.stringify(journey)}; ${DAYS} daily wheels: ${avg(grids)} grid words ` +
       `(min ${Math.min(...grids)}), ${avg(extras)} extra words (min ${Math.min(...extras)}): ${avg(hiddens)} hidden ` +
       `(min ${Math.min(...hiddens)}, max ${Math.max(...hiddens)}, none in ${hiddens.filter((n) => n === 0).length}) ` +
       `and ${avg(bonuses)} bonus; slowest ${worst} ms`,

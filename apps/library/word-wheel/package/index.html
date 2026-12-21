@@ -53,52 +53,109 @@
             <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></symbol>
             <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
             <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+            <symbol id="i-play" viewBox="0 0 24 24">
+                <path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5Z" />
+            </symbol>
+            <symbol id="i-exit" viewBox="0 0 24 24">
+                <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M10 12h10m-4-4 4 4-4 4" />
+            </symbol>
         </svg>
         <span id="tz-probe" aria-hidden="true">M</span>
 
-        <div class="app">
-            <header class="band top">
-                <h1 class="brand" data-t="appName">Word Wheel</h1>
-                <button type="button" class="lang-btn" id="btn-lang" aria-haspopup="dialog" aria-expanded="false">
-                    <svg class="ico globe" aria-hidden="true"><use href="#i-globe" /></svg
-                    ><span id="lang-code" aria-hidden="true">EN</span
-                    ><svg class="ico chev" aria-hidden="true"><use href="#i-down" /></svg>
-                </button>
-                <div class="tools">
-                    <button type="button" class="icon-btn" id="btn-daily" data-t-label="daily">
-                        <svg class="ico" aria-hidden="true"><use href="#i-daily" /></svg>
-                    </button>
-                    <button type="button" class="icon-btn" id="btn-book" data-t-label="wordBook">
-                        <svg class="ico" aria-hidden="true"><use href="#i-book" /></svg>
-                    </button>
-                    <button type="button" class="icon-btn" id="btn-stats" data-t-label="statistics">
-                        <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
-                    </button>
-                    <button type="button" class="icon-btn" id="btn-help" data-t-label="howToPlay">
-                        <svg class="ico" aria-hidden="true"><use href="#i-help" /></svg>
-                    </button>
-                    <button type="button" class="icon-btn" id="btn-settings" data-t-label="settings">
-                        <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
-                    </button>
-                    <button type="button" class="icon-btn" data-zapli-exit data-t-label="exitTool" hidden>
-                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M10 12h10m-4-4 4 4-4 4" />
+        <div class="app" id="app" data-screen="start">
+            <!-- The start screen: the game opens here and chooses what to play. -->
+            <section class="start" id="start" aria-labelledby="start-title">
+                <header class="start-head">
+                    <h1 class="brand" id="start-title">
+                        <svg class="brand-art" viewBox="0 0 40 40" aria-hidden="true">
+                            <circle class="brand-disc" cx="20" cy="20" r="17" />
+                            <path class="brand-path" d="M30 15 10 15 12 27" />
+                            <circle class="brand-tile" cx="20" cy="8.5" r="4.2" />
+                            <circle class="brand-tile" cx="30" cy="15" r="4.2" />
+                            <circle class="brand-tile" cx="28" cy="27" r="4.2" />
+                            <circle class="brand-tile" cx="12" cy="27" r="4.2" />
+                            <circle class="brand-tile" cx="10" cy="15" r="4.2" />
                         </svg>
+                        <span data-t="appName">Word Wheel</span>
+                    </h1>
+                    <button type="button" class="lang-btn" id="btn-lang" aria-haspopup="dialog" aria-expanded="false">
+                        <svg class="ico globe" aria-hidden="true"><use href="#i-globe" /></svg
+                        ><span id="lang-code" aria-hidden="true">EN</span
+                        ><svg class="ico chev" aria-hidden="true"><use href="#i-down" /></svg>
                     </button>
+                </header>
+                <div class="start-body">
+                    <button type="button" class="card journey" id="btn-continue">
+                        <span class="card-text">
+                            <span class="eyebrow" data-t="continue">Continue</span>
+                            <span class="card-title"
+                                ><span id="cont-title">Wheel 1</span> <span class="card-of" id="cont-of"></span
+                            ></span>
+                            <span class="card-meta" id="cont-meta"></span>
+                            <span class="card-meta round" id="cont-round" hidden></span>
+                            <span class="journey-bar" id="cont-bar" aria-hidden="true" hidden><i></i></span>
+                        </span>
+                        <span class="play-orb" aria-hidden="true"
+                            ><svg class="ico fill"><use href="#i-play" /></svg
+                        ></span>
+                    </button>
+                    <section class="card today" id="today-card" aria-labelledby="today-eyebrow today-date">
+                        <span class="eyebrow" id="today-eyebrow" data-t="toToday">Today's wheel</span>
+                        <h2 class="card-title sm" id="today-date"></h2>
+                        <p class="card-meta" id="today-meta"></p>
+                        <p class="streak" id="today-streak" hidden></p>
+                        <ol class="week" id="week" aria-hidden="true"></ol>
+                        <p class="sr-only" id="week-label"></p>
+                        <div class="today-actions">
+                            <button type="button" class="btn primary" id="btn-today" aria-labelledby="today-action">
+                                <svg class="ico fill" aria-hidden="true"><use href="#i-play" /></svg
+                                ><span id="today-action">Play today</span>
+                            </button>
+                            <button type="button" class="btn" id="btn-earlier">
+                                <svg class="ico" aria-hidden="true"><use href="#i-daily" /></svg
+                                ><span data-t="earlierDays">Earlier days</span>
+                            </button>
+                        </div>
+                    </section>
+                    <nav class="entries" data-t-label="moreLabel">
+                        <button type="button" class="entry" id="btn-book">
+                            <svg class="ico" aria-hidden="true"><use href="#i-book" /></svg
+                            ><span data-t="wordBook">Word book</span>
+                        </button>
+                        <button type="button" class="entry" id="btn-stats">
+                            <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg
+                            ><span data-t="statistics">Statistics</span>
+                        </button>
+                        <button type="button" class="entry" id="btn-help">
+                            <svg class="ico" aria-hidden="true"><use href="#i-help" /></svg
+                            ><span data-t="helpEntry">Help</span>
+                        </button>
+                        <button type="button" class="entry" id="btn-settings">
+                            <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg
+                            ><span data-t="settings">Settings</span>
+                        </button>
+                        <button type="button" class="entry quiet" data-zapli-exit hidden>
+                            <svg class="ico" aria-hidden="true"><use href="#i-exit" /></svg
+                            ><span data-t="exitTool">Exit</span>
+                        </button>
+                    </nav>
                 </div>
-            </header>
+            </section>
 
-            <main class="play" id="play">
-                <div class="status">
-                    <span id="mode-label" class="mode"></span>
+            <!-- The play screen: only the wheel being played. Its back arrow and the phone's Back return to the start. -->
+            <main class="play" id="play" hidden>
+                <div class="toprow" id="toprow">
+                    <button type="button" class="back-btn" id="btn-back" data-t-label="backToStart">
+                        <svg class="ico" aria-hidden="true"><use href="#i-prev" /></svg>
+                    </button>
+                    <h2 id="mode-label" class="mode"></h2>
                     <span id="progress" class="progress"></span>
-                    <span id="clock" class="clock" role="timer" hidden></span>
                     <span id="solved-badge" class="solved-badge" hidden
                         ><svg class="ico" aria-hidden="true"><use href="#i-enter" /></svg
                         ><span data-t="solvedBadge">Solved</span></span
                     >
-                    <button type="button" class="chip" id="btn-switch"></button>
+                    <span id="clock" class="clock" role="timer" hidden></span>
+                    <span class="segs" id="segs" aria-hidden="true"></span>
                 </div>
 
                 <section class="grid" id="grid" role="group">
@@ -106,31 +163,55 @@
                     <ul class="grid-words sr-only"></ul>
                 </section>
 
-                <div class="pad">
-                    <div class="word-row" id="word-row">
-                        <button type="button" class="word-btn" id="btn-clear" data-t-label="clear" disabled>
-                            <svg class="ico" aria-hidden="true"><use href="#i-clear" /></svg>
-                        </button>
-                        <div class="word-field" id="word-field">
-                            <output id="current" class="current"></output>
-                            <p id="notice" class="notice" role="status" aria-live="polite"></p>
-                        </div>
-                        <button type="button" class="word-btn go" id="btn-enter" data-t-label="enter" disabled>
-                            <svg class="ico" aria-hidden="true"><use href="#i-enter" /></svg>
-                        </button>
+                <!-- One line for the word being made and the messages; once the crossword is solved, Next wheel. -->
+                <div class="line" id="word-row">
+                    <div class="word-field" id="word-field">
+                        <output id="current" class="current"></output>
+                        <p id="notice" class="notice" role="status" aria-live="polite"></p>
                     </div>
+                    <button type="button" class="next-btn" id="btn-next" aria-labelledby="next-label" hidden>
+                        <span class="next-label" id="next-label" data-t="nextWheel">Next wheel</span>
+                        <span class="next-note" id="next-note" aria-hidden="true"></span>
+                    </button>
+                </div>
 
-                    <div class="wheel-wrap" id="wheel-wrap">
-                        <div class="wheel" id="wheel" role="group">
-                            <button type="button" class="hub" id="btn-shuffle" data-t-label="shuffle">
-                                <svg class="ico" aria-hidden="true"><use href="#i-shuffle" /></svg>
-                            </button>
-                            <svg class="lines" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-                                <polyline class="glow" points="" />
-                                <polyline class="core" points="" />
-                            </svg>
-                        </div>
+                <!-- The wheel and its corners: delete and the tick at the top, under the word; Hint and the jar below. -->
+                <div class="wheel-zone" id="wheel-wrap">
+                    <div class="wheel" id="wheel" role="group">
+                        <button type="button" class="hub" id="btn-shuffle" data-t-label="shuffle">
+                            <svg class="ico" aria-hidden="true"><use href="#i-shuffle" /></svg>
+                        </button>
+                        <svg class="lines" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                            <polyline class="glow" points="" />
+                            <polyline class="core" points="" />
+                        </svg>
                     </div>
+                    <button type="button" class="corner tl" id="btn-clear" data-t-label="clear" disabled>
+                        <span class="orb"><svg class="ico" aria-hidden="true"><use href="#i-clear" /></svg></span>
+                    </button>
+                    <button type="button" class="corner tr go" id="btn-enter" data-t-label="enter" disabled>
+                        <span class="orb"><svg class="ico" aria-hidden="true"><use href="#i-enter" /></svg></span>
+                    </button>
+                    <button type="button" class="corner bl" id="btn-hint">
+                        <span class="orb bulb"
+                            ><svg class="ico" aria-hidden="true"><use href="#i-hint" /></svg
+                            ><span class="badge" id="hint-count" aria-hidden="true">3</span></span
+                        ><span class="corner-label" data-t="hint">Hint</span>
+                    </button>
+                    <button type="button" class="corner br" id="btn-jar">
+                        <span class="jar-box"
+                            ><span class="ico-wrap jar" id="jar"
+                                ><svg class="jar-art" viewBox="0 0 40 48" aria-hidden="true">
+                                    <rect class="jar-lid" x="9" y="3" width="22" height="7" rx="2.5" />
+                                    <path class="jar-back" d="M10 12h20l2 4v24a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V16z" />
+                                    <rect class="jar-fill" id="jar-fill" x="8" y="46" width="24" height="0" />
+                                    <path class="jar-glass" d="M10 12h20l2 4v24a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V16z" />
+                                    <path class="jar-shine" d="M13 19v15" /></svg
+                            ></span
+                            ><span class="badge" id="jar-count" aria-hidden="true"></span
+                            ><span class="badge plus" id="jar-plus" aria-hidden="true" hidden>+1</span></span
+                        ><span id="jar-label" class="corner-label">Hidden</span>
+                    </button>
                 </div>
 
                 <div id="loading" class="loading" role="status">
@@ -138,26 +219,6 @@
                     <button type="button" class="btn primary" id="btn-retry" hidden data-t="tryAgain">Try again</button>
                 </div>
             </main>
-
-            <nav class="band bottom toolbar" data-t-label="toolbar">
-                <button type="button" class="tool" id="btn-hint">
-                    <span class="ico-wrap"
-                        ><svg class="ico" aria-hidden="true"><use href="#i-hint" /></svg
-                        ><span class="badge" id="hint-count" aria-hidden="true">3</span></span
-                    ><span data-t="hint">Hint</span>
-                </button>
-                <button type="button" class="tool" id="btn-jar">
-                    <span class="ico-wrap jar" id="jar"
-                        ><svg class="jar-art" viewBox="0 0 40 48" aria-hidden="true">
-                            <rect class="jar-lid" x="9" y="3" width="22" height="7" rx="2.5" />
-                            <path class="jar-back" d="M10 12h20l2 4v24a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V16z" />
-                            <rect class="jar-fill" id="jar-fill" x="8" y="46" width="24" height="0" />
-                            <path class="jar-glass" d="M10 12h20l2 4v24a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V16z" />
-                            <path class="jar-shine" d="M13 19v15" /></svg
-                        ><span class="badge plus" id="jar-plus" aria-hidden="true" hidden>+1</span></span
-                    ><span id="jar-label" class="jar-label">Hidden words</span>
-                </button>
-            </nav>
         </div>
 
         <dialog id="dlg-lang" class="pop" aria-labelledby="lang-title">

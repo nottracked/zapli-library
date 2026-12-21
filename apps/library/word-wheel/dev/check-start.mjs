@@ -1,0 +1,272 @@
+// Checks the start screen and the play screen without a browser (Node 22):
+//  - the page opens on the start screen, and every function of the game is reachable from one of the two screens;
+//  - the screens and the phone's Back (js/ui/screens.mjs) on a stand-in for the page's history: play adds one entry
+//    in the tap that enters it, Back and the back arrow return to the start screen, and the start screen keeps no
+//    entry, so Back there leaves to Zapli, which asks first; a page reloaded on the play screen stays there and the
+//    next tap puts the start screen back under it;
+//  - the start screen's cards (js/ui/start-model.mjs) from saved values: Continue shows the true state of the journey
+//    in each language, "Wheel 39 of 430" only once the size is known and never past it, today's wheel and its week;
+//  - the base-forms sentence (js/wheel/refusal.mjs) at most once per wheel, in every language of the game.
+// Run: node dev/check-start.mjs
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import { createI18n } from "../package/js/core/i18n.mjs";
+import { STRINGS } from "../package/js/wheel/strings.mjs";
+import { createScreens, PLAY_HASH } from "../package/js/ui/screens.mjs";
+import { continueCard, todayCard } from "../package/js/ui/start-model.mjs";
+import { refusal, baseFormsExample } from "../package/js/wheel/refusal.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const pkg = join(here, "..", "package");
+const html = readFileSync(join(pkg, "index.html"), "utf8");
+const main = readFileSync(join(pkg, "js", "main.mjs"), "utf8");
+const problems = [];
+const ok = (cond, what) => {
+  if (!cond) problems.push(what);
+};
+const eq = (a, b, what) => {
+  if (JSON.stringify(a) !== JSON.stringify(b)) problems.push(`${what}: got ${JSON.stringify(a)}, expected ${JSON.stringify(b)}`);
+};
+
+// ---- the page: two screens, and where each control lives
+
+// The text of an element from its opening tag to its matching end (enough for this page's plain markup).
+function section(id) {
+  const open = new RegExp(`<(\\w+)[^>]*\\sid="${id}"[^>]*>`).exec(html);
+  if (!open) return "";
+  const tag = open[1];
+  let depth = 0;
+  const re = new RegExp(`<${tag}\\b[^>]*>|</${tag}>`, "g");
+  re.lastIndex = open.index;
+  for (let m; (m = re.exec(html)); ) {
+    depth += m[0].startsWith("</") ? -1 : 1;
+    if (depth === 0) return html.slice(open.index, m.index + m[0].length);
+  }
+  return "";
+}
+const tagOf = (id) => (new RegExp(`<[^>]*\\sid="${id}"[^>]*>`).exec(html) || [""])[0];
+const start = section("start");
+const play = section("play");
+ok(start && !/^<\w+[^>]*\shidden/.test(start), "the start screen exists and shows before any script runs");
+ok(play && /^<\w+[^>]*\shidden/.test(play), "the play screen is hidden until a wheel is chosen");
+
+// Every function of the old icon row, toolbar and status button, with the control that now does it, the screen it is
+// on and what its handler in main.mjs must call.
+const reach = [
+  ["word language", "btn-lang", start, /openPop\(\$\("dlg-lang"\)/],
+  ["the endless journey (Continue)", "btn-continue", start, /openEndless\(/],
+  ["today's wheel", "btn-today", start, /openDaily\(today\(\)\)/],
+  ["the daily calendar (earlier days)", "btn-earlier", start, /openCalendar\b/],
+  ["word book", "btn-book", start, /openBook\b/],
+  ["statistics", "btn-stats", start, /openDialog\(\$\("dlg-stats"\)\)/],
+  ["how to play", "btn-help", start, /openDialog\(\$\("dlg-help"\)\)/],
+  ["settings", "btn-settings", start, /openDialog\(\$\("dlg-settings"\)\)/],
+  ["back to the start screen", "btn-back", play, /screens\.leave\(\)/],
+  ["next wheel, once solved", "btn-next", play, /nextWheel\(/],
+  ["hint", "btn-hint", play, /useHint\(/],
+  ["the jar and the word book behind it", "btn-jar", play, /openBook\b/],
+  ["shuffle", "btn-shuffle", play, /wheel\.shuffle\(/],
+  ["delete the last letter", "btn-clear", play, /wheel\.pop\(/],
+  ["try the word", "btn-enter", play, /wheel\.submit\(/],
+];
+for (const [what, id, screen, call] of reach) {
+  ok(screen.includes(`id="${id}"`), `${what}: #${id} must be on the ${screen === start ? "start" : "play"} screen`);
+  const wired = new RegExp(`on\\("${id}",\\s*([\\s\\S]*?)\\);\\n(?:on|\\$|const|let|for|document|clearBtn|window|//)`).exec(main);
+  ok(wired && call.test(wired[1]), `${what}: a tap on #${id} must reach ${call}`);
+}
+ok(/data-zapli-exit/.test(start), "Exit is on the start screen");
+ok(/^function offerExit\(\) \{[\s\S]*?window\.confirmToolExit\(\)[\s\S]*?host\.app\.close\(\)/m.test(main), "Exit asks, then closes");
+for (const gone of ["btn-daily", "btn-switch", "toolbar"]) ok(!html.includes(`"${gone}"`), `the old ${gone} is gone`);
+// The four corner buttons: delete and the tick at the wheel's top corners, right under the word; Hint and the jar at its
+// bottom corners. They sit outside the disc's element, so a touch on them never starts a word.
+const corners = { "btn-clear": "tl", "btn-enter": "tr", "btn-hint": "bl", "btn-jar": "br" };
+const wheelEl = section("wheel");
+for (const [id, corner] of Object.entries(corners)) {
+  ok(new RegExp(`class="[^"]*\\bcorner ${corner}\\b`).test(tagOf(id)), `#${id} sits at the wheel's ${corner} corner`);
+  ok(section("wheel-wrap").includes(`id="${id}"`) && !wheelEl.includes(`id="${id}"`), `#${id} is beside the disc, not on it`);
+}
+ok(play.indexOf('id="word-row"') < play.indexOf('id="wheel-wrap"'), "the word line is above the wheel");
+ok(section("word-row").includes('id="btn-next"'), "Next wheel takes the word line once the crossword is solved");
+// Every control of both screens has a name in each language: its own text, a label from the texts, or one the code sets.
+const namedByCode = ["btn-lang", "btn-continue", "btn-hint", "btn-jar"];
+for (const m of (start + play).matchAll(/<button\b[^>]*>[\s\S]*?<\/button>/g)) {
+  const b = m[0];
+  const id = (/\sid="([^"]+)"/.exec(b) || [])[1];
+  const named =
+    /data-t-label="\w+"/.test(b) || /aria-labelledby="/.test(b) || /data-t="\w+"/.test(b) || namedByCode.includes(id);
+  ok(named, `a button without a name: ${b.slice(0, 80)}`);
+  if (id && namedByCode.includes(id)) ok(new RegExp(`\\$\\("${id}"\\)\\.setAttribute\\(\\s*"aria-label"`).test(main), `#${id} gets its name from the code`);
+}
+
+// ---- the screens and Back
+function fakePage(hash = "") {
+  const log = [];
+  const location = { pathname: "/index.html", search: "", hash };
+  const entries = [{ state: null, hash }];
+  let at = 0;
+  const history = {
+    get state() {
+      return entries[at].state;
+    },
+    pushState(state, _, url) {
+      entries.splice(at + 1);
+      entries.push({ state, hash: url.startsWith("#") ? url : "" });
+      at++;
+      location.hash = entries[at].hash;
+      log.push("push");
+    },
+    replaceState(state, _, url) {
+      entries[at] = { state, hash: url.includes("#") ? url.slice(url.indexOf("#")) : "" };
+      location.hash = entries[at].hash;
+      log.push("replace");
+    },
+    back() {
+      log.push("back");
+      if (at === 0) return; // nothing to go back to: the host leaves
+      at--;
+      location.hash = entries[at].hash;
+      pending = true;
+    },
+  };
+  let pending = false;
+  const shown = [];
+  const screens = createScreens({ history, location, onShow: (name) => shown.push(name) });
+  // popstate arrives after back(), as in a browser
+  const settle = () => {
+    if (pending) {
+      pending = false;
+      screens.popped();
+    }
+  };
+  const systemBack = () => {
+    if (at === 0) return "leaves";
+    history.back();
+    settle();
+    return "stays";
+  };
+  return { screens, history, location, shown, log, settle, systemBack, length: () => entries.length };
+}
+{
+  const p = fakePage();
+  eq(p.screens.initial(), "start", "a fresh page opens on the start screen");
+  eq(p.log, [], "the start screen adds no history entry");
+  eq(p.systemBack(), "leaves", "Back on the start screen leaves (Zapli asks first)");
+  p.screens.enter();
+  eq([p.screens.screen, p.location.hash, p.log], ["play", PLAY_HASH, ["push"]], "Continue or Play today enters play with one entry");
+  p.screens.enter();
+  eq(p.log, ["push"], "entering twice adds one entry");
+  eq(p.systemBack(), "stays", "Back on the play screen stays in the game");
+  eq([p.screens.screen, p.shown.at(-1)], ["start", "start"], "and shows the start screen");
+  eq(p.systemBack(), "leaves", "a second Back leaves from the start screen");
+  p.screens.enter();
+  p.screens.leave();
+  p.settle();
+  eq([p.screens.screen, p.log.slice(-2)], ["start", ["push", "back"]], "the back arrow goes back in history");
+  p.screens.leave();
+  eq(p.log.length, 4, "the back arrow on the start screen does nothing");
+}
+{
+  const p = fakePage(PLAY_HASH);
+  eq(p.screens.initial(), "play", "a page reloaded on the play screen (turned, new theme) stays there");
+  p.screens.enter();
+  eq(p.log, [], "showing it adds no entry without a tap");
+  p.screens.tapped();
+  eq([p.log, p.length()], [["replace", "push"], 2], "the next tap puts the start screen's entry under it");
+  p.screens.tapped();
+  eq(p.log.length, 2, "only once");
+  eq(p.systemBack(), "stays", "Back then returns to the start screen");
+  eq(p.screens.screen, "start", "on the start screen");
+}
+{
+  const p = fakePage(PLAY_HASH);
+  p.screens.initial();
+  p.screens.enter();
+  p.screens.leave();
+  eq([p.screens.screen, p.location.hash, p.log], ["start", "", ["replace"]], "the back arrow before any tap still reaches the start screen");
+}
+
+// ---- the start screen's cards
+const i18n = createI18n(STRINGS);
+const kit = (lang, timer = true) => {
+  i18n.setLang(lang);
+  const fmt = new Intl.NumberFormat(lang);
+  return {
+    t: (k, a) => i18n.t(k, a),
+    tn: (k, n, a) => i18n.tn(k, n, a),
+    number: (n) => fmt.format(n),
+    clock: (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`,
+    timer,
+    longDate: (day) => day,
+    shortDay: (day) => day.slice(8),
+  };
+};
+const wheelOf = (found, total, done = false) => ({
+  puzzle: { words: Array.from({ length: total }, (_, i) => ({ w: `w${i}` })) },
+  state: { found: Array.from({ length: found }, (_, i) => `w${i}`), extras: [], done },
+  ms: 807000,
+});
+const saved = {
+  sk: { level: 38, endless: wheelOf(6, 9), open: {} },
+  en: { level: 1200, endless: null, open: {} },
+};
+{
+  const c = continueCard(kit("en"), saved.sk, 430);
+  // (The time and its word never part: a no-break space.)
+  eq([c.title, c.of, c.meta, c.round, c.share], ["Wheel 39", "of 430", "6 of 9 words · 13:27 played", "", 39 / 430], "Continue: the wheel, the journey's size and the true state");
+  ok(c.label.includes("Wheel 39 of 430") && c.label.includes("6 of 9 words"), "Continue's name says all of it");
+  eq(continueCard(kit("en"), saved.sk, null).of, "", "no total while the journey's size is not known");
+  eq(continueCard(kit("en", false), saved.sk, 430).meta, "6 of 9 words", "no time when the timer is off");
+  const past = continueCard(kit("en"), { level: 430, endless: wheelOf(0, 7), open: {} }, 430);
+  eq([past.title, past.of, past.share !== null], ["Wheel 431", "", true], "past the journey's size: the number alone");
+  ok(/2/.test(past.round) && past.round.length > 0, "and a line for the next round");
+  eq(continueCard(kit("en"), saved.en, 2012).meta, i18n.t("contNew"), "a journey whose next wheel is not made yet");
+  eq(continueCard(kit("en"), saved.en, 2012).of, `of ${new Intl.NumberFormat("en").format(2012)}`, "the size in the language's number format");
+  const sk = continueCard(kit("sk"), saved.sk, 1430);
+  eq([sk.title, sk.of], ["Koleso 39", "z 1 430"], "Slovak: Koleso 39 z 1 430, with a no-break space in the number");
+  eq(continueCard(kit("cs"), saved.sk, 430).of, "z 430", "Czech: z 430");
+  // The language decides whose journey the card shows.
+  ok(continueCard(kit("en"), saved.sk, 430).title !== continueCard(kit("en"), saved.en, 430).title, "each language keeps its own journey");
+}
+{
+  const today = "2026-12-21";
+  const solved = { "2026-12-15": { w: 8 }, "2026-12-17": { w: 8 }, "2026-12-18": { w: 8 }, "2026-12-19": { w: 8 }, "2026-12-20": { w: 8, t: 90000 } };
+  const fresh = todayCard(kit("en"), today, solved, {});
+  eq([fresh.meta, fresh.action], [i18n.t("todayNew"), i18n.t("playTodayShort")], "today not played yet");
+  eq(fresh.streak, i18n.tn("streakDays", 4), "the streak counts the days in a row up to yesterday");
+  eq(fresh.week.map((d) => d.status), ["solved", "", "solved", "solved", "solved", "solved", ""], "the last seven days");
+  eq([fresh.week.at(-1).day, fresh.week.at(-1).today], [today, true], "the week ends today");
+  const started = todayCard(kit("en"), today, solved, { [today]: wheelOf(3, 8) });
+  eq([started.meta, started.action], [i18n.t("todayStarted", { found: 3, total: 8 }), i18n.t("todayResume")], "today started");
+  const done = todayCard(kit("en"), today, { ...solved, [today]: { w: 8, t: 125000 } }, {});
+  eq([done.meta, done.action], [`${i18n.t("solvedBadge")} · 2:05`, i18n.t("todayAgain")], "today solved");
+  eq(todayCard(kit("en"), today, {}, {}).streak, "", "no streak line without a streak");
+}
+
+// ---- the base-forms sentence: once per wheel, in each language of the game
+for (const ui of ["en", "sk", "cs"]) {
+  i18n.setLang(ui);
+  const t = (k, a) => i18n.t(k, a);
+  for (const words of ["sk", "cs"]) {
+    const example = baseFormsExample(words, ["a", "o", "á", "ť", "t", "v", "s"]);
+    ok(example, `${words}: a base-forms example the wheel cannot make`);
+    const long = t("baseForms", { base: example[0], form: example[1] });
+    let told = false;
+    const first = refusal(t, "SVÁT", example, told);
+    told = first.told;
+    eq(first.text, `${t("unknown", { word: "SVÁT" })} ${long}`, `${ui}/${words}: the first refusal in a wheel explains base forms`);
+    const second = refusal(t, "SVAT", example, told);
+    eq([second.text, second.told], [t("unknown", { word: "SVAT" }), true], `${ui}/${words}: later refusals in the same wheel are short`);
+    eq(refusal(t, "OSA", example, false).text.includes(long), true, `${ui}/${words}: a new wheel explains once more`);
+  }
+  eq(baseFormsExample("en", ["c", "a", "t"]), null, `${ui}: English words have no base-forms sentence`);
+  ok(/stôl/.test(i18n.t("helpWordsSk1")) && /stůl/.test(i18n.t("helpWordsCs1")), `${ui}: How to play keeps the full explanation`);
+}
+ok(/refusal\(t, shown, baseFormsExample\(game\.lang, game\.puzzle\.letters\), game\.told\)/.test(main), "the game asks for the refusal with the wheel's own flag");
+ok(/saved\.told = true/.test(main) && /told: Boolean\(/.test(main), "the flag is saved with the wheel and read back");
+
+if (problems.length) {
+  for (const p of problems) console.error(`  ${p}`);
+  console.error(`${problems.length} problems`);
+  process.exitCode = 1;
+} else console.log("start screen, play screen, Back, cards and messages: all checks passed");

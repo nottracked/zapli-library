@@ -1,7 +1,8 @@
-/* Word Wheel: a warm paper page between two dark bands. The crossword takes the room above; the word row (delete,
-   the word, the tick) and the letter wheel sit together in thumb reach above the toolbar. Turned sideways, the
-   crossword stands beside the word and the wheel, and the toolbar becomes a rail at the side. Letter sizes follow the
-   Letter size setting (--ls), which starts from the phone's text size. */
+/* Word Wheel: two screens on a warm paper page. The start screen chooses (the journey, today's wheel, the word
+   language and the other places); the play screen only plays: one slim row, the crossword, one line for the word and
+   the messages, and the letter wheel with four buttons at its corners. Turned sideways, the crossword stands beside
+   the line and the wheel. Letter sizes follow the Letter size setting (--ls), which starts from the phone's text
+   size. */
 
 :root {
     color-scheme: light;
@@ -208,81 +209,20 @@ input:focus-visible + span,
     border: 0;
 }
 
-/* ---- frame ---- */
+/* ---- frame: two screens, one at a time ---- */
 .app {
-    display: flex;
-    flex-direction: column;
     height: 100%;
 }
-.band {
-    background: var(--band);
-    color: var(--on-band);
-    padding-left: max(12px, env(safe-area-inset-left, 0px));
-    padding-right: max(12px, env(safe-area-inset-right, 0px));
+.start,
+.play {
+    height: 100%;
 }
-.top {
-    display: flex;
-    container-type: inline-size;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    min-height: 52px;
-    padding-top: max(2px, env(safe-area-inset-top, 0px));
-    padding-bottom: 2px;
-}
-/* Keep the heading available to screen readers without using a row above the board. */
-.brand {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-}
-/* The word language: a globe, the language's code and a chevron, so it reads as a choice that opens. */
-.lang-btn {
-    display: inline-flex;
-    margin-right: auto;
-    align-items: center;
-    gap: 0.35rem;
-    min-width: 48px;
-    height: 48px;
-    padding: 0 0.6rem 0 0.55rem;
-    border: 2px solid var(--on-band-dim);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--on-band);
-    font-size: calc(1rem * var(--cap));
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    line-height: 1;
-    cursor: pointer;
-}
-.lang-btn .globe {
-    flex: none;
-    width: calc(1.3rem * var(--cap) * var(--tz));
-    height: calc(1.3rem * var(--cap) * var(--tz));
-    color: var(--on-band-dim);
-    stroke-width: 1.8;
-}
-.lang-btn .chev {
-    flex: none;
-    width: calc(1.05rem * var(--cap) * var(--tz));
-    height: calc(1.05rem * var(--cap) * var(--tz));
-    margin-left: -0.15rem;
-    color: var(--on-band-dim);
-}
-.lang-btn:hover,
-.lang-btn[aria-expanded="true"] {
-    background: var(--band-hover);
+.start[hidden],
+.play[hidden] {
+    display: none;
 }
 [data-zapli-exit][hidden] {
     display: none;
-}
-.tools {
-    display: flex;
-    flex: none;
-    gap: 0;
 }
 .icon-btn {
     display: grid;
@@ -295,10 +235,6 @@ input:focus-visible + span,
     background: transparent;
     cursor: pointer;
 }
-.band .icon-btn:hover,
-.tool:hover:not(:disabled) {
-    background: var(--band-hover);
-}
 .ico {
     width: 26px;
     height: 26px;
@@ -308,79 +244,366 @@ input:focus-visible + span,
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-/* The jar below the wheel also opens the word book. */
-@container (max-width: 344px) {
-    .tools:has([data-zapli-exit]:not([hidden])) #btn-book {
-        display: none;
-    }
-}
-@container (max-width: 418px) {
-    .lang-btn {
-        padding-inline: 5px;
-    }
-    .lang-btn .chev {
-        display: none;
-    }
-}
-@container (max-width: 380px) {
-    .lang-btn {
-        justify-content: center;
-        padding-inline: 2px;
-    }
-    .lang-btn .globe {
-        display: none;
-    }
+.ico.fill {
+    fill: currentColor;
+    stroke: none;
 }
 
-/* ---- the play area ---- */
-.play {
-    --size: 260px;
-    position: relative;
+/* ---- the start screen: the name and the word language, the journey, today's wheel, the other places ---- */
+.start {
+    display: flex;
+    flex-direction: column;
+    padding: max(4px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 0
+        max(12px, env(safe-area-inset-left, 0px));
+}
+.start-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin: 0 auto 0 0;
+    color: var(--accent-ink);
+    font-size: calc(1.5rem * var(--cap));
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+}
+.brand-art {
+    flex: none;
+    width: calc(2.3rem * var(--cap) * var(--tz));
+    height: calc(2.3rem * var(--cap) * var(--tz));
+}
+.brand-disc {
+    fill: var(--disc);
+    stroke: var(--primary-bg);
+    stroke-width: 2.5;
+}
+.brand-tile {
+    fill: var(--primary-bg);
+}
+.brand-path {
+    fill: none;
+    stroke: var(--accent-ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* The word language: a globe, the language's code and a chevron, so it reads as a choice that opens. */
+.lang-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 48px;
+    height: 48px;
+    padding: 0 0.6rem 0 0.55rem;
+    border: 2px solid var(--paper-line);
+    border-radius: 999px;
+    background: var(--paper-raised);
+    color: var(--paper-ink);
+    font-size: calc(1rem * var(--cap));
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    cursor: pointer;
+}
+.lang-btn .globe {
+    flex: none;
+    width: calc(1.3rem * var(--cap) * var(--tz));
+    height: calc(1.3rem * var(--cap) * var(--tz));
+    color: var(--paper-muted);
+    stroke-width: 1.8;
+}
+.lang-btn .chev {
+    flex: none;
+    width: calc(1.05rem * var(--cap) * var(--tz));
+    height: calc(1.05rem * var(--cap) * var(--tz));
+    margin-left: -0.15rem;
+    color: var(--paper-muted);
+}
+.lang-btn:hover,
+.lang-btn[aria-expanded="true"] {
+    border-color: var(--primary-bg);
+}
+.start-body {
     flex: 1;
     min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px 0 max(12px, env(safe-area-inset-bottom, 0px));
+}
+.card {
+    position: relative;
+    flex: none;
+    width: 100%;
+    margin: 0;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--paper-line);
+    border-radius: 24px;
+    background: var(--paper-raised);
+    color: var(--paper-ink);
+    text-align: left;
+    box-shadow: 0 8px 20px var(--shadow);
+}
+/* Continue: the journey's wheel, how far it is played and how big the journey is. */
+.journey {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+.card-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.eyebrow {
+    color: var(--accent-ink);
+    font-size: calc(0.8rem * var(--cap));
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.card-title {
+    margin: 0;
+    font-size: calc(1.75rem * var(--cap));
+    font-weight: 800;
+    line-height: 1.15;
+}
+.card-title.sm {
+    font-size: calc(1.3rem * var(--cap));
+}
+.card-of {
+    color: var(--paper-muted);
+    font-size: 0.62em;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.card-meta {
+    margin: 0;
+    color: var(--paper-muted);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+}
+.card-meta[hidden],
+.journey-bar[hidden],
+.streak[hidden] {
+    display: none;
+}
+.journey-bar {
+    display: block;
+    height: 6px;
+    margin-top: 8px;
+    border-radius: 3px;
+    background: var(--paper-line);
+    overflow: hidden;
+}
+.journey-bar i {
+    display: block;
+    width: calc(var(--share, 0) * 100%);
+    min-width: 6px;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--primary-bg);
+}
+.play-orb {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary-bg);
+    color: var(--primary-ink);
+    box-shadow: 0 4px 14px var(--shadow);
+}
+.play-orb .ico {
+    width: 28px;
+    height: 28px;
+    margin-left: 4px;
+}
+/* Today's wheel: its date, whether it is played, the streak and the last seven days. */
+.today {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.streak {
+    align-self: flex-start;
+    margin: 6px 0 0;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--ring);
+    color: #1a1400;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+.week {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+}
+.week li {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.week small {
+    color: var(--paper-muted);
+    font-size: calc(0.72rem * var(--cap));
+    font-weight: 700;
+}
+.week b {
+    width: calc(2.1rem * var(--cap) * var(--tz));
+    height: calc(2.1rem * var(--cap) * var(--tz));
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--paper-line);
+    color: var(--paper-muted);
+    font-size: calc(0.85rem * var(--cap));
+    font-variant-numeric: tabular-nums;
+}
+.week .solved b {
+    background: var(--primary-bg);
+    color: var(--primary-ink);
+    box-shadow: none;
+}
+.week .started b {
+    box-shadow: inset 0 0 0 2px var(--primary-bg);
+    color: var(--paper-ink);
+}
+.week .today b {
+    box-shadow: inset 0 0 0 2.5px var(--ring);
+    color: var(--paper-ink);
+}
+.week .today.solved b {
+    box-shadow: 0 0 0 2.5px var(--ring);
+    color: var(--primary-ink);
+}
+.today-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.today-actions .btn {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.today-actions .btn.primary {
+    flex-grow: 2;
+}
+.today-actions .ico {
+    flex: none;
+    width: 20px;
+    height: 20px;
+}
+/* The other places: word book, statistics, help, settings and Exit, in as many columns as their words allow, at the
+   bottom of the screen. */
+.entries {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(max(60px, 9.5ch), 1fr));
+    gap: 8px;
+    font-size: calc(0.8rem * var(--cap));
+}
+.entry {
+    min-height: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 4px;
+    border: 1px solid var(--paper-line);
+    border-radius: 18px;
+    background: var(--paper-raised);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: normal;
+    hyphens: manual;
+    cursor: pointer;
+}
+.entry .ico {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    color: var(--accent-ink);
+}
+.entry.quiet .ico {
+    color: var(--paper-muted);
+}
+
+/* ---- the play screen: one slim row, the crossword, the word line and the wheel ---- */
+.play {
+    --size: 260px;
+    --zone-w: 22rem;
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    padding: 0.25rem max(12px, env(safe-area-inset-right, 0px)) 0.25rem max(12px, env(safe-area-inset-left, 0px));
+    padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right, 0px))
+        max(4px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
 }
-.status {
+/* Back, the wheel's name, the words found and the timer; the words found also as a thin line under the row. */
+.toprow {
+    position: relative;
     flex: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.25rem 0.75rem;
-    min-height: 48px;
-    padding: 0.2rem 0;
-}
-.status {
+    gap: 2px 10px;
+    min-height: 56px;
+    padding: 2px 0 8px;
     font-size: calc(1rem * var(--cap));
 }
+.back-btn {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    margin-left: -4px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1.5px solid var(--paper-line);
+    border-radius: 50%;
+    background: var(--paper-raised);
+    color: var(--paper-ink);
+    cursor: pointer;
+}
+.back-btn .ico {
+    stroke-width: 2.4;
+}
 .mode {
+    margin: 0;
+    font-size: 1.1em;
     font-weight: 800;
 }
 .progress {
+    margin-right: auto;
     color: var(--paper-muted);
     font-variant-numeric: tabular-nums;
-    margin-right: auto;
-}
-.chip {
-    font-size: calc(1rem * var(--cap));
-    min-height: 40px;
-    padding: 0.25rem 0.9rem;
-    border: 2px solid var(--primary-bg);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--accent-ink);
-    font-weight: 700;
-    cursor: pointer;
-}
-.chip[hidden] {
-    display: none;
-}
-.chip.go {
-    border-color: var(--primary-bg);
-    background: var(--primary-bg);
-    color: var(--primary-ink);
 }
 .solved-badge {
     display: inline-flex;
@@ -399,17 +622,34 @@ input:focus-visible + span,
     stroke-width: 3;
 }
 .solved-badge[hidden],
-.progress[hidden] {
+.progress[hidden],
+.clock[hidden] {
     display: none;
 }
-/* The timer, beside the chip: how long the wheel has been played. */
 .clock {
     color: var(--paper-muted);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
-.clock[hidden] {
-    display: none;
+.segs {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 3px;
+    display: flex;
+    gap: 3px;
+}
+.segs i {
+    flex: 1;
+    border-radius: 2px;
+    background: var(--paper-line);
+}
+.segs i.on {
+    background: var(--primary-bg);
+}
+.segs.solved i {
+    background: var(--good);
 }
 .grid {
     flex: 1 1 0;
@@ -519,100 +759,23 @@ input:focus-visible + span,
     }
 }
 
-/* ---- the word row and the wheel ---- */
-.pad {
+/* ---- the word line: the word being made, else the last message, else how to start; Next wheel once solved ---- */
+.line {
+    --line-h: max(56px, calc(0.9rem * var(--cap) * var(--tz) * 3.2 + 8px));
+    position: relative;
     flex: none;
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    margin: 4px 0 2px;
 }
-.word-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    width: 100%;
-    max-width: 30rem;
-    padding: 0.35rem 0 0.25rem;
-}
-/* Delete and the tick: large round buttons that never move; dim while there is no word. */
-.word-btn {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    padding: 0;
-    border: 2px solid var(--paper-line);
-    border-radius: 50%;
-    background: var(--paper);
-    color: var(--paper-ink);
-    cursor: pointer;
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-    transition:
-        background-color 140ms,
-        border-color 140ms,
-        color 140ms,
-        opacity 140ms,
-        transform 90ms;
-}
-.word-btn .ico {
-    width: 28px;
-    height: 28px;
-    stroke-width: 2.4;
-}
-.word-btn.go {
-    border-color: var(--primary-bg);
-    background: var(--primary-bg);
-    color: var(--primary-ink);
-}
-.word-btn.go .ico {
-    width: 30px;
-    height: 30px;
-    stroke-width: 3;
-}
-.word-btn:active:not(:disabled) {
-    transform: scale(0.93);
-}
-.word-btn:disabled {
-    border-color: var(--paper-line);
-    background: transparent;
-    color: var(--paper-muted);
-    opacity: 0.42;
-    cursor: default;
-}
-/* A tapped word was taken by itself: the tick lights up for a moment, as if pressed. */
-.word-btn.took,
-.word-row.lit .word-btn.go {
-    border-color: var(--good);
-    background: var(--good);
-    color: var(--good-ink);
-    opacity: 1;
-}
-.word-btn.took {
-    animation: took 420ms ease-out;
-}
-@keyframes took {
-    40% {
-        transform: scale(1.12);
-    }
-}
-:root.contrast .word-btn {
-    border-width: 3px;
-}
-
-/* The field between them: the word, or the last message, or how to start. Its height is fixed (three short lines), so
-   nothing around it moves when its content changes. */
+/* The field's height is fixed, so nothing around it moves when its content changes. */
 .word-field {
     position: relative;
     flex: 1 1 auto;
     min-width: 0;
-    height: max(56px, calc(0.9rem * var(--cap) * var(--tz) * 3.6 + 8px));
+    height: var(--line-h);
     display: grid;
     place-items: center;
-    padding: 0 0.6rem;
+    padding: 0 0.8rem;
     border-radius: 18px;
     background: var(--paper-raised);
     font-size: calc(0.9rem * var(--cap));
@@ -628,6 +791,50 @@ input:focus-visible + span,
 .word-field[data-show="notice"] .current,
 .word-field[data-show="word"] .notice,
 .word-field[data-show="empty"] .notice {
+    display: none;
+}
+/* Solved: the line is Next wheel; the field stays for screen readers, which still hear each message. */
+.line[data-show="next"] .word-field {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+.next-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: var(--line-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 16px;
+    border: 0;
+    border-radius: 18px;
+    background: var(--primary-bg);
+    color: var(--primary-ink);
+    font-size: calc(1.05rem * var(--cap));
+    font-weight: 800;
+    line-height: 1.15;
+    cursor: pointer;
+}
+.next-btn[hidden] {
+    display: none;
+}
+.next-note {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.78em;
+    font-weight: 600;
+    text-align: center;
+}
+.next-note:empty {
     display: none;
 }
 .current {
@@ -725,10 +932,14 @@ input:focus-visible + span,
     }
 }
 
-.wheel-wrap {
+/* ---- the wheel and its corners: delete and the tick at the top, right under the word; Hint and the jar below ---- */
+.wheel-zone {
+    position: relative;
+    flex: none;
     display: grid;
     place-items: center;
-    padding: 0.35rem 0 0.5rem;
+    height: calc(var(--size) + 16px);
+    margin-bottom: 2px;
 }
 .wheel {
     --tile: 25%;
@@ -921,42 +1132,126 @@ input:focus-visible + span,
     display: none;
 }
 
-/* ---- the toolbar ---- */
-.bottom {
-    display: flex;
-    justify-content: center;
-    gap: 0.25rem;
-    padding-top: 0.25rem;
-    padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
-}
-.tool {
-    position: relative;
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 9rem;
-    min-height: 56px;
+/* The corner buttons: round, at least 58 px, outside the disc (js/main.mjs keeps the disc clear of them), so a swipe
+   that ends on one never presses it and a touch on one never starts a word. */
+.corner {
+    position: absolute;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 2px;
-    padding: 0.25rem;
+    gap: 3px;
+    min-width: 58px;
+    padding: 0;
     border: 0;
-    border-radius: 12px;
-    background: transparent;
-    /* Labels wrap only at spaces, never inside a word, and grow with the text size only up to the cap. */
-    font-size: calc(0.85rem * var(--cap));
+    background: none;
+    color: var(--paper-ink);
+    font-size: calc(0.8rem * var(--cap));
     font-weight: 700;
     line-height: 1.1;
-    overflow-wrap: normal;
-    word-break: normal;
-    hyphens: manual;
-    text-align: center;
+    white-space: nowrap;
     cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    /* Only what it draws takes a touch: the empty corner of its box, near the disc, is left to the wheel. */
+    pointer-events: none;
 }
-.tool:disabled {
-    opacity: 0.45;
+.corner > * {
+    pointer-events: auto;
+}
+.corner.tl {
+    left: 0;
+    top: 0;
+}
+.corner.tr {
+    right: 0;
+    top: 0;
+}
+.corner.bl {
+    left: 0;
+    bottom: 0;
+}
+.corner.br {
+    right: 0;
+    bottom: 0;
+}
+.orb,
+.jar-box {
+    position: relative;
+    flex: none;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+.orb {
+    border: 2px solid var(--paper-line);
+    background: var(--paper-raised);
+    color: var(--paper-ink);
+    box-shadow: 0 4px 10px var(--shadow);
+    transition:
+        background-color 140ms,
+        border-color 140ms,
+        color 140ms,
+        opacity 140ms,
+        transform 90ms;
+}
+.orb .ico {
+    width: 28px;
+    height: 28px;
+    stroke-width: 2.4;
+}
+.corner.go .orb {
+    border-color: var(--primary-bg);
+    background: var(--primary-bg);
+    color: var(--primary-ink);
+}
+.corner.go .orb .ico {
+    width: 30px;
+    height: 30px;
+    stroke-width: 3;
+}
+.corner:active:not(:disabled) .orb {
+    transform: scale(0.93);
+}
+.corner:disabled {
     cursor: default;
+}
+.corner:disabled .orb {
+    border-color: var(--paper-line);
+    background: transparent;
+    color: var(--paper-muted);
+    box-shadow: none;
+    opacity: 0.42;
+}
+.corner:disabled .corner-label {
+    opacity: 0.5;
+}
+/* A tapped word was taken by itself: the tick lights up for a moment, as if pressed. */
+.corner.took .orb,
+.line.lit ~ .wheel-zone .corner.go .orb {
+    border-color: var(--good);
+    background: var(--good);
+    color: var(--good-ink);
+    opacity: 1;
+}
+.corner.took .orb {
+    animation: took 420ms ease-out;
+}
+@keyframes took {
+    40% {
+        transform: scale(1.12);
+    }
+}
+:root.contrast .orb {
+    border-width: 3px;
+}
+.corner .jar {
+    width: 38px;
+    height: 46px;
 }
 .ico-wrap {
     position: relative;
@@ -964,15 +1259,15 @@ input:focus-visible + span,
 }
 .badge {
     position: absolute;
-    top: 0;
-    right: 0;
-    transform: translate(62%, -38%);
+    top: -6px;
+    right: -8px;
     display: grid;
     place-items: center;
     /* Sized from the text size (--tz), since only fonts grow with it. */
-    min-width: calc(1.35rem * var(--cap) * var(--tz));
-    height: calc(1.35rem * var(--cap) * var(--tz));
+    min-width: calc(1.45rem * var(--cap) * var(--tz));
+    height: calc(1.45rem * var(--cap) * var(--tz));
     padding: 0 0.3rem;
+    border: 2px solid var(--paper);
     border-radius: 999px;
     background: var(--ring);
     color: #1a1400;
@@ -980,74 +1275,52 @@ input:focus-visible + span,
     font-weight: 800;
     line-height: 1;
     text-align: center;
+    white-space: nowrap;
 }
 
-/* A narrow screen: the status line's button is a little smaller, so it more often fits beside the wheel's name. */
-@media (max-width: 22.5rem) {
-    .status {
-        column-gap: 0.5rem;
-    }
-    .chip {
-        padding: 0.2rem 0.7rem;
-        font-size: calc(0.92rem * var(--cap));
-    }
-}
-/* A short screen: less air around the word row and the wheel, so the crossword keeps its room. */
+/* A short screen: less air around the line and the wheel, so the crossword keeps its room. */
 @media (max-height: 40rem) and (orientation: portrait) {
-    .word-row {
-        padding: 0.15rem 0;
+    .toprow {
+        min-height: 52px;
+        padding-bottom: 6px;
     }
-    .wheel-wrap {
-        padding: 0.2rem 0 0.3rem;
+    .line {
+        margin: 2px 0 0;
     }
 }
 
-/* ---- sideways: the crossword on the left, the word and the wheel on the right, the toolbar as a rail ---- */
+/* ---- sideways: the row on top, the crossword on the left, the word line and the wheel on the right; the start
+   screen's two cards side by side ---- */
 @media (orientation: landscape) and (min-width: 32rem) and (max-height: 34rem) {
-    .app {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-rows: auto minmax(0, 1fr);
-    }
-    .top {
-        grid-column: 1 / -1;
-    }
     .play {
-        grid-column: 1;
-        grid-row: 2;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) var(--zone-w);
+        grid-template-rows: auto minmax(0, 1fr) auto;
         column-gap: 1rem;
     }
-    .status {
-        grid-column: 1;
-        grid-row: 1;
+    .toprow {
+        grid-column: 1 / -1;
     }
     .grid {
         grid-column: 1;
-        grid-row: 2;
+        grid-row: 2 / span 2;
     }
-    .pad {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-        justify-content: center;
-        /* From the wheel's size, never from the word or message in the row, so nothing moves as they change. */
-        width: max(min(17rem, 42vw), var(--size));
-    }
-    .bottom {
+    .line {
         grid-column: 2;
         grid-row: 2;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.5rem;
-        padding: 0.5rem max(0.5rem, env(safe-area-inset-right, 0px)) max(0.5rem, env(safe-area-inset-bottom, 0px))
-            0.5rem;
+        align-self: end;
     }
-    .tool {
-        flex: none;
-        width: 6.5rem;
-        max-width: none;
+    .wheel-zone {
+        grid-column: 2;
+        grid-row: 3;
+    }
+    .start-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+    }
+    .entries {
+        grid-column: 1 / -1;
     }
 }
 

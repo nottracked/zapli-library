@@ -1,11 +1,13 @@
 // The puzzle worker: reads a language's word list from the app's own files once, then makes the puzzles the page
 // asks for, so the page never waits on the list or the crossword layout. Messages:
-//   page -> worker  { id, type: "daily", lang, day } | { id, type: "endless", lang, size, level } | { id, type: "load", lang }
-//   worker -> page  { id, ok: true, puzzle } | { id, ok: false, error }
+//   page -> worker  { id, type: "daily", lang, day } | { id, type: "endless", lang, size, level }
+//                   | { id, type: "journey", lang, size } | { id, type: "load", lang }
+//   worker -> page  { id, ok: true, result } (a puzzle, or the journey's size) | { id, ok: false, error }
+// `size` is the wheel-size setting: "grow", or 5, 6 or 7 letters.
 
 import { LANGS } from "../js/core/letters.mjs";
 import { parseWordList } from "../js/core/wordlist.mjs";
-import { buildIndex, dailyPuzzle, endlessPuzzle } from "../js/wheel/generator.mjs";
+import { buildIndex, dailyPuzzle, endlessPuzzle, journeySize } from "../js/wheel/generator.mjs";
 
 const loading = {};
 
@@ -37,11 +39,12 @@ self.onmessage = async (event) => {
   const lang = LANGS.includes(msg.lang) ? msg.lang : "sk";
   try {
     const index = await load(lang);
-    let puzzle = null;
-    if (msg.type === "daily") puzzle = dailyPuzzle(index, msg.day);
-    else if (msg.type === "endless") puzzle = endlessPuzzle(index, msg.size, msg.level);
-    if (msg.type !== "load" && !puzzle) throw new Error("no puzzle");
-    self.postMessage({ id: msg.id, ok: true, puzzle });
+    let result = null;
+    if (msg.type === "daily") result = dailyPuzzle(index, msg.day);
+    else if (msg.type === "endless") result = endlessPuzzle(index, msg.size, msg.level);
+    else if (msg.type === "journey") result = journeySize(index, msg.size);
+    if (msg.type !== "load" && !result) throw new Error("no puzzle");
+    self.postMessage({ id: msg.id, ok: true, result });
   } catch (e) {
     self.postMessage({ id: msg.id, ok: false, error: String((e && e.message) || e) });
   }

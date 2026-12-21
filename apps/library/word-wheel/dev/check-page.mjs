@@ -3,8 +3,9 @@
 //  - the letter wheel's gestures, on a small stand-in for the DOM: a swipe across letters tries the word, swiping
 //    back takes a letter back, a swipe through the middle (the shuffle button) still works, taps build a word letter
 //    by letter, a tap on the last letter takes it back, a tapped answer is taken at once and stays lit for a moment,
-//    a longer word through it and the next word need no extra tap, a screen reader's click picks a letter, and a
-//    keyboard's "c" picks CH on a wheel without C.
+//    a longer word through it and the next word need no extra tap, a screen reader's click picks a letter, a
+//    keyboard's "c" picks CH on a wheel without C, a swipe that ends beyond the disc (on a corner button) still tries
+//    its word, and a touch that starts there starts none.
 // Run: node dev/check-page.mjs
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -274,6 +275,22 @@ runTimers();
 fire("click", { target: tiles[4] });
 eq(current, ["l", "i", "e", "b"], "a click after the wait picks a letter");
 wheel.clear();
+runTimers();
+
+// The corner buttons sit beyond the disc. A swipe that ends on one is still the wheel's (it holds the pointer), so
+// lifting there tries the word; a touch that starts there is outside every letter and starts no word.
+const corner = [-40, 330];
+fire("pointerdown", at(1));
+fire("pointermove", at(2));
+fire("pointermove", at(corner));
+fire("pointerup", at(corner));
+eq([words.at(-1), current], ["li", []], "a swipe that ends on a corner button tries its word");
+runTimers();
+fire("pointerdown", at(corner));
+fire("pointermove", at(2));
+fire("pointermove", at(3));
+eq(current, [], "a touch that starts on a corner button starts no word");
+fire("pointerup", at(3));
 runTimers();
 
 if (problems.length) {

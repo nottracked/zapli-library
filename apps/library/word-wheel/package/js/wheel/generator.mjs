@@ -4,8 +4,8 @@
 // wheel's hidden words, which the game counts ("hidden 2 of 6"); the rarer ones (accepted tier) are bonus words.
 //
 // Everything here is repeatable: a daily puzzle depends only on the language, the date and the word list, and an
-// endless puzzle only on the language, the wheel size, its number and the word list. The page's worker and the checks
-// in dev/ run this same module.
+// endless puzzle only on the language, the wheel-size setting, its number and the word list. The page's worker and the
+// checks in dev/ run this same module.
 
 import { ALPHABETS, VOWELS, tiles as tilesOf, tileIndex } from "../core/letters.mjs";
 import { rngFor, pick, shuffled } from "../core/rng.mjs";
@@ -177,8 +177,12 @@ function wheelOrder(lang, word, rng) {
   return best || shuffled(word.tiles, rng);
 }
 
-/** One puzzle from one wheel (an answer entry), or null when its words do not make a good enough grid. */
-export function makePuzzle(index, wheel, rng, meta) {
+/**
+ * The crossword of one wheel (an answer entry): its candidate words and the best grid they make, or null when they do
+ * not make a good enough grid. `makePuzzle` goes on with the same random numbers, so a wheel this accepts always
+ * makes its puzzle.
+ */
+function gridFor(index, wheel, rng) {
   const size = wheel.len;
   const rule = RULES[size];
   const counts = countsOf(index, wheel);
@@ -201,7 +205,15 @@ export function makePuzzle(index, wheel, rng, meta) {
       }
     }
   }
-  if (!best) return null;
+  return best ? { best, candidates, counts } : null;
+}
+
+/** One puzzle from one wheel (an answer entry), or null when its words do not make a good enough grid. */
+export function makePuzzle(index, wheel, rng, meta) {
+  const made = gridFor(index, wheel, rng);
+  if (!made) return null;
+  const { best, candidates, counts } = made;
+  const size = wheel.len;
   const inGrid = new Set(best.words.map((w) => w.entry.word));
   const extra = madeFrom(index.all, wheel, counts)
     .map((e) => e.word)
@@ -237,6 +249,7 @@ function orderOf(index, name, size) {
   return index.orders[k];
 }
 
+// A wheel starts from its place in an order; when that seed makes no good grid, the next try is 37 places on.
 function fromOrder(index, order, base, salt, meta) {
   const n = order.length;
   if (!n) return null;
@@ -244,6 +257,17 @@ function fromOrder(index, order, base, salt, meta) {
     const wheel = order[(((base + k * 37) % n) + n) % n];
     const puzzle = makePuzzle(index, wheel, rngFor(`${salt}|${k}`), meta);
     if (puzzle) return puzzle;
+  }
+  return null;
+}
+
+// The seed `fromOrder` would make its puzzle from, found the same way but without the puzzle's word lists.
+function seedFromOrder(index, order, base, salt) {
+  const n = order.length;
+  if (!n) return null;
+  for (let k = 0; k < SEED_TRIES; k++) {
+    const wheel = order[(((base + k * 37) % n) + n) % n];
+    if (gridFor(index, wheel, rngFor(`${salt}|${k}`))) return wheel;
   }
   return null;
 }
@@ -277,20 +301,74 @@ function easyIndex(index) {
   return index.easy;
 }
 
-/** Endless puzzle number `level` (from 0) with a wheel of `size` letters. */
-export function endlessPuzzle(index, size, level) {
+/**
+ * The "Growing" setting: 5 letters for wheels 1 to 10 (levels 0 to 9), 6 for wheels 11 to 30, then this pattern of
+ * seven wheels over and over, from wheel 31 on: mostly 7 letters, with 6 and 5 in between.
+ */
+export const GROWING_PATTERN = [7, 6, 7, 7, 6, 7, 5];
+const PATTERN_FROM = 30;
+
+/** The letters on growing wheel `level` (from 0). */
+export function growingSize(level) {
+  if (level < 10) return 5;
+  if (level < PATTERN_FROM) return 6;
+  return GROWING_PATTERN[(level - PATTERN_FROM) % GROWING_PATTERN.length];
+}
+
+// Where growing wheel `level` starts in its size's order. The first 30 wheels take place `level`, as they always did
+// (5 letters places 0 to 9, 6 letters 10 to 29). From wheel 31 each size counts on from where it stood, so no set of
+// letters comes back before its size's order is used up; the 7-letter count starts at 30, where wheel 31 always was.
+function growingPlace(level) {
+  if (level < PATTERN_FROM) return level;
+  const size = growingSize(level);
+  const before = level - PATTERN_FROM;
+  const len = GROWING_PATTERN.length;
+  const perRound = GROWING_PATTERN.filter((s) => s === size).length;
+  let count = Math.floor(before / len) * perRound;
+  for (let i = 0; i < before % len; i++) if (GROWING_PATTERN[i] === size) count++;
+  return (size === 5 ? 10 : 30) + count;
+}
+
+// What endless wheel `level` is made from under a setting ("grow", or 5, 6 or 7 letters): the index and order it
+// takes its seed from, its place there, its size and the salt of its random numbers.
+function endlessSource(index, setting, level) {
+  const grow = setting === "grow";
+  const size = grow ? growingSize(level) : setting;
   const easy = level < EASY_LEVELS ? easyIndex(index) : null;
-  if (easy) {
-    return fromOrder(easy, orderOf(easy, "easy", size), level, `easy|${index.lang}|${size}|${level}`, {
-      id: `e:${index.lang}:${size}:${level}`,
-      kind: "endless",
-      level,
-    });
-  }
-  const order = orderOf(index, "endless", size);
-  return fromOrder(index, order, level, `endless|${index.lang}|${size}|${level}`, {
-    id: `e:${index.lang}:${size}:${level}`,
+  const from = easy || index;
+  const name = easy ? "easy" : "endless";
+  return {
+    from,
+    size,
+    order: orderOf(from, name, size),
+    place: grow ? growingPlace(level) : level,
+    salt: `${name}|${index.lang}|${size}|${level}`,
+  };
+}
+
+/** Endless puzzle number `level` (from 0) under a wheel-size setting: "grow", or 5, 6 or 7 letters on every wheel. */
+export function endlessPuzzle(index, setting, level) {
+  const s = endlessSource(index, setting, level);
+  return fromOrder(s.from, s.order, s.place, s.salt, {
+    id: `e:${index.lang}:${s.size}:${level}`,
     kind: "endless",
     level,
   });
+}
+
+/**
+ * How many endless wheels come, under a wheel-size setting, before a set of letters comes round again: the wheels
+ * from the first up to the first repeat, walked with the same seeds the puzzles use. Later wheels are new crosswords
+ * on letters met before.
+ */
+export function journeySize(index, setting) {
+  const seen = new Set();
+  for (let level = 0; ; level++) {
+    const s = endlessSource(index, setting, level);
+    const wheel = seedFromOrder(s.from, s.order, s.place, s.salt);
+    if (!wheel) return level;
+    const key = letterKey(wheel);
+    if (seen.has(key)) return level;
+    seen.add(key);
+  }
 }
