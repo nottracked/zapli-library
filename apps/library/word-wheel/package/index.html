@@ -76,7 +76,25 @@
                 </linearGradient>
                 <clipPath id="jar-clip"><path d="M12 16h24l4 6v26a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9V22z" /></clipPath>
             </defs>
-            <symbol id="i-spark" viewBox="0 0 16 16"><path d="M8 0 9.5 6.5 16 8 9.5 9.5 8 16 6.5 9.5 0 8 6.5 6.5Z" /></symbol>
+            <symbol id="i-spark" viewBox="0 0 16 16">
+                <path
+                    d="M8 0 9.5 6.5 16 8 9.5 9.5 8 16 6.5 9.5 0 8 6.5 6.5Z"
+                    fill="none"
+                    stroke="#ffc85a"
+                    stroke-opacity=".22"
+                    stroke-width="5"
+                    stroke-linejoin="round"
+                />
+                <path
+                    d="M8 0 9.5 6.5 16 8 9.5 9.5 8 16 6.5 9.5 0 8 6.5 6.5Z"
+                    fill="none"
+                    stroke="#ffc85a"
+                    stroke-opacity=".45"
+                    stroke-width="2.2"
+                    stroke-linejoin="round"
+                />
+                <path d="M8 0 9.5 6.5 16 8 9.5 9.5 8 16 6.5 9.5 0 8 6.5 6.5Z" />
+            </symbol>
             <symbol id="i-daily" viewBox="0 0 24 24">
                 <rect x="4" y="5" width="16" height="15" rx="2" />
                 <path d="M4 10h16M9 3v4M15 3v4" />
@@ -276,7 +294,11 @@
                     </button>
                     <button type="button" class="corner bl" id="btn-hint">
                         <span class="orb bulb"
-                            ><svg class="ico" aria-hidden="true"><use href="#i-hint" /></svg
+                            ><svg class="ico" aria-hidden="true"
+                                ><use class="bulb-glow far" href="#i-hint" /><use class="bulb-glow wide" href="#i-hint" /><use
+                                    class="bulb-glow near"
+                                    href="#i-hint" /><use
+                                    href="#i-hint" /></svg
                             ><span class="badge" id="hint-count" aria-hidden="true">3</span></span
                         ><span class="corner-label" data-t="hint">Hint</span>
                     </button>

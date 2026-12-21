@@ -125,7 +125,10 @@ node dev/check-start.mjs                        # the two screens, Back, the sta
 node dev/check-taps.mjs                         # when a tapped word counts by itself, and what the next tap does
 node dev/check-meanings.mjs                     # every word that needs a meaning has one, in the right format
 node dev/check-vocabulary.mjs                   # shared guesses, targets and selected meanings
+node dev/check-paint.mjs                        # the look stays cheap to paint (no noise filter, layers in place)
 node dev/review-sheet.mjs <file.md> cs          # the review sheet for a native speaker
+node dev/make-grain.mjs                         # writes package/css/grain-light.png and grain-dark.png
+node dev/measure-paint.mjs [--pkg <package>]    # what each interaction costs to paint (headless Chrome)
 ```
 
 After a change to any file of `package/`, run `zapli library inventory apps/library/word-wheel --write`.
@@ -148,6 +151,34 @@ The game is split so that the next word games can reuse its parts:
 
 Daily wheels are the same for every player because the generator takes its random numbers from the language and the
 date (`rng.mjs`); a new word list changes the wheels of days not yet played.
+
+## The look and what it costs to paint
+
+A phone's web view draws the page's tiles on one processor core, inside the frame it is about to show, so a large or
+richly painted area that has to be drawn again costs the frame; a computer's graphics chip hides that. Three rules keep
+the look and its cost apart:
+
+- **The page's light and grain are painted once.** They sit on `body::before`, fixed to the screen on a layer of its
+  own; the screens are drawn over it and never through it. The grain is a picture of 128 × 128 pixels, shown at
+  64 CSS pixels and repeated: `dev/make-grain.mjs` makes it from the fractal noise of SVG's feTurbulence (the
+  reference code of the SVG 1.1 specification, the same base frequency and octaves the page used to work out at
+  paint time), so a phone draws it from its image cache.
+- **What changes during play has a small layer of its own**: the count, the clock and the line of found words, the
+  crossword, the word line, the swipe's trail and each corner button. A timer tick, a letter or a find repaints that
+  layer only, never the page, the wheel or the cards under it.
+- **No filter on what play shows.** Glows and shadows that a filter drew (the bulb's filament, the jar's shadow and its
+  light, the sparks) are drawn as strokes, box shadows of simple shapes or part of the picture. Only the start
+  screen's pictures, painted once when it shows, keep theirs. Animations move transform and opacity.
+
+`dev/measure-paint.mjs` measures it: headless Chrome with GPU rasterization off and one raster thread, the phone's
+size (412 × 915 at device scale 2.625), touch input, and every changed tile drawn whole (as a phone's web view was
+measured to do), with a trace of each interaction: a text change every frame on the start screen and on the play
+screen, the timer on an idle play screen, a swipe, a found word, the solved crossword's finish, the pulsing Next wheel
+and a new wheel's title. It prints the raster time a frame (tiles drawn on the processor), the worst single update,
+the tiles drawn and the main thread's paint and layer work; `--off grain,shadow,filter,bg` ranks what costs most,
+`--layers` lists the layers and their memory and `--by-layer` names the layers that took the time. A phone's core is
+several times slower than a computer's, so a small repaint should stay well under 2 ms here and a swipe's frames under
+about 3 ms. `dev/check-paint.mjs` keeps these rules without a browser.
 
 ## The screens
 

@@ -53,7 +53,8 @@
     --glow-a: rgba(233, 138, 79, 0.26);
     --glow-b: rgba(255, 197, 49, 0.16);
     --glow-c: rgba(180, 78, 20, 0.08);
-    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    /* A small tile of fine noise, made by dev/make-grain.mjs. */
+    --grain: url("grain-light.png");
     --brand-a: #c9661f;
     --brand-b: #8f3a0b;
     --pill-bg: rgba(255, 250, 244, 0.75);
@@ -194,7 +195,7 @@
         --glow-a: rgba(233, 138, 79, 0.2);
         --glow-b: rgba(255, 197, 49, 0.08);
         --glow-c: rgba(180, 78, 20, 0.12);
-        --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .84  0 0 0 0 .7  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        --grain: url("grain-dark.png");
         --brand-a: #ffe3cc;
         --brand-b: #f4a26f;
         --pill-bg: rgba(38, 28, 22, 0.6);
@@ -333,7 +334,7 @@
     --glow-a: rgba(233, 138, 79, 0.2);
     --glow-b: rgba(255, 197, 49, 0.08);
     --glow-c: rgba(180, 78, 20, 0.12);
-    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .84  0 0 0 0 .7  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --grain: url("grain-dark.png");
     --brand-a: #ffe3cc;
     --brand-b: #f4a26f;
     --pill-bg: rgba(38, 28, 22, 0.6);
@@ -537,25 +538,35 @@ body {
     height: 100%;
     margin: 0;
 }
-/* A warm page with depth: a glow under the wheel and in the corners, over a fine grain. */
+/* A warm page with depth: a glow under the wheel and in the corners, over a fine grain. It is drawn on a layer of
+   its own that is painted once: a phone repaints what changes on the screens above it without painting the page
+   again. */
 body {
+    background: var(--paper);
+    color: var(--paper-ink);
+    font: 1rem/1.4 var(--font-ui);
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     background:
         var(--grain),
         radial-gradient(130% 48% at 50% 104%, var(--glow-a), transparent 64%),
         radial-gradient(80% 34% at 0% 0%, var(--glow-b), transparent 72%),
         radial-gradient(60% 30% at 100% 34%, var(--glow-c), transparent 72%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
-    background-color: var(--paper);
     background-size:
-        220px 220px,
+        64px 64px,
         auto,
         auto,
         auto,
         auto;
-    color: var(--paper-ink);
-    font: 1rem/1.4 var(--font-ui);
-    -webkit-tap-highlight-color: transparent;
-    overflow: hidden;
+    pointer-events: none;
+    will-change: transform;
 }
 button,
 input {
@@ -1290,6 +1301,15 @@ input:focus-visible + span,
     color: var(--paper-muted);
     font-variant-numeric: tabular-nums;
 }
+/* What changes during play sits on a compositor layer of its own (here the count, the clock and the line of found
+   words; below them the crossword, the word line, the swipe's trail and each corner button), so a change repaints
+   only that small layer and never the page or the wheel under it. */
+.progress,
+.clock,
+.segs,
+.plus1 {
+    will-change: transform;
+}
 /* A find ticks the count up (js/main.mjs, tickCount), with a "+1" that rises beside it. */
 .progress.tick {
     animation: tick 600ms cubic-bezier(0.3, 1.6, 0.5, 1);
@@ -1406,6 +1426,7 @@ input:focus-visible + span,
     z-index: 1;
     display: grid;
     gap: 3px;
+    will-change: transform;
 }
 .cell {
     position: relative;
@@ -1597,6 +1618,7 @@ input:focus-visible + span,
     flex: none;
     display: flex;
     margin: 4px 0 2px;
+    will-change: transform;
 }
 /* The field's height is fixed, so nothing around it moves when its content changes. */
 .word-field {
@@ -1968,6 +1990,7 @@ input:focus-visible + span,
     height: 100%;
     overflow: visible;
     pointer-events: none;
+    will-change: transform;
 }
 /* The swipe's trail: a soft glow, a copper line and a bright core; beads of light run along it while the finger
    draws, and a light sits under the finger. */
@@ -2237,6 +2260,7 @@ input:focus-visible + span,
     -webkit-touch-callout: none;
     /* Only what it draws takes a touch: the empty corner of its box, near the disc, is left to the wheel. */
     pointer-events: none;
+    will-change: transform;
 }
 .corner > * {
     pointer-events: auto;
@@ -2321,7 +2345,29 @@ input:focus-visible + span,
 }
 .corner.lit .orb.bulb .ico {
     color: #e09a00;
-    filter: drop-shadow(0 0 5px rgba(255, 197, 49, 0.8));
+}
+/* The filament's glow while hints are there to take: the same strokes drawn wide and faint under it (index.html). */
+.orb.bulb .ico {
+    overflow: visible;
+}
+.bulb-glow {
+    display: none;
+    stroke: rgb(255, 197, 49);
+}
+.corner.lit .bulb-glow {
+    display: inline;
+}
+.bulb-glow.far {
+    stroke-width: 10.3;
+    stroke-opacity: 0.07;
+}
+.bulb-glow.wide {
+    stroke-width: 7.2;
+    stroke-opacity: 0.1;
+}
+.bulb-glow.near {
+    stroke-width: 4.1;
+    stroke-opacity: 0.14;
 }
 :root.dark-now .corner.lit .orb.bulb .ico {
     color: #ffe08a;
@@ -3007,9 +3053,29 @@ dialog.pop::backdrop {
     overflow: visible;
 }
 /* A glass jar with a golden lid; the honey in it rises with each hidden or bonus word toward the next free hint
-   (--fill, 0 to 1, set by js/main.mjs). */
-.jar-art {
-    filter: drop-shadow(0 5px 6px var(--orb-drop));
+   (--fill, 0 to 1, set by js/main.mjs). Its shadow falls 5 px below it: box shadows of two shapes the size of its
+   body (::before) and its lid (::after), under it; the lid's shows through the glass. */
+.jar::before,
+.jar::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 0 5px 6px var(--orb-drop);
+}
+.jar::before {
+    left: 7.3px;
+    right: 7.3px;
+    top: 14.7px;
+    bottom: 2.7px;
+    border-radius: 5px 5px 8.3px 8.3px;
+}
+.jar::after {
+    left: 8.3px;
+    top: 4.6px;
+    width: 27.5px;
+    height: 10.1px;
+    border-radius: 3.2px;
 }
 .jar-back {
     fill: var(--orb-a);
@@ -3081,8 +3147,12 @@ dialog.pop::backdrop {
     fill: #fff8dd;
     opacity: 0.55;
 }
-.jar.all .jar-art {
-    filter: drop-shadow(0 0 8px rgba(255, 197, 49, 0.8)) drop-shadow(0 5px 6px var(--orb-drop));
+/* Every hidden word found: a golden light around the jar, over its shadow. */
+.jar.all::before,
+.jar.all::after {
+    box-shadow:
+        0 0 8px 1px rgba(255, 197, 49, 0.8),
+        0 5px 6px var(--orb-drop);
 }
 .jar.pop {
     animation: jar-pop 440ms cubic-bezier(0.34, 1.6, 0.64, 1);
@@ -3219,13 +3289,14 @@ dialog.pop::backdrop {
     background: radial-gradient(closest-side, rgba(255, 197, 49, 0.45), rgba(255, 197, 49, 0));
     will-change: opacity;
 }
+/* A spark: a star with its glow drawn around it (index.html, #i-spark). */
 .spark {
     position: absolute;
     z-index: 2;
     width: 18px;
     height: 18px;
     margin: -9px 0 0 -9px;
-    filter: drop-shadow(0 0 3px rgba(255, 200, 90, 0.9));
+    overflow: visible;
     fill: #fff1c4;
     pointer-events: none;
     will-change: transform, opacity;
