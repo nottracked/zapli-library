@@ -108,6 +108,9 @@ export class Element {
   get firstElementChild() {
     return this.children[0] ?? null;
   }
+  get lastElementChild() {
+    return this.children.at(-1) ?? null;
+  }
   get offsetWidth() {
     return 0;
   }

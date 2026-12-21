@@ -15,6 +15,11 @@ const still = {
   cancelAnimationFrame() {},
   setTimeout: () => 0,
   clearTimeout() {},
+  // A guided round watches its board for changes; here none are reported.
+  MutationObserver: class {
+    observe() {}
+    disconnect() {}
+  },
 };
 export function gameModules(document) {
   const window = { matchMedia: still.matchMedia };

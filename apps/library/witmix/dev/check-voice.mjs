@@ -1,10 +1,10 @@
 // The microphone: the voice detector, the pitch detector and the note segmenter on generated sounds, the fluency
-// numbers, Skip listening as help, the paths without a microphone, that every track stops on every way out, that
+// numbers, Skip listening and its switch, the paths without a microphone, that every track stops on every way out, that
 // a kept answer and its playback go with it, and that listening stops by itself.
 import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
 import { games as dom, mount } from "./dom.mjs";
-import { html, ui } from "./page.mjs";
+import { html, page, ui } from "./page.mjs";
 import { RATE, VOICE, melody, noiseFor, render, speech } from "./signals.mjs";
 
 const D = dom();
@@ -273,6 +273,7 @@ function browser({ media = true, refuse = null, hold = false, stuck = false, las
   // What the shell hands a game when the microphone is on.
   env.voice = {
     gesture: () => env.gesture ?? true,
+    off: () => (env.muted = true),
     capture: (onChunk, onEnd) => V.capture({ navigator: env.navigator, AudioContext: env.AudioContext, onChunk, onEnd }),
     play(clip, rate, done) {
       env.played.push(clip.reduce((n, c) => n + c.length, 0));
@@ -350,7 +351,7 @@ const state = (g) => g.$(".vo-listen")?.getAttribute("data-state");
     assert.ok(Math.abs(m.voice.startMs - s.lead) <= 80 && Math.abs(m.voice.pauseMs - s.longest) <= 90, `${id}: ${JSON.stringify(m.voice)}`);
     assert.deepEqual(Object.keys(m.voice).sort(), ["heardMs", "pauseMs", "startMs"]);
   }
-  // Show choices ends the listening too, and so does Skip listening, which is help.
+  // Show choices ends the listening too, and so does Skip listening, which costs the answer's bonus only.
   const env = browser();
   const g = speak("brief", env);
   await tick();
@@ -363,6 +364,8 @@ const state = (g) => g.$(".vo-listen")?.getAttribute("data-state");
   skip.feed(speech().sound.slice(0, RATE));
   s.$(".vo-skip").click();
   assert.ok(skip.allStopped(), "Skip listening leaves the microphone on");
+  assert.equal(state(s), "skipped");
+  assert.equal(s.$(".vo-note").textContent, "This answer earns no speed bonus.");
   // Once the choices are open, about 4 s without a voice end the listening; what was kept can still be heard.
   const hush = browser();
   const h = speak("register", hush);
@@ -387,9 +390,19 @@ const state = (g) => g.$(".vo-listen")?.getAttribute("data-state");
   reading.feed(render([{ ms: 8000 }]));
   assert.equal(state(rd), "listening", "quiet before speech ends the listening");
   assert.ok(!s.$(".vo-start").disabled);
-  const helped = s.measure();
-  assert.ok(helped.reshown && helped.reason === "unheard", "Skip listening is not help");
-  assert.equal(helped.voice, undefined);
+  // After the skip the switch is offered on the question: one tap, and the page says where it turns on again.
+  assert.ok(!s.$(".vo-mute").hidden && !skip.muted, "no switch after Skip listening");
+  assert.ok(rd.$(".vo-mute").hidden, "the switch is offered while listening");
+  s.$(".vo-mute").click();
+  assert.ok(skip.muted, "Turn the microphone off left the switch on");
+  assert.equal(state(s), "off");
+  assert.equal(s.$(".vo-status").textContent, "The microphone is off");
+  assert.equal(s.$(".vo-note").textContent, "Turn it on again in Settings.");
+  assert.ok(s.$(".vo-mute").hidden && s.$(".vo-skip").hidden && s.$(".vo-again").hidden);
+  assert.equal(s.$(".vo-privacy").textContent, "No microphone. Only your selections are scored.");
+  const unheard = s.measure();
+  assert.ok(unheard.assisted && !unheard.reshown && unheard.reason === "unheard", "Skip listening counts as the task shown again");
+  assert.equal(unheard.voice, undefined);
   // Without a tap just before, the game waits for one.
   const later = browser();
   later.gesture = false;
@@ -410,7 +423,7 @@ const state = (g) => g.$(".vo-listen")?.getAttribute("data-state");
   assert.ok(q.$(".vo-start").disabled, "a pause while opening opens the choices");
 }
 
-// 11. The level model: a spoken answer has a pace, Skip listening earns base points and no level.
+// 11. The level model: a spoken answer has a pace, Skip listening keeps the base points and the level without a bonus.
 {
   const scored = (measurement, ok = true) => {
     const s = T.profile("en");
@@ -434,9 +447,10 @@ const state = (g) => g.$(".vo-listen")?.getAttribute("data-state");
   assert.equal(fluent.answer.speed, 100);
   assert.equal(fluent.points, 75 + 5 * fluent.r + 25);
   assert.ok(halting.answer.speed < 40 && halting.points < plain.points, "a halting answer beats the fixed bonus");
-  assert.equal(skipped.points, 75);
-  assert.ok(skipped.answer.helped);
-  assert.ok(fluent.rating > skipped.rating, "Skip listening raises the level as much as speaking");
+  assert.equal(skipped.points, 75 + 5 * skipped.r, "Skip listening costs more or less than the bonus");
+  assert.ok(!skipped.answer.helped && skipped.answer.speed === null);
+  assert.equal(skipped.rating, plain.rating, "Skip listening moves the level unlike an answer without the microphone");
+  assert.ok(skipped.points <= halting.points, "Skip listening beats a spoken answer");
   const relaxed = T.profile("en");
   relaxed.relaxed = true;
   const run = T.start(relaxed, "brief", "brief", 0);
@@ -754,26 +768,28 @@ assert.match(ui, /window\.zapli\?\.app\?\.on\?\.\("pause", suspend\);/);
   assert.ok(manifest.permissions["audio.record"].purpose.length >= 10 && manifest.permissions["audio.record"].purpose.length <= 140);
   assert.doesNotMatch(html, /MediaRecorder|createObjectURL|getDisplayMedia|video:/);
   const profile = T.profile("en");
-  assert.equal(profile.mic, false);
+  assert.equal(profile.mic, true, "the microphone starts off");
   assert.equal(profile.sing, false);
   const old = JSON.parse(JSON.stringify(profile));
   delete old.mic;
   delete old.sing;
   old.contentVersion = "2.4";
   const restored = T.restore(old);
-  assert.equal(restored.mic, false);
+  assert.equal(restored.mic, true, "an earlier profile gets the microphone off");
   assert.equal(restored.sing, false);
   assert.equal(restored.contentVersion, "2.6");
   const odd = JSON.parse(JSON.stringify(profile));
   odd.mic = "yes";
-  assert.equal(T.restore(odd).mic, false);
+  assert.equal(T.restore(odd).mic, true);
+  odd.mic = false;
+  assert.equal(T.restore(odd).mic, false, "a microphone turned off comes back on");
 }
 
 // 16. A question reopened after leaving, with the microphone on. Of the speaking games only Brief Replay hides its
 // task, and Pitch Match hides its melody: reopened there, a right answer earns the base 75 points. Register, Recall
 // and Bridge listen again, and a heard answer is an ordinary answer without its speed bonus: the voice's pace earns
 // nothing, sets no pace for the level and never beats the same answer unopened. Skip listening still costs the bonus
-// and names the answer. The pause sheet says what leaving costs with the microphone on and off.
+// and names the answer, and never beats the same answer spoken. The pause sheet says what leaving costs with the microphone on and off.
 {
   const speaking = T.ids.filter((id) => T.group(id) === "speaking");
   assert.equal(speaking.toSorted().join(), "bridge,brief,recall,register", "the speaking games");
@@ -820,10 +836,12 @@ assert.match(ui, /window\.zapli\?\.app\?\.on\?\.\("pause", suspend\);/);
         assert.equal(again.points, again.base, `${id}, ${how}: a reopened heard answer earns a speed bonus`);
       }
     }
-    // Skip listening on a reopened question: base points, and the note says why.
+    // Skip listening on a reopened question: no bonus, and the note says why. Where the task was shown again
+    // the answer earns the base 75 points as any reopened answer there.
     const skipped = await spoken(id, true, null, true);
     const after = score(id, skipped);
-    assert.ok(skipped.reshown && after.answer.helped && after.points === 75, `${id}: Skip listening after reopening earns ${after.points}`);
+    assert.equal(after.points, G[id].hidesTask ? 75 : after.base, `${id}: Skip listening after reopening earns ${after.points}`);
+    assert.equal(!!after.answer.helped, !!G[id].hidesTask, `${id}: Skip listening after reopening as help`);
     assert.equal(skipped.reason, G[id].hidesTask ? "resume" : "unheard", `${id}: the note after Skip listening`);
     const note = S.recap({ id, answers: [after.answer] }, {}, tEn, "en-GB", () => "", (r) => "Level " + r);
     assert.match(note, G[id].hidesTask ? /Restarted/ : /Listening skipped/, `${id}: the recap names the wrong help`);
@@ -867,6 +885,36 @@ assert.match(ui, /window\.zapli\?\.app\?\.on\?\.\("pause", suspend\);/);
           : /starts again when reopened\.</;
       assert.match(sheet, expected, `${label}: the pause sheet says the wrong cost`);
     }
+  }
+}
+
+// 17. A new player has the microphone on without a visit to Settings. A game's first play is a guided round, which
+// does not listen and says so; the game after it opens the microphone at its first question. Where there is no
+// microphone the guided round and the game say that none is used.
+{
+  let asks = 0;
+  const navigator = {
+    userActivation: { isActive: true },
+    mediaDevices: { getUserMedia: async () => (asks++, { getTracks: () => [] }) },
+  };
+  for (const mic of [true, false]) {
+    asks = 0;
+    const p = await page("en", true, null, mic ? { navigator, AudioContext: function () {} } : {});
+    p.tap("game-recall");
+    assert.match(p.sheet.innerHTML, mic ? /aria-checked="true" class="toggle">Use the microphone/ : /aria-checked="false" class="toggle" disabled>Use the microphone/);
+    p.tap("begin");
+    await tick();
+    assert.match(p.main.innerHTML, /Guided round/);
+    assert.equal(asks, 0, "the guided round listens");
+    assert.equal(
+      p.document.querySelector(".vo-privacy").textContent,
+      mic ? "Witmix does not listen in this guided round. It does in the game after it." : "No microphone is used.",
+    );
+    p.tap("skip");
+    await tick();
+    assert.doesNotMatch(p.main.innerHTML, /Guided round/);
+    assert.equal(asks, mic ? 1 : 0, "the microphone at the game's first question");
+    assert.equal(!!p.document.querySelector(".vo-listen"), mic, "the listening step");
   }
 }
 

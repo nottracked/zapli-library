@@ -19644,7 +19644,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
   }
 
   // The listening step with the microphone on: an orb that follows the voice and a ring that fills with about a
-  // second of speech, then the choices open. Skip listening opens them as help. The answer can be heard once;
+  // second of speech, then the choices open. Skip listening opens them without the answer's bonus and offers to
+  // turn the microphone off. The answer can be heard once;
   // its samples stay in memory until the step ends or the shell lets go of the microphone. `open(true)` unlocks
   // the choices.
   function hearing(ctx, box, open) {
@@ -19660,6 +19661,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       note = panel.querySelector(".vo-note"),
       again = panel.querySelector(".vo-again"),
       hear = panel.querySelector(".vo-hear"),
+      mute = panel.querySelector(".vo-mute"),
       orb = panel.querySelector(".vo-orb"),
       skip = box.querySelector(".vo-skip"),
       privacy = box.querySelector(".vo-privacy");
@@ -19687,7 +19689,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       heard: [t("Heard you", "Hlas zachytený", "Hlas zachycen"), t("Now show the choices", "Teraz si zobraz možnosti", "Teď si zobraz možnosti")],
       skipped: [
         t("Listening skipped", "Počúvanie vynechané", "Poslech vynechán"),
-        t("This answer earns base points only.", "Za odpoveď získaš len základné body.", "Za odpověď získáš jen základní body."),
+        t("This answer earns no speed bonus.", "Odpoveď bude bez bonusu za rýchlosť.", "Odpověď bude bez bonusu za rychlost."),
+      ],
+      muted: [
+        t("The microphone is off", "Mikrofón je vypnutý", "Mikrofon je vypnutý"),
+        t("Turn it on again in Settings.", "Znova ho zapneš v Nastaveniach.", "Znovu ho zapneš v Nastavení."),
       ],
       unsupported: [t("No microphone here, so answer with your choices as before.", "Mikrofón tu nie je dostupný, odpovedaj výberom ako doteraz.", "Mikrofon tu není dostupný, odpovídej výběrem jako dosud."), ""],
       denied: [t("The microphone is not allowed, so answer with your choices as before.", "Mikrofón nie je povolený, odpovedaj výberom ako doteraz.", "Mikrofon není povolený, odpovídej výběrem jako dosud."), ""],
@@ -19697,7 +19703,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       stopped: [t("Stopped listening", "Už nepočúvam", "Už neposlouchám"), ""],
     };
     function show(mode) {
-      const off = ["unsupported", "denied", "failed", "ended"].includes(mode);
+      const off = ["unsupported", "denied", "failed", "ended", "muted"].includes(mode);
       const waiting = mode === "stopped" && !unlocked;
       panel.setAttribute("data-state", off ? "off" : mode);
       status.textContent = words[mode][0];
@@ -19706,7 +19712,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       again.hidden = !(mode === "idle" || mode === "failed" || mode === "ended" || waiting);
       skip.hidden = !(["idle", "opening", "listening"].includes(mode) || waiting);
       hear.hidden = !(unlocked && kept && voice.play && !skipped);
-      if (mode === "unsupported" || mode === "denied")
+      mute.hidden = mode !== "skipped";
+      if (mode === "unsupported" || mode === "denied" || mode === "muted")
         privacy.textContent = t("No microphone. Only your selections are scored.", "Bez mikrofónu. Hodnotí sa iba tvoj výber.", "Bez mikrofonu. Hodnotí se jen tvůj výběr.");
     }
     // The orb breathes with the voice and the ring fills with what was heard. It draws only while listening.
@@ -19794,6 +19801,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       capture?.stop("done");
       show("skipped");
       open(true);
+    });
+    // After a skipped listening: the switch, right where it is needed. The next questions come without the orb.
+    mute.addEventListener("click", () => {
+      voice.off();
+      show("muted");
     });
     // Stops a playback at once and lets the kept answer go. The shell calls it on pause, on a hidden page, at a
     // new question and when the game is left; the step's end calls it too.
@@ -19893,7 +19905,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         ${
           listen
             ? `<div class="vo-listen" data-state="idle">${orb}<div class="vo-heard"><strong class="vo-status" role="status"></strong><small class="vo-note"></small>
-            <div class="vo-tools">${button("vo-again", window.PipVoice.icon + t("Listen to me", "Počúvaj ma", "Poslouchej mě"))}${button("vo-hear", t("Hear yourself", "Vypočuj si seba", "Poslechni si sebe"), "hidden")}</div></div></div>`
+            <div class="vo-tools">${button("vo-again", window.PipVoice.icon + t("Listen to me", "Počúvaj ma", "Poslouchej mě"))}${button("vo-hear", t("Hear yourself", "Vypočuj si seba", "Poslechni si sebe"), "hidden")}${button("vo-mute", t("Turn the microphone off", "Vypnúť mikrofón", "Vypnout mikrofon"), "hidden")}</div></div></div>`
             : ""
         }
         ${button("vo-start", t("Show choices", "Zobraziť možnosti", "Zobrazit možnosti"), listen ? "disabled" : "")}
@@ -28765,7 +28777,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       // How a game never played starts: "find" searches for the level, "choose" starts at a picked one.
       newGame: "find",
       // The microphone switch, and Pitch Match answered by singing. Only these settings are kept, never sound.
-      mic: false,
+      mic: true,
       sing: false,
       // The slot ("daily" or a game's id) of the set whose question is on screen, so a page the phone closes in
       // the middle of a set opens again at that question. It goes when the player leaves the game.
@@ -28795,7 +28807,8 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     saved.manual ??= false;
     saved.visual ??= false;
     if (!["find", "choose"].includes(saved.newGame)) saved.newGame = "find";
-    saved.mic = saved.mic === true;
+    // The microphone is on unless the player turned it off or it was refused.
+    saved.mic = saved.mic !== false;
     saved.sing = saved.sing === true;
     // From 2.6 the set on screen is kept. Older saves, and anything else, start on the home.
     if (saved.onScreen !== "daily" && !ids.includes(saved.onScreen)) saved.onScreen = null;
@@ -29130,7 +29143,9 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     // the speed bonus, so it never scores more than the same answer on the clock.
     const helped = !!measurement?.reshown;
     const fixed = !paced || (run.id === "shift" && !round);
-    const speed = helped
+    // Skipping the listening leaves the answer its base points and level, without a bonus, so
+    // it never earns more than the same answer spoken.
+    const speed = helped || measurement?.reason === "unheard"
       ? 0
       : fixed
         ? 0.5
@@ -29482,17 +29497,18 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
         data.assisted = true;
         data.reason ||= reason || "help";
         // Replaying the study phase, revealing a clue and a reminder of the rule or map show
-        // the task again; skipping the listening the microphone was waiting for is help of the
-        // same weight. Reopening a question starts it again, which shows the task again only
+        // the task again. Reopening a question starts it again, which shows the task again only
         // in a game marked hidesTask: its question shows something (a pattern, cards, faces,
         // motion, a rule, a route, facts, spoken lines or a melody) and hides it before the
         // answer. Elsewhere it stays an ordinary answer: help on the clock, so a timed game
-        // drops its speed bonus and a game without a clock keeps its fixed bonus.
-        if (["replay", "clue", "reminder", "unheard"].includes(reason) || (reason === "resume" && window.PipGames[id]?.hidesTask)) {
+        // drops its speed bonus and a game without a clock keeps its fixed bonus. Skipping the
+        // listening the microphone was waiting for shows nothing: it costs the answer's bonus.
+        const shows = ["replay", "clue", "reminder"].includes(reason) || (reason === "resume" && window.PipGames[id]?.hidesTask);
+        if (shows || reason === "unheard") {
           // The answer's note names the help that cost its bonus, not an earlier reopening that
           // kept it (a question reopened where nothing hides, then Skip listening or a clue).
           if (!data.reshown) data.reason = reason;
-          data.reshown = true;
+          if (shows) data.reshown = true;
         }
       },
       // What the microphone measured: when speaking started, the longest pause and the voiced
@@ -31049,7 +31065,9 @@ window.PipExample = function PipExample(id, t) {
       if (reveal) reveal.textContent = t("Reveal", "Riešenie", "Řešení");
       const privacy = stage.querySelector(".vo-privacy");
       if (privacy)
-        privacy.textContent = t("No microphone is used.", "Mikrofón sa nepoužíva.", "Mikrofon se nepoužívá.");
+        privacy.textContent = ctx.listens
+          ? t("Witmix does not listen in this guided round. It does in the game after it.", "V ukážkovom kole Witmix nepočúva, v hre po ňom áno.", "V ukázkovém kole Witmix neposlouchá, ve hře po něm ano.")
+          : t("No microphone is used.", "Mikrofón sa nepoužíva.", "Mikrofon se nepoužívá.");
       paint();
     }
     toggle.addEventListener("click", () => {
@@ -34320,13 +34338,19 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       onRelease: (drop) => {
         owner.drop = drop;
       },
+      // The switch, from the question itself.
+      off() {
+        state.mic = false;
+        micNote = "";
+        save();
+      },
     };
   }
   function levels() {
     modal(
       t("Adaptive training", "Prispôsobivý tréning", "Adaptivní trénink"),
       `<p>${t("Each game has its own level from 1 to 30. A new game starts with Find my level: a right answer jumps several levels ahead, a miss steps back, and the jumps get smaller until your level is clear. A set or two is usually enough.", "Každá hra má vlastnú úroveň od 1 do 30. Nová hra začína voľbou Zistiť moju úroveň: správna odpoveď ťa posunie o niekoľko úrovní vyššie, chyba nižšie a skoky sa zmenšujú, kým sa neukáže tvoja úroveň. Zvyčajne na to stačí jedna či dve série.", "Každá hra má vlastní úroveň od 1 do 30. Nová hra začíná volbou Zjistit mou úroveň: správná odpověď tě posune o několik úrovní výš, chyba níž a skoky se zmenšují, dokud se neukáže tvá úroveň. Obvykle stačí jedna nebo dvě série.")}</p>
-      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down. Help has a price. After Replay, Slow, Step by step, Show clue, Skip listening or a rule or map reminder, a right answer earns only the base 75 points. It does not raise your level, set a record or earn a badge, and a miss counts as usual. The same goes for a puzzle that hides what you must remember, such as a pattern, a melody or a route, when you leave it and come back, because it then shows everything again. Each puzzle allows one Replay or Slow. Any other puzzle you leave and reopen, a preview or an extra test only costs the speed bonus.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú. Pomoc niečo stojí. Po ťuknutí na Znova, Pomaly, Krok za krokom, Zobraziť pomôcku, Preskočiť počúvanie alebo po pripomenutí pravidla či mapy získa správna odpoveď iba základných 75 bodov. Nezvýši úroveň, neprinesie rekord ani odznak a chyba sa počíta ako vždy. Rovnako je to pri úlohe, ktorá skryje, čo si máš zapamätať, napríklad vzor, melódiu alebo trasu, keď ju opustíš a vrátiš sa k nej, lebo ti potom všetko ukáže znova. Každá úloha dovolí jedno Znova alebo Pomaly. Pri inej úlohe, ktorú opustíš a znova otvoríš, pri náhľade alebo pokuse navyše prídeš len o bonus za rýchlosť.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují. Pomoc něco stojí. Po klepnutí na Znovu, Pomalu, Krok za krokem, Zobrazit nápovědu, Přeskočit poslech nebo po připomenutí pravidla či mapy získá správná odpověď jen základních 75 bodů. Nezvýší úroveň, nepřinese rekord ani odznak a chyba se počítá jako vždy. Stejné je to u úlohy, která skryje, co si máš zapamatovat, například vzor, melodii nebo trasu, když ji opustíš a vrátíš se k ní, protože ti pak vše ukáže znovu. Každá úloha dovolí jedno Znovu nebo Pomalu. U jiné úlohy, kterou opustíš a znovu otevřeš, u náhledu nebo pokusu navíc přijdeš jen o bonus za rychlost.")}</p>
+      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down. Help has a price. After Replay, Slow, Step by step, Show clue or a rule or map reminder, a right answer earns only the base 75 points. It does not raise your level, set a record or earn a badge, and a miss counts as usual. The same goes for a puzzle that hides what you must remember, such as a pattern, a melody or a route, when you leave it and come back, because it then shows everything again. Each puzzle allows one Replay or Slow. Any other puzzle you leave and reopen, a preview, an extra test or Skip listening only costs the speed bonus.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú. Pomoc niečo stojí. Po ťuknutí na Znova, Pomaly, Krok za krokom, Zobraziť pomôcku alebo po pripomenutí pravidla či mapy získa správna odpoveď iba základných 75 bodov. Nezvýši úroveň, neprinesie rekord ani odznak a chyba sa počíta ako vždy. Rovnako je to pri úlohe, ktorá skryje, čo si máš zapamätať, napríklad vzor, melódiu alebo trasu, keď ju opustíš a vrátiš sa k nej, lebo ti potom všetko ukáže znova. Každá úloha dovolí jedno Znova alebo Pomaly. Pri inej úlohe, ktorú opustíš a znova otvoríš, pri náhľade, pokuse navyše alebo po ťuknutí na Preskočiť počúvanie prídeš len o bonus za rýchlosť.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují. Pomoc něco stojí. Po klepnutí na Znovu, Pomalu, Krok za krokem, Zobrazit nápovědu nebo po připomenutí pravidla či mapy získá správná odpověď jen základních 75 bodů. Nezvýší úroveň, nepřinese rekord ani odznak a chyba se počítá jako vždy. Stejné je to u úlohy, která skryje, co si máš zapamatovat, například vzor, melodii nebo trasu, když ji opustíš a vrátíš se k ní, protože ti pak vše ukáže znovu. Každá úloha dovolí jedno Znovu nebo Pomalu. U jiné úlohy, kterou opustíš a znovu otevřeš, u náhledu, pokusu navíc nebo po klepnutí na Přeskočit poslech přijdeš jen o bonus za rychlost.")}</p>
       <p>${t("Earn 75 points plus 5 per level for each hit, with a bonus of up to 25 for speed. There’s no deadline. Speaking, listening, Pulse Trace, Motion Trace, Afterimage, Layers, Standing Orders, Blind Navigator and Shift Plan use a fixed bonus. With the microphone on, a spoken answer earns its speed bonus by how soon you start to speak and how short your longest pause is. You can turn speed scoring off for all games. N-Back updates after the full set.", "Každá správna odpoveď znamená 75 bodov, 5 za každú úroveň a bonus do 25 za rýchlosť. Čas nie je obmedzený. Pevný bonus majú hry na reč a počúvanie, Stopa pulzu, Sledovanie pohybu, Dozvuk obrazu, Vrstvy, Stále pokyny, Navigácia naslepo a Plán rozvozu. So zapnutým mikrofónom získa vyslovená odpoveď bonus za rýchlosť podľa toho, ako skoro začneš hovoriť a aká krátka je tvoja najdlhšia pauza. Hodnotenie rýchlosti môžeš vypnúť pre všetky hry. N-späť upraví úroveň až po sérii.", "Za správnou odpověď získáš 75 bodů, 5 za každou úroveň a bonus až 25 za rychlost. Čas není omezen. Hry na řeč, poslech a vybrané úlohy s pohybem či pamětí mají pevný bonus. Se zapnutým mikrofonem získá vyslovená odpověď bonus za rychlost podle toho, jak brzy začneš mluvit a jak krátká je tvá nejdelší pauza. Hodnocení rychlosti můžeš vypnout pro všechny hry. U hry N zpět se úroveň mění až po celé sérii.")}</p>
       <p>${t("Daily sessions revisit weaker skills and games you haven’t played in a while. A corrected question comes back after 1, 3, 7 and 14 days. Open Progress to review missed questions. Practice and retries leave your level unchanged. Scores measure performance in these games.", "Denné tréningy kombinujú slabšie zručnosti s hrami, ktoré si dlhšie nehral. Opravená úloha sa vráti po 1, 3, 7 a 14 dňoch. Chyby si zopakuješ v časti Pokrok. Opakovanie ani cvičenie nemenia úroveň. Výsledky opisujú výkon v týchto hrách.", "Denní trénink střídá slabší dovednosti s hrami, které už nějakou dobu nehraješ. Opravená úloha se vrací po 1, 3, 7 a 14 dnech. Chyby si můžeš zopakovat v sekci Pokrok. Opakování ani cvičení nemění úroveň. Výsledky popisují výkon v těchto hrách.")}</p>`,
     );
@@ -34905,8 +34929,9 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       return session.stop;
     }
     Object.assign(ctx, { root, hint, tone, finish, after, listen, quiet: !!state.quiet, sound: !!mutedContext && !state.quiet });
-    // The microphone, when it is on: never in a guided round.
-    ctx.voice = state.mic && !lesson ? voiceFor(play, play.round) : null;
+    // The microphone, when it is on and this place has one: never in a guided round, which says so.
+    ctx.listens = state.mic && micReady();
+    ctx.voice = ctx.listens && !lesson ? voiceFor(play, play.round) : null;
     ctx.sing = !!state.sing;
     const targetMs = lesson ? 0 : P.target(state, run, ctx);
     const offset = run.elapsed;

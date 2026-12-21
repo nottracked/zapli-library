@@ -20,8 +20,8 @@ for (const [locale, language, session, exit, pause, story, find] of [
   assert.ok(main.innerHTML.includes(story));
   assert.ok(main.innerHTML.includes(">" + exit + "</button>"));
 }
-// A refused microphone: the switch stays off and its sentence says where to allow it, without a menu path that
-// differs between phones.
+// The microphone switch starts on. Turned off and on again where the microphone is refused, it stays off and its
+// sentence says where to allow it, without a menu path that differs between phones.
 const refused = {
   mediaDevices: {
     getUserMedia: async () => {
@@ -35,6 +35,9 @@ for (const [locale, where] of [
   ["cs-CZ", "Pokud ho chceš používat, povol mikrofon pro Witmix v oprávněních tohoto nástroje v Zapli."],
 ]) {
   const { tap, sheet } = await page(locale, true, null, { navigator: refused, AudioContext: function () {} });
+  tap("settings");
+  assert.match(sheet.innerHTML, /<button data-action="mic" role="switch" aria-checked="true" class="toggle">/);
+  tap("mic");
   tap("settings");
   assert.match(sheet.innerHTML, /<button data-action="mic" role="switch" aria-checked="false" class="toggle">/);
   tap("mic");

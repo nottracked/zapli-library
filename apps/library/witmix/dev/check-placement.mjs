@@ -252,8 +252,8 @@ for (const [id, stop] of [
   const restored = T.restore(clone(old));
   assert.equal(restored.newGame, "find");
   assert.equal(restored.contentVersion, "2.6");
-  // 2.5 adds the microphone switch and the singing choice, both off; 2.6 the set on screen, none.
-  assert.equal(restored.mic, false);
+  // 2.5 adds the microphone switch, on, and the singing choice, off; 2.6 the set on screen, none.
+  assert.equal(restored.mic, true);
   assert.equal(restored.sing, false);
   assert.equal(restored.onScreen, null);
   delete restored.mic;
