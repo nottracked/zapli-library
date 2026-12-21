@@ -5,8 +5,11 @@
 // It moves by transform and opacity only (css/app.css, .wheel-title).
 
 /** How long the title stays, in milliseconds: the moving one, and the still one of reduced motion. */
-export const TITLE_MS = 1200;
-export const TITLE_STILL_MS = 900;
+export const TITLE_MS = 2200;
+export const TITLE_STILL_MS = 1500;
+// The card's way in and its way out; between them it stands fully shown, long enough to read the number.
+const IN_MS = 260;
+const OUT_MS = 340;
 
 /**
  * The title's words for a wheel `g` ({ kind, day, puzzle }): an endless wheel's word and its number in the game's
@@ -75,12 +78,12 @@ export function createTitle(layer, { still }) {
     run(
       card,
       [
-        { opacity: 0, transform: "translateY(18px) scale(0.84)" },
-        { opacity: 1, transform: "translateY(0) scale(1.03)", offset: 0.18 },
-        { opacity: 1, transform: "translateY(0) scale(1)", offset: 0.78 },
+        { opacity: 0, transform: "translateY(18px) scale(0.84)", easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+        { opacity: 1, transform: "translateY(0) scale(1.03)", offset: IN_MS / TITLE_MS, easing: "ease-out" },
+        { opacity: 1, transform: "translateY(0) scale(1)", offset: 1 - OUT_MS / TITLE_MS, easing: "ease-in" },
         { opacity: 0, transform: "translateY(-14px) scale(1.08)" },
       ],
-      { duration: TITLE_MS, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+      { duration: TITLE_MS },
     );
     const num = card.querySelector(".wt-num, .wt-line");
     run(

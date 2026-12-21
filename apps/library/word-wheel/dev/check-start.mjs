@@ -330,7 +330,15 @@ ok(/showCue\(nextCue\(\{ show, settled: !finishing && performance\.now\(\) >= se
   eq(layer.children.length, 1, "a new wheel shows its title");
   eq(card && card.children.slice(0, 2).map((c) => c.textContent), ["Wheel", "40"], "the title says the wheel and its number");
   ok(made.some((el) => el.anims.length), "the title moves in");
-  ok(made.every((el) => el.anims.every((a) => a.frames.every((f) => Object.keys(f).every((p) => ["opacity", "transform", "offset"].includes(p))))), "the title moves by transform and opacity only");
+  ok(made.every((el) => el.anims.every((a) => a.frames.every((f) => Object.keys(f).every((p) => ["opacity", "transform", "offset", "easing"].includes(p))))), "the title moves by transform and opacity only");
+  // The title can be read: its card stands fully shown for 1.4 s or more, in true time (no easing over the whole run).
+  {
+    const run = card.anims[0];
+    const shown = run.frames.filter((f) => f.opacity === 1);
+    const even = !run.options.easing || run.options.easing === "linear";
+    ok(even && (shown[shown.length - 1].offset - shown[0].offset) * run.options.duration >= 1400, "the title stands long enough to read");
+    ok(TITLE_STILL_MS >= 1400, "and so does the still one");
+  }
   title.show({ word: "Wheel", number: "41", line: "" }, rect, { letters: 7 });
   eq(layer.children.length, 1, "a quick Next wheel never stacks two titles");
   listeners.get("pointerdown")();

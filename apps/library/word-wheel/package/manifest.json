@@ -97,7 +97,7 @@
         "sha256": "b4259318884385c9d6a2f1d693f1f9860a20b5c51efac7d7d14d534d82b06abf",
         "size": 3222
       },
-      "js/ui/title.mjs": { "sha256": "2d4a578e3b52a53d20649d97512cce1fdc62085b9ff679f1831bd1eb27740217", "size": 4834 },
+      "js/ui/title.mjs": { "sha256": "2983bb1784a6bb3f7a52ef14462bf496be4de078d44705c62e230450a2b9e811", "size": 5048 },
       "js/ui/wheel-view.mjs": {
         "sha256": "e467eaa7897c5240fb5644dbdb4c720c7a4a5d30caaf9b1d566d70f24be28b96",
         "size": 12612
