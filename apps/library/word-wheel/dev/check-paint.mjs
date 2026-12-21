@@ -3,10 +3,18 @@
 //  - no noise filter (feTurbulence) and no SVG filter anywhere in the package: the paper grain is a small picture
 //    (css/grain-*.png, made by dev/make-grain.mjs);
 //  - CSS filters only on the start screen's pictures, which are painted once (FILTER_OK), and no backdrop filter;
-//  - the page's light and grain are drawn by body::before on a layer of their own, and body itself paints one colour;
+//  - the page's light and grain are drawn by body::before, painted with the page (absolute, no layer of its own: a
+//    full-screen layer under the screens made the phone blend two more screens of pixels in every frame), and body
+//    itself paints one colour;
 //  - what changes during play has its layer (LAYERS), and the layers stay few;
-//  - animations move transform and opacity only (and the few colour and dash changes in KEYFRAME_OK, each inside a
-//    small layer); transitions never animate a shadow, a filter, a background picture or a size.
+//  - a letter of the wheel is a layer, and its lit face (.tile::after, with its own copy of the letter) is another:
+//    choosing, lighting and fading letters change transform and opacity only, never a colour, a border or a shadow,
+//    so making a word paints nothing (on the phone each such repaint made the next frame wait for the graphics chip,
+//    and the frames that followed stayed a frame late);
+//  - animations move transform and opacity only (and the dash of the swipe's beads, inside its small layer);
+//    transitions never animate a colour on the play screen's buttons, a shadow, a filter, a background picture or a
+//    size;
+//  - the burst's rays are a small canvas drawn once and grown by the animation, not shapes painted at full size.
 // Run: node dev/check-paint.mjs
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -19,11 +27,15 @@ const problems = [];
 // Selectors that may carry a CSS filter: pictures of the start screen, painted once when it shows.
 const FILTER_OK = new Set([".brand-art", ".play-orb .ico", ".entry .ico", ".art-arc"]);
 // Selectors that must make a compositor layer (will-change), so a change repaints only them.
-const LAYERS = ["body::before", ".progress", ".clock", ".segs", ".board", ".line", ".wheel svg.lines", ".corner"];
-// Nine for play (above), six for effects that live a second (flying letters, the burst, the title card).
-const MAX_WILL_CHANGE = 16;
+const LAYERS = [".progress", ".clock", ".segs", ".board", ".line", ".wheel svg.lines", ".corner", ".tile", ".tile::after"];
+// Eleven for play (above), six for effects that live a second (flying letters, the burst, the title card).
+const MAX_WILL_CHANGE = 17;
 // Keyframes that may change more than transform and opacity, and what.
-const KEYFRAME_OK = { tick: ["color"], "linger-tile": ["color"], beads: ["stroke-dashoffset"] };
+const KEYFRAME_OK = { beads: ["stroke-dashoffset"] };
+// What the states of a letter may change: its stone moves, its lit face fades (css/app.css, .tile).
+const TILE_STATE_OK = new Set(["transform", "animation", "animation-delay", "opacity"]);
+// What the letters and the round buttons of the play screen may animate in a transition.
+const PLAY_TRANSITION_OK = new Set(["transform", "opacity", "left", "top"]);
 
 function files(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -78,7 +90,18 @@ for (const { selectors, decls } of rules) {
       problems.push(`${where}: transition of ${bad.trim()}`);
   }
   if (selectors.includes("body") && /url\(|gradient\(/.test(decls.get("background") || decls.get("background-image") || ""))
-    problems.push("body paints a picture or a gradient: the page's light belongs to body::before, on its own layer");
+    problems.push("body paints a picture or a gradient: the page's light belongs to body::before");
+  // A letter's states, its lit face's states aside, move and fade only.
+  for (const s of selectors) {
+    if (!/\.tile\.|\.tile:not|\.wheel\.\w+ \.tile/.test(s) || /::?(after|before)\b/.test(s) || /:focus/.test(s)) continue;
+    for (const p of decls.keys())
+      if (!TILE_STATE_OK.has(p)) problems.push(`${s}: sets ${p}; a letter's state may move it or fade its lit face only`);
+  }
+  if (selectors.some((s) => s === ".tile" || s === ".orb" || s === ".tile::after")) {
+    const t = decls.get("transition") || "";
+    for (const part of t.replace(/\([^)]*\)/g, "").split(",").map((x) => x.trim().split(/\s+/)[0]).filter(Boolean))
+      if (!PLAY_TRANSITION_OK.has(part)) problems.push(`${where}: transition of ${part} (repaints it every frame)`);
+  }
 }
 
 // ---- keyframes: transform and opacity
@@ -97,7 +120,20 @@ for (const sel of LAYERS) {
 }
 const before = rules.find((r) => r.selectors.includes("body::before"));
 if (!before || !/var\(--grain\)/.test(before.decls.get("background") || "")) problems.push("body::before does not draw the grain");
-if (!before || before.decls.get("position") !== "fixed") problems.push("body::before is not fixed to the screen");
+if (!before || before.decls.get("position") !== "absolute")
+  problems.push("body::before is not absolute: fixed, it becomes a full-screen layer of its own");
+for (const r of rules.filter((r) => r.selectors.includes("body::before")))
+  if (r.decls.has("will-change")) problems.push("body::before asks for a layer of its own: paint the page's light with the page");
+// ---- the lit face of a letter: its own copy of the letter, set by the wheel
+const face = rules.find((r) => r.selectors.includes(".tile::after"));
+if (!face || face.decls.get("content") !== "attr(data-l)") problems.push(".tile::after does not show the letter (attr(data-l))");
+if (!face || face.decls.get("opacity") !== "0") problems.push(".tile::after is not hidden until the letter is chosen");
+if (!/\.dataset\.l\s*=/.test(readFileSync(join(pkg, "js", "ui", "wheel-view.mjs"), "utf8")))
+  problems.push("js/ui/wheel-view.mjs does not give each letter its data-l");
+// ---- the burst's rays: a canvas drawn once
+const fx = readFileSync(join(pkg, "js", "ui", "fx.mjs"), "utf8");
+if (!/createElement\("canvas"\)/.test(fx) || /setAttribute\("class", "rays"\)/.test(fx))
+  problems.push("js/ui/fx.mjs: the burst's rays are not a canvas drawn once");
 const count = willChange.reduce((n, r) => n + r.selectors.length, 0);
 if (count > MAX_WILL_CHANGE) problems.push(`${count} selectors ask for a layer of their own; at most ${MAX_WILL_CHANGE}`);
 
@@ -121,6 +157,7 @@ if (problems.length) {
 } else {
   console.log(
     `paint: no noise filter, filters only on ${FILTER_OK.size} start-screen pictures, ${count} layer selectors, ` +
-      `${keyframes.size} keyframes on transform and opacity, grain pictures in place`,
+      `${keyframes.size} keyframes on transform and opacity, letters that change by transform and opacity only, ` +
+      `the page's light painted with the page, the rays a canvas, grain pictures in place`,
   );
 }

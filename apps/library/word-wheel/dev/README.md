@@ -154,21 +154,33 @@ date (`rng.mjs`); a new word list changes the wheels of days not yet played.
 
 ## The look and what it costs to paint
 
-A phone's web view draws the page's tiles on one processor core, inside the frame it is about to show, so a large or
-richly painted area that has to be drawn again costs the frame; a computer's graphics chip hides that. Three rules keep
-the look and its cost apart:
+Inside an app, a phone's web view paints the tiles that changed while the frame it is about to show waits for them,
+so a large or richly painted area that has to be drawn again costs that frame; a computer hides it. One repaint of a
+large, richly shadowed layer (all five letters of the wheel, about 35 ms on a mid-range phone) makes the frame late,
+and while an animation keeps drawing, every frame after it stays one frame late too, because the screen's queue of
+frames never empties. These rules keep the look and its cost apart:
 
-- **The page's light and grain are painted once.** They sit on `body::before`, fixed to the screen on a layer of its
-  own; the screens are drawn over it and never through it. The grain is a picture of 128 × 128 pixels, shown at
-  64 CSS pixels and repeated: `dev/make-grain.mjs` makes it from the fractal noise of SVG's feTurbulence (the
-  reference code of the SVG 1.1 specification, the same base frequency and octaves the page used to work out at
-  paint time), so a phone draws it from its image cache.
+- **The page's light and grain are painted with the page.** `body::before` draws them under the screens, positioned
+  absolute, without a layer of its own: as a fixed layer it made the phone blend two more full screens of pixels in
+  every frame (the light's layer and the one the screens' content then needed above it), about 1.7 ms of the graphics
+  chip a frame. The page itself is not painted again during play, because what changes has its own layer (below).
+  The grain is a picture of 128 × 128 pixels, shown at 64 CSS pixels and repeated: `dev/make-grain.mjs` makes it from
+  the fractal noise of SVG's feTurbulence (the reference code of the SVG 1.1 specification, the same base frequency
+  and octaves the page used to work out at paint time), so a phone draws it from its image cache.
 - **What changes during play has a small layer of its own**: the count, the clock and the line of found words, the
-  crossword, the word line, the swipe's trail and each corner button. A timer tick, a letter or a find repaints that
-  layer only, never the page, the wheel or the cards under it.
+  crossword, the word line, the swipe's trail, each corner button and each letter of the wheel. A timer tick, a letter
+  or a find repaints that layer only, never the page, the wheel or the cards under it.
+- **A letter changes by transform and opacity only.** Its lit copper face is `.tile::after`, a second small layer with
+  its own copy of the letter (`data-l`, set by `js/ui/wheel-view.mjs`), which fades in over the stone. Choosing,
+  lighting and fading a letter never changes a colour, a border or a shadow, so making a word repaints nothing on the
+  wheel. Layers stay for the whole game: a layer made for a short animation has to be painted when it appears, and the
+  one under it again when it goes. The round buttons change colour at once rather than over 140 ms, and the count's
+  jump moves it without a colour flash, for the same reason.
 - **No filter on what play shows.** Glows and shadows that a filter drew (the bulb's filament, the jar's shadow and its
   light, the sparks) are drawn as strokes, box shadows of simple shapes or part of the picture. Only the start
-  screen's pictures, painted once when it shows, keep theirs. Animations move transform and opacity.
+  screen's pictures, painted once when it shows, keep theirs. Animations move transform and opacity. The burst's rays
+  behind a found word are drawn once on a canvas of 512 × 512 pixels that the animation grows and turns; as shapes
+  they were painted at their full size, several million pixels, for every find.
 
 `dev/measure-paint.mjs` measures it: headless Chrome with GPU rasterization off and one raster thread, the phone's
 size (412 × 915 at device scale 2.625), touch input, and every changed tile drawn whole (as a phone's web view was
@@ -179,6 +191,10 @@ the tiles drawn and the main thread's paint and layer work; `--off grain,shadow,
 `--layers` lists the layers and their memory and `--by-layer` names the layers that took the time. A phone's core is
 several times slower than a computer's, so a small repaint should stay well under 2 ms here and a swipe's frames under
 about 3 ms. `dev/check-paint.mjs` keeps these rules without a browser.
+
+The numbers that count come from a phone: inside the app, frame times from the phone's own frame statistics (the
+median frame, the slowest tenth and the share of frames late by more than one frame) while letters are tapped, the
+wheel is swiped and words are found. A desktop browser or an emulator draws on a fast computer and hides all of this.
 
 ## The screens
 

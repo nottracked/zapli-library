@@ -177,6 +177,8 @@ export function createWheel(root, { onChange, onSubmit, onLetter, letterLabel, a
       b.type = "button";
       b.className = "tile";
       b.textContent = display(tile);
+      // The lit face's copy of the letter (css/app.css, .tile::after).
+      b.dataset.l = display(tile);
       b.dataset.i = String(i);
       b.setAttribute("aria-label", letterLabel(display(tile)));
       b.setAttribute("aria-pressed", "false");
