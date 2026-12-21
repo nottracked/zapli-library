@@ -621,10 +621,10 @@ function showScreen(name) {
     document.querySelectorAll("dialog[open]").forEach((dlg) => closeDialog(dlg));
     saveGame(true);
     renderStart();
-    $("btn-continue").focus({ preventScroll: true });
+    moveFocus($("btn-continue"));
   } else {
     window.requestAnimationFrame(sizeWheel);
-    $("btn-back").focus({ preventScroll: true });
+    moveFocus($("btn-back"));
   }
   syncClock();
 }
@@ -1282,7 +1282,7 @@ function askCell(key, el) {
   el.classList.add("pick");
   $("ask-left").textContent = tn("hintsLeft", hintsLeft(game.state));
   openPop($("dlg-ask"), el, "cell");
-  $("ask-yes").focus({ preventScroll: true });
+  moveFocus($("ask-yes"));
 }
 
 function hideAsk() {
@@ -1294,6 +1294,28 @@ function hideAsk() {
 // ---- dialogs
 
 const returnFocus = new WeakMap();
+
+// Focus the page moves itself (a new screen, a panel's first choice, back to what opened a panel) shows its ring only
+// while keys move around the page: after a touch, the Back key or no input at all it is marked, and css/app.css
+// draws no ring on it. A key that moves around the page (Tab, an arrow, Enter, Space) brings the ring back.
+const MOVE_KEYS = new Set(["Tab", "Enter", " ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"]);
+let keysMove = false;
+document.addEventListener(
+  "keydown",
+  (e) => {
+    if (!MOVE_KEYS.has(e.key)) return;
+    keysMove = true;
+    document.querySelectorAll("[data-page-focus]").forEach((el) => el.removeAttribute("data-page-focus"));
+  },
+  true,
+);
+document.addEventListener("pointerdown", () => (keysMove = false), true);
+
+function moveFocus(el) {
+  if (keysMove) el.removeAttribute("data-page-focus");
+  else el.setAttribute("data-page-focus", "");
+  el.focus({ preventScroll: true });
+}
 
 function openDialog(dlg) {
   if (dlg.open) return;
@@ -1353,7 +1375,7 @@ document.querySelectorAll("dialog").forEach((dlg) => {
     const el = returnFocus.get(dlg);
     returnFocus.delete(dlg);
     if (el && el.isConnected && typeof el.focus === "function" && !document.querySelector("dialog[open]")) {
-      el.focus({ preventScroll: true });
+      moveFocus(el);
     }
   });
   dlg.addEventListener("click", (e) => {
@@ -1595,7 +1617,7 @@ on("btn-lang", () => {
   openPop($("dlg-lang"), $("btn-lang"), "pill");
   $("btn-lang").setAttribute("aria-expanded", "true");
   const current = document.querySelector('.lang-row[aria-current="true"]');
-  if (current) current.focus({ preventScroll: true });
+  if (current) moveFocus(current);
 });
 $("dlg-lang").addEventListener("close", () => $("btn-lang").setAttribute("aria-expanded", "false"));
 document.querySelectorAll(".lang-row").forEach((row) =>

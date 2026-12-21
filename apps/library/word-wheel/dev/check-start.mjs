@@ -321,6 +321,17 @@ for (const name of ["cue-ring", "cue-breath"]) {
 }
 ok(/on\("btn-next", \(\) => \{\s*showCue\(""\);/.test(main), "a tap on Next wheel stops the pulse at once");
 
+// Focus the page moves itself (a new screen, a panel's first choice, back to what opened a panel) goes through one
+// function, which marks it while no key moves around the page; such focus shows no ring.
+{
+  const own = main.replace(/\nfunction moveFocus\(el\) \{[\s\S]*?\n\}\n/, "\n");
+  ok(own !== main, "the page has a function that moves focus");
+  eq((own.match(/\.focus\(/g) || []).length, 0, "the page moves focus only through it");
+  const ring = css.indexOf("button:focus-visible,");
+  const quiet = /\n\[data-page-focus\]:focus-visible \{\s*outline: none;\s*\}/.exec(css);
+  ok(quiet && quiet.index > ring, "focus the page moved shows no ring, over the ring rule");
+}
+
 // The loading panel fills the play screen while a wheel is made and after it could not be made; the back arrow stays
 // on top of it, so it still leads to the start screen (a phone without a Back key has no other way out).
 {

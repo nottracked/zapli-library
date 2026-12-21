@@ -569,6 +569,10 @@ input:focus-visible + span,
     outline: 3px solid var(--ring);
     outline-offset: 2px;
 }
+/* Focus the page moved itself after a touch or the Back key: no ring (js/main.mjs, moveFocus). */
+[data-page-focus]:focus-visible {
+    outline: none;
+}
 .sprite {
     position: absolute;
     width: 0;

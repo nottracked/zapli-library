@@ -23,7 +23,7 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "e08fbdf0fa59ac34e9b175c8b2c1a2bd97f1bf162951e4795cb0df000551385b", "size": 83138 },
+      "css/app.css": { "sha256": "32d9c0c4ac473e5ada30bb657c3d53271d0280e468142d63c58339bb86bc41d1", "size": 83292 },
       "data/meanings-cs.txt": {
         "sha256": "374a605ffa5f202309c8631c0c196c82ad68beac818cfdc0704860bfef55e6b7",
         "size": 175762
@@ -74,7 +74,7 @@
         "sha256": "deff2d0ad4fdc1bcec8ac2bc41f6ecb295650f01adb865f42ce8daaead8521f9",
         "size": 1993
       },
-      "js/main.mjs": { "sha256": "7e3796ab2acfe84af5c9b625b023664972d726f7cb13fab53ef4226c44807f0c", "size": 68056 },
+      "js/main.mjs": { "sha256": "736d906e1d1a009bcf620998551ebdaa108bceb5e9cd2f0cee73672de49a2fab", "size": 68911 },
       "js/ui/calendar-view.mjs": {
         "sha256": "bacdc7ebc30f1e8574bb26aa47e873f26fe638e969ce8c115b2dd37589bc73d3",
         "size": 2535

@@ -5,6 +5,7 @@
 //  - a wheel still being made when the player goes back, or goes back and switches the word language, is dropped,
 //    and the start screen, today's wheel and Continue then belong to the language chosen;
 //  - the back arrow leads to the start screen while a wheel is being made and after it could not be made;
+//  - focus the page moves itself after a touch or the Back key shows no ring; once keys move around the page, it does;
 //  - where the worker cannot start, the page makes its wheels and counts the journey itself in short slices: it is
 //    never blocked for long, and Continue never waits for the count.
 // Run: node dev/check-flow.mjs
@@ -93,6 +94,8 @@ function createPage({ saved = {}, worker: canStart = true } = {}) {
         fire(t.listeners, "close");
       },
       click: () => fire(t.listeners, "click", { target: proxy }),
+      focus: () => (document.activeElement = proxy),
+      toggleAttribute: (k, on = !(k in t.attrs)) => (on ? (t.attrs[k] = "") : delete t.attrs[k], Boolean(on)),
     };
     const proxy = new Proxy(t, {
       get(target, prop) {
@@ -175,7 +178,12 @@ function createPage({ saved = {}, worker: canStart = true } = {}) {
   const document = {
     getElementById: byId,
     querySelector: (sel) => (sel === "dialog[open]" ? openDialogs()[0] || null : null),
-    querySelectorAll: (sel) => (sel === ".lang-row" ? langRows : sel === "dialog[open]" ? openDialogs() : []),
+    querySelectorAll: (sel) => {
+      if (sel === ".lang-row") return langRows;
+      if (sel === "dialog[open]") return openDialogs();
+      const attr = /^\[([\w-]+)\]$/.exec(sel); // elements with an attribute, among those the page knows by id
+      return attr ? [...els.values(), ...langRows].filter((e) => e.hasAttribute(attr[1])) : [];
+    },
     createElement: (tag) => element(tag),
     createElementNS: (_, tag) => element(tag),
     createDocumentFragment: () => element("fragment"),
@@ -272,10 +280,18 @@ function createPage({ saved = {}, worker: canStart = true } = {}) {
     /** A tap: the page's capture listeners, then the element's click, and what it started settles. */
     async tap(target, { wait = true } = {}) {
       const el = typeof target === "string" ? byId(target) : target;
+      fire(listeners.document, "pointerdown", { target: el });
       fire(listeners.document, "pointerup", { target: el });
       el.click();
       if (wait) await settle();
     },
+    /** A key pressed on the element in focus. */
+    async key(key) {
+      fire(listeners.document, "keydown", { key, target: document.activeElement });
+      await settle();
+    },
+    /** The element in focus. */
+    focused: () => document.activeElement,
     /** The phone's Back: back in the page's history, or out of the game from its first entry. */
     async back() {
       history.back();
@@ -416,6 +432,26 @@ function solvedAt(lang, level) {
   await page.tap("btn-continue");
   await page.answer(made, endless);
   eq([page.screen, page.$("mode-label").textContent, page.$("loading").hidden], ["play", "Wheel 41", true], "Continue then plays the wheel");
+}
+
+// ---- focus the page moves itself: a ring only while keys move around the page
+{
+  const page = createPage({ saved: { settings: settings("en"), "progress-en": solvedAt("en", 40) } });
+  await page.start();
+  await page.tap("btn-continue");
+  const quiet = (id) => page.$(id).hasAttribute("data-page-focus");
+  eq([page.focused().id, quiet("btn-back")], ["btn-back", true], "after a touch, the back arrow the page focuses shows no ring");
+  await page.back();
+  eq([page.focused().id, quiet("btn-continue")], ["btn-continue", true], "after Back, Continue the page focuses shows no ring");
+  await page.key("Tab");
+  eq(quiet("btn-continue"), false, "a key that moves around the page brings the ring back");
+  await page.key("Enter");
+  page.$("btn-continue").click();
+  await page.advance(0);
+  eq([page.focused().id, quiet("btn-back")], ["btn-back", false], "with keys in use, the back arrow the page focuses shows its ring");
+  await page.tap("btn-back");
+  await page.advance(0);
+  eq([page.focused().id, quiet("btn-continue")], ["btn-continue", true], "a touch again: no ring");
 }
 
 // ---- a page whose worker cannot start: English wheel 600 with no cursor, while the journey is counted on the page
