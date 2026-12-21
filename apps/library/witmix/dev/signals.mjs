@@ -1,6 +1,5 @@
-// Generated sounds for the microphone checks and the browser's fake microphone: tones, voice-like tones with a
-// weak fundamental, vibrato, glides, noise, clicks and melodies. A seeded random source keeps every run the same, so
-// the checks are deterministic.
+// Generated sounds for the microphone checks: tones, voice-like tones with a weak fundamental, vibrato, glides, noise,
+// clicks and melodies. A seeded random source keeps every run the same, so the checks are deterministic.
 export const RATE = 48000;
 
 export function random(seed = 1) {
@@ -69,25 +68,4 @@ export function melody(notes, { ms = 320, gap = 90, lead = 400, harmonics = VOIC
   }
   pieces.push({ ms: 700 });
   return render(pieces);
-}
-
-// A 16-bit mono WAV file of a sound, for Chrome's fake microphone.
-export function wav(sound, rate = RATE) {
-  const data = Buffer.alloc(sound.length * 2);
-  for (let i = 0; i < sound.length; i++)
-    data.writeInt16LE(Math.round(Math.max(-1, Math.min(1, sound[i])) * 32767), i * 2);
-  const head = Buffer.alloc(44);
-  head.write("RIFF", 0);
-  head.writeUInt32LE(36 + data.length, 4);
-  head.write("WAVEfmt ", 8);
-  head.writeUInt32LE(16, 16);
-  head.writeUInt16LE(1, 20);
-  head.writeUInt16LE(1, 22);
-  head.writeUInt32LE(rate, 24);
-  head.writeUInt32LE(rate * 2, 28);
-  head.writeUInt16LE(2, 32);
-  head.writeUInt16LE(16, 34);
-  head.write("data", 36);
-  head.writeUInt32LE(data.length, 40);
-  return Buffer.concat([head, data]);
 }
