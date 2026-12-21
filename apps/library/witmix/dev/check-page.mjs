@@ -9,10 +9,20 @@ for (const language of ["en", "sk-SK", "cs-CZ"]) {
   assert.ok(main.innerHTML.includes("data-zapli-exit"));
   tap("settings");
   assert.ok(sheet.open);
-  assert.ok(sheet.innerHTML.includes("Witmix · 1.1.0"));
+  assert.ok(sheet.innerHTML.includes("Witmix · 1.2.0"));
+  // Settings has no microphone row: only Pitch Match uses one, and asks in its own sheet.
+  assert.doesNotMatch(sheet.innerHTML, /data-action="mic"|mic-row|mic-note/);
   const screens = [main.innerHTML, sheet.innerHTML];
-  // The sheet of a new game, with its two ways to start, and the help on levels.
+  // The sheet of a new game, with its two ways to start, a speaking game's with its note, Pitch Match's, and the help
+  // on levels. This stand-in has no microphone, so Pitch Match's sheet offers no singing.
   tap("game-lake");
+  screens.push(sheet.innerHTML);
+  tap("game-brief");
+  assert.match(sheet.innerHTML, /<small class="voice-note">[^<]+<\/small>/);
+  assert.doesNotMatch(sheet.innerHTML, /data-action="mic"/);
+  screens.push(sheet.innerHTML);
+  tap("game-echo");
+  assert.doesNotMatch(sheet.innerHTML, /sing-area|data-action="sing-/);
   screens.push(sheet.innerHTML);
   tap("levels");
   screens.push(sheet.innerHTML);
@@ -98,6 +108,11 @@ for (const [selector, round] of [
   [".shelf-toolbar button", false],
   [".hero-actions .focus-button", false],
   [".pt-recap .retry-button", false],
+  // Pitch Match's Sing and Stop, Replay, Show keys and the speed, and How to play over a game's title.
+  [".ear-controls button", false],
+  [".ear-actions button", false],
+  [".game-info", false],
+  [".rules-open", false],
 ]) {
   const sizes = rules
     .filter((rule) => rule.selectors.includes(selector))
@@ -114,6 +129,15 @@ for (const [selector, round] of [
 assert.match(html, /\.hero-plan i \{ white-space: nowrap; min-width: 2em; min-height: 2em;/);
 assert.match(html, /\.st-bar > div \{ order: 4; flex: 1 0 100%;/);
 assert.match(html, /\[data-zapli-exit\]\s*\{\s*min-height: 48px; min-width: 48px;/);
+// A segmented choice never breaks inside a word: a word may only wrap when it alone is wider than the row, and an
+// option that does not fit moves to another row. So does a sheet's one-word title beside its buttons.
+const rule = (selector) => rules.filter((r) => r.selectors.includes(selector)).map((r) => r.body).join(";");
+for (const selector of [".options button", ".mode-pick button", ".sheet-heading h2"])
+  assert.match(rule(selector), /overflow-wrap: break-word/, selector);
+assert.match(rule(".options"), /flex-wrap: wrap/);
+assert.match(rule(".sheet-heading"), /flex-wrap: wrap-reverse/);
+assert.match(rule(".sheet-tools"), /margin-inline-start: auto/);
+assert.match(rule(".sheet-heading h2"), /flex: 1 1 0/);
 console.log(
-  "Passed home and settings controls, version, Exit support, readable session numbers, Play pinned in every game sheet, the level slider above it and 48 px targets.",
+  "Passed home and settings controls, version, Exit support, readable session numbers, Play pinned in every game sheet, the level slider above it, 48 px targets and whole words in choices.",
 );

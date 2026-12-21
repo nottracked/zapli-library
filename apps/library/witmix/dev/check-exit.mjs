@@ -76,7 +76,18 @@ context.readError = true;
 await context.requestExit();
 assert.deepEqual(events.splice(0), ["warn"]);
 context.readError = context.saveError = false;
+// Exit in the middle of a set: the set on screen is let go and saved first, so the next start opens on the home; a
+// close that fails keeps it, since the question is still on screen.
+context.state.onScreen = "lake";
+allow = false;
+await context.requestExit();
+assert.deepEqual(events.splice(0), ["ask", "save", "exit", "save"]);
+assert.equal(context.state.onScreen, "lake");
+allow = true;
+await context.requestExit();
+assert.deepEqual(events.splice(0), ["ask", "save", "exit"]);
+assert.equal(context.state.onScreen, null);
 context.document.hidden = true;
 await context.requestExit();
 assert.deepEqual(events.splice(0), []);
-console.log("Exit labels, write barrier, cancellation, retry and hidden screen passed.");
+console.log("Exit labels, write barrier, cancellation, retry, the set on screen and hidden screen passed.");

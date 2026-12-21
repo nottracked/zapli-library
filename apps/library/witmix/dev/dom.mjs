@@ -108,6 +108,9 @@ export class Element {
   get firstElementChild() {
     return this.children[0] ?? null;
   }
+  get lastElementChild() {
+    return this.children.at(-1) ?? null;
+  }
   get offsetWidth() {
     return 0;
   }
@@ -131,6 +134,14 @@ export class Element {
   appendChild(node) {
     this.adopt(node);
     return node;
+  }
+  before(...nodes) {
+    const list = this.parentNode?.children;
+    if (!list) return;
+    for (const node of nodes) {
+      node.parentNode = this.parentNode;
+      list.splice(list.indexOf(this), 0, node);
+    }
   }
   remove() {
     const list = this.parentNode?.children;
@@ -223,14 +234,18 @@ function parse(markup, document) {
   return root.children;
 }
 
-// Simple selectors: tag, .class, #id and [attribute], joined by spaces, in comma lists.
+// Simple selectors: tag, .class, #id, [attribute] and [attribute=value], joined by spaces, in comma lists.
+function attribute(node, text) {
+  const [name, value] = text.split("=");
+  return value === undefined ? node.attrs.has(name) : node.attrs.get(name) === unquote(value);
+}
 function compound(node, part) {
   const [, tag, rest] = part.match(/^([a-zA-Z][\w-]*|\*)?(.*)$/);
   if (tag && tag !== "*" && node.tagName !== tag.toUpperCase()) return false;
   for (const [, kind, name] of rest
     .matchAll(/([.#])([\w-]+)|\[([^\]]+)\]/g)
     .map((m) => [m[0], m[1] || "[", m[2] || m[3]]))
-    if (kind === "." ? !node.classList.contains(name) : kind === "#" ? node.id !== name : !node.attrs.has(name))
+    if (kind === "." ? !node.classList.contains(name) : kind === "#" ? node.id !== name : !attribute(node, name))
       return false;
   return true;
 }
