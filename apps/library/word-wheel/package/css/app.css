@@ -1,7 +1,8 @@
-/* Word Wheel: a warm paper page between two dark bands. The crossword takes the room above; the word row (delete,
-   the word, the tick) and the letter wheel sit together in thumb reach above the toolbar. Turned sideways, the
-   crossword stands beside the word and the wheel, and the toolbar becomes a rail at the side. Letter sizes follow the
-   Letter size setting (--ls), which starts from the phone's text size. */
+/* Word Wheel: two screens on a warm paper page. The start screen chooses (the journey, today's wheel, the word
+   language and the other places); the play screen only plays: one slim row, the crossword, one line for the word and
+   the messages, and the letter wheel with four buttons at its corners. Turned sideways, the crossword stands beside
+   the line and the wheel. Letter sizes follow the Letter size setting (--ls), which starts from the phone's text
+   size. */
 
 :root {
     color-scheme: light;
@@ -45,6 +46,112 @@
     --danger: #a3172e;
     --scrim: rgba(20, 10, 4, 0.6);
     --shadow: rgba(30, 14, 4, 0.3);
+    /* Materials: the page, the cards, the squares and the wheel, drawn with light and shade. */
+    --bg-top: #fdf8f1;
+    --bg-mid: #f8eee3;
+    --bg-bot: #f0dfcd;
+    --glow-a: rgba(233, 138, 79, 0.26);
+    --glow-b: rgba(255, 197, 49, 0.16);
+    --glow-c: rgba(180, 78, 20, 0.08);
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --brand-a: #c9661f;
+    --brand-b: #8f3a0b;
+    --pill-bg: rgba(255, 250, 244, 0.75);
+    --pill-line: rgba(150, 80, 30, 0.3);
+    --card-a: #fffbf6;
+    --card-b: #f6e8d9;
+    --card-line: rgba(150, 80, 30, 0.16);
+    --card-hi: rgba(255, 255, 255, 0.95);
+    --card-drop: 0 14px 30px rgba(120, 60, 20, 0.16), 0 2px 6px rgba(120, 60, 20, 0.08);
+    --j-a: #fff4e8;
+    --j-b: #fbe5d0;
+    --j-c: #f4d4b6;
+    --j-glow: rgba(233, 138, 79, 0.3);
+    --t-a: #fff6e6;
+    --t-b: #fbe9d3;
+    --t-c: #f5dbbf;
+    --t-glow: rgba(255, 197, 49, 0.4);
+    --track: rgba(120, 60, 20, 0.13);
+    --well-a: #ead9c7;
+    --well-b: #f7ede2;
+    --well-line: #d2b9a2;
+    --well-shadow: rgba(110, 60, 25, 0.3);
+    --well-hi: rgba(255, 255, 255, 0.85);
+    --sq-a: #c8641f;
+    --sq-b: #b3521a;
+    --sq-c: #923e0d;
+    --sq-ink: #ffffff;
+    --sq-hi: rgba(255, 226, 196, 0.55);
+    --sq-low: rgba(90, 30, 0, 0.35);
+    --sq-lip: #6b2c08;
+    --sq-drop: rgba(110, 50, 10, 0.3);
+    --sq-ts: 0 1px 0 rgba(80, 25, 0, 0.45);
+    --gloss: 0.2;
+    --ok-a: #3f8f6c;
+    --ok-b: #2f7a5b;
+    --ok-c: #23604a;
+    --ok-ink: #ffffff;
+    --ok-lip: #1b4a37;
+    --ok-glow: rgba(47, 122, 91, 0.35);
+    --face-a: #fffaf3;
+    --face-b: #f4e6d6;
+    --face-c: #e8d2bc;
+    --face-d: #dbc0a4;
+    --face-hi: rgba(255, 255, 255, 0.9);
+    --face-low: rgba(120, 60, 20, 0.16);
+    --groove-d: rgba(120, 60, 20, 0.15);
+    --groove-l: rgba(255, 255, 255, 0.7);
+    --rim-1: #9c5f33;
+    --rim-2: #d99a62;
+    --rim-3: #ffdab5;
+    --rim-4: #b8763f;
+    --rim-5: #c58550;
+    --rim-6: #e8b281;
+    --disc-drop: rgba(120, 60, 20, 0.3);
+    --disc-glow: rgba(233, 138, 79, 0.2);
+    --dash: rgba(150, 80, 30, 0.22);
+    --let-a: #fffdf9;
+    --let-b: #f7eee4;
+    --let-c: #e9d7c4;
+    --let-line: #d9c2ac;
+    --let-ink: #23170f;
+    --let-hi: rgba(255, 255, 255, 1);
+    --let-low: rgba(140, 80, 30, 0.16);
+    --let-lip: #c9ac90;
+    --let-drop: rgba(110, 55, 15, 0.26);
+    --let-ts: none;
+    --on-a: #e0782f;
+    --on-b: #bb581a;
+    --on-c: #96410d;
+    --on-line: #f0a066;
+    --on-ink: #ffffff;
+    --on-low: rgba(90, 30, 0, 0.35);
+    --on-ring: rgba(233, 138, 79, 0.3);
+    --on-glow: rgba(230, 120, 50, 0.45);
+    --on-lip: #6b2c08;
+    --on-ts: 0 1px 0 rgba(80, 25, 0, 0.45);
+    --trail-glow: rgba(233, 120, 50, 0.2);
+    --trail-halo: rgba(233, 120, 50, 0.34);
+    --trail-mid: #cf6a2a;
+    --trail-core: #fff3e4;
+    --orb-a: #fffdf9;
+    --orb-b: #f3e6d8;
+    --orb-c: #e4cfba;
+    --orb-line: #dbc4ae;
+    --orb-hi: rgba(255, 255, 255, 1);
+    --orb-low: rgba(140, 80, 30, 0.14);
+    --orb-drop: rgba(110, 55, 15, 0.24);
+    --glass-line: #8d6c56;
+    --bulb-a: rgba(255, 248, 236, 0.95);
+    --bulb-b: rgba(238, 222, 204, 0.9);
+    --line-a: rgba(255, 251, 246, 0.92);
+    --line-b: rgba(246, 236, 225, 0.92);
+    --line-hi: rgba(255, 255, 255, 0.9);
+    --line-edge: #e2cfbd;
+    --good-edge: rgba(180, 78, 20, 0.55);
+    --good-glow: rgba(233, 138, 79, 0.25);
+    --land-ring: rgba(255, 196, 80, 0.95);
+    --land-glow: rgba(255, 180, 50, 0.65);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -81,6 +188,109 @@
         --danger: #ff8d9c;
         --scrim: rgba(0, 0, 0, 0.66);
         --shadow: rgba(0, 0, 0, 0.6);
+        --bg-top: #1f1610;
+        --bg-mid: #17110d;
+        --bg-bot: #110c09;
+        --glow-a: rgba(233, 138, 79, 0.2);
+        --glow-b: rgba(255, 197, 49, 0.08);
+        --glow-c: rgba(180, 78, 20, 0.12);
+        --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .84  0 0 0 0 .7  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        --brand-a: #ffe3cc;
+        --brand-b: #f4a26f;
+        --pill-bg: rgba(38, 28, 22, 0.6);
+        --pill-line: rgba(227, 205, 189, 0.45);
+        --card-a: #2c2019;
+        --card-b: #1d150f;
+        --card-line: rgba(255, 190, 140, 0.18);
+        --card-hi: rgba(255, 220, 190, 0.12);
+        --card-drop: 0 18px 36px rgba(0, 0, 0, 0.5);
+        --j-a: #3d2618;
+        --j-b: #26180f;
+        --j-c: #1b120c;
+        --j-glow: rgba(233, 138, 79, 0.28);
+        --t-a: #3a2414;
+        --t-b: #24170f;
+        --t-c: #1b130d;
+        --t-glow: rgba(255, 197, 49, 0.3);
+        --track: rgba(255, 236, 220, 0.12);
+        --well-a: #120d0a;
+        --well-b: #1e1611;
+        --well-line: #4d3a2d;
+        --well-shadow: rgba(0, 0, 0, 0.7);
+        --well-hi: rgba(255, 236, 220, 0.07);
+        --sq-a: #ffc196;
+        --sq-b: #f19a60;
+        --sq-c: #de7d40;
+        --sq-ink: #1a0e07;
+        --sq-hi: rgba(255, 255, 255, 0.55);
+        --sq-low: rgba(150, 62, 14, 0.4);
+        --sq-lip: #6e3311;
+        --sq-drop: rgba(0, 0, 0, 0.45);
+        --sq-ts: 0 1px 0 rgba(255, 228, 205, 0.5);
+        --gloss: 0.28;
+        --ok-a: #9be6c2;
+        --ok-b: #5fc59a;
+        --ok-c: #3fa57a;
+        --ok-ink: #0c1f17;
+        --ok-lip: #1f5a42;
+        --ok-glow: rgba(95, 197, 154, 0.35);
+        --face-a: #4d3a2c;
+        --face-b: #35281f;
+        --face-c: #261b14;
+        --face-d: #1a120d;
+        --face-hi: rgba(255, 222, 196, 0.16);
+        --face-low: rgba(0, 0, 0, 0.55);
+        --groove-d: rgba(0, 0, 0, 0.32);
+        --groove-l: rgba(255, 214, 180, 0.07);
+        --rim-1: #3b2618;
+        --rim-2: #b8743f;
+        --rim-3: #f3b783;
+        --rim-4: #8a5430;
+        --rim-5: #6e4529;
+        --rim-6: #c98652;
+        --disc-drop: rgba(0, 0, 0, 0.72);
+        --disc-glow: rgba(233, 138, 79, 0.16);
+        --dash: rgba(255, 214, 180, 0.13);
+        --let-a: #5c4634;
+        --let-b: #42322a;
+        --let-c: #2e2219;
+        --let-line: #66503f;
+        --let-ink: #f4eae2;
+        --let-hi: rgba(255, 230, 210, 0.28);
+        --let-low: rgba(0, 0, 0, 0.45);
+        --let-lip: #140e0a;
+        --let-drop: rgba(0, 0, 0, 0.55);
+        --let-ts: 0 2px 0 rgba(0, 0, 0, 0.35);
+        --on-a: #ffe0c4;
+        --on-b: #f8aa74;
+        --on-c: #e07f43;
+        --on-line: #ffd0ad;
+        --on-ink: #1a0e07;
+        --on-low: rgba(140, 60, 10, 0.35);
+        --on-ring: rgba(233, 138, 79, 0.3);
+        --on-glow: rgba(255, 160, 90, 0.7);
+        --on-lip: #6e3311;
+        --on-ts: 0 1px 0 rgba(255, 230, 210, 0.55);
+        --trail-glow: rgba(255, 140, 70, 0.24);
+        --trail-halo: rgba(255, 140, 70, 0.42);
+        --trail-mid: #f39557;
+        --trail-core: #fff2e2;
+        --orb-a: #4a372a;
+        --orb-b: #2a1e16;
+        --orb-c: #1d140e;
+        --orb-line: #5a4535;
+        --orb-hi: rgba(255, 230, 210, 0.22);
+        --orb-low: rgba(0, 0, 0, 0.45);
+        --orb-drop: rgba(0, 0, 0, 0.55);
+        --glass-line: #f1dccb;
+        --bulb-a: rgba(120, 92, 70, 0.55);
+        --bulb-b: rgba(40, 29, 22, 0.85);
+        --line-a: rgba(40, 29, 22, 0.94);
+        --line-b: rgba(29, 21, 16, 0.94);
+        --line-hi: rgba(255, 236, 220, 0.07);
+        --line-edge: #3b2d24;
+        --good-edge: rgba(233, 138, 79, 0.7);
+        --good-glow: rgba(233, 138, 79, 0.28);
     }
 }
 
@@ -117,6 +327,109 @@
     --danger: #ff8d9c;
     --scrim: rgba(0, 0, 0, 0.66);
     --shadow: rgba(0, 0, 0, 0.6);
+    --bg-top: #1f1610;
+    --bg-mid: #17110d;
+    --bg-bot: #110c09;
+    --glow-a: rgba(233, 138, 79, 0.2);
+    --glow-b: rgba(255, 197, 49, 0.08);
+    --glow-c: rgba(180, 78, 20, 0.12);
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .84  0 0 0 0 .7  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --brand-a: #ffe3cc;
+    --brand-b: #f4a26f;
+    --pill-bg: rgba(38, 28, 22, 0.6);
+    --pill-line: rgba(227, 205, 189, 0.45);
+    --card-a: #2c2019;
+    --card-b: #1d150f;
+    --card-line: rgba(255, 190, 140, 0.18);
+    --card-hi: rgba(255, 220, 190, 0.12);
+    --card-drop: 0 18px 36px rgba(0, 0, 0, 0.5);
+    --j-a: #3d2618;
+    --j-b: #26180f;
+    --j-c: #1b120c;
+    --j-glow: rgba(233, 138, 79, 0.28);
+    --t-a: #3a2414;
+    --t-b: #24170f;
+    --t-c: #1b130d;
+    --t-glow: rgba(255, 197, 49, 0.3);
+    --track: rgba(255, 236, 220, 0.12);
+    --well-a: #120d0a;
+    --well-b: #1e1611;
+    --well-line: #4d3a2d;
+    --well-shadow: rgba(0, 0, 0, 0.7);
+    --well-hi: rgba(255, 236, 220, 0.07);
+    --sq-a: #ffc196;
+    --sq-b: #f19a60;
+    --sq-c: #de7d40;
+    --sq-ink: #1a0e07;
+    --sq-hi: rgba(255, 255, 255, 0.55);
+    --sq-low: rgba(150, 62, 14, 0.4);
+    --sq-lip: #6e3311;
+    --sq-drop: rgba(0, 0, 0, 0.45);
+    --sq-ts: 0 1px 0 rgba(255, 228, 205, 0.5);
+    --gloss: 0.28;
+    --ok-a: #9be6c2;
+    --ok-b: #5fc59a;
+    --ok-c: #3fa57a;
+    --ok-ink: #0c1f17;
+    --ok-lip: #1f5a42;
+    --ok-glow: rgba(95, 197, 154, 0.35);
+    --face-a: #4d3a2c;
+    --face-b: #35281f;
+    --face-c: #261b14;
+    --face-d: #1a120d;
+    --face-hi: rgba(255, 222, 196, 0.16);
+    --face-low: rgba(0, 0, 0, 0.55);
+    --groove-d: rgba(0, 0, 0, 0.32);
+    --groove-l: rgba(255, 214, 180, 0.07);
+    --rim-1: #3b2618;
+    --rim-2: #b8743f;
+    --rim-3: #f3b783;
+    --rim-4: #8a5430;
+    --rim-5: #6e4529;
+    --rim-6: #c98652;
+    --disc-drop: rgba(0, 0, 0, 0.72);
+    --disc-glow: rgba(233, 138, 79, 0.16);
+    --dash: rgba(255, 214, 180, 0.13);
+    --let-a: #5c4634;
+    --let-b: #42322a;
+    --let-c: #2e2219;
+    --let-line: #66503f;
+    --let-ink: #f4eae2;
+    --let-hi: rgba(255, 230, 210, 0.28);
+    --let-low: rgba(0, 0, 0, 0.45);
+    --let-lip: #140e0a;
+    --let-drop: rgba(0, 0, 0, 0.55);
+    --let-ts: 0 2px 0 rgba(0, 0, 0, 0.35);
+    --on-a: #ffe0c4;
+    --on-b: #f8aa74;
+    --on-c: #e07f43;
+    --on-line: #ffd0ad;
+    --on-ink: #1a0e07;
+    --on-low: rgba(140, 60, 10, 0.35);
+    --on-ring: rgba(233, 138, 79, 0.3);
+    --on-glow: rgba(255, 160, 90, 0.7);
+    --on-lip: #6e3311;
+    --on-ts: 0 1px 0 rgba(255, 230, 210, 0.55);
+    --trail-glow: rgba(255, 140, 70, 0.24);
+    --trail-halo: rgba(255, 140, 70, 0.42);
+    --trail-mid: #f39557;
+    --trail-core: #fff2e2;
+    --orb-a: #4a372a;
+    --orb-b: #2a1e16;
+    --orb-c: #1d140e;
+    --orb-line: #5a4535;
+    --orb-hi: rgba(255, 230, 210, 0.22);
+    --orb-low: rgba(0, 0, 0, 0.45);
+    --orb-drop: rgba(0, 0, 0, 0.55);
+    --glass-line: #f1dccb;
+    --bulb-a: rgba(120, 92, 70, 0.55);
+    --bulb-b: rgba(40, 29, 22, 0.85);
+    --line-a: rgba(40, 29, 22, 0.94);
+    --line-b: rgba(29, 21, 16, 0.94);
+    --line-hi: rgba(255, 236, 220, 0.07);
+    --line-edge: #3b2d24;
+    --good-edge: rgba(233, 138, 79, 0.7);
+    --good-glow: rgba(233, 138, 79, 0.28);
 }
 
 /* High contrast: pure surfaces, black or white letters, thicker outlines (dark-now: the page shows dark). */
@@ -151,9 +464,69 @@
     --primary-bg: #ffb37e;
     --primary-ink: #000000;
 }
-:root.contrast .cell,
-:root.contrast .tile {
+/* High contrast keeps the shapes and drops the light and shade: flat surfaces in the colours above. */
+:root.contrast {
+    --grain: none;
+    --glow-a: transparent;
+    --glow-b: transparent;
+    --glow-c: transparent;
+    --bg-top: var(--paper);
+    --bg-mid: var(--paper);
+    --bg-bot: var(--paper);
+    --card-a: var(--paper);
+    --card-b: var(--paper);
+    --j-a: var(--paper);
+    --j-b: var(--paper);
+    --j-c: var(--paper);
+    --t-a: var(--paper);
+    --t-b: var(--paper);
+    --t-c: var(--paper);
+    --j-glow: transparent;
+    --t-glow: transparent;
+    --card-line: var(--paper-ink);
+    --well-a: var(--cell);
+    --well-b: var(--cell);
+    --well-line: var(--cell-line);
+    --sq-a: var(--cell-found);
+    --sq-b: var(--cell-found);
+    --sq-c: var(--cell-found);
+    --sq-ink: var(--cell-found-ink);
+    --sq-ts: none;
+    --gloss: 0;
+    --ok-a: var(--cell-solved);
+    --ok-b: var(--cell-solved);
+    --ok-c: var(--cell-solved);
+    --ok-ink: var(--cell-solved-ink);
+    --face-a: var(--disc);
+    --face-b: var(--disc);
+    --face-c: var(--disc);
+    --face-d: var(--disc);
+    --let-a: var(--tile);
+    --let-b: var(--tile);
+    --let-c: var(--tile);
+    --let-line: var(--tile-line);
+    --let-ink: var(--tile-ink);
+    --let-ts: none;
+    --on-a: var(--tile-on);
+    --on-b: var(--tile-on);
+    --on-c: var(--tile-on);
+    --on-ink: var(--tile-on-ink);
+    --on-ts: none;
+    --orb-a: var(--paper);
+    --orb-b: var(--paper);
+    --orb-c: var(--paper);
+    --orb-line: var(--paper-ink);
+    --line-a: var(--paper);
+    --line-b: var(--paper);
+    --line-edge: var(--paper-ink);
+}
+:root.contrast .tile,
+:root.contrast .card,
+:root.contrast .entry {
     border-width: 3px;
+}
+:root.contrast .cell {
+    box-shadow: inset 0 0 0 3px var(--cell-line);
 }
 
 * {
@@ -164,8 +537,21 @@ body {
     height: 100%;
     margin: 0;
 }
+/* A warm page with depth: a glow under the wheel and in the corners, over a fine grain. */
 body {
-    background: var(--paper);
+    background:
+        var(--grain),
+        radial-gradient(130% 48% at 50% 104%, var(--glow-a), transparent 64%),
+        radial-gradient(80% 34% at 0% 0%, var(--glow-b), transparent 72%),
+        radial-gradient(60% 30% at 100% 34%, var(--glow-c), transparent 72%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+    background-color: var(--paper);
+    background-size:
+        220px 220px,
+        auto,
+        auto,
+        auto,
+        auto;
     color: var(--paper-ink);
     font: 1rem/1.4 var(--font-ui);
     -webkit-tap-highlight-color: transparent;
@@ -182,6 +568,10 @@ input:focus-visible + span,
 .cell:focus-visible {
     outline: 3px solid var(--ring);
     outline-offset: 2px;
+}
+/* Focus the page moved itself after a touch or the Back key: no ring (js/main.mjs, moveFocus). */
+[data-page-focus]:focus-visible {
+    outline: none;
 }
 .sprite {
     position: absolute;
@@ -208,81 +598,20 @@ input:focus-visible + span,
     border: 0;
 }
 
-/* ---- frame ---- */
+/* ---- frame: two screens, one at a time ---- */
 .app {
-    display: flex;
-    flex-direction: column;
     height: 100%;
 }
-.band {
-    background: var(--band);
-    color: var(--on-band);
-    padding-left: max(12px, env(safe-area-inset-left, 0px));
-    padding-right: max(12px, env(safe-area-inset-right, 0px));
+.start,
+.play {
+    height: 100%;
 }
-.top {
-    display: flex;
-    container-type: inline-size;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    min-height: 52px;
-    padding-top: max(2px, env(safe-area-inset-top, 0px));
-    padding-bottom: 2px;
-}
-/* Keep the heading available to screen readers without using a row above the board. */
-.brand {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-}
-/* The word language: a globe, the language's code and a chevron, so it reads as a choice that opens. */
-.lang-btn {
-    display: inline-flex;
-    margin-right: auto;
-    align-items: center;
-    gap: 0.35rem;
-    min-width: 48px;
-    height: 48px;
-    padding: 0 0.6rem 0 0.55rem;
-    border: 2px solid var(--on-band-dim);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--on-band);
-    font-size: calc(1rem * var(--cap));
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    line-height: 1;
-    cursor: pointer;
-}
-.lang-btn .globe {
-    flex: none;
-    width: calc(1.3rem * var(--cap) * var(--tz));
-    height: calc(1.3rem * var(--cap) * var(--tz));
-    color: var(--on-band-dim);
-    stroke-width: 1.8;
-}
-.lang-btn .chev {
-    flex: none;
-    width: calc(1.05rem * var(--cap) * var(--tz));
-    height: calc(1.05rem * var(--cap) * var(--tz));
-    margin-left: -0.15rem;
-    color: var(--on-band-dim);
-}
-.lang-btn:hover,
-.lang-btn[aria-expanded="true"] {
-    background: var(--band-hover);
+.start[hidden],
+.play[hidden] {
+    display: none;
 }
 [data-zapli-exit][hidden] {
     display: none;
-}
-.tools {
-    display: flex;
-    flex: none;
-    gap: 0;
 }
 .icon-btn {
     display: grid;
@@ -295,10 +624,6 @@ input:focus-visible + span,
     background: transparent;
     cursor: pointer;
 }
-.band .icon-btn:hover,
-.tool:hover:not(:disabled) {
-    background: var(--band-hover);
-}
 .ico {
     width: 26px;
     height: 26px;
@@ -308,79 +633,708 @@ input:focus-visible + span,
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-/* The jar below the wheel also opens the word book. */
-@container (max-width: 344px) {
-    .tools:has([data-zapli-exit]:not([hidden])) #btn-book {
-        display: none;
-    }
-}
-@container (max-width: 418px) {
-    .lang-btn {
-        padding-inline: 5px;
-    }
-    .lang-btn .chev {
-        display: none;
-    }
-}
-@container (max-width: 380px) {
-    .lang-btn {
-        justify-content: center;
-        padding-inline: 2px;
-    }
-    .lang-btn .globe {
-        display: none;
-    }
+.ico.fill {
+    fill: currentColor;
+    stroke: none;
 }
 
-/* ---- the play area ---- */
-.play {
-    --size: 260px;
-    position: relative;
+/* ---- the start screen: the name and the word language, the journey, today's wheel, the other places ---- */
+.start {
+    display: flex;
+    flex-direction: column;
+    padding: max(4px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 0
+        max(12px, env(safe-area-inset-left, 0px));
+}
+.start-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin: 0 auto 0 0;
+    color: var(--accent-ink);
+    font-size: calc(1.5rem * var(--cap));
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+}
+/* The name in burnished copper; a flat colour where text cannot be painted with a gradient. */
+.brand > span {
+    background: linear-gradient(180deg, var(--brand-a) 10%, var(--brand-b) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+:root.contrast .brand > span {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+.brand-art {
+    flex: none;
+    width: calc(2.4rem * var(--cap) * var(--tz));
+    height: calc(2.4rem * var(--cap) * var(--tz));
+    overflow: visible;
+    filter: drop-shadow(0 0 8px var(--on-ring));
+}
+.brand-disc {
+    fill: url(#g-face);
+    stroke: url(#g-rim);
+    stroke-width: 2.5;
+}
+.brand-tile {
+    fill: url(#g-done);
+}
+.brand-path {
+    fill: none;
+    stroke: var(--trail-core);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.9;
+}
+/* Gradient stops that follow the theme (index.html, the sprite's defs). */
+.s-face-a {
+    stop-color: var(--face-a);
+}
+.s-face-b {
+    stop-color: var(--face-b);
+}
+.s-face-c {
+    stop-color: var(--face-d);
+}
+.s-tile-a {
+    stop-color: var(--let-a);
+}
+.s-tile-b {
+    stop-color: var(--let-c);
+}
+.s-on-a {
+    stop-color: var(--on-a);
+}
+.s-on-b {
+    stop-color: var(--on-b);
+}
+.s-on-c {
+    stop-color: var(--on-c);
+}
+/* The word language: a globe, the language's code and a chevron, so it reads as a choice that opens. */
+.lang-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 48px;
+    height: 48px;
+    padding: 0 0.6rem 0 0.55rem;
+    border: 2px solid var(--pill-line);
+    border-radius: 999px;
+    background: var(--pill-bg);
+    box-shadow: inset 0 1px 0 var(--card-hi);
+    color: var(--paper-ink);
+    font-size: calc(1rem * var(--cap));
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    cursor: pointer;
+}
+.lang-btn .globe {
+    flex: none;
+    width: calc(1.3rem * var(--cap) * var(--tz));
+    height: calc(1.3rem * var(--cap) * var(--tz));
+    color: var(--paper-muted);
+    stroke-width: 1.8;
+}
+.lang-btn .chev {
+    flex: none;
+    width: calc(1.05rem * var(--cap) * var(--tz));
+    height: calc(1.05rem * var(--cap) * var(--tz));
+    margin-left: -0.15rem;
+    color: var(--paper-muted);
+}
+.lang-btn:hover,
+.lang-btn[aria-expanded="true"] {
+    border-color: var(--primary-bg);
+}
+.start-body {
     flex: 1;
     min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px 0 max(12px, env(safe-area-inset-bottom, 0px));
+}
+.card {
+    position: relative;
+    flex: none;
+    width: 100%;
+    margin: 0;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--card-line);
+    border-radius: 28px;
+    background: linear-gradient(165deg, var(--card-a), var(--card-b));
+    color: var(--paper-ink);
+    text-align: left;
+    box-shadow:
+        inset 0 1px 0 var(--card-hi),
+        var(--card-drop);
+    overflow: hidden;
+}
+/* Continue: a picture of the journey (js/ui/card-art.mjs), then the wheel's name, how far it is played, how big the
+   journey is, and the play button. */
+.journey {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 12px;
+    background:
+        radial-gradient(60% 70% at 70% 26%, var(--j-glow), transparent 70%),
+        linear-gradient(160deg, var(--j-a) 0%, var(--j-b) 55%, var(--j-c) 100%);
+    cursor: pointer;
+}
+.journey:active .play-orb {
+    transform: scale(0.94);
+}
+.j-art {
+    grid-column: 1 / -1;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 24vh;
+    margin: -4px 0 2px;
+    overflow: visible;
+}
+.card-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.eyebrow {
+    color: var(--accent-ink);
+    font-size: calc(0.8rem * var(--cap));
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.card-title {
+    margin: 0;
+    font-size: calc(1.75rem * var(--cap));
+    font-weight: 800;
+    line-height: 1.15;
+}
+.card-title.sm {
+    font-size: calc(1.3rem * var(--cap));
+}
+.card-of {
+    color: var(--paper-muted);
+    font-size: 0.62em;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.card-meta {
+    margin: 0;
+    color: var(--paper-muted);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+}
+.card-meta[hidden],
+.journey-bar[hidden],
+.streak[hidden] {
+    display: none;
+}
+.journey-bar {
+    display: block;
+    height: 6px;
+    margin-top: 8px;
+    border-radius: 3px;
+    background: var(--track);
+    box-shadow: inset 0 1px 1px var(--well-shadow);
+}
+.journey-bar i {
+    display: block;
+    width: calc(var(--share, 0) * 100%);
+    min-width: 6px;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--on-c), var(--on-b) 60%, var(--on-a));
+    box-shadow: 0 0 6px var(--on-glow);
+}
+.play-orb {
+    flex: none;
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 28%, var(--on-a) 0%, var(--on-b) 48%, var(--on-c) 100%);
+    color: var(--on-ink);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -4px 8px var(--on-low),
+        0 0 0 6px var(--on-ring),
+        0 0 30px var(--on-glow);
+    transition: transform 90ms;
+}
+.play-orb .ico {
+    width: 28px;
+    height: 28px;
+    margin-left: 4px;
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35));
+}
+/* Today's wheel: its date, whether it is played, the streak and the last seven days, beside a calendar leaf. */
+.card.today {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background:
+        radial-gradient(55% 60% at 88% 8%, var(--t-glow), transparent 70%),
+        linear-gradient(170deg, var(--t-a) 0%, var(--t-b) 55%, var(--t-c) 100%);
+}
+.t-top {
+    display: flex;
+    gap: 8px;
+}
+.t-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.t-art {
+    flex: none;
+    width: 104px;
+    height: 104px;
+    margin: -6px -6px -8px 0;
+    overflow: visible;
+}
+.streak {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    margin: 6px 0 0;
+    padding: 3px 11px 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 197, 49, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(214, 150, 20, 0.45);
+    color: var(--streak-ink, #7a4a00);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+:root.dark-now .streak {
+    --streak-ink: #ffe08a;
+}
+/* A small flame: drawn, not a character, so it looks the same on every phone. */
+.streak::before {
+    content: "";
+    flex: none;
+    width: calc(1.15em * var(--tz));
+    height: calc(1.15em * var(--tz));
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><defs><linearGradient id='f' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffe07a'/><stop offset='1' stop-color='%23f0701c'/></linearGradient></defs><path fill='url(%23f)' d='M12.5 2.5c.6 3.2 4.8 5.3 4.8 10.6A5.3 5.3 0 0 1 6.7 13c0-2.6 1.3-4.3 2.7-5.4.2 1.8 1 3 2.3 3.5.2-3.4-.6-5.5.8-8.6Z'/><path fill='%23fff3c4' d='M12 21c-1.6 0-2.7-1.2-2.7-2.7 0-1.6 1.2-2.6 2-3.4.1 1 .6 1.6 1.3 1.9.4-1 .3-1.9.7-2.8 1 1 1.4 2.3 1.4 3.6 0 2-1.1 3.4-2.7 3.4Z'/></svg>")
+        center / contain no-repeat;
+}
+.week {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+}
+.week li {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.week small {
+    color: var(--paper-muted);
+    font-size: calc(0.72rem * var(--cap));
+    font-weight: 700;
+}
+.week b {
+    width: calc(2.1rem * var(--cap) * var(--tz));
+    height: calc(2.1rem * var(--cap) * var(--tz));
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    box-shadow:
+        inset 0 0 0 1.5px var(--well-line),
+        inset 0 2px 4px var(--well-shadow);
+    color: var(--paper-muted);
+    font-size: calc(0.85rem * var(--cap));
+    font-variant-numeric: tabular-nums;
+}
+.week .solved b {
+    background: radial-gradient(circle at 38% 28%, var(--on-a), var(--on-b) 55%, var(--on-c));
+    color: var(--on-ink);
+    text-shadow: var(--on-ts);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 0 10px var(--on-glow);
+}
+.week .started b {
+    box-shadow:
+        inset 0 0 0 2px var(--on-b),
+        0 0 8px var(--on-ring);
+    color: var(--paper-ink);
+}
+.week .today b {
+    box-shadow:
+        inset 0 0 0 2.5px var(--ring),
+        0 0 14px rgba(255, 197, 49, 0.55);
+    color: var(--paper-ink);
+}
+.week .today.solved b {
+    box-shadow:
+        0 0 0 2.5px var(--ring),
+        0 0 14px rgba(255, 197, 49, 0.55);
+    color: var(--on-ink);
+}
+.today-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.today-actions .btn {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.today-actions .btn {
+    border-radius: 999px;
+    border-color: var(--pill-line);
+    background: var(--pill-bg);
+}
+.today-actions .btn.primary {
+    flex-grow: 2;
+    border: 0;
+    color: var(--on-ink);
+    text-shadow: var(--on-ts);
+    background: linear-gradient(180deg, var(--on-a), var(--on-b) 55%, var(--on-c));
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+        0 3px 0 var(--on-lip),
+        0 0 18px var(--on-ring);
+}
+.today-actions .btn:active {
+    transform: translateY(2px);
+}
+.today-actions .ico {
+    flex: none;
+    width: 20px;
+    height: 20px;
+}
+/* The other places: word book, statistics, help, settings and Exit, in as many columns as their words allow, at the
+   bottom of the screen. */
+.entries {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(max(60px, 9.5ch), 1fr));
+    gap: 8px;
+    font-size: calc(0.8rem * var(--cap));
+}
+.entry {
+    min-height: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 4px;
+    border: 1px solid var(--card-line);
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--card-a), var(--card-b));
+    box-shadow:
+        inset 0 1px 0 var(--card-hi),
+        0 6px 14px var(--shadow);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: normal;
+    hyphens: manual;
+    cursor: pointer;
+}
+.entry .ico {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    color: var(--accent-ink);
+    filter: drop-shadow(0 0 5px var(--on-ring));
+}
+.entry:active {
+    transform: translateY(1px) scale(0.98);
+}
+/* The start screen comes in: its cards rise one after another. */
+.start.enter .card,
+.start.enter .entries {
+    animation: rise-in 480ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+.start.enter .today {
+    animation-delay: 70ms;
+}
+.start.enter .entries {
+    animation-delay: 140ms;
+}
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+}
+/* The start screen's pictures (js/ui/card-art.mjs). */
+.art-warm {
+    fill: url(#g-warm);
+}
+.art-way {
+    fill: none;
+    stroke: var(--on-b);
+    stroke-opacity: 0.7;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-dasharray: 0.1 7.5;
+}
+.art-way.next {
+    stroke: var(--paper-muted);
+    stroke-width: 2.6;
+    stroke-dasharray: 0.1 7;
+}
+.art-shadow {
+    fill: rgba(0, 0, 0, 0.28);
+}
+.art-done {
+    fill: url(#g-done);
+}
+.art-shine {
+    fill: rgba(255, 255, 255, 0.35);
+}
+.art-num,
+.art-now,
+.art-letter,
+.art-next-num,
+.art-month,
+.art-day,
+.art-weekday {
+    font-family: var(--font-ui);
+    font-weight: 800;
+    text-anchor: middle;
+}
+.art-num {
+    fill: var(--on-ink);
+}
+.art-track {
+    fill: none;
+    stroke: var(--track);
+    stroke-width: 4.5;
+}
+.art-arc {
+    fill: none;
+    stroke: url(#g-arc);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 4px var(--on-glow));
+}
+.art-disc {
+    fill: url(#g-face);
+    stroke: url(#g-rim);
+    stroke-width: 3;
+}
+.art-dash {
+    fill: none;
+    stroke: var(--dash);
+    stroke-width: 1.4;
+    stroke-dasharray: 3 3;
+}
+.art-lip {
+    fill: var(--let-lip);
+}
+.art-tile {
+    fill: url(#g-tile);
+    stroke: var(--let-line);
+    stroke-width: 1;
+}
+.art-letter {
+    fill: var(--let-ink);
+    font-size: 13px;
+}
+.art-hub {
+    fill: var(--orb-b);
+    stroke: var(--orb-line);
+    stroke-width: 1.2;
+}
+.art-now {
+    fill: var(--accent-ink);
+}
+.art-next {
+    fill: var(--pill-bg);
+    stroke: var(--paper-muted);
+    stroke-width: 1.6;
+    stroke-dasharray: 2.5 2.5;
+}
+.art-next-num {
+    fill: var(--paper-muted);
+}
+.art-sun-glow {
+    fill: url(#g-sun-glow);
+}
+.art-rays {
+    fill: none;
+    stroke: #ffc531;
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.9;
+}
+.art-sun {
+    fill: url(#g-sun);
+}
+.art-leaf-shadow {
+    fill: #000000;
+    opacity: 0.25;
+}
+.art-paper {
+    fill: #fbf6f0;
+}
+.art-band {
+    fill: #a8481a;
+}
+.art-month {
+    fill: #ffffff;
+    letter-spacing: 1.4px;
+}
+.art-day {
+    fill: #23170f;
+    font-size: 34px;
+}
+.art-weekday {
+    fill: #6a5546;
+    letter-spacing: 1px;
+}
+.art-ring {
+    fill: #d8c3b1;
+}
+.entry.quiet .ico {
+    color: var(--paper-muted);
+}
+
+/* ---- the play screen: one slim row, the crossword, the word line and the wheel ---- */
+.play {
+    --size: 260px;
+    --zone-w: 22rem;
+    position: relative;
+    /* Glows drawn behind the wheel and the crossword stay inside the play screen. */
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    padding: 0.25rem max(12px, env(safe-area-inset-right, 0px)) 0.25rem max(12px, env(safe-area-inset-left, 0px));
+    padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right, 0px))
+        max(4px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
 }
-.status {
+/* Back, the wheel's name, the words found and the timer; the words found also as a thin line under the row. */
+.toprow {
+    position: relative;
     flex: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.25rem 0.75rem;
-    min-height: 48px;
-    padding: 0.2rem 0;
-}
-.status {
+    gap: 2px 10px;
+    min-height: 56px;
+    padding: 2px 0 8px;
     font-size: calc(1rem * var(--cap));
 }
+/* Drawn above the loading panel (.loading), so it leads back while a wheel is made or could not be made. */
+.back-btn {
+    position: relative;
+    z-index: 3;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    margin-left: -4px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1.5px solid var(--orb-line);
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 30%, var(--orb-a), var(--orb-c));
+    box-shadow:
+        inset 0 1px 0 var(--orb-hi),
+        0 3px 8px var(--orb-drop);
+    color: var(--paper-ink);
+    cursor: pointer;
+}
+.back-btn:active {
+    transform: scale(0.93);
+}
+.back-btn .ico {
+    stroke-width: 2.4;
+}
 .mode {
+    margin: 0;
+    font-size: 1.1em;
     font-weight: 800;
 }
 .progress {
+    margin-right: auto;
     color: var(--paper-muted);
     font-variant-numeric: tabular-nums;
-    margin-right: auto;
 }
-.chip {
-    font-size: calc(1rem * var(--cap));
-    min-height: 40px;
-    padding: 0.25rem 0.9rem;
-    border: 2px solid var(--primary-bg);
+/* A find ticks the count up (js/main.mjs, tickCount), with a "+1" that rises beside it. */
+.progress.tick {
+    animation: tick 600ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes tick {
+    35% {
+        transform: translateY(-3px) scale(1.12);
+        color: var(--accent-ink);
+    }
+}
+.plus1 {
+    position: absolute;
+    top: 16px;
+    z-index: 3;
+    padding: 1px 7px;
     border-radius: 999px;
-    background: transparent;
-    color: var(--accent-ink);
-    font-weight: 700;
-    cursor: pointer;
+    background: linear-gradient(180deg, #ffe07a, #f5b81c);
+    box-shadow: 0 0 14px rgba(255, 197, 49, 0.7);
+    color: #1a1400;
+    font-size: calc(0.75rem * var(--cap));
+    font-weight: 800;
+    pointer-events: none;
 }
-.chip[hidden] {
+.plus1[hidden] {
     display: none;
 }
-.chip.go {
-    border-color: var(--primary-bg);
-    background: var(--primary-bg);
-    color: var(--primary-ink);
+.plus1.rise {
+    animation: plus-rise 1000ms ease-out both;
+}
+@keyframes plus-rise {
+    0% {
+        transform: translateY(8px) scale(0.6);
+        opacity: 0;
+    }
+    25% {
+        transform: translateY(0) scale(1.1);
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-14px) scale(1);
+        opacity: 0;
+    }
 }
 .solved-badge {
     display: inline-flex;
@@ -389,8 +1343,12 @@ input:focus-visible + span,
     margin-right: auto;
     padding: 0.2rem 0.75rem 0.2rem 0.5rem;
     border-radius: 999px;
-    background: var(--good);
-    color: var(--good-ink);
+    background: linear-gradient(180deg, var(--ok-a), var(--ok-b) 55%, var(--ok-c));
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 2px 0 var(--ok-lip),
+        0 0 14px var(--ok-glow);
+    color: var(--ok-ink);
     font-weight: 800;
 }
 .solved-badge .ico {
@@ -399,53 +1357,106 @@ input:focus-visible + span,
     stroke-width: 3;
 }
 .solved-badge[hidden],
-.progress[hidden] {
+.progress[hidden],
+.clock[hidden] {
     display: none;
 }
-/* The timer, beside the chip: how long the wheel has been played. */
 .clock {
     color: var(--paper-muted);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
-.clock[hidden] {
-    display: none;
+.segs {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 3px;
+    display: flex;
+    gap: 3px;
 }
+.segs i {
+    flex: 1;
+    border-radius: 2px;
+    background: var(--track);
+}
+.segs i.on {
+    background: linear-gradient(90deg, var(--on-c), var(--on-a));
+    box-shadow: 0 0 6px var(--on-glow);
+}
+.segs.solved i {
+    background: linear-gradient(90deg, var(--ok-c), var(--ok-a));
+    box-shadow: 0 0 6px var(--ok-glow);
+}
+/* The crossword: a soft light behind it; the squares are sunken wells until their word is found, then raised
+   glossy tiles. */
 .grid {
+    position: relative;
     flex: 1 1 0;
     min-height: 4rem;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    background: radial-gradient(closest-side, var(--disc-glow), transparent);
 }
 .board {
     --cell: 36px;
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: 3px;
 }
 .cell {
+    position: relative;
     width: var(--cell);
     height: var(--cell);
     padding: 0;
-    border: 2px solid var(--cell-line);
-    border-radius: calc(var(--cell) * 0.18);
-    background: var(--cell);
+    border: 0;
+    border-radius: calc(var(--cell) * 0.22);
+    background: linear-gradient(180deg, var(--well-a), var(--well-b));
+    box-shadow:
+        inset 0 2px 5px var(--well-shadow),
+        inset 0 0 0 1.5px var(--well-line),
+        0 1px 0 var(--well-hi);
     color: var(--paper-ink);
     font-weight: 800;
-    font-size: calc(var(--cell) * 0.5 / var(--tz));
+    font-size: calc(var(--cell) * 0.54 / var(--tz));
     line-height: 1;
     cursor: pointer;
 }
 .cell.shown {
-    border-color: var(--cell-found);
-    background: var(--cell-found);
-    color: var(--cell-found-ink);
+    color: var(--sq-ink);
+    background: linear-gradient(180deg, var(--sq-a) 0%, var(--sq-b) 42%, var(--sq-c) 100%);
+    box-shadow:
+        inset 0 1.5px 0 var(--sq-hi),
+        inset 0 -2.5px 0 var(--sq-low),
+        0 2.5px 0 var(--sq-lip),
+        0 5px 10px var(--sq-drop);
+    text-shadow: var(--sq-ts);
     cursor: default;
 }
+/* The gloss on a raised square's upper half. */
+.cell.shown::after {
+    content: "";
+    position: absolute;
+    inset: 2px 2px 52% 2px;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, var(--gloss)), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+/* A square shown by a hint: still a well, outlined and glowing, with its letter in the accent colour. */
 .cell.shown.hinted {
-    background: var(--cell);
+    background: linear-gradient(180deg, var(--well-a), var(--well-b));
     color: var(--cell-hint-ink);
+    text-shadow: none;
+    box-shadow:
+        inset 0 0 0 2px var(--primary-bg),
+        inset 0 2px 6px var(--well-shadow),
+        0 0 10px var(--on-ring);
+}
+.cell.shown.hinted::after {
+    content: none;
 }
 .cell:disabled {
     cursor: default;
@@ -454,12 +1465,19 @@ input:focus-visible + span,
 .cell.shown:not(:disabled) {
     cursor: pointer;
 }
-/* A square whose flying letter is still on its way: blank until it lands. */
+/* A square whose flying letter is still on its way: a well that glows, waiting for it. */
 .cell.incoming,
 .grid.solved .cell.incoming {
-    border-color: var(--cell-line);
-    background: var(--cell);
+    background: linear-gradient(180deg, var(--well-a), var(--well-b));
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 211, 107, 0.75),
+        inset 0 0 12px rgba(255, 197, 49, 0.25),
+        0 0 16px rgba(255, 197, 49, 0.45);
     color: transparent;
+    text-shadow: none;
+}
+.cell.incoming::after {
+    content: none;
 }
 .cell.lit {
     box-shadow: 0 0 0 3px var(--ring);
@@ -467,12 +1485,32 @@ input:focus-visible + span,
 /* Solved: every square turns to the solved colour, which stays. */
 .grid.solved .cell.shown,
 .grid.solved .cell.shown.hinted {
-    border-color: var(--cell-solved);
-    background: var(--cell-solved);
-    color: var(--cell-solved-ink);
+    color: var(--ok-ink);
+    background: linear-gradient(180deg, var(--ok-a) 0%, var(--ok-b) 45%, var(--ok-c) 100%);
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -2.5px 0 rgba(0, 40, 20, 0.25),
+        0 2.5px 0 var(--ok-lip),
+        0 5px 10px var(--sq-drop),
+        0 0 12px var(--ok-glow);
+    text-shadow: none;
+}
+.grid.solved .cell.shown.hinted::after {
+    content: "";
 }
 .cell.wave {
     animation: wave 560ms ease-out both;
+}
+/* The play screen comes in: the crossword's squares are dealt from the top left. */
+.play.enter .cell {
+    animation: deal 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    animation-delay: var(--deal, 0ms);
+}
+@keyframes deal {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.7);
+    }
 }
 @keyframes wave {
     0% {
@@ -489,21 +1527,54 @@ input:focus-visible + span,
     outline: 3px solid var(--ring);
     outline-offset: 1px;
 }
+/* A letter lands: its square flips in and rings with light. */
 .cell.pop {
-    animation: pop 320ms ease-out both;
+    animation: flip-in 520ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.cell.pop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    box-shadow:
+        0 0 0 2.5px var(--land-ring),
+        0 0 22px var(--land-glow);
+    pointer-events: none;
+    animation: land-ring 520ms ease-out both;
 }
 .cell.again {
     animation: nudge 360ms ease-in-out;
 }
-@keyframes pop {
+@keyframes flip-in {
     0% {
-        transform: scale(0.6);
+        transform: perspective(160px) rotateX(90deg) scale(0.9);
     }
     60% {
-        transform: scale(1.12);
+        transform: perspective(160px) rotateX(-14deg) scale(1.1);
     }
     100% {
-        transform: scale(1);
+        transform: none;
+    }
+}
+@keyframes land-ring {
+    0% {
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+/* With reduced motion a found square only fades in (js/main.mjs, flyToGrid). */
+.cell.calm-in {
+    animation: calm-in 260ms ease-out;
+}
+@keyframes calm-in {
+    from {
+        opacity: 0.2;
     }
 }
 @keyframes nudge {
@@ -519,102 +1590,28 @@ input:focus-visible + span,
     }
 }
 
-/* ---- the word row and the wheel ---- */
-.pad {
+/* ---- the word line: the word being made, else the last message, else how to start; Next wheel once solved ---- */
+.line {
+    --line-h: max(56px, calc(0.9rem * var(--cap) * var(--tz) * 3.2 + 8px));
+    position: relative;
     flex: none;
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    margin: 4px 0 2px;
 }
-.word-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    width: 100%;
-    max-width: 30rem;
-    padding: 0.35rem 0 0.25rem;
-}
-/* Delete and the tick: large round buttons that never move; dim while there is no word. */
-.word-btn {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    padding: 0;
-    border: 2px solid var(--paper-line);
-    border-radius: 50%;
-    background: var(--paper);
-    color: var(--paper-ink);
-    cursor: pointer;
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-    transition:
-        background-color 140ms,
-        border-color 140ms,
-        color 140ms,
-        opacity 140ms,
-        transform 90ms;
-}
-.word-btn .ico {
-    width: 28px;
-    height: 28px;
-    stroke-width: 2.4;
-}
-.word-btn.go {
-    border-color: var(--primary-bg);
-    background: var(--primary-bg);
-    color: var(--primary-ink);
-}
-.word-btn.go .ico {
-    width: 30px;
-    height: 30px;
-    stroke-width: 3;
-}
-.word-btn:active:not(:disabled) {
-    transform: scale(0.93);
-}
-.word-btn:disabled {
-    border-color: var(--paper-line);
-    background: transparent;
-    color: var(--paper-muted);
-    opacity: 0.42;
-    cursor: default;
-}
-/* A tapped word was taken by itself: the tick lights up for a moment, as if pressed. */
-.word-btn.took,
-.word-row.lit .word-btn.go {
-    border-color: var(--good);
-    background: var(--good);
-    color: var(--good-ink);
-    opacity: 1;
-}
-.word-btn.took {
-    animation: took 420ms ease-out;
-}
-@keyframes took {
-    40% {
-        transform: scale(1.12);
-    }
-}
-:root.contrast .word-btn {
-    border-width: 3px;
-}
-
-/* The field between them: the word, or the last message, or how to start. Its height is fixed (three short lines), so
-   nothing around it moves when its content changes. */
+/* The field's height is fixed, so nothing around it moves when its content changes. */
 .word-field {
     position: relative;
     flex: 1 1 auto;
     min-width: 0;
-    height: max(56px, calc(0.9rem * var(--cap) * var(--tz) * 3.6 + 8px));
+    height: var(--line-h);
     display: grid;
     place-items: center;
-    padding: 0 0.6rem;
+    padding: 0 0.8rem;
     border-radius: 18px;
-    background: var(--paper-raised);
+    background: linear-gradient(180deg, var(--line-a), var(--line-b));
+    box-shadow:
+        inset 0 1px 0 var(--line-hi),
+        inset 0 0 0 1px var(--line-edge);
     font-size: calc(0.9rem * var(--cap));
     line-height: 1.2;
     text-align: center;
@@ -623,11 +1620,140 @@ input:focus-visible + span,
 }
 .word-field[data-show="empty"] {
     background: transparent;
-    box-shadow: inset 0 0 0 2px var(--paper-line);
+    box-shadow: inset 0 0 0 1.5px var(--line-edge);
+}
+/* A find's message: the line glows. */
+.word-field[data-show="notice"]:has(.notice.good) {
+    box-shadow:
+        inset 0 1px 0 var(--line-hi),
+        inset 0 0 0 1.5px var(--good-edge),
+        0 0 26px var(--good-glow);
 }
 .word-field[data-show="notice"] .current,
 .word-field[data-show="word"] .notice,
 .word-field[data-show="empty"] .notice {
+    display: none;
+}
+/* Solved: the line is Next wheel; the field stays for screen readers, which still hear each message. */
+.line[data-show="next"] .word-field {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+.next-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: var(--line-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 16px;
+    border: 0;
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--on-a), var(--on-b) 55%, var(--on-c));
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+        0 3px 0 var(--on-lip),
+        0 0 22px var(--on-ring);
+    color: var(--on-ink);
+    text-shadow: var(--on-ts);
+    font-size: calc(1.05rem * var(--cap));
+    font-weight: 800;
+    line-height: 1.15;
+    cursor: pointer;
+}
+.next-btn[hidden] {
+    display: none;
+}
+.next-btn:active {
+    transform: translateY(2px);
+}
+/* The cue to tap it (js/ui/cue.mjs): a ring of light that grows from the button and fades, and a breath of light in
+   it, one beat every 1.8 s for 8 beats; only transform and opacity move, on layers that take no touch. With reduced
+   motion the ring stays still instead. */
+.next-btn {
+    position: relative;
+    isolation: isolate;
+}
+.next-btn::before,
+.next-btn::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+}
+.next-btn::before {
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(60% 90% at 50% 40%, rgba(255, 236, 190, 0.55), rgba(255, 236, 190, 0));
+}
+.next-btn::after {
+    inset: -3px;
+    border: 2.5px solid var(--land-ring);
+    box-shadow: 0 0 14px var(--land-glow);
+}
+.next-btn.pulse::before {
+    animation: cue-breath 1800ms ease-in-out 600ms 8;
+}
+.next-btn.pulse::after {
+    animation: cue-ring 1800ms ease-out 600ms 8;
+}
+.next-btn.steady::after {
+    opacity: 1;
+}
+@keyframes cue-ring {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    18% {
+        opacity: 0.95;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.045, 1.3);
+    }
+}
+@keyframes cue-breath {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    35% {
+        opacity: 1;
+    }
+}
+/* Solved: the way on arrives with a glow. */
+.next-btn.arrive {
+    animation: arrive 1100ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+@keyframes arrive {
+    0% {
+        transform: scale(0.92);
+        opacity: 0.4;
+    }
+    35% {
+        transform: scale(1.03);
+        opacity: 1;
+    }
+}
+.next-note {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.78em;
+    font-weight: 600;
+    text-align: center;
+}
+.next-note:empty {
     display: none;
 }
 .current {
@@ -638,8 +1764,40 @@ input:focus-visible + span,
     line-height: 1.15;
     overflow-wrap: anywhere;
 }
+/* The word being made, as small glossy tiles; the newest one stands up a little. The phone's text size enlarges
+   the letter but not lengths in em, so the tile grows with it (--tz). */
 .current .cl {
-    display: inline-block;
+    display: inline-grid;
+    place-items: center;
+    min-width: calc(1.22em * var(--tz));
+    height: calc(1.36em * var(--tz));
+    margin: 0 calc(0.06em * var(--tz));
+    padding: 0 calc(0.1em * var(--tz));
+    border-radius: calc(0.32em * var(--tz));
+    vertical-align: middle;
+    letter-spacing: 0;
+    color: var(--on-ink);
+    text-shadow: var(--on-ts);
+    background: linear-gradient(180deg, var(--on-a), var(--on-b) 55%, var(--on-c));
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+        0 2.5px 0 var(--on-lip),
+        0 0 12px var(--on-ring);
+}
+.current .cl:last-child {
+    transform: translateY(-2px) scale(1.06);
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+        0 2.5px 0 var(--on-lip),
+        0 0 0 2.5px rgba(255, 211, 107, 0.6),
+        0 0 16px rgba(255, 197, 49, 0.5);
+}
+/* Long words take smaller tiles, so seven letters fit the line at every text size. */
+.current:has(> .cl:nth-child(6)) .cl {
+    font-size: 0.88em;
+}
+.current:has(> .cl:nth-child(7)) .cl {
+    font-size: 0.8em;
 }
 .current .cl.new {
     animation: chip-in 160ms ease-out;
@@ -648,10 +1806,6 @@ input:focus-visible + span,
     from {
         transform: translateY(30%) scale(0.6);
         opacity: 0;
-    }
-    to {
-        transform: none;
-        opacity: 1;
     }
 }
 /* (Not the word book's empty box, which shares the class name.) */
@@ -710,7 +1864,10 @@ input:focus-visible + span,
     color: inherit;
 }
 .word-field:has(.notice.hidden) {
-    background: var(--ring);
+    background: linear-gradient(180deg, #ffe07a, #ffc531 55%, #f2ad12);
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+        0 0 24px rgba(255, 197, 49, 0.45);
 }
 .notice.hidden {
     color: #1a1400;
@@ -725,51 +1882,155 @@ input:focus-visible + span,
     }
 }
 
-.wheel-wrap {
+/* ---- the wheel and its corners: delete and the tick at the top, right under the word; Hint and the jar below ---- */
+.wheel-zone {
+    position: relative;
+    flex: none;
     display: grid;
     place-items: center;
-    padding: 0.35rem 0 0.5rem;
+    /* --zone-pad: the room above and below the disc, more where the corners need it (js/main.mjs, clearOfCorners). */
+    height: calc(var(--size) + var(--zone-pad, 16px));
+    margin-bottom: 2px;
 }
+/* A warm light under the wheel, wherever the layout puts it. */
+.wheel-zone::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: calc(var(--size) * 1.5);
+    margin-top: calc(var(--size) * -0.75);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--disc-glow), transparent);
+    pointer-events: none;
+}
+/* The wheel as an object: a deep face with a groove, a copper rim (drawn behind it, ::after) and a drop shadow. */
 .wheel {
     --tile: 25%;
     position: relative;
     width: var(--size);
     height: var(--size);
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 38%, var(--paper) 0%, var(--disc) 62%);
+    background:
+        radial-gradient(
+            circle,
+            transparent 0 62.5%,
+            var(--groove-d) 63%,
+            var(--groove-l) 64.5%,
+            transparent 65.5%
+        ),
+        radial-gradient(
+            circle at 38% 26%,
+            var(--face-a) 0%,
+            var(--face-b) 34%,
+            var(--face-c) 66%,
+            var(--face-d) 100%
+        );
     box-shadow:
-        inset 0 0 0 3px var(--disc-edge),
-        0 6px 18px var(--shadow);
+        inset 0 2px 1px var(--face-hi),
+        inset 0 -12px 24px var(--face-low);
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
+}
+/* The rim stands 5 px outside the disc (js/main.mjs keeps the corner buttons clear of it, RIM_CLEAR). */
+.wheel::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -5px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 200deg,
+        var(--rim-1),
+        var(--rim-2),
+        var(--rim-3),
+        var(--rim-4),
+        var(--rim-1),
+        var(--rim-5),
+        var(--rim-6),
+        var(--rim-1)
+    );
+    box-shadow:
+        0 22px 40px var(--disc-drop),
+        0 0 70px var(--disc-glow);
+    pointer-events: none;
+}
+:root.contrast .wheel::after {
+    background: var(--tile-line);
 }
 .wheel svg.lines {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    overflow: visible;
     pointer-events: none;
 }
+/* The swipe's trail: a soft glow, a copper line and a bright core; beads of light run along it while the finger
+   draws, and a light sits under the finger. */
 .wheel polyline {
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 .wheel polyline.glow {
-    stroke: var(--path-glow);
-    stroke-width: 9;
+    stroke: var(--trail-glow);
+    stroke-width: 8;
+}
+.wheel polyline.mid {
+    stroke: var(--trail-mid);
+    stroke-width: 3.6;
 }
 .wheel polyline.core {
-    stroke: var(--path);
-    stroke-width: 3.4;
+    stroke: var(--trail-core);
+    stroke-width: 1.2;
+}
+.wheel polyline.beads {
+    stroke: #fffaf0;
+    stroke-width: 2.2;
+    stroke-dasharray: 0.01 5;
+    opacity: 0;
+}
+.wheel.drawing polyline.beads {
+    opacity: 1;
+    animation: beads 700ms linear 24;
+}
+@keyframes beads {
+    to {
+        stroke-dashoffset: -10;
+    }
+}
+.wheel .finger {
+    fill: url(#g-finger);
+    opacity: 0;
+}
+.wheel.drawing .finger {
+    opacity: 1;
+}
+/* The trail of the word just tried fades where it was. */
+.wheel .ghost {
+    opacity: 0;
+}
+.wheel .ghost.fade {
+    animation: ghost-fade 650ms ease-out both;
+}
+@keyframes ghost-fade {
+    from {
+        opacity: 0.85;
+    }
+    to {
+        opacity: 0;
+    }
 }
 /* A dotted ring between the letters: it turns when the wheel is shuffled. */
 .wheel::before {
     content: "";
     position: absolute;
     inset: 22%;
-    border: 2px dashed var(--disc-edge);
+    border: 2px dashed var(--dash);
     border-radius: 50%;
 }
 .wheel.spin::before {
@@ -794,11 +2055,13 @@ input:focus-visible + span,
     display: grid;
     place-items: center;
     padding: 0;
-    border: 2px solid var(--disc-edge);
+    border: 1.5px solid var(--orb-line);
     border-radius: 50%;
-    background: var(--paper);
+    background: radial-gradient(circle at 40% 30%, var(--orb-a), var(--orb-c));
     color: var(--accent-ink);
-    box-shadow: 0 2px 6px var(--shadow);
+    box-shadow:
+        inset 0 1px 0 var(--orb-hi),
+        0 4px 10px var(--orb-drop);
     cursor: pointer;
     touch-action: manipulation;
     transition:
@@ -810,9 +2073,7 @@ input:focus-visible + span,
     height: 52%;
     stroke-width: 2.3;
 }
-.hub:hover {
-    background: var(--paper-raised);
-}
+
 .hub:active {
     transform: translate(-50%, -50%) scale(0.92);
 }
@@ -828,6 +2089,7 @@ input:focus-visible + span,
     outline: 3px solid var(--ring);
     outline-offset: 2px;
 }
+/* A letter: a raised round stone. When chosen, a lit copper face (::before) fades in over it, under its letter. */
 .tile {
     position: absolute;
     width: var(--tile);
@@ -836,10 +2098,11 @@ input:focus-visible + span,
     display: grid;
     place-items: center;
     padding: 0;
-    border: 2px solid var(--tile-line);
+    border: 1.5px solid var(--let-line);
     border-radius: 50%;
-    background: var(--tile);
-    color: var(--tile-ink);
+    background: radial-gradient(circle at 40% 28%, var(--let-a) 0%, var(--let-b) 50%, var(--let-c) 100%);
+    color: var(--let-ink);
+    text-shadow: var(--let-ts);
     font-weight: 800;
     font-size: calc(var(--size) * 0.12 * min(var(--ls), 1.15) / var(--tz));
     line-height: 1;
@@ -848,17 +2111,48 @@ input:focus-visible + span,
         left 420ms cubic-bezier(0.34, 1.4, 0.64, 1),
         top 420ms cubic-bezier(0.34, 1.4, 0.64, 1),
         transform 120ms ease,
-        background-color 120ms;
+        color 120ms;
     box-shadow:
-        0 3px 0 var(--disc-edge),
-        0 4px 10px var(--shadow);
+        inset 0 1.5px 0 var(--let-hi),
+        inset 0 -4px 7px var(--let-low),
+        0 4px 0 var(--let-lip),
+        0 9px 16px var(--let-drop);
+}
+.tile::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 28%, var(--on-a) 0%, var(--on-b) 42%, var(--on-c) 100%);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -4px 7px var(--on-low),
+        0 0 0 4px var(--on-ring),
+        0 0 26px var(--on-glow);
+    opacity: 0;
+    transition: opacity 120ms;
 }
 .tile.on {
-    border-color: var(--tile-on);
-    background: var(--tile-on);
-    color: var(--tile-on-ink);
-    transform: translate(-50%, -50%) scale(1.06);
-    box-shadow: 0 0 0 4px var(--path-glow);
+    border-color: var(--on-line);
+    color: var(--on-ink);
+    text-shadow: var(--on-ts);
+    transform: translate(-50%, -50%) scale(1.07);
+}
+.tile.on::before {
+    opacity: 1;
+}
+/* The letters of a word just tried fade back as its trail does. */
+.tile.was::before {
+    animation: was-fade 650ms ease-out both;
+}
+@keyframes was-fade {
+    from {
+        opacity: 0.85;
+    }
+    to {
+        opacity: 0;
+    }
 }
 /* The letter just added grows under the finger for a moment. */
 .tile.hot {
@@ -879,20 +2173,17 @@ input:focus-visible + span,
 .wheel.linger .tile.on {
     animation: linger-tile 1100ms ease-in both;
 }
+.wheel.linger .tile.on::before,
 .wheel.linger polyline {
     animation: linger-line 1100ms ease-in both;
 }
 @keyframes linger-tile {
     0%,
     45% {
-        border-color: var(--tile-on);
-        background: var(--tile-on);
-        color: var(--tile-on-ink);
+        color: var(--on-ink);
     }
     100% {
-        border-color: var(--tile-line);
-        background: var(--tile);
-        color: var(--tile-ink);
+        color: var(--let-ink);
         transform: translate(-50%, -50%) scale(1);
     }
 }
@@ -921,42 +2212,166 @@ input:focus-visible + span,
     display: none;
 }
 
-/* ---- the toolbar ---- */
-.bottom {
-    display: flex;
-    justify-content: center;
-    gap: 0.25rem;
-    padding-top: 0.25rem;
-    padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
-}
-.tool {
-    position: relative;
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 9rem;
-    min-height: 56px;
+/* The corner buttons: round, at least 58 px, outside the disc (js/main.mjs keeps the disc clear of them), so a swipe
+   that ends on one never presses it and a touch on one never starts a word. */
+.corner {
+    position: absolute;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 2px;
-    padding: 0.25rem;
+    gap: 3px;
+    min-width: 58px;
+    padding: 0;
     border: 0;
-    border-radius: 12px;
-    background: transparent;
-    /* Labels wrap only at spaces, never inside a word, and grow with the text size only up to the cap. */
-    font-size: calc(0.85rem * var(--cap));
+    background: none;
+    color: var(--paper-ink);
+    font-size: calc(0.8rem * var(--cap));
     font-weight: 700;
     line-height: 1.1;
-    overflow-wrap: normal;
-    word-break: normal;
-    hyphens: manual;
-    text-align: center;
+    white-space: nowrap;
     cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    /* Only what it draws takes a touch: the empty corner of its box, near the disc, is left to the wheel. */
+    pointer-events: none;
 }
-.tool:disabled {
-    opacity: 0.45;
+.corner > * {
+    pointer-events: auto;
+}
+.corner.tl {
+    left: 0;
+    top: 0;
+}
+.corner.tr {
+    right: 0;
+    top: 0;
+}
+.corner.bl {
+    left: 0;
+    bottom: 0;
+}
+.corner.br {
+    right: 0;
+    bottom: 0;
+}
+.orb,
+.jar-box {
+    position: relative;
+    flex: none;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+.orb {
+    border: 1.5px solid var(--orb-line);
+    background: radial-gradient(circle at 38% 28%, var(--orb-a), var(--orb-b) 64%, var(--orb-c));
+    color: var(--paper-ink);
+    box-shadow:
+        inset 0 1.5px 0 var(--orb-hi),
+        inset 0 -4px 8px var(--orb-low),
+        0 7px 16px var(--orb-drop);
+    transition:
+        background-color 140ms,
+        border-color 140ms,
+        color 140ms,
+        opacity 140ms,
+        transform 90ms;
+}
+.orb .ico {
+    width: 28px;
+    height: 28px;
+    stroke-width: 2.4;
+}
+.corner.go .orb {
+    border-color: var(--on-line);
+    background: radial-gradient(circle at 38% 28%, var(--on-a) 0%, var(--on-b) 48%, var(--on-c) 100%);
+    color: var(--on-ink);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -4px 8px var(--on-low),
+        0 0 22px var(--on-ring),
+        0 7px 16px var(--orb-drop);
+}
+/* The hint: a glass bulb, its filament glowing while there are hints to take. */
+.orb.bulb {
+    background:
+        radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.7) 0 7%, rgba(255, 255, 255, 0) 22%),
+        radial-gradient(circle at 50% 62%, var(--bulb-a), var(--bulb-b) 72%);
+    border-color: var(--orb-line);
+    box-shadow:
+        inset 0 -3px 6px var(--orb-low),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+        0 7px 16px var(--orb-drop);
+}
+.orb.bulb .ico {
+    color: var(--paper-muted);
+}
+.corner.lit .orb.bulb {
+    box-shadow:
+        inset 0 -3px 6px var(--orb-low),
+        inset 0 0 14px rgba(255, 197, 49, 0.35),
+        0 0 0 4px rgba(255, 197, 49, 0.1),
+        0 0 24px rgba(255, 197, 49, 0.3),
+        0 7px 16px var(--orb-drop);
+}
+.corner.lit .orb.bulb .ico {
+    color: #e09a00;
+    filter: drop-shadow(0 0 5px rgba(255, 197, 49, 0.8));
+}
+:root.dark-now .corner.lit .orb.bulb .ico {
+    color: #ffe08a;
+}
+.corner.go .orb .ico {
+    width: 30px;
+    height: 30px;
+    stroke-width: 3;
+}
+.corner:active:not(:disabled) .orb {
+    transform: scale(0.93);
+}
+.corner:disabled {
     cursor: default;
+}
+.corner:disabled .orb {
+    border-color: var(--paper-line);
+    background: transparent;
+    color: var(--paper-muted);
+    box-shadow: none;
+    opacity: 0.42;
+}
+.corner:disabled .corner-label {
+    opacity: 0.5;
+}
+/* A tapped word was taken by itself: the tick lights up for a moment, as if pressed. */
+.corner.took .orb,
+.line.lit ~ .wheel-zone .corner.go .orb {
+    border-color: var(--ok-a);
+    background: radial-gradient(circle at 38% 28%, var(--ok-a), var(--ok-b) 50%, var(--ok-c));
+    color: var(--ok-ink);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.45),
+        0 0 20px var(--ok-glow);
+    opacity: 1;
+}
+.corner.took .orb {
+    animation: took 420ms ease-out;
+}
+@keyframes took {
+    40% {
+        transform: scale(1.12);
+    }
+}
+:root.contrast .orb {
+    border-width: 3px;
+}
+.corner .jar {
+    width: 44px;
+    height: 55px;
 }
 .ico-wrap {
     position: relative;
@@ -964,15 +2379,15 @@ input:focus-visible + span,
 }
 .badge {
     position: absolute;
-    top: 0;
-    right: 0;
-    transform: translate(62%, -38%);
+    top: -6px;
+    right: -8px;
     display: grid;
     place-items: center;
     /* Sized from the text size (--tz), since only fonts grow with it. */
-    min-width: calc(1.35rem * var(--cap) * var(--tz));
-    height: calc(1.35rem * var(--cap) * var(--tz));
+    min-width: calc(1.45rem * var(--cap) * var(--tz));
+    height: calc(1.45rem * var(--cap) * var(--tz));
     padding: 0 0.3rem;
+    border: 2px solid var(--paper);
     border-radius: 999px;
     background: var(--ring);
     color: #1a1400;
@@ -980,74 +2395,54 @@ input:focus-visible + span,
     font-weight: 800;
     line-height: 1;
     text-align: center;
+    white-space: nowrap;
 }
 
-/* A narrow screen: the status line's button is a little smaller, so it more often fits beside the wheel's name. */
-@media (max-width: 22.5rem) {
-    .status {
-        column-gap: 0.5rem;
-    }
-    .chip {
-        padding: 0.2rem 0.7rem;
-        font-size: calc(0.92rem * var(--cap));
-    }
-}
-/* A short screen: less air around the word row and the wheel, so the crossword keeps its room. */
+/* A short screen: less air around the line and the wheel, so the crossword keeps its room. */
 @media (max-height: 40rem) and (orientation: portrait) {
-    .word-row {
-        padding: 0.15rem 0;
+    .toprow {
+        min-height: 52px;
+        padding-bottom: 6px;
     }
-    .wheel-wrap {
-        padding: 0.2rem 0 0.3rem;
+    .line {
+        margin: 2px 0 0;
     }
 }
 
-/* ---- sideways: the crossword on the left, the word and the wheel on the right, the toolbar as a rail ---- */
+/* ---- sideways: the row on top, the crossword on the left, the word line and the wheel on the right; the start
+   screen's two cards side by side ---- */
 @media (orientation: landscape) and (min-width: 32rem) and (max-height: 34rem) {
-    .app {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-rows: auto minmax(0, 1fr);
-    }
-    .top {
-        grid-column: 1 / -1;
-    }
     .play {
-        grid-column: 1;
-        grid-row: 2;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) var(--zone-w);
+        grid-template-rows: auto minmax(0, 1fr) auto;
         column-gap: 1rem;
     }
-    .status {
-        grid-column: 1;
-        grid-row: 1;
+    .toprow {
+        grid-column: 1 / -1;
     }
     .grid {
         grid-column: 1;
-        grid-row: 2;
+        grid-row: 2 / span 2;
     }
-    .pad {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-        justify-content: center;
-        /* From the wheel's size, never from the word or message in the row, so nothing moves as they change. */
-        width: max(min(17rem, 42vw), var(--size));
-    }
-    .bottom {
+    .line {
         grid-column: 2;
         grid-row: 2;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.5rem;
-        padding: 0.5rem max(0.5rem, env(safe-area-inset-right, 0px)) max(0.5rem, env(safe-area-inset-bottom, 0px))
-            0.5rem;
+        align-self: end;
     }
-    .tool {
-        flex: none;
-        width: 6.5rem;
-        max-width: none;
+    .wheel-zone {
+        grid-column: 2;
+        grid-row: 3;
+    }
+    /* Rows as tall as their cards: a card clips its picture, so an automatic row could shrink it under the next. */
+    .start-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-auto-rows: max-content;
+        align-items: start;
+    }
+    .entries {
+        grid-column: 1 / -1;
     }
 }
 
@@ -1520,10 +2915,12 @@ dialog.pop::backdrop {
 }
 .search {
     flex: 1 1 12rem;
+    min-width: 0;
     display: flex;
 }
 .search input {
     flex: 1;
+    min-width: 0;
     min-height: 52px;
     padding: 0.25rem 0.9rem;
     border: 2px solid var(--paper-muted);
@@ -1556,6 +2953,9 @@ dialog.pop::backdrop {
     border-bottom: 1px solid var(--paper-line);
     text-align: right;
 }
+.stats td {
+    white-space: nowrap;
+}
 .stats tbody th {
     text-align: left;
     hyphens: auto;
@@ -1584,6 +2984,16 @@ dialog.pop::backdrop {
         animation: none !important;
         transition: none !important;
     }
+    /* A found square still fades in, the one motion that stays (more specific, so it wins). */
+    .cell.calm-in {
+        animation: calm-in 260ms ease-out !important;
+    }
+    /* The trail is a plain line: no beads, no light under the finger. */
+    .wheel polyline.beads,
+    .wheel .finger,
+    .wheel .ghost {
+        display: none;
+    }
 }
 
 /* ---- the jar: the hidden words' count and the way to the next free hint ---- */
@@ -1596,29 +3006,83 @@ dialog.pop::backdrop {
     height: 100%;
     overflow: visible;
 }
+/* A glass jar with a golden lid; the honey in it rises with each hidden or bonus word toward the next free hint
+   (--fill, 0 to 1, set by js/main.mjs). */
+.jar-art {
+    filter: drop-shadow(0 5px 6px var(--orb-drop));
+}
 .jar-back {
-    fill: rgba(255, 255, 255, 0.12);
+    fill: var(--orb-a);
+    fill-opacity: 0.22;
+}
+.jar-honey {
+    transform: translateY(calc((1 - var(--fill, 0)) * 41px));
+    transition: transform 700ms cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.honey {
+    fill: url(#g-honey);
+}
+.honey-top {
+    fill: none;
+    stroke: #fff3c4;
+    stroke-width: 1.2;
+    stroke-opacity: 0.8;
+}
+.bubble {
+    fill: #fff6d8;
+    opacity: 0;
+}
+.jar.pop .bubble,
+.jar.pop-light .bubble {
+    animation: bubble 900ms ease-in both;
+}
+.jar.pop .bubble:nth-of-type(2) {
+    animation-delay: 150ms;
+}
+.jar.pop .bubble:nth-of-type(3) {
+    animation-delay: 300ms;
+}
+@keyframes bubble {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    25% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-14px);
+        opacity: 0;
+    }
 }
 .jar-glass {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.6;
+    fill: url(#g-glass);
+    stroke: var(--glass-line);
+    stroke-width: 2.2;
     stroke-linejoin: round;
-}
-.jar-lid {
-    fill: currentColor;
-}
-.jar-fill {
-    fill: var(--ring);
 }
 .jar-shine {
     fill: none;
-    stroke: rgba(255, 255, 255, 0.55);
-    stroke-width: 2.4;
+    stroke: #ffffff;
+    stroke-opacity: 0.6;
+    stroke-width: 2.6;
     stroke-linecap: round;
 }
-.jar.all .jar-lid {
-    fill: var(--ring);
+.jar-lid {
+    fill: url(#g-lid);
+}
+.jar-thread {
+    fill: none;
+    stroke: #8a5a08;
+    stroke-opacity: 0.45;
+    stroke-width: 1.2;
+}
+.jar-lid-hi {
+    fill: #fff8dd;
+    opacity: 0.55;
+}
+.jar.all .jar-art {
+    filter: drop-shadow(0 0 8px rgba(255, 197, 49, 0.8)) drop-shadow(0 5px 6px var(--orb-drop));
 }
 .jar.pop {
     animation: jar-pop 440ms cubic-bezier(0.34, 1.6, 0.64, 1);
@@ -1632,6 +3096,7 @@ dialog.pop::backdrop {
 .jar.glow .jar-glass,
 .jar.lit .jar-glass {
     stroke: var(--ring);
+    stroke-width: 3;
 }
 @keyframes jar-pop {
     0% {
@@ -1695,21 +3160,168 @@ dialog.pop::backdrop {
     pointer-events: none;
     overflow: hidden;
 }
+/* A flying letter: a lit tile with a comet's tail pointing back where it came from (--tail, js/ui/fx.mjs). */
 .flyer {
     position: fixed;
     display: grid;
     place-items: center;
-    border-radius: 28%;
-    background: var(--tile-on);
-    color: var(--tile-on-ink);
+    border-radius: 26%;
+    background: linear-gradient(180deg, var(--on-a), var(--on-b) 55%, var(--on-c));
+    color: var(--on-ink);
+    text-shadow: var(--on-ts);
     font-weight: 800;
     line-height: 1;
-    box-shadow: 0 4px 12px var(--shadow);
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+        0 0 0 2px var(--land-ring),
+        0 0 22px var(--land-glow),
+        0 10px 18px var(--let-drop);
     will-change: transform, opacity;
 }
+.flyer::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: 260%;
+    height: 46%;
+    margin-top: -23%;
+    border-radius: 999px;
+    transform-origin: 0 50%;
+    transform: rotate(var(--tail, 90deg));
+    background: linear-gradient(90deg, rgba(255, 197, 49, 0.6), rgba(255, 197, 49, 0));
+}
 .flyer.light {
-    background: var(--ring);
+    background: linear-gradient(180deg, #ffe48f, #ffc531 55%, #e0a10e);
     color: #1a1400;
+    text-shadow: none;
+}
+/* The burst of light behind a found word, under the crossword's squares (js/ui/fx.mjs, burst). */
+.burst {
+    position: absolute;
+    z-index: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+.burst .rays {
+    position: absolute;
+    fill: url(#g-ray);
+    will-change: transform, opacity;
+}
+.burst.big .rays {
+    fill: url(#g-ray);
+}
+.burst .halo {
+    position: absolute;
+    border-radius: 30%;
+    background: radial-gradient(closest-side, rgba(255, 197, 49, 0.45), rgba(255, 197, 49, 0));
+    will-change: opacity;
+}
+.spark {
+    position: absolute;
+    z-index: 2;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    filter: drop-shadow(0 0 3px rgba(255, 200, 90, 0.9));
+    fill: #fff1c4;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+.spark.warm {
+    fill: #ffc85a;
+}
+
+/* A new wheel's title over the crossword (js/ui/title.mjs): a lit card with the wheel's number, a light sweeping
+   across it and a stone for each of its letters. It takes no touch. */
+.wheel-title {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+.wt-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: min(78%, 300px);
+    max-width: 92%;
+    padding: 16px 40px 20px;
+    border: 1px solid var(--card-line);
+    border-radius: 28px;
+    overflow: hidden;
+    background:
+        radial-gradient(70% 80% at 50% 0%, var(--j-glow), transparent 70%),
+        linear-gradient(160deg, var(--j-a), var(--j-b) 55%, var(--j-c));
+    box-shadow:
+        inset 0 1px 0 var(--card-hi),
+        0 18px 40px var(--disc-drop),
+        0 0 0 6px var(--on-ring),
+        0 0 60px var(--on-glow);
+    will-change: transform, opacity;
+}
+.wt-word {
+    color: var(--accent-ink);
+    font-size: calc(0.95rem * var(--cap));
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.wt-num,
+.wt-line {
+    display: block;
+    background: linear-gradient(180deg, var(--brand-a) 10%, var(--brand-b) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+.wt-num {
+    font-size: calc(5rem * var(--cap));
+}
+.wt-line {
+    padding: 6px 0 2px;
+    font-size: calc(1.7rem * var(--cap));
+    letter-spacing: -0.01em;
+}
+:root.contrast .wt-num,
+:root.contrast .wt-line {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+.wt-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+.wt-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 30%, var(--on-a), var(--on-b) 55%, var(--on-c));
+    box-shadow: 0 0 8px var(--on-ring);
+}
+.wt-dots.grew .wt-dot:last-child {
+    box-shadow:
+        0 0 0 2.5px rgba(255, 211, 107, 0.8),
+        0 0 14px rgba(255, 197, 49, 0.9);
+}
+.wt-sweep {
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: 0;
+    width: 34%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 246, 225, 0.6), rgba(255, 255, 255, 0));
+    transform: translateX(-160%) skewX(-18deg);
+    will-change: transform;
 }
 
 /* How to play: the short version first. */

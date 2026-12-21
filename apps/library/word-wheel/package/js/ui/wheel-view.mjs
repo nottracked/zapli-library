@@ -20,8 +20,13 @@ export const LINGER_MS = 1100;
  */
 export function createWheel(root, { onChange, onSubmit, onLetter, letterLabel, answers }) {
   const svg = root.querySelector("svg.lines");
-  // Two lines on the same points: a wide soft one under a narrow bright one.
-  const lines = Array.from(svg.querySelectorAll("polyline"));
+  // The trail: lines on the same points, a wide soft glow under a copper line and a bright core, with beads of light
+  // that run along it while the finger moves (css/app.css); a light under the finger.
+  const lines = Array.from(svg.querySelectorAll(":scope > polyline"));
+  const finger = svg.querySelector("circle.finger");
+  // The trail of a word just tried fades away where it was, while the wheel is already free for the next word.
+  const ghost = svg.querySelector("g.ghost");
+  const ghostLines = ghost ? Array.from(ghost.querySelectorAll("polyline")) : [];
   let tiles = [];
   let slots = []; // slots[i]: where letter i sits on the circle
   let buttons = [];
@@ -53,11 +58,34 @@ export function createWheel(root, { onChange, onSubmit, onLetter, letterLabel, a
     });
   }
 
+  const pointsOf = (points) => points.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+
   function drawLine(extra) {
     const points = path.map((i) => centre(i));
-    if (extra && points.length) points.push(extra);
-    const text = points.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+    const end = extra && points.length ? extra : null;
+    if (end) points.push(end);
+    const text = pointsOf(points);
     for (const line of lines) line.setAttribute("points", text);
+    if (finger) {
+      finger.setAttribute("cx", end ? end[0].toFixed(2) : "-20");
+      finger.setAttribute("cy", end ? end[1].toFixed(2) : "-20");
+    }
+  }
+
+  // The word just tried: its trail and its letters fade out where they were.
+  function afterglow() {
+    if (!ghost || !path.length) return;
+    const text = pointsOf(path.map((i) => centre(i)));
+    for (const line of ghostLines) line.setAttribute("points", text);
+    ghost.classList.remove("fade");
+    void root.offsetWidth;
+    ghost.classList.add("fade");
+    const was = path.slice();
+    buttons.forEach((b, i) => {
+      b.classList.remove("was");
+      if (was.includes(i)) b.classList.add("was");
+    });
+    later(() => buttons.forEach((b) => b.classList.remove("was")), 700);
   }
 
   // The letter just added grows for a moment under the finger.
@@ -77,6 +105,8 @@ export function createWheel(root, { onChange, onSubmit, onLetter, letterLabel, a
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     if (!lit) root.classList.remove("linger");
+    // The beads run along the trail only while a finger draws it.
+    root.classList.toggle("drawing", Boolean(drag && drag.moved));
     drawLine(extra);
     onChange(
       path.map((i) => tiles[i]),
@@ -200,6 +230,7 @@ export function createWheel(root, { onChange, onSubmit, onLetter, letterLabel, a
     if (!path.length) return;
     const word = path.map((i) => tiles[i]);
     onSubmit(word, { auto: false });
+    afterglow();
     stopLinger();
     setTaps(EMPTY);
     changed();

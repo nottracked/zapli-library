@@ -47,6 +47,8 @@ export function createGrid(root, { onCellTap, onWordTap, t }) {
         el.dataset.letter = display(w.t[k]);
         el.style.gridRow = String(r + 1);
         el.style.gridColumn = String(c + 1);
+        // When the play screen comes in, the squares are dealt from the top left (css/app.css, .play.enter).
+        el.style.setProperty("--deal", `${(r + c) * 22}ms`);
         board.appendChild(el);
         cells.set(key, el);
       });

@@ -120,7 +120,8 @@ node dev/build-lists.mjs en --enable <enable1.txt> --esl <3esl.txt> --core <2of5
 node dev/build-lists.mjs sk --check             # fails when the shipped file is not what the sources build
 node dev/check-game.mjs                         # letters, dates, a year of daily wheels, endless wheels, hints
 node dev/check-i18n.mjs                         # English, Czech and Slovak texts complete and alike
-node dev/check-page.mjs                         # ids the code looks up, and the wheel's swipe and taps
+node dev/check-page.mjs                         # ids the code looks up, and the wheel's swipe, taps and corners
+node dev/check-start.mjs                        # the two screens, Back, the start screen's cards, base-forms message
 node dev/check-taps.mjs                         # when a tapped word counts by itself, and what the next tap does
 node dev/check-meanings.mjs                     # every word that needs a meaning has one, in the right format
 node dev/check-vocabulary.mjs                   # shared guesses, targets and selected meanings
@@ -139,8 +140,71 @@ The game is split so that the next word games can reuse its parts:
 - `package/js/wheel/`: this game: the generator (`generator.mjs`) and the crossword layout (`layout.mjs`), the state
   of a puzzle (`puzzle.mjs`), the word made by tapping letters and when it counts by itself (`taps.mjs`), the puzzle
   source (`source.mjs`) and the texts (`strings.mjs`).
-- `package/js/ui/`: views: the wheel, the crossword and a month calendar for daily puzzles.
-- `package/workers/puzzles.mjs`: reads a word list once and makes puzzles off the page's thread.
+- `package/js/ui/`: views: the wheel, the crossword, a month calendar for daily puzzles, the two screens and the phone's
+  Back (`screens.mjs`) and what the start screen's cards say (`start-model.mjs`).
+- `package/js/wheel/refusal.mjs`: what the game says to a word its list does not have.
+- `package/workers/puzzles.mjs`: reads a word list once and makes puzzles, and works out the journey's size, off the
+  page's thread.
 
 Daily wheels are the same for every player because the generator takes its random numbers from the language and the
 date (`rng.mjs`); a new word list changes the wheels of days not yet played.
+
+## The screens
+
+- **The start screen** is where the game opens. At the top, the game's name and the word language; each language keeps
+  its own journey and its own daily wheels, so changing it changes both cards. **Continue** shows the endless wheel the
+  language is on ("Wheel 39 of 377"), how far it is played, the time played when the timer is on, and a line filled to
+  the journey's share. **Today's wheel** shows the date, whether it is played, the streak, the last seven days, **Play
+  today** and **Earlier days** (the calendar). Below them: Word book, Statistics, Help, Settings and Exit (Exit only
+  inside Zapli).
+- **The play screen** only plays: one row with the back arrow, the wheel's name ("Wheel 39", "Today · 21 December"),
+  the words found and the timer, with a thin line of one segment per crossword word under it; the crossword; one
+  line for the word being made and the messages, which becomes **Next wheel** once the crossword is solved; the wheel
+  with delete and the tick at its top corners, right under the word, Hint and the jar at its bottom corners, and
+  shuffle in its middle. Only the round buttons and their labels take touches, and the page keeps the disc clear of
+  them, so a swipe that ends on one never presses it and a touch on one never starts a word.
+- **Back.** Entering the play screen adds one entry to the page's history, in the tap that enters it; Back and the back
+  arrow return to the start screen, where the wheel's state, the word being made included, is kept and the timer
+  stops. The start screen keeps no entry, so Back there leaves to Zapli, which asks first. A page Zapli loads again on
+  the play screen (the phone turned) stays there, and its next tap puts the start screen back under it
+  (`js/ui/screens.mjs`).
+- **The base-forms sentence** ("Only base forms count: stôl, not stoly.") follows the first word in a wheel that the
+  Czech or Slovak list does not have; later ones in the same wheel get the short message. The wheel keeps this as
+  `told` in its saved state, so a page loaded again does not repeat it. How to play keeps the full explanation.
+
+## The journey's size
+
+The endless journey has no last wheel, but it has a size: how many wheels come before a set of letters comes round
+again, for the language and the wheel-size setting. `journeySize` in `package/js/wheel/generator.mjs` walks the
+journey with the same rules that make the wheels. The worker walks it in short steps between puzzles, so the first
+puzzle never waits; the start screen shows "Wheel 39" until the size is known, then "Wheel 39 of N", and past N the
+wheel's number alone and which round of letters it is on. The size is kept with the progress (`journey`) under a key
+made of the word list's fingerprint, the setting and the journey's rules, so a new list or setting works it out again.
+
+A **fixed size** takes place `level` of its order, and a seed that makes no grid passes the wheel on 37 places, as it
+always did.
+
+With **Growing**, wheels 1 to 10 have 5 letters and 11 to 30 have 6, and wheels 1 to 31 are made exactly as the game
+always made them, retries included. From wheel 31 the pattern 7, 6, 7, 7, 6, 7, 5 repeats, and from wheel 32 each
+size takes the next free seed of its order, going on after the places wheels 1 to 31 started from (5 letters at place
+10, 6 at 30, 7 at 31):
+
+- On the first pass through an order it passes over the places wheels 1 to 31 took and, for English, every seed whose
+  letters a wheel of the easy part (the first 500 wheels, which use the easy order) already used.
+- Whether a seed makes a grid depends on the seed alone (a salt of the language, the size and its letters, up to 24
+  tries): a seed that makes none is passed over for good, and a seed always makes the same puzzle.
+- Only when an order is used up do its letters come round again (round 2); N is the wheel before that.
+- `progress-<lang>` keeps a `cursor`: where each order's pass stands for the next wheel, sealed with the list's
+  fingerprint and a checksum. It only saves walking the journey from wheel 32; a missing or wrong one gives the same
+  wheels.
+
+`node dev/check-game.mjs` prints the sizes and the time of the growing walk, and checks: wheels 1 to 31 and the fixed
+sizes are the ones the released game made; every wheel up to N + 1 made from the cursor of the wheel before, the same
+as from a rebuilt, a wrong and another index's cursor; no set of letters repeats within N and wheel N + 1 repeats one;
+the growing N is larger than the fixed 7-letter one. From today's lists:
+
+| Language | Growing | 5 letters | 6 letters | 7 letters |
+| -------- | ------: | --------: | --------: | --------: |
+| Slovak   |     730 |       126 |       129 |       400 |
+| Czech    |     700 |       107 |        93 |       383 |
+| English  |   3,551 |       316 |       136 |       502 |

@@ -10,6 +10,73 @@
     </head>
     <body>
         <svg class="sprite" aria-hidden="true">
+            <!-- Gradients the pictures share; stops with a class take their colours from the theme (css/app.css). -->
+            <defs>
+                <radialGradient id="g-face" cx=".38" cy=".28" r=".85">
+                    <stop class="s-face-a" offset="0" />
+                    <stop class="s-face-b" offset=".45" />
+                    <stop class="s-face-c" offset="1" />
+                </radialGradient>
+                <radialGradient id="g-tile" cx=".4" cy=".3" r=".8">
+                    <stop class="s-tile-a" offset="0" />
+                    <stop class="s-tile-b" offset="1" />
+                </radialGradient>
+                <radialGradient id="g-done" cx=".38" cy=".3" r=".8">
+                    <stop class="s-on-a" offset="0" />
+                    <stop class="s-on-b" offset=".5" />
+                    <stop class="s-on-c" offset="1" />
+                </radialGradient>
+                <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f3b783" />
+                    <stop offset=".5" stop-color="#8a5430" />
+                    <stop offset="1" stop-color="#c98652" />
+                </linearGradient>
+                <linearGradient id="g-arc" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffd9b8" />
+                    <stop offset="1" stop-color="#e07f43" />
+                </linearGradient>
+                <radialGradient id="g-warm">
+                    <stop offset="0" stop-color="#e98a4f" stop-opacity=".42" />
+                    <stop offset="1" stop-color="#e98a4f" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="g-sun" cx=".4" cy=".35">
+                    <stop offset="0" stop-color="#fff3c4" />
+                    <stop offset=".55" stop-color="#ffc531" />
+                    <stop offset="1" stop-color="#f08a1c" />
+                </radialGradient>
+                <radialGradient id="g-sun-glow">
+                    <stop offset="0" stop-color="#ffc531" stop-opacity=".6" />
+                    <stop offset="1" stop-color="#ffc531" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="g-finger">
+                    <stop offset="0" stop-color="#fffaf2" />
+                    <stop offset=".35" stop-color="#ffd2a8" />
+                    <stop offset="1" stop-color="#e98a4f" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="g-ray" cx="0" cy="0" r="50" gradientUnits="userSpaceOnUse">
+                    <stop offset=".08" stop-color="#ffd36b" stop-opacity="0" />
+                    <stop offset=".24" stop-color="#ffc85a" stop-opacity=".55" />
+                    <stop offset=".6" stop-color="#ffc85a" stop-opacity=".2" />
+                    <stop offset="1" stop-color="#ffc85a" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="g-honey" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffe48f" />
+                    <stop offset=".3" stop-color="#ffc531" />
+                    <stop offset="1" stop-color="#d98d0e" />
+                </linearGradient>
+                <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#fff3e6" stop-opacity=".34" />
+                    <stop offset=".35" stop-color="#fff3e6" stop-opacity=".06" />
+                    <stop offset=".8" stop-color="#fff3e6" stop-opacity=".05" />
+                    <stop offset="1" stop-color="#fff3e6" stop-opacity=".26" />
+                </linearGradient>
+                <linearGradient id="g-lid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffe08a" />
+                    <stop offset="1" stop-color="#c98a12" />
+                </linearGradient>
+                <clipPath id="jar-clip"><path d="M12 16h24l4 6v26a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9V22z" /></clipPath>
+            </defs>
+            <symbol id="i-spark" viewBox="0 0 16 16"><path d="M8 0 9.5 6.5 16 8 9.5 9.5 8 16 6.5 9.5 0 8 6.5 6.5Z" /></symbol>
             <symbol id="i-daily" viewBox="0 0 24 24">
                 <rect x="4" y="5" width="16" height="15" rx="2" />
                 <path d="M4 10h16M9 3v4M15 3v4" />
@@ -53,52 +120,116 @@
             <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></symbol>
             <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
             <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+            <symbol id="i-play" viewBox="0 0 24 24">
+                <path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5Z" />
+            </symbol>
+            <symbol id="i-exit" viewBox="0 0 24 24">
+                <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M10 12h10m-4-4 4 4-4 4" />
+            </symbol>
         </svg>
         <span id="tz-probe" aria-hidden="true">M</span>
 
-        <div class="app">
-            <header class="band top">
-                <h1 class="brand" data-t="appName">Word Wheel</h1>
-                <button type="button" class="lang-btn" id="btn-lang" aria-haspopup="dialog" aria-expanded="false">
-                    <svg class="ico globe" aria-hidden="true"><use href="#i-globe" /></svg
-                    ><span id="lang-code" aria-hidden="true">EN</span
-                    ><svg class="ico chev" aria-hidden="true"><use href="#i-down" /></svg>
-                </button>
-                <div class="tools">
-                    <button type="button" class="icon-btn" id="btn-daily" data-t-label="daily">
-                        <svg class="ico" aria-hidden="true"><use href="#i-daily" /></svg>
-                    </button>
-                    <button type="button" class="icon-btn" id="btn-book" data-t-label="wordBook">
-                        <svg class="ico" aria-hidden="true"><use href="#i-book" /></svg>
-                    </button>
-                    <button type="button" class="icon-btn" id="btn-stats" data-t-label="statistics">
-                        <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg>
-                    </button>
-                    <button type="button" class="icon-btn" id="btn-help" data-t-label="howToPlay">
-                        <svg class="ico" aria-hidden="true"><use href="#i-help" /></svg>
-                    </button>
-                    <button type="button" class="icon-btn" id="btn-settings" data-t-label="settings">
-                        <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg>
-                    </button>
-                    <button type="button" class="icon-btn" data-zapli-exit data-t-label="exitTool" hidden>
-                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M10 12h10m-4-4 4 4-4 4" />
+        <div class="app" id="app" data-screen="start">
+            <!-- The start screen: the game opens here and chooses what to play. -->
+            <section class="start" id="start" aria-labelledby="start-title">
+                <header class="start-head">
+                    <h1 class="brand" id="start-title">
+                        <svg class="brand-art" viewBox="0 0 40 40" aria-hidden="true">
+                            <circle class="brand-disc" cx="20" cy="20" r="17.5" />
+                            <circle class="brand-tile" cx="20" cy="8.5" r="4.2" />
+                            <circle class="brand-tile" cx="30" cy="15" r="4.2" />
+                            <circle class="brand-tile" cx="28" cy="27" r="4.2" />
+                            <circle class="brand-tile" cx="12" cy="27" r="4.2" />
+                            <circle class="brand-tile" cx="10" cy="15" r="4.2" />
+                            <path class="brand-path" d="M30 15 10 15 12 27" />
                         </svg>
+                        <span data-t="appName">Word Wheel</span>
+                    </h1>
+                    <button type="button" class="lang-btn" id="btn-lang" aria-haspopup="dialog" aria-expanded="false">
+                        <svg class="ico globe" aria-hidden="true"><use href="#i-globe" /></svg
+                        ><span id="lang-code" aria-hidden="true">EN</span
+                        ><svg class="ico chev" aria-hidden="true"><use href="#i-down" /></svg>
                     </button>
+                </header>
+                <div class="start-body">
+                    <button type="button" class="card journey" id="btn-continue">
+                        <svg class="j-art" id="cont-art" viewBox="0 0 337 150" aria-hidden="true" focusable="false"></svg>
+                        <span class="card-text">
+                            <span class="eyebrow" data-t="continue">Continue</span>
+                            <span class="card-title"
+                                ><span id="cont-title">Wheel 1</span> <span class="card-of" id="cont-of"></span
+                            ></span>
+                            <span class="card-meta" id="cont-meta"></span>
+                            <span class="card-meta round" id="cont-round" hidden></span>
+                            <span class="journey-bar" id="cont-bar" aria-hidden="true" hidden><i></i></span>
+                        </span>
+                        <span class="play-orb" aria-hidden="true"
+                            ><svg class="ico fill"><use href="#i-play" /></svg
+                        ></span>
+                    </button>
+                    <section class="card today" id="today-card" aria-labelledby="today-eyebrow today-date">
+                        <div class="t-top">
+                            <div class="t-text">
+                                <span class="eyebrow" id="today-eyebrow" data-t="toToday">Today's wheel</span>
+                                <h2 class="card-title sm" id="today-date"></h2>
+                                <p class="card-meta" id="today-meta"></p>
+                                <p class="streak" id="today-streak" hidden></p>
+                            </div>
+                            <svg class="t-art" id="today-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"></svg>
+                        </div>
+                        <ol class="week" id="week" aria-hidden="true"></ol>
+                        <p class="sr-only" id="week-label"></p>
+                        <div class="today-actions">
+                            <button type="button" class="btn primary" id="btn-today" aria-labelledby="today-action">
+                                <svg class="ico fill" aria-hidden="true"><use href="#i-play" /></svg
+                                ><span id="today-action">Play today</span>
+                            </button>
+                            <button type="button" class="btn" id="btn-earlier">
+                                <svg class="ico" aria-hidden="true"><use href="#i-daily" /></svg
+                                ><span data-t="earlierDays">Earlier days</span>
+                            </button>
+                        </div>
+                    </section>
+                    <nav class="entries" data-t-label="moreLabel">
+                        <button type="button" class="entry" id="btn-book">
+                            <svg class="ico" aria-hidden="true"><use href="#i-book" /></svg
+                            ><span data-t="wordBook">Word book</span>
+                        </button>
+                        <button type="button" class="entry" id="btn-stats">
+                            <svg class="ico" aria-hidden="true"><use href="#i-stats" /></svg
+                            ><span data-t="statistics">Statistics</span>
+                        </button>
+                        <button type="button" class="entry" id="btn-help">
+                            <svg class="ico" aria-hidden="true"><use href="#i-help" /></svg
+                            ><span data-t="helpEntry">Help</span>
+                        </button>
+                        <button type="button" class="entry" id="btn-settings">
+                            <svg class="ico" aria-hidden="true"><use href="#i-settings" /></svg
+                            ><span data-t="settings">Settings</span>
+                        </button>
+                        <button type="button" class="entry quiet" data-zapli-exit hidden>
+                            <svg class="ico" aria-hidden="true"><use href="#i-exit" /></svg
+                            ><span data-t="exitTool">Exit</span>
+                        </button>
+                    </nav>
                 </div>
-            </header>
+            </section>
 
-            <main class="play" id="play">
-                <div class="status">
-                    <span id="mode-label" class="mode"></span>
+            <!-- The play screen: only the wheel being played. Its back arrow and the phone's Back return to the start. -->
+            <main class="play" id="play" hidden>
+                <div class="toprow" id="toprow">
+                    <button type="button" class="back-btn" id="btn-back" data-t-label="backToStart">
+                        <svg class="ico" aria-hidden="true"><use href="#i-prev" /></svg>
+                    </button>
+                    <h2 id="mode-label" class="mode"></h2>
                     <span id="progress" class="progress"></span>
-                    <span id="clock" class="clock" role="timer" hidden></span>
                     <span id="solved-badge" class="solved-badge" hidden
                         ><svg class="ico" aria-hidden="true"><use href="#i-enter" /></svg
                         ><span data-t="solvedBadge">Solved</span></span
                     >
-                    <button type="button" class="chip" id="btn-switch"></button>
+                    <span id="clock" class="clock" role="timer" hidden></span>
+                    <span class="segs" id="segs" aria-hidden="true"></span>
+                    <span class="plus1" id="plus1" aria-hidden="true" hidden>+1</span>
                 </div>
 
                 <section class="grid" id="grid" role="group">
@@ -106,31 +237,73 @@
                     <ul class="grid-words sr-only"></ul>
                 </section>
 
-                <div class="pad">
-                    <div class="word-row" id="word-row">
-                        <button type="button" class="word-btn" id="btn-clear" data-t-label="clear" disabled>
-                            <svg class="ico" aria-hidden="true"><use href="#i-clear" /></svg>
-                        </button>
-                        <div class="word-field" id="word-field">
-                            <output id="current" class="current"></output>
-                            <p id="notice" class="notice" role="status" aria-live="polite"></p>
-                        </div>
-                        <button type="button" class="word-btn go" id="btn-enter" data-t-label="enter" disabled>
-                            <svg class="ico" aria-hidden="true"><use href="#i-enter" /></svg>
-                        </button>
+                <!-- One line for the word being made and the messages; once the crossword is solved, Next wheel. -->
+                <div class="line" id="word-row">
+                    <div class="word-field" id="word-field">
+                        <output id="current" class="current"></output>
+                        <p id="notice" class="notice" role="status" aria-live="polite"></p>
                     </div>
+                    <button type="button" class="next-btn" id="btn-next" aria-labelledby="next-label" hidden>
+                        <span class="next-label" id="next-label" data-t="nextWheel">Next wheel</span>
+                        <span class="next-note" id="next-note" aria-hidden="true"></span>
+                    </button>
+                </div>
 
-                    <div class="wheel-wrap" id="wheel-wrap">
-                        <div class="wheel" id="wheel" role="group">
-                            <button type="button" class="hub" id="btn-shuffle" data-t-label="shuffle">
-                                <svg class="ico" aria-hidden="true"><use href="#i-shuffle" /></svg>
-                            </button>
-                            <svg class="lines" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <!-- The wheel and its corners: delete and the tick at the top, under the word; Hint and the jar below. -->
+                <div class="wheel-zone" id="wheel-wrap">
+                    <div class="wheel" id="wheel" role="group">
+                        <button type="button" class="hub" id="btn-shuffle" data-t-label="shuffle">
+                            <svg class="ico" aria-hidden="true"><use href="#i-shuffle" /></svg>
+                        </button>
+                        <svg class="lines" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                            <g class="ghost">
                                 <polyline class="glow" points="" />
+                                <polyline class="mid" points="" />
                                 <polyline class="core" points="" />
-                            </svg>
-                        </div>
+                            </g>
+                            <polyline class="glow" points="" />
+                            <polyline class="mid" points="" />
+                            <polyline class="core" points="" />
+                            <polyline class="beads" points="" />
+                            <circle class="finger" cx="-20" cy="-20" r="6" />
+                        </svg>
                     </div>
+                    <button type="button" class="corner tl" id="btn-clear" data-t-label="clear" disabled>
+                        <span class="orb"><svg class="ico" aria-hidden="true"><use href="#i-clear" /></svg></span>
+                    </button>
+                    <button type="button" class="corner tr go" id="btn-enter" data-t-label="enter" disabled>
+                        <span class="orb"><svg class="ico" aria-hidden="true"><use href="#i-enter" /></svg></span>
+                    </button>
+                    <button type="button" class="corner bl" id="btn-hint">
+                        <span class="orb bulb"
+                            ><svg class="ico" aria-hidden="true"><use href="#i-hint" /></svg
+                            ><span class="badge" id="hint-count" aria-hidden="true">3</span></span
+                        ><span class="corner-label" data-t="hint">Hint</span>
+                    </button>
+                    <button type="button" class="corner br" id="btn-jar">
+                        <span class="jar-box"
+                            ><span class="ico-wrap jar" id="jar"
+                                ><svg class="jar-art" viewBox="0 0 48 60" aria-hidden="true">
+                                    <path class="jar-back" d="M12 16h24l4 6v26a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9V22z" />
+                                    <g clip-path="url(#jar-clip)">
+                                        <g class="jar-honey" id="jar-fill">
+                                            <path class="honey" d="M2 18q4-2.6 8 0t8 0 8 0 8 0 8 0 8 0V62H2z" />
+                                            <path class="honey-top" d="M2 18q4-2.6 8 0t8 0 8 0 8 0 8 0 8 0" />
+                                            <circle class="bubble" cx="17" cy="44" r="1.6" />
+                                            <circle class="bubble" cx="29" cy="50" r="1.1" />
+                                            <circle class="bubble" cx="33" cy="38" r="1.3" />
+                                        </g>
+                                    </g>
+                                    <path class="jar-glass" d="M12 16h24l4 6v26a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9V22z" />
+                                    <path class="jar-shine" d="M13.5 25v17" />
+                                    <rect class="jar-lid" x="9" y="5" width="30" height="11" rx="3.5" />
+                                    <path class="jar-thread" d="M13 9h22M13 12.5h22" />
+                                    <rect class="jar-lid-hi" x="10.5" y="6" width="27" height="2.2" rx="1.1" /></svg
+                            ></span
+                            ><span class="badge" id="jar-count" aria-hidden="true"></span
+                            ><span class="badge plus" id="jar-plus" aria-hidden="true" hidden>+1</span></span
+                        ><span id="jar-label" class="corner-label">Hidden</span>
+                    </button>
                 </div>
 
                 <div id="loading" class="loading" role="status">
@@ -138,26 +311,6 @@
                     <button type="button" class="btn primary" id="btn-retry" hidden data-t="tryAgain">Try again</button>
                 </div>
             </main>
-
-            <nav class="band bottom toolbar" data-t-label="toolbar">
-                <button type="button" class="tool" id="btn-hint">
-                    <span class="ico-wrap"
-                        ><svg class="ico" aria-hidden="true"><use href="#i-hint" /></svg
-                        ><span class="badge" id="hint-count" aria-hidden="true">3</span></span
-                    ><span data-t="hint">Hint</span>
-                </button>
-                <button type="button" class="tool" id="btn-jar">
-                    <span class="ico-wrap jar" id="jar"
-                        ><svg class="jar-art" viewBox="0 0 40 48" aria-hidden="true">
-                            <rect class="jar-lid" x="9" y="3" width="22" height="7" rx="2.5" />
-                            <path class="jar-back" d="M10 12h20l2 4v24a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V16z" />
-                            <rect class="jar-fill" id="jar-fill" x="8" y="46" width="24" height="0" />
-                            <path class="jar-glass" d="M10 12h20l2 4v24a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V16z" />
-                            <path class="jar-shine" d="M13 19v15" /></svg
-                        ><span class="badge plus" id="jar-plus" aria-hidden="true" hidden>+1</span></span
-                    ><span id="jar-label" class="jar-label">Hidden words</span>
-                </button>
-            </nav>
         </div>
 
         <dialog id="dlg-lang" class="pop" aria-labelledby="lang-title">
