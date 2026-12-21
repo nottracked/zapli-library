@@ -286,6 +286,73 @@ for (const name of ["cue-ring", "cue-breath"]) {
 ok(/on\("btn-next", \(\) => \{\s*showCue\(""\);/.test(main), "a tap on Next wheel stops the pulse at once");
 ok(/showCue\(nextCue\(\{ show, settled: !finishing && performance\.now\(\) >= settleUntil, still: fx\.still\(\) \}\)\)/.test(main), "the line's state decides the cue");
 
+// A new wheel's title (js/ui/title.mjs): the journey's number in the game's language, or the daily wheel's line; it
+// shows for a wheel opened by a tap, not for one the page restores; a touch ends it and nothing stays; with reduced
+// motion it stands still.
+{
+  const { titleOf, createTitle, TITLE_STILL_MS } = await import("../package/js/ui/title.mjs");
+  const words = { en: "Wheel", sk: "Koleso", cs: "Kolo" };
+  for (const ui of ["en", "sk", "cs"]) {
+    const i18n = createI18n(STRINGS);
+    i18n.setLang(ui);
+    const k = { t: (key, a) => i18n.t(key, a), number: (n) => String(n), longDate: (d) => `long ${d}`, today: "2026-12-21" };
+    eq(titleOf(k, { kind: "endless", puzzle: {} }, 39), { word: words[ui], number: "40", line: "" }, `${ui}: wheel 40's title`);
+    eq(titleOf(k, { kind: "daily", day: "2026-12-21" }, 0).line, k.t("todayLabel", { date: "long 2026-12-21" }), `${ui}: today's title`);
+    eq(titleOf(k, { kind: "daily", day: "2026-12-20" }, 0).line, k.t("dailyLabel", { date: "long 2026-12-20" }), `${ui}: an earlier day's title`);
+  }
+  // A stand-in for the few page parts the title uses.
+  const listeners = new Map();
+  const made = [];
+  const fake = (tag) => {
+    const el = {
+      tag, children: [], style: {}, className: "", textContent: "", anims: [],
+      appendChild(c) { c.parent = el; el.children.push(c); return c; },
+      remove() { if (el.parent) el.parent.children = el.parent.children.filter((c) => c !== el); },
+      querySelector(sel) { const want = sel.split(", ").map((s) => s.slice(1)); return el.children.find((c) => want.includes(c.className)) || null; },
+      animate(frames, options) { const a = { frames, options, cancelled: false, cancel() { a.cancelled = true; } }; el.anims.push(a); return a; },
+    };
+    made.push(el);
+    return el;
+  };
+  const timers = [];
+  globalThis.window = { setTimeout: (fn, ms) => timers.push({ fn, ms }) && timers.length, clearTimeout: (id) => { if (timers[id - 1]) timers[id - 1].fn = null; } };
+  globalThis.document = {
+    createElement: fake,
+    addEventListener: (type, fn) => listeners.set(type, fn),
+    removeEventListener: (type, fn) => { if (listeners.get(type) === fn) listeners.delete(type); },
+  };
+  let calm = false;
+  const layer = fake("div");
+  const title = createTitle(layer, { still: () => calm });
+  const rect = { left: 0, top: 50, width: 390, height: 400 };
+  title.show({ word: "Wheel", number: "40", line: "" }, rect, { letters: 7 });
+  const card = layer.children[0]?.children[0];
+  eq(layer.children.length, 1, "a new wheel shows its title");
+  eq(card && card.children.slice(0, 2).map((c) => c.textContent), ["Wheel", "40"], "the title says the wheel and its number");
+  ok(made.some((el) => el.anims.length), "the title moves in");
+  ok(made.every((el) => el.anims.every((a) => a.frames.every((f) => Object.keys(f).every((p) => ["opacity", "transform", "offset"].includes(p))))), "the title moves by transform and opacity only");
+  title.show({ word: "Wheel", number: "41", line: "" }, rect, { letters: 7 });
+  eq(layer.children.length, 1, "a quick Next wheel never stacks two titles");
+  listeners.get("pointerdown")();
+  eq([layer.children.length, title.showing, listeners.size], [0, false, 0], "a touch ends the title and leaves nothing behind");
+  ok(made.every((el) => el.anims.every((a) => a.cancelled)), "a touch stops every motion of the title");
+  calm = true;
+  const before = made.length;
+  title.show({ word: "Kolo", number: "40", line: "" }, rect, { letters: 6 });
+  ok(made.slice(before).every((el) => el.anims.length === 0), "with reduced motion the title stands still");
+  eq(layer.children[0].className, "wheel-title still", "with reduced motion the title is a still card");
+  const last = timers[timers.length - 1];
+  eq(last.ms, TITLE_STILL_MS, "the still title goes by itself");
+  last.fn();
+  eq(layer.children.length, 0, "and leaves nothing behind");
+  delete globalThis.window;
+  delete globalThis.document;
+}
+ok(/if \(pendingTitle\) announce\(g\);/.test(main), "a wheel shows its title only when a tap asked for a new one");
+ok(!/pendingTitle = true;\s*await openActive/.test(main), "a wheel the page restores by itself shows no title");
+ok(/if \(onStart\) \{\s*pendingTitle = false;\s*title\.end\(\);/.test(main), "leaving for the start screen ends the title");
+ok(/function openDialog\(dlg\) \{\s*if \(dlg\.open\) return;\s*title\.end\(\);/.test(main), "a panel ends the title");
+
 if (problems.length) {
   for (const p of problems) console.error(`  ${p}`);
   console.error(`${problems.length} problems`);

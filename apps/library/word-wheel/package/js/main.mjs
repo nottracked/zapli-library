@@ -43,6 +43,7 @@ import { createScreens } from "./ui/screens.mjs";
 import { continueCard, todayCard } from "./ui/start-model.mjs";
 import { drawJourney, drawToday } from "./ui/card-art.mjs";
 import { nextCue, PULSE_MS, PULSE_BEATS, PULSE_DELAY } from "./ui/cue.mjs";
+import { createTitle, titleOf } from "./ui/title.mjs";
 import { refusal, baseFormsExample } from "./wheel/refusal.mjs";
 
 const host = window.zapli;
@@ -90,6 +91,11 @@ let appVersion = ""; // the version Zapli says this app has; none in a plain bro
 // The journey's size by "<lang>:<wheel-size setting>", as the puzzle source works it out; null while it is asked.
 const journeys = {};
 const fx = createFx(document.getElementById("fx"));
+const title = createTitle(document.getElementById("fx"), { still: () => fx.still() });
+// A wheel opened by a tap (Continue, Play today, a day of the calendar, Next wheel) announces itself with its title;
+// a wheel the page restores by itself does not. `lastSize` notices when the journey's wheels grow a letter.
+let pendingTitle = false;
+let lastSize = 0;
 const screens = createScreens({ history: window.history, location: window.location, onShow: showScreen });
 
 const today = () => {
@@ -354,6 +360,7 @@ const calendar = createCalendar($("cal"), {
   onPick: (day) => {
     closeDialog($("dlg-daily"));
     screens.enter();
+    pendingTitle = true;
     openDaily(day);
   },
   label: (day, status) => {
@@ -606,6 +613,8 @@ function showScreen(name) {
     window.setTimeout(() => shown.classList.remove("enter"), 1000);
   }
   if (onStart) {
+    pendingTitle = false;
+    title.end();
     hideAsk();
     document.querySelectorAll("dialog[open]").forEach((dlg) => closeDialog(dlg));
     saveGame(true);
@@ -756,6 +765,25 @@ function show(g) {
   window.requestAnimationFrame(sizeWheel);
   if (!Array.isArray(g.puzzle.hidden)) addHiddenWords(g);
   if (settings.meanings) meanings.load(g.lang);
+  if (pendingTitle) announce(g);
+}
+
+/** The new wheel's title moment over the crossword, once the page has its size (js/ui/title.mjs). */
+function announce(g) {
+  pendingTitle = false;
+  const size = g.puzzle.letters.length;
+  const grew = g.kind === "endless" && lastSize > 0 && size > lastSize;
+  if (g.kind === "endless") lastSize = size;
+  // The journey's number, as the start screen shows it.
+  const level = Number.isInteger(g.puzzle.level) ? g.puzzle.level : progressOf(g.lang).level;
+  const text = titleOf({ t, number: formatNumber, longDate, today: today() }, g, level);
+  window.requestAnimationFrame(() => {
+    if (game !== g || screens.screen !== "play") return;
+    if (!fx.still()) fx.flash($("play"), "enter", 1000);
+    const box = $("grid").getBoundingClientRect();
+    title.show(text, box, { letters: size, grew });
+    fx.burst($("grid"), { left: box.left + box.width / 2 - 60, top: box.top + box.height / 2 - 40, width: 120, height: 80 });
+  });
 }
 
 // A wheel saved by an earlier version has no list of hidden words: make the same wheel again and take its list
@@ -846,6 +874,7 @@ function pruneOpen(lang, p) {
 async function nextWheel() {
   if (!game) return;
   window.clearTimeout(nextTimer);
+  pendingTitle = true;
   saveGame(true);
   const lang = game.lang;
   const fromDaily = game.kind === "daily";
@@ -1254,6 +1283,7 @@ const returnFocus = new WeakMap();
 
 function openDialog(dlg) {
   if (dlg.open) return;
+  title.end();
   returnFocus.set(dlg, document.activeElement);
   if (typeof dlg.showModal === "function") dlg.showModal();
   else dlg.setAttribute("open", "");
@@ -1567,13 +1597,22 @@ $("dlg-ask").addEventListener("close", () => {
 on("btn-continue", () => {
   const lang = wordsLang();
   screens.enter();
-  // The wheel left for the start screen comes back as it was, the word being made included.
-  if (game && game.lang === lang && game.kind === "endless") return;
+  // The wheel left for the start screen comes back as it was, the word being made included; it still announces
+  // itself.
+  if (game && game.lang === lang && game.kind === "endless") {
+    announce(game);
+    return;
+  }
+  pendingTitle = true;
   openEndless(lang);
 });
 on("btn-today", () => {
   screens.enter();
-  if (game && game.lang === wordsLang() && game.kind === "daily" && game.day === today()) return;
+  if (game && game.lang === wordsLang() && game.kind === "daily" && game.day === today()) {
+    announce(game);
+    return;
+  }
+  pendingTitle = true;
   openDaily(today());
 });
 on("btn-earlier", openCalendar);

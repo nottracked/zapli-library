@@ -23,7 +23,7 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "5dfee7015cf68a364cb0cf92fda8b57c9eb85d8a87b20bcc5a05c30f9e8d3753", "size": 80444 },
+      "css/app.css": { "sha256": "8c9c72ad344260deff55fc839c1ae265bbcda3283448a171289f10fca5e90532", "size": 82890 },
       "data/meanings-cs.txt": {
         "sha256": "374a605ffa5f202309c8631c0c196c82ad68beac818cfdc0704860bfef55e6b7",
         "size": 175762
@@ -74,7 +74,7 @@
         "sha256": "f221e9f90ffdd35172306acdbc6fdcf0a1026aa622f3abb711fab488da0c0892",
         "size": 1673
       },
-      "js/main.mjs": { "sha256": "9662426eea406de53fce8f26b68fbbbfde9ff84fdbeff12240b2a15c051a7296", "size": 65795 },
+      "js/main.mjs": { "sha256": "dfa4bf8b07329c8e44b6b1e3e9bf73e0b2425e27936b1b88eb10ff69991cfa62", "size": 67422 },
       "js/ui/calendar-view.mjs": {
         "sha256": "bacdc7ebc30f1e8574bb26aa47e873f26fe638e969ce8c115b2dd37589bc73d3",
         "size": 2535
@@ -97,6 +97,7 @@
         "sha256": "b4259318884385c9d6a2f1d693f1f9860a20b5c51efac7d7d14d534d82b06abf",
         "size": 3222
       },
+      "js/ui/title.mjs": { "sha256": "2d4a578e3b52a53d20649d97512cce1fdc62085b9ff679f1831bd1eb27740217", "size": 4834 },
       "js/ui/wheel-view.mjs": {
         "sha256": "e467eaa7897c5240fb5644dbdb4c720c7a4a5d30caaf9b1d566d70f24be28b96",
         "size": 12612

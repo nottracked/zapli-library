@@ -3220,6 +3220,96 @@ dialog.pop::backdrop {
     fill: #ffc85a;
 }
 
+/* A new wheel's title over the crossword (js/ui/title.mjs): a lit card with the wheel's number, a light sweeping
+   across it and a stone for each of its letters. It takes no touch. */
+.wheel-title {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+.wt-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: min(78%, 300px);
+    max-width: 92%;
+    padding: 16px 40px 20px;
+    border: 1px solid var(--card-line);
+    border-radius: 28px;
+    overflow: hidden;
+    background:
+        radial-gradient(70% 80% at 50% 0%, var(--j-glow), transparent 70%),
+        linear-gradient(160deg, var(--j-a), var(--j-b) 55%, var(--j-c));
+    box-shadow:
+        inset 0 1px 0 var(--card-hi),
+        0 18px 40px var(--disc-drop),
+        0 0 0 6px var(--on-ring),
+        0 0 60px var(--on-glow);
+    will-change: transform, opacity;
+}
+.wt-word {
+    color: var(--accent-ink);
+    font-size: calc(0.95rem * var(--cap));
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.wt-num,
+.wt-line {
+    display: block;
+    background: linear-gradient(180deg, var(--brand-a) 10%, var(--brand-b) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+.wt-num {
+    font-size: calc(5rem * var(--cap));
+}
+.wt-line {
+    padding: 6px 0 2px;
+    font-size: calc(1.7rem * var(--cap));
+    letter-spacing: -0.01em;
+}
+:root.contrast .wt-num,
+:root.contrast .wt-line {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+.wt-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+.wt-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 30%, var(--on-a), var(--on-b) 55%, var(--on-c));
+    box-shadow: 0 0 8px var(--on-ring);
+}
+.wt-dots.grew .wt-dot:last-child {
+    box-shadow:
+        0 0 0 2.5px rgba(255, 211, 107, 0.8),
+        0 0 14px rgba(255, 197, 49, 0.9);
+}
+.wt-sweep {
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: 0;
+    width: 34%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 246, 225, 0.6), rgba(255, 255, 255, 0));
+    transform: translateX(-160%) skewX(-18deg);
+    will-change: transform;
+}
+
 /* How to play: the short version first. */
 .tldr {
     margin: 0.5rem 0 0.75rem;
