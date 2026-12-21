@@ -1250,7 +1250,10 @@ input:focus-visible + span,
     padding: 2px 0 8px;
     font-size: calc(1rem * var(--cap));
 }
+/* Drawn above the loading panel (.loading), so it leads back while a wheel is made or could not be made. */
 .back-btn {
+    position: relative;
+    z-index: 3;
     flex: none;
     width: 48px;
     height: 48px;

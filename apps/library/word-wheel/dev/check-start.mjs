@@ -320,6 +320,18 @@ for (const name of ["cue-ring", "cue-breath"]) {
   ok(body && !/(width|height|margin|inset|left|top|box-shadow|border)/.test(body), `${name} moves only transform and opacity`);
 }
 ok(/on\("btn-next", \(\) => \{\s*showCue\(""\);/.test(main), "a tap on Next wheel stops the pulse at once");
+
+// The loading panel fills the play screen while a wheel is made and after it could not be made; the back arrow stays
+// on top of it, so it still leads to the start screen (a phone without a Back key has no other way out).
+{
+  const rule = (sel) => (css.match(new RegExp(`\\n${sel.replace(/\./g, "\\.")} \\{([^}]*)\\}`)) || [])[1] || "";
+  const z = (r) => Number((/z-index:\s*(-?\d+)/.exec(r) || [])[1] || 0);
+  const back = rule(".back-btn");
+  const loading = rule(".loading");
+  ok(/position:\s*absolute/.test(loading) && /inset:\s*0/.test(loading), "the loading panel covers the play screen");
+  ok(/position:\s*(relative|absolute)/.test(back) && z(back) > z(loading), "the back arrow is drawn above the loading panel");
+  ok(play.indexOf('id="btn-back"') < play.indexOf('id="loading"'), "the back arrow is in the play screen with the loading panel");
+}
 ok(/showCue\(nextCue\(\{ show, settled: !finishing && performance\.now\(\) >= settleUntil, still: fx\.still\(\) \}\)\)/.test(main), "the line's state decides the cue");
 
 // A new wheel's title (js/ui/title.mjs): the journey's number in the game's language, or the daily wheel's line; it

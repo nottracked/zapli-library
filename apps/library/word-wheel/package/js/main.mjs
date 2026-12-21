@@ -616,6 +616,7 @@ function showScreen(name) {
   if (onStart) {
     pendingTitle = false;
     title.end();
+    dropLoad();
     hideAsk();
     document.querySelectorAll("dialog[open]").forEach((dlg) => closeDialog(dlg));
     saveGame(true);
@@ -727,6 +728,13 @@ function setLoading(on, failed) {
   box.hidden = !on;
   $("loading-text").textContent = failed ? t("loadFailed") : t("loading");
   $("btn-retry").hidden = !failed;
+}
+
+// The wheel being made is no longer wanted (the player went back to the start screen, or chose another word
+// language): it is dropped when it arrives. Without a wheel in play the panel stays, ready for the next one.
+function dropLoad() {
+  loadToken++;
+  setLoading(!game, false);
 }
 
 async function load(lang, request) {
@@ -915,6 +923,7 @@ function switchLang(lang) {
   saveGame(true);
   window.clearTimeout(nextTimer);
   game = null;
+  dropLoad();
   wheel.clear();
   settings.words = lang;
   store.set("settings", settings);

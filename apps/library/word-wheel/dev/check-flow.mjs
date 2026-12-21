@@ -1,7 +1,10 @@
 // Checks the page's flows without a browser (Node 22): the real js/main.mjs runs on a stand-in page (elements that
 // take any call, the page's history, timers the check runs by hand, localStorage) with a puzzle worker the check
 // answers when it chooses, with the real generator. So a wheel can arrive late, after the player has moved on:
-//  - Next wheel tapped twice, or after the player went back while the next wheel was being made, moves on once.
+//  - Next wheel tapped twice, or after the player went back while the next wheel was being made, moves on once;
+//  - a wheel still being made when the player goes back, or goes back and switches the word language, is dropped,
+//    and the start screen, today's wheel and Continue then belong to the language chosen;
+//  - the back arrow leads to the start screen while a wheel is being made and after it could not be made.
 // Run: node dev/check-flow.mjs
 import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -327,8 +330,65 @@ function solvedAt(lang, level) {
   ok(page.asked("endless").every((m) => m.level === 41), "and the solved wheel never moves on twice");
 }
 
+// ---- a wheel being made when the player goes back, or goes back and switches the word language
+{
+  const page = createPage({ saved: { settings: settings("en"), "progress-en": { level: 40, open: {}, active: "endless" } } });
+  await page.start();
+  await page.tap("btn-continue");
+  eq(page.open().filter(endless).map((m) => m.lang), ["en"], "Continue asks for the English wheel");
+  await page.back();
+  eq(page.screen, "start", "Back while the wheel is made returns to the start screen");
+  await page.tap("btn-lang");
+  await page.tap(page.langRow("sk"));
+  eq(page.$("lang-code").textContent, "SK", "the start screen switches to Slovak");
+  await page.answer(made, endless); // the English wheel arrives late
+  eq([page.screen, page.$("lang-code").textContent], ["start", "SK"], "a late wheel of the language left changes nothing");
+  await page.tap("btn-today");
+  eq(page.open().filter(daily).map((m) => m.lang), ["sk"], "Play today then opens the Slovak daily wheel");
+  await page.answer(made, daily);
+  eq([page.screen, Object.keys(page.progress("sk").open).length], ["play", 1], "and plays it");
+  ok(!page.progress("en").endless, "the English wheel that arrived late is not kept");
+}
+{
+  // The same with Play today: the English daily arrives after the switch; Continue opens the Slovak journey.
+  const page = createPage({ saved: { settings: settings("en"), "progress-en": { level: 40, open: {}, active: "endless" } } });
+  await page.start();
+  await page.tap("btn-today");
+  await page.tap("btn-back");
+  await page.advance(0);
+  await page.tap(page.langRow("sk"));
+  await page.answer(made, daily);
+  await page.tap("btn-continue");
+  eq(page.open().filter(endless).map((m) => m.lang), ["sk"], "after a late English daily, Continue opens the Slovak journey");
+  ok(!Object.keys(page.progress("en").open || {}).length, "the English daily that arrived late is not kept");
+}
+{
+  // The back arrow while the wheel is made, and after it could not be made: the start screen, and nothing that
+  // arrives later shows up.
+  const page = createPage({ saved: { settings: settings("en"), "progress-en": { level: 40, open: {}, active: "endless" } } });
+  await page.start();
+  await page.tap("btn-continue");
+  await page.advance(200);
+  eq(page.$("loading").hidden, false, "a wheel that takes a moment shows the loading panel");
+  await page.tap("btn-back");
+  await page.advance(0);
+  eq(page.screen, "start", "the back arrow works while the wheel is made");
+  await page.answer(made, endless);
+  eq([page.screen, page.$("mode-label").textContent], ["start", ""], "the wheel that arrives after the back arrow is not drawn");
+  await page.tap("btn-continue");
+  eq(page.open().filter(endless).length, 1, "Continue asks for the wheel again");
+  await page.answer(failing, endless);
+  eq([page.$("loading").hidden, page.$("btn-retry").hidden], [false, false], "a wheel that cannot be made offers Try again");
+  await page.tap("btn-back");
+  await page.advance(0);
+  eq(page.screen, "start", "the back arrow works after a failed load");
+  await page.tap("btn-continue");
+  await page.answer(made, endless);
+  eq([page.screen, page.$("mode-label").textContent, page.$("loading").hidden], ["play", "Wheel 41", true], "Continue then plays the wheel");
+}
+
 if (problems.length) {
   for (const p of problems) console.error(`  ${p}`);
   console.error(`${problems.length} problems`);
   process.exitCode = 1;
-} else console.log("flows with late wheels: Next wheel: all checks passed");
+} else console.log("flows with late wheels: Next wheel, Back, the word language and a failed load: all checks passed");
