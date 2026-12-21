@@ -72,12 +72,37 @@
     --t-b: #fbe9d3;
     --t-c: #f5dbbf;
     --t-glow: rgba(255, 197, 49, 0.4);
+    /* The plates that name the two ways to play, the same in the light and dark looks: copper for the endless
+       journey, gold for the daily wheel. Every colour of a plate keeps its text at 4.5:1 or more. */
+    --plate-j-a: #b65a24;
+    --plate-j-b: #a24814;
+    --plate-j-c: #8a390c;
+    --plate-j-ink: #ffffff;
+    --plate-j-hi: rgba(255, 220, 190, 0.6);
+    --plate-j-lip: #6b2c08;
+    --plate-j-drop: rgba(110, 50, 10, 0.3);
+    --plate-j-ts: rgba(80, 25, 0, 0.45);
+    --plate-j-disc: rgba(255, 255, 255, 0.2);
+    --plate-j-ico: #ffffff;
+    --plate-d-a: #ffd977;
+    --plate-d-b: #f3b73e;
+    --plate-d-c: #d9960f;
+    --plate-d-ink: #2b1a00;
+    --plate-d-hi: rgba(255, 248, 220, 0.8);
+    --plate-d-lip: #8a5a00;
+    --plate-d-drop: rgba(120, 80, 0, 0.28);
+    --plate-d-ts: rgba(255, 240, 200, 0.6);
+    --plate-d-disc: rgba(255, 255, 255, 0.4);
+    --plate-d-ico: #a85f00;
     --track: rgba(120, 60, 20, 0.13);
-    --well-a: #ead9c7;
-    --well-b: #f7ede2;
+    /* An empty square of the crossword: an almost clear fill and an amber outline, 3:1 or more against the board
+       wherever it sits (dev/check-page.mjs). */
+    --well-fill: rgba(255, 255, 255, 0.55);
+    --well-edge: #8f6443;
+    /* The ring of a square waiting for its flying letter: gold, brighter than the outline it replaces. */
+    --in-ring: #d9970f;
     --well-line: #d2b9a2;
     --well-shadow: rgba(110, 60, 25, 0.3);
-    --well-hi: rgba(255, 255, 255, 0.85);
     --sq-a: #c8641f;
     --sq-b: #b3521a;
     --sq-c: #923e0d;
@@ -214,11 +239,11 @@
         --t-c: #1b130d;
         --t-glow: rgba(255, 197, 49, 0.3);
         --track: rgba(255, 236, 220, 0.12);
-        --well-a: #120d0a;
-        --well-b: #1e1611;
+        --well-fill: rgba(255, 214, 170, 0.06);
+        --well-edge: #c8935f;
+        --in-ring: #ffd36b;
         --well-line: #4d3a2d;
         --well-shadow: rgba(0, 0, 0, 0.7);
-        --well-hi: rgba(255, 236, 220, 0.07);
         --sq-a: #ffc196;
         --sq-b: #f19a60;
         --sq-c: #de7d40;
@@ -353,11 +378,11 @@
     --t-c: #1b130d;
     --t-glow: rgba(255, 197, 49, 0.3);
     --track: rgba(255, 236, 220, 0.12);
-    --well-a: #120d0a;
-    --well-b: #1e1611;
+    --well-fill: rgba(255, 214, 170, 0.06);
+    --well-edge: #c8935f;
+    --in-ring: #ffd36b;
     --well-line: #4d3a2d;
     --well-shadow: rgba(0, 0, 0, 0.7);
-    --well-hi: rgba(255, 236, 220, 0.07);
     --sq-a: #ffc196;
     --sq-b: #f19a60;
     --sq-c: #de7d40;
@@ -447,6 +472,16 @@
     --tile-on: #7a2e04;
     --disc: #e8d2bd;
     --primary-bg: #7a2e04;
+    --plate-j-a: var(--primary-bg);
+    --plate-j-b: var(--primary-bg);
+    --plate-j-c: var(--primary-bg);
+    --plate-j-ink: #ffffff;
+    --plate-j-ico: #ffffff;
+    --plate-d-a: #ffd34d;
+    --plate-d-b: #ffd34d;
+    --plate-d-c: #ffd34d;
+    --plate-d-ink: #000000;
+    --plate-d-ico: #000000;
 }
 :root.contrast.dark-now {
     --paper: #000000;
@@ -464,10 +499,22 @@
     --disc: #1d1612;
     --primary-bg: #ffb37e;
     --primary-ink: #000000;
+    --plate-j-a: var(--primary-bg);
+    --plate-j-b: var(--primary-bg);
+    --plate-j-c: var(--primary-bg);
+    --plate-j-ink: #000000;
+    --plate-j-ico: #000000;
+    --plate-d-a: #ffd34d;
+    --plate-d-b: #ffd34d;
+    --plate-d-c: #ffd34d;
+    --plate-d-ink: #000000;
+    --plate-d-ico: #000000;
 }
 /* High contrast keeps the shapes and drops the light and shade: flat surfaces in the colours above. */
 :root.contrast {
     --grain: none;
+    --plate-j-disc: transparent;
+    --plate-d-disc: transparent;
     --glow-a: transparent;
     --glow-b: transparent;
     --glow-c: transparent;
@@ -485,8 +532,8 @@
     --j-glow: transparent;
     --t-glow: transparent;
     --card-line: var(--paper-ink);
-    --well-a: var(--cell);
-    --well-b: var(--cell);
+    --well-fill: var(--cell);
+    --well-edge: var(--cell-line);
     --well-line: var(--cell-line);
     --sq-a: var(--cell-found);
     --sq-b: var(--cell-found);
@@ -538,9 +585,9 @@ body {
     height: 100%;
     margin: 0;
 }
-/* A warm page with depth: a glow under the wheel and in the corners, over a fine grain. It is drawn on a layer of
-   its own that is painted once: a phone repaints what changes on the screens above it without painting the page
-   again. */
+/* A warm page with depth: a glow under the wheel and in the corners, over a fine grain. It is painted with the page
+   itself, not on a layer of its own: a full-screen layer under the screens made the phone blend two more screens of
+   pixels for every frame. What changes during play has small layers of its own, so the page is not painted again. */
 body {
     background: var(--paper);
     color: var(--paper-ink);
@@ -550,7 +597,7 @@ body {
 }
 body::before {
     content: "";
-    position: fixed;
+    position: absolute;
     inset: 0;
     z-index: -1;
     background:
@@ -566,7 +613,6 @@ body::before {
         auto,
         auto;
     pointer-events: none;
-    will-change: transform;
 }
 button,
 input {
@@ -843,6 +889,94 @@ input:focus-visible + span,
 }
 .card-title.sm {
     font-size: calc(1.3rem * var(--cap));
+}
+.journey .card-title {
+    font-size: calc(1.4rem * var(--cap));
+}
+/* The names of the two ways to play: a raised plate, copper for the endless journey and gold for the daily wheel,
+   with a drawn icon (#i-journey, #i-sun). Painted once with the start screen: plain gradients and shadows, no filter
+   and nothing that moves. The journey's plate has a line under it; the daily wheel's date follows its plate. */
+.mode-head {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+    margin: 0 0 4px;
+}
+.mode-plate {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.4em;
+    max-width: 100%;
+    padding: 0.3em 0.8em 0.3em 0.3em;
+    border-radius: 999px;
+    font-size: calc(1.3rem * var(--cap));
+    font-weight: 900;
+    line-height: 1.15;
+}
+.journey-plate {
+    background: linear-gradient(180deg, var(--plate-j-a), var(--plate-j-b) 55%, var(--plate-j-c));
+    color: var(--plate-j-ink);
+    box-shadow:
+        inset 0 1px 0 var(--plate-j-hi),
+        0 2px 0 var(--plate-j-lip),
+        0 6px 14px var(--plate-j-drop);
+    text-shadow: 0 1px 0 var(--plate-j-ts);
+}
+.daily-plate {
+    margin-bottom: 6px;
+    background: linear-gradient(180deg, var(--plate-d-a), var(--plate-d-b) 55%, var(--plate-d-c));
+    color: var(--plate-d-ink);
+    box-shadow:
+        inset 0 1px 0 var(--plate-d-hi),
+        0 2px 0 var(--plate-d-lip),
+        0 6px 14px var(--plate-d-drop);
+    text-shadow: 0 1px 0 var(--plate-d-ts);
+}
+.mode-ico {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.6em;
+    height: 1.6em;
+    padding: 0.28em;
+    border-radius: 50%;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.journey-plate .mode-ico {
+    background: var(--plate-j-disc);
+    color: var(--plate-j-ico);
+}
+.daily-plate .mode-ico {
+    background: var(--plate-d-disc);
+    color: var(--plate-d-ico);
+}
+.mode-ico svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.mode-name {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+.mode-line {
+    padding-left: 4px;
+    color: var(--paper-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+/* High contrast: flat plates with an outline in the text's colour. */
+:root.contrast .mode-plate {
+    box-shadow: 0 0 0 2px var(--paper-ink);
+    text-shadow: none;
+}
+:root.contrast .mode-ico {
+    box-shadow: none;
 }
 .card-of {
     color: var(--paper-muted);
@@ -1317,7 +1451,6 @@ input:focus-visible + span,
 @keyframes tick {
     35% {
         transform: translateY(-3px) scale(1.12);
-        color: var(--accent-ink);
     }
 }
 .plus1 {
@@ -1408,8 +1541,9 @@ input:focus-visible + span,
     background: linear-gradient(90deg, var(--ok-c), var(--ok-a));
     box-shadow: 0 0 6px var(--ok-glow);
 }
-/* The crossword: a soft light behind it; the squares are sunken wells until their word is found, then raised
-   glossy tiles. */
+/* The crossword: a soft light behind it; an empty square is an almost clear fill in an amber outline until its word is
+   found, then a raised glossy tile. The empty squares are a flat fill and a sharp ring, no blurred shadow: they cover
+   much of the board, and the crossword's layer is painted again whenever a found word rejoins it. */
 .grid {
     position: relative;
     flex: 1 1 0;
@@ -1435,11 +1569,8 @@ input:focus-visible + span,
     padding: 0;
     border: 0;
     border-radius: calc(var(--cell) * 0.22);
-    background: linear-gradient(180deg, var(--well-a), var(--well-b));
-    box-shadow:
-        inset 0 2px 5px var(--well-shadow),
-        inset 0 0 0 1.5px var(--well-line),
-        0 1px 0 var(--well-hi);
+    background: var(--well-fill);
+    box-shadow: inset 0 0 0 2px var(--well-edge);
     color: var(--paper-ink);
     font-weight: 800;
     font-size: calc(var(--cell) * 0.54 / var(--tz));
@@ -1466,14 +1597,14 @@ input:focus-visible + span,
     background: linear-gradient(180deg, rgba(255, 255, 255, var(--gloss)), rgba(255, 255, 255, 0));
     pointer-events: none;
 }
-/* A square shown by a hint: still a well, outlined and glowing, with its letter in the accent colour. */
+/* A square shown by a hint: still an empty square, outlined in the accent colour and glowing, with its letter in the
+   accent colour. */
 .cell.shown.hinted {
-    background: linear-gradient(180deg, var(--well-a), var(--well-b));
+    background: var(--well-fill);
     color: var(--cell-hint-ink);
     text-shadow: none;
     box-shadow:
         inset 0 0 0 2px var(--primary-bg),
-        inset 0 2px 6px var(--well-shadow),
         0 0 10px var(--on-ring);
 }
 .cell.shown.hinted::after {
@@ -1486,12 +1617,13 @@ input:focus-visible + span,
 .cell.shown:not(:disabled) {
     cursor: pointer;
 }
-/* A square whose flying letter is still on its way: a well that glows, waiting for it. */
+/* A square whose flying letter is still on its way: an empty square that glows, waiting for it (a layer of its own
+   meanwhile, .fresh). */
 .cell.incoming,
 .grid.solved .cell.incoming {
-    background: linear-gradient(180deg, var(--well-a), var(--well-b));
+    background: var(--well-fill);
     box-shadow:
-        inset 0 0 0 2px rgba(255, 211, 107, 0.75),
+        inset 0 0 0 2px var(--in-ring),
         inset 0 0 12px rgba(255, 197, 49, 0.25),
         0 0 16px rgba(255, 197, 49, 0.45);
     color: transparent;
@@ -1499,6 +1631,12 @@ input:focus-visible + span,
 }
 .cell.incoming::after {
     content: none;
+}
+/* A found word's squares are layers of their own from when its letters set off until a moment after the last has
+   landed (js/ui/grid-view.mjs): the glow, the landing's flip and ring paint those squares only, and the crossword
+   under them is painted again once, when they rejoin it. */
+.board .cell.fresh {
+    will-change: transform;
 }
 .cell.lit {
     box-shadow: 0 0 0 3px var(--ring);
@@ -1787,8 +1925,10 @@ input:focus-visible + span,
     overflow-wrap: anywhere;
 }
 /* The word being made, as small glossy tiles; the newest one stands up a little. The phone's text size enlarges
-   the letter but not lengths in em, so the tile grows with it (--tz). */
+   the letter but not lengths in em, so the tile grows with it (--tz). Each tile is a small layer of its own, so a
+   letter added or taken paints the tiles only, never the whole word line under them. */
 .current .cl {
+    will-change: transform;
     display: inline-grid;
     place-items: center;
     min-width: calc(1.22em * var(--tz));
@@ -2112,7 +2252,9 @@ input:focus-visible + span,
     outline: 3px solid var(--ring);
     outline-offset: 2px;
 }
-/* A letter: a raised round stone. When chosen, a lit copper face (::before) fades in over it, under its letter. */
+/* A letter: a raised round stone on a layer of its own. When chosen, a lit copper face with its own copy of the letter
+   (::after, data-l from js/ui/wheel-view.mjs) fades in over it on a second small layer. Choosing a letter changes
+   transform and opacity only, so a letter, a swipe or a word's fade paints nothing again. */
 .tile {
     position: absolute;
     width: var(--tile);
@@ -2133,21 +2275,25 @@ input:focus-visible + span,
     transition:
         left 420ms cubic-bezier(0.34, 1.4, 0.64, 1),
         top 420ms cubic-bezier(0.34, 1.4, 0.64, 1),
-        transform 120ms ease,
-        color 120ms;
+        transform 120ms ease;
     box-shadow:
         inset 0 1.5px 0 var(--let-hi),
         inset 0 -4px 7px var(--let-low),
         0 4px 0 var(--let-lip),
         0 9px 16px var(--let-drop);
+    will-change: transform;
 }
-.tile::before {
-    content: "";
+.tile::after {
+    content: attr(data-l);
     position: absolute;
-    z-index: -1;
-    inset: 0;
+    inset: -1.5px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--on-line);
     border-radius: 50%;
     background: radial-gradient(circle at 40% 28%, var(--on-a) 0%, var(--on-b) 42%, var(--on-c) 100%);
+    color: var(--on-ink);
+    text-shadow: var(--on-ts);
     box-shadow:
         inset 0 2px 0 rgba(255, 255, 255, 0.55),
         inset 0 -4px 7px var(--on-low),
@@ -2155,25 +2301,35 @@ input:focus-visible + span,
         0 0 26px var(--on-glow);
     opacity: 0;
     transition: opacity 120ms;
+    pointer-events: none;
+    will-change: opacity;
+}
+:root.contrast .tile::after {
+    inset: -3px;
+    border-width: 3px;
 }
 .tile.on {
-    border-color: var(--on-line);
-    color: var(--on-ink);
-    text-shadow: var(--on-ts);
     transform: translate(-50%, -50%) scale(1.07);
 }
-.tile.on::before {
+.tile.on::after {
     opacity: 1;
 }
-/* The letters of a word just tried fade back as its trail does. */
-.tile.was::before {
+/* The letters of a word just tried fade back as its trail does. The lit face skips the opacities at which its dark
+   letter and the stone's light one under it would cancel out, so the letter stays readable all the way. */
+.tile.was::after {
     animation: was-fade 650ms ease-out both;
 }
 @keyframes was-fade {
-    from {
+    0% {
         opacity: 0.85;
     }
-    to {
+    18% {
+        opacity: 0.75;
+    }
+    19% {
+        opacity: 0.35;
+    }
+    100% {
         opacity: 0;
     }
 }
@@ -2196,17 +2352,14 @@ input:focus-visible + span,
 .wheel.linger .tile.on {
     animation: linger-tile 1100ms ease-in both;
 }
-.wheel.linger .tile.on::before,
 .wheel.linger polyline {
     animation: linger-line 1100ms ease-in both;
 }
+.wheel.linger .tile.on::after {
+    animation: linger-face 1100ms ease-in both;
+}
 @keyframes linger-tile {
-    0%,
-    45% {
-        color: var(--on-ink);
-    }
     100% {
-        color: var(--let-ink);
         transform: translate(-50%, -50%) scale(1);
     }
 }
@@ -2214,6 +2367,22 @@ input:focus-visible + span,
     0%,
     45% {
         opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+/* As linger-line, skipping the opacities where the two letters cancel out (as was-fade). */
+@keyframes linger-face {
+    0%,
+    45% {
+        opacity: 1;
+    }
+    62% {
+        opacity: 0.75;
+    }
+    63% {
+        opacity: 0.35;
     }
     100% {
         opacity: 0;
@@ -2299,10 +2468,8 @@ input:focus-visible + span,
         inset 0 1.5px 0 var(--orb-hi),
         inset 0 -4px 8px var(--orb-low),
         0 7px 16px var(--orb-drop);
+    /* A change of colour is shown at once: a fading colour would paint the button again for every frame. */
     transition:
-        background-color 140ms,
-        border-color 140ms,
-        color 140ms,
         opacity 140ms,
         transform 90ms;
 }
@@ -3275,13 +3442,11 @@ dialog.pop::backdrop {
     height: 0;
     pointer-events: none;
 }
+/* The rays are a small canvas drawn once (js/ui/fx.mjs) and grown by the animation, so they are never painted again
+   at full size. */
 .burst .rays {
     position: absolute;
-    fill: url(#g-ray);
     will-change: transform, opacity;
-}
-.burst.big .rays {
-    fill: url(#g-ray);
 }
 .burst .halo {
     position: absolute;

@@ -5,6 +5,8 @@
 // Everything moves by transform and opacity only, so a phone draws it without laying the page out again.
 
 const NS = "http://www.w3.org/2000/svg";
+// The side of the burst's rays canvas in pixels; the animation shows it at up to about 900 CSS pixels.
+const RAYS_PX = 512;
 
 export function createFx(layer) {
   const motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -123,17 +125,32 @@ export function createFx(layer) {
     wrap.className = big ? "burst big" : "burst";
     wrap.style.left = `${cx}px`;
     wrap.style.top = `${cy}px`;
-    const rays = document.createElementNS(NS, "svg");
-    rays.setAttribute("viewBox", "-50 -50 100 100");
-    rays.setAttribute("class", "rays");
-    const count = big ? 20 : 16;
-    for (let k = 0; k < count; k++) {
-      const a = (k / count) * 2 * Math.PI;
+    // The rays are drawn once on a small canvas, which the animation grows and turns: a canvas is not painted again
+    // as it changes size, where rays drawn as shapes at their full size took a phone tens of milliseconds a find.
+    const rays = document.createElement("canvas");
+    rays.className = "rays";
+    rays.width = rays.height = RAYS_PX;
+    const g = typeof rays.getContext === "function" ? rays.getContext("2d") : null;
+    if (g) {
+      const count = big ? 20 : 16;
       const w = 0.07;
-      const p = document.createElementNS(NS, "path");
-      const pt = (ang, r) => `${(r * Math.cos(ang)).toFixed(2)} ${(r * Math.sin(ang)).toFixed(2)}`;
-      p.setAttribute("d", `M0 0L${pt(a - w, 50)}L${pt(a + w, 50)}Z`);
-      rays.appendChild(p);
+      g.translate(RAYS_PX / 2, RAYS_PX / 2);
+      g.scale(RAYS_PX / 100, RAYS_PX / 100);
+      const light = g.createRadialGradient(0, 0, 0, 0, 0, 50);
+      light.addColorStop(0.08, "rgba(255, 211, 107, 0)");
+      light.addColorStop(0.24, "rgba(255, 200, 90, 0.55)");
+      light.addColorStop(0.6, "rgba(255, 200, 90, 0.2)");
+      light.addColorStop(1, "rgba(255, 200, 90, 0)");
+      g.fillStyle = light;
+      for (let k = 0; k < count; k++) {
+        const a = (k / count) * 2 * Math.PI;
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(50 * Math.cos(a - w), 50 * Math.sin(a - w));
+        g.lineTo(50 * Math.cos(a + w), 50 * Math.sin(a + w));
+        g.closePath();
+        g.fill();
+      }
     }
     rays.style.width = rays.style.height = `${reach * 2}px`;
     rays.style.left = rays.style.top = `${-reach}px`;

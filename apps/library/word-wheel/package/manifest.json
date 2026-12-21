@@ -4,7 +4,7 @@
     "id": "library/word-wheel",
     "kind": "web",
     "name": "Word Wheel",
-    "version": "1.5.1",
+    "version": "1.5.3",
     "icon": "menu_book",
     "category": "game_word",
     "ageRating": "everyone",
@@ -23,7 +23,7 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "fbb6e1920b30d4a90b21bdf2b037cc55b2a2c576f682d24248858e09367d5057", "size": 84279 },
+      "css/app.css": { "sha256": "2c846aab942931fa310376da798f02aefb6bb6e04865feaaa5c8faa3f0426a68", "size": 90127 },
       "css/grain-dark.png": {
         "sha256": "be8e2ad68c3f290690689a07aaee8819f6010b9f4e0b01dd027111c23136f909",
         "size": 8364
@@ -56,7 +56,7 @@
         "sha256": "796ee5bc88378586b6cda43c22770f81e87561fcf59d83c52b7240770708fdff",
         "size": 46438
       },
-      "index.html": { "sha256": "8cfa68cffa01d9662902f5aad4f2d0a52deed657cb845cb9b2a71c2b51a297af", "size": 38926 },
+      "index.html": { "sha256": "27b78dc8f52b63d55885f9754e1cf5bf9642f2e98550b67569222ae281731844", "size": 39969 },
       "js/core/dates.mjs": {
         "sha256": "738fac189c229c43f61b84e331d289bdc3eb0bcce43ed34b16edeb7454061358",
         "size": 2516
@@ -92,23 +92,23 @@
         "size": 6130
       },
       "js/ui/cue.mjs": { "sha256": "5b8167e76593ba072139dd541cd6e1fc17c87d7258a4cd0177bd91d991fc2ec3", "size": 1036 },
-      "js/ui/fx.mjs": { "sha256": "341a444dc3e40e2fc8104486c38dca3ab2ebac826ce7b4ebbcdd53501b648cbe", "size": 8823 },
+      "js/ui/fx.mjs": { "sha256": "bf39364d266e49071da6454ac90f97852a92153abea02b46edd3211e3823f4cf", "size": 9635 },
       "js/ui/grid-view.mjs": {
-        "sha256": "e8a5d5997f6f2a3a0608298dc2edf65bddf10af9a48d9e53e64b91f10c73e91d",
-        "size": 5848
+        "sha256": "8bc4e04a715ae94c66a805cee19df7b6a3623c5e29f18dd76c9d7a4ac43d3d8b",
+        "size": 6685
       },
       "js/ui/screens.mjs": {
         "sha256": "52e5795d18534b0fb721a98d699557b2a2678112b6d0dc629e417ce26e62e45e",
         "size": 3616
       },
       "js/ui/start-model.mjs": {
-        "sha256": "9230c7b2e2ea679076d812db0194500e289422d86b2620b8a41cdc653f24267a",
-        "size": 3396
+        "sha256": "fc48c09c1903e7690cf707d1b63d79292ffe9b68c8e5f9cc31642a91eb3af1b5",
+        "size": 3538
       },
       "js/ui/title.mjs": { "sha256": "2983bb1784a6bb3f7a52ef14462bf496be4de078d44705c62e230450a2b9e811", "size": 5048 },
       "js/ui/wheel-view.mjs": {
-        "sha256": "e467eaa7897c5240fb5644dbdb4c720c7a4a5d30caaf9b1d566d70f24be28b96",
-        "size": 12612
+        "sha256": "9fd99e6691cd7170f922854c78d11444f18418000210e29c230966390801e128",
+        "size": 12719
       },
       "js/wheel/generator.mjs": {
         "sha256": "200f83ac5b646fabad8ba995b889fcb5e6b7f61373473053a035d0a3e0c22246",
@@ -131,8 +131,8 @@
         "size": 5875
       },
       "js/wheel/strings.mjs": {
-        "sha256": "2af818f49c6f83ef5e4a4653c07533d48f11872820949274637c52e636a7424b",
-        "size": 32568
+        "sha256": "e71e04ffdc5e550f4d0bb1d9ccc277aa82b82fd3623afdd5d7d1f4db9e26011e",
+        "size": 32812
       },
       "js/wheel/taps.mjs": {
         "sha256": "af205e6221ffc2345bc28f8a8263ccb65d4c22090249bdcbc26ba7ee18fe79d5",
