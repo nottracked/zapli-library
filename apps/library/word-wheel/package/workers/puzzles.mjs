@@ -4,8 +4,8 @@
 //                   | { id, type: "journey", lang, size, known } | { id, type: "load", lang }
 //   worker -> page  { id, ok: true, result } | { id, ok: false, error }, where result is a daily puzzle, an endless
 //                   wheel's { puzzle, cursor } or the journey's { key, n }
-// `size` is the wheel-size setting: "grow", or 5, 6 or 7 letters. The journey is walked in steps with pauses, so
-// puzzles asked for meanwhile are answered between them.
+// `size` is the wheel-size setting: "grow", or 5, 6 or 7 letters. The journey is walked in short slices with pauses,
+// so puzzles asked for meanwhile are answered between them.
 
 import { LANGS } from "../js/core/letters.mjs";
 import { parseWordList } from "../js/core/wordlist.mjs";

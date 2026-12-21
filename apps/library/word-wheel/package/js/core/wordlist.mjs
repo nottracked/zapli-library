@@ -12,11 +12,21 @@
 
 /** Reads a word list file into its tiers. Unknown sections are skipped, so later files can add some. */
 export function parseWordList(text) {
+  const steps = parseSteps(text);
+  let r = steps.next();
+  while (!r.done) r = steps.next();
+  return r.value;
+}
+
+/** parseWordList in steps, a few thousand lines at a time, for a page that reads a list itself and stays free. */
+export function* parseSteps(text) {
   const answers = [];
   const accepted = [];
   const common = [];
   let into = null;
+  let count = 0;
   for (const raw of String(text).split(/\r?\n/)) {
+    if (++count % 2048 === 0) yield;
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
     if (line === "[answers]") into = answers;

@@ -11,9 +11,14 @@ import { parseWordList } from "../package/js/core/wordlist.mjs";
 import { addDays, FIRST_DAY, streaks, daysBetween } from "../package/js/core/dates.mjs";
 import {
   buildIndex,
+  indexSteps,
   dailyPuzzle,
+  dailySteps,
   endlessPuzzle,
   endlessWheel,
+  endlessSteps,
+  inSlices,
+  journeyInSteps,
   growingSize,
   journeySize,
   EASY_LEVELS,
@@ -317,6 +322,21 @@ for (const lang of ["sk", "en", "cs"]) {
     if (setting === "grow") eq(digest(wheels), JOURNEY_WHEELS[lang], `${lang} growing journey, wheel by wheel`);
   }
   if (!(journey.grow > journey[7])) fail(`${lang}: the growing journey (${journey.grow}) is not longer than 7 letters' (${journey[7]})`);
+  // Made in slices, as a page without a worker makes them, on an index made in slices: the same wheels and sizes.
+  {
+    const pause = () => new Promise((resolve) => setImmediate(resolve));
+    const sliced = await inSlices(indexSteps(lang, lists), pause, 1);
+    eq(sliced.answers.length + sliced.all.length, index.answers.length + index.all.length, `${lang}: an index made in slices`);
+    let cursor = null;
+    for (const level of [0, 30, 31, 32, 33, 120]) {
+      const made = await inSlices(endlessSteps(sliced, "grow", level, cursor), pause, 1);
+      eq(made.puzzle, endlessPuzzle(index, "grow", level), `${lang}: growing wheel ${level + 1} made in slices`);
+      cursor = made.cursor;
+    }
+    for (const size of SIZES) eq((await inSlices(endlessSteps(sliced, size, 77, null), pause, 1)).puzzle, endlessPuzzle(index, size, 77), `${lang}: ${size} letters, wheel 78 made in slices`);
+    eq(await inSlices(dailySteps(sliced, "2026-12-24"), pause, 1), dailyPuzzle(index, "2026-12-24"), `${lang}: a daily wheel made in slices`);
+    eq((await journeyInSteps(buildIndex(lang, lists), "grow", null, pause)).n, journey.grow, `${lang}: the journey's size counted in slices`);
+  }
   table.push(`${lang}  grow ${journey.grow}  5: ${journey[5]}  6: ${journey[6]}  7: ${journey[7]}`);
   // The last easy wheels and the first ones after them.
   for (let level = EASY_LEVELS - 3; level < EASY_LEVELS + 3; level++) {

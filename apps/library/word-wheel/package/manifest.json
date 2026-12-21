@@ -71,8 +71,8 @@
         "size": 4103
       },
       "js/core/wordlist.mjs": {
-        "sha256": "f221e9f90ffdd35172306acdbc6fdcf0a1026aa622f3abb711fab488da0c0892",
-        "size": 1673
+        "sha256": "deff2d0ad4fdc1bcec8ac2bc41f6ecb295650f01adb865f42ce8daaead8521f9",
+        "size": 1993
       },
       "js/main.mjs": { "sha256": "7e3796ab2acfe84af5c9b625b023664972d726f7cb13fab53ef4226c44807f0c", "size": 68056 },
       "js/ui/calendar-view.mjs": {
@@ -103,8 +103,8 @@
         "size": 12612
       },
       "js/wheel/generator.mjs": {
-        "sha256": "48d5da909e49ec2bd83de406e914e113ed6e7b37b4f7eb7d878196b7420fad4c",
-        "size": 23210
+        "sha256": "4d26e9e97a3d5fc77a607de0a4101f9dab0bb72c6fbdb651d17fe5316c4816d9",
+        "size": 26248
       },
       "js/wheel/layout.mjs": {
         "sha256": "72f1b575688013a8bcb5436580de552e1bae7a8890d11686737e55627040f31d",
@@ -119,8 +119,8 @@
         "size": 1659
       },
       "js/wheel/source.mjs": {
-        "sha256": "d476cf3a4f40b88722139f403cc9f39681a090f6744a66fb352e94369ff4f8e4",
-        "size": 4162
+        "sha256": "7a0ab65b0315d9a94c4ec867dfcdda4f5a76f653de197938d2b314fe5e9852f4",
+        "size": 5698
       },
       "js/wheel/strings.mjs": {
         "sha256": "2af818f49c6f83ef5e4a4653c07533d48f11872820949274637c52e636a7424b",
@@ -131,8 +131,8 @@
         "size": 4156
       },
       "workers/puzzles.mjs": {
-        "sha256": "7bf9157a7d940b90cb932161fc02c924ddecb66c3e15e0761ddf95b1b7f3f3c4",
-        "size": 2424
+        "sha256": "cff516e8ff4d46f7750f9b155bf24521ce4b3b728c8678c127c9fba10d00a6dc",
+        "size": 2431
       }
     }
   }

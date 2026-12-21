@@ -4,9 +4,12 @@
 //  - Next wheel tapped twice, or after the player went back while the next wheel was being made, moves on once;
 //  - a wheel still being made when the player goes back, or goes back and switches the word language, is dropped,
 //    and the start screen, today's wheel and Continue then belong to the language chosen;
-//  - the back arrow leads to the start screen while a wheel is being made and after it could not be made.
+//  - the back arrow leads to the start screen while a wheel is being made and after it could not be made;
+//  - where the worker cannot start, the page makes its wheels and counts the journey itself in short slices: it is
+//    never blocked for long, and Continue never waits for the count.
 // Run: node dev/check-flow.mjs
 import { readFileSync } from "node:fs";
+import { monitorEventLoopDelay } from "node:perf_hooks";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 import { parseWordList } from "../package/js/core/wordlist.mjs";
@@ -41,7 +44,8 @@ const failing = () => {
 // ---- the stand-in page
 const NOTHING = function () {};
 
-function createPage({ saved = {} } = {}) {
+// `worker: false`: a page where the worker cannot start.
+function createPage({ saved = {}, worker: canStart = true } = {}) {
   const els = new Map();
   const listeners = { document: {}, window: {} };
   const timers = [];
@@ -159,6 +163,7 @@ function createPage({ saved = {} } = {}) {
   let worker = null;
   class StandInWorker {
     constructor() {
+      if (!canStart) throw new Error("no workers here");
       worker = this;
     }
     postMessage(msg) {
@@ -239,6 +244,16 @@ function createPage({ saved = {} } = {}) {
       url.search = `?page=${++pages}`; // a page of its own: main.mjs runs again
       await import(url.href);
       await settle();
+    },
+    /** Runs the next timer, whenever it is due, and lets what it started settle; false when none is left. */
+    async step() {
+      timers.sort((a, b) => a.at - b.at || a.id - b.id);
+      const next = timers.shift();
+      if (!next) return false;
+      now = Math.max(now, next.at);
+      next.fn();
+      await settle();
+      return true;
     },
     /** Lets `ms` pass: every timer due runs, in order, and what it started settles. */
     async advance(ms) {
@@ -385,6 +400,27 @@ function solvedAt(lang, level) {
   await page.tap("btn-continue");
   await page.answer(made, endless);
   eq([page.screen, page.$("mode-label").textContent, page.$("loading").hidden], ["play", "Wheel 41", true], "Continue then plays the wheel");
+}
+
+// ---- a page whose worker cannot start: English wheel 600 with no cursor, while the journey is counted on the page
+{
+  const page = createPage({
+    worker: false,
+    saved: { settings: settings("en"), "progress-en": { level: 599, open: {}, active: "endless" } },
+  });
+  const blocked = monitorEventLoopDelay({ resolution: 1 });
+  blocked.enable();
+  await page.start();
+  await page.tap("btn-continue");
+  for (let i = 0; i < 100000 && page.$("mode-label").textContent !== "Wheel 600"; i++) if (!(await page.step())) break;
+  eq(page.$("mode-label").textContent, "Wheel 600", "without a worker the page makes the wheel itself");
+  ok(!page.progress("en").journey, "Continue does not wait for the journey's count");
+  for (let i = 0; i < 1000000 && !page.progress("en").journey; i++) if (!(await page.step())) break;
+  blocked.disable();
+  eq(page.progress("en").journey && page.progress("en").journey.n, 3551, "the count still arrives");
+  const longest = Math.round(blocked.max / 1e6);
+  ok(longest < 40, `without a worker the page is never blocked for long: its longest stretch was ${longest} ms`);
+  console.log(`without a worker: the page's longest stretch ${longest} ms, 99 % within ${Math.round(blocked.percentile(99) / 1e6)} ms`);
 }
 
 if (problems.length) {
