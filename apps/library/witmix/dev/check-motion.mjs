@@ -34,11 +34,9 @@ const context = {
   name: () => "",
   window: { PipExample: () => "" },
   instructions: () => "",
-  // The pause sheet says what leaving this game costs, which can depend on the microphone.
+  // The pause sheet says what leaving this game costs.
   G: { pulse: { hidesTask: true } },
-  T: { unpaced: () => true, group: () => "memory" },
-  state: { mic: false },
-  micReady: () => false,
+  T: { unpaced: () => true },
   next: () => "",
   btn: () => "",
   exitButton: () => "",

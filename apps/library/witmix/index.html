@@ -34,7 +34,7 @@
   },
   "permissions": {
     "audio.record": {
-      "purpose": "Hears that you speak in the speaking games and the notes you sing in Pitch Match. No sound is saved or sent.",
+      "purpose": "Hears the notes you sing in Pitch Match. No sound is saved or sent.",
       "optional": true
     }
   }
@@ -1047,9 +1047,6 @@ dialog[open],
 .toggle[aria-checked="true"] i {
     background: var(--accent);
 }
-.toggle:disabled {
-    opacity: 0.55;
-}
 .toggle[aria-checked="true"] i:before {
     transform: translateX(20px);
 }
@@ -1455,12 +1452,7 @@ dialog[open],
     border-left: 3px solid var(--speech);
     padding-left: 12px;
 }
-/* The microphone switch spans its row like the other switches, its notes above and below it. */
-.mic-row {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
+
 [data-theme="dark"] #feedback.no {
     background: #41272a;
     color: #ffb19b;
@@ -4695,186 +4687,6 @@ dialog[open],
         transform: translateY(3px);
     }
 }
-/* The microphone step: an orb that breathes with the voice and a ring that fills with what it heard. */
-.vo-listen {
-    --mic-disc: linear-gradient(160deg, #fff, #fbe3f0);
-    --mic-glow: #f06bb0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 16px;
-    padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background:
-        radial-gradient(130% 150% at 0% 0%, #f06bb024, transparent 62%),
-        linear-gradient(170deg, var(--surface), var(--paper, var(--surface)));
-    box-shadow: 0 10px 26px -18px #a2266580;
-}
-[data-theme="dark"] .vo-listen {
-    --mic-disc: linear-gradient(160deg, #4a2a3d, #2a1823);
-    --mic-glow: #ff8fcf;
-    background:
-        radial-gradient(130% 150% at 0% 0%, #ff8fcf26, transparent 62%),
-        linear-gradient(170deg, #26202c, var(--surface));
-}
-.vo-orb {
-    position: relative;
-    flex: none;
-    width: 104px;
-    height: 104px;
-    display: grid;
-    place-items: center;
-}
-.vo-glow {
-    position: absolute;
-    inset: -14px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--mic-glow) 0 22%, #f06bb08c 38%, #f06bb02e 54%, transparent 70%);
-    opacity: calc(0.2 + var(--level, 0) * 0.8);
-    transform: scale(calc(0.6 + var(--level, 0) * 0.55));
-    will-change: transform, opacity;
-}
-.vo-ring {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-}
-.vo-track,
-.vo-fill {
-    fill: none;
-    stroke-width: 6;
-}
-.vo-track {
-    stroke: var(--line);
-}
-.vo-fill {
-    stroke: var(--pink);
-    stroke-width: 7;
-    stroke-linecap: round;
-    stroke-dasharray: 100;
-    stroke-dashoffset: calc(100 - var(--heard, 0) * 100);
-    transition: stroke-dashoffset 0.18s linear;
-}
-.vo-mic {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    color: var(--pink);
-    background: var(--mic-disc);
-    box-shadow:
-        0 8px 18px -6px #a2266566,
-        inset 0 1px #ffffffb0;
-}
-.vo-mic .mic-icon {
-    width: 28px;
-    height: 28px;
-}
-.vo-listen[data-state="heard"] .vo-mic {
-    color: #fff;
-    background: linear-gradient(150deg, #f06bb0, #a22665);
-}
-.vo-listen[data-state="off"] .vo-orb,
-.vo-listen[data-state="skipped"] .vo-orb,
-.vo-listen[data-state="idle"] .vo-glow,
-.vo-listen[data-state="stopped"] .vo-glow {
-    opacity: 0.45;
-}
-.vo-burst i {
-    position: absolute;
-    left: calc(50% - 4px);
-    top: calc(50% - 4px);
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--mic-glow);
-    opacity: 0;
-}
-.vo-heard {
-    flex: 1 1 14ch;
-    min-width: 0;
-    display: grid;
-    gap: 3px;
-}
-.vo-status {
-    font-size: 1.06rem;
-    font-weight: 760;
-    letter-spacing: -0.01em;
-}
-.vo-note {
-    color: var(--dim);
-    font-size: 0.88rem;
-}
-.vo-tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 6px;
-}
-.vo-tools button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-}
-.vo .vo-again {
-    color: #fff;
-    background: linear-gradient(150deg, #f06bb0, #a22665);
-    border-color: transparent;
-}
-.vo .vo-skip {
-    justify-self: center;
-    background: none;
-    border-color: transparent;
-    color: var(--pink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-.vo .vo-start:disabled {
-    opacity: 0.48;
-}
-@media (prefers-reduced-motion: no-preference) {
-    html:not([data-motion="off"]) .vo-listen[data-state="heard"] .vo-burst i {
-        animation: vo-burst 0.75s cubic-bezier(0.2, 0.8, 0.3, 1);
-    }
-    html:not([data-motion="off"]) .vo-listen[data-state="heard"] .vo-mic {
-        animation: vo-pop 0.5s cubic-bezier(0.3, 1.7, 0.5, 1);
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .vo-glow {
-        transform: none;
-    }
-    .vo-fill {
-        transition: none;
-    }
-}
-[data-motion="off"] .vo-glow {
-    transform: none;
-}
-[data-motion="off"] .vo-fill {
-    transition: none;
-}
-@keyframes vo-burst {
-    from {
-        opacity: 1;
-        transform: rotate(var(--a)) translateY(-30px) scale(1.2);
-    }
-    to {
-        opacity: 0;
-        transform: rotate(var(--a)) translateY(-66px) scale(0.3);
-    }
-}
-@keyframes vo-pop {
-    40% {
-        transform: scale(1.18);
-    }
-}
 
 </style>
         <style>
@@ -5411,10 +5223,23 @@ dialog[open],
     gap: 7px;
     font-weight: 760;
 }
-.ear-unit .ear-body .ear-sing:not([aria-pressed="true"]) {
+.ear-unit .ear-body .ear-sing:not(.ear-listening) {
     color: #3a2600;
     background: linear-gradient(135deg, #ffe48a, #ffc94a);
     border-color: transparent;
+}
+.ear-body .ear-sing.ear-listening {
+    background: var(--ear-glass);
+    color: var(--ear);
+    border-color: var(--ear);
+}
+/* What a sung question hears, or why the keys answer. */
+.ear-unit .ear-mic {
+    margin-top: 10px;
+}
+/* A guided round that does not listen, though the game after it does. */
+.coach-mic {
+    margin: -4px 4px 14px;
 }
 
 </style>
@@ -17760,10 +17585,9 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
 
 </script>
         <script>
-// Hearing on the phone, for the speaking games and for singing back in Pitch Match. The microphone's samples
-// become a few numbers per frame (loudness, pitch and how clearly periodic the sound is) and nothing else: no
-// words are recognised, no sound is stored, nothing is sent. The detectors are plain functions on numbers, so
-// the checks feed them generated sounds.
+// Hearing a melody sung back in Pitch Match. The microphone's samples become a few numbers per frame (loudness,
+// pitch and how clearly periodic the sound is) and then the keys of the notes: no sound is stored, nothing is sent.
+// The detectors are plain functions on numbers, so the checks feed them generated sounds.
 (() => {
   "use strict";
   const dB = (x) => 20 * Math.log10(Math.max(x, 1e-9));
@@ -17773,9 +17597,6 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const s = [...list].sort((a, b) => a - b);
     return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
   };
-  // About a second of voiced sound opens the choices of a speaking question.
-  const HEARD_MS = 1000;
-
   function rms(frame) {
     let sum = 0;
     for (let i = 0; i < frame.length; i++) sum += frame[i] * frame[i];
@@ -17866,8 +17687,8 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     };
   }
 
-  // The room's noise floor: the quietest frame of the last few seconds. Speech always has short gaps, so the
-  // minimum finds the room under it, and a steady hum or fan becomes the floor itself.
+  // The room's noise floor: the quietest frame of the last few seconds. A melody has short gaps between its notes,
+  // so the minimum finds the room under it, and a steady hum or fan becomes the floor itself.
   function floor(seconds, hopMs) {
     const levels = [];
     const keep = Math.round((seconds * 1000) / hopMs);
@@ -17875,57 +17696,6 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       levels.push(level);
       if (levels.length > keep) levels.shift();
       return Math.min(...levels);
-    };
-  }
-
-  // Hears whether someone speaks. A frame is voice when it is clearly periodic at a speaking pitch and louder than
-  // the room by `gain` dB; a run of voice counts once it lasts `runMs`, so a click or a knock never does. It keeps
-  // three numbers: when speaking started, the longest pause once it had started, and the voiced time.
-  function speech({ hopMs = 20, floorSeconds = 1.5, gain = 6, quietest = -62, clarity = 0.5, runMs = 60, minHz = 70, maxHz = 500 } = {}) {
-    const room = floor(floorSeconds, hopMs);
-    let run = null,
-      heard = 0,
-      first = null,
-      lastEnd = null,
-      longest = 0,
-      broken = false,
-      base = 0,
-      now = 0;
-    return {
-      frame(f) {
-        const t = base + f.t;
-        now = t;
-        const threshold = Math.max(quietest, room(f.level) + gain);
-        const voiced = f.level >= threshold && f.clarity >= clarity && f.hz >= minHz && f.hz <= maxHz;
-        if (!voiced) run = null;
-        else {
-          if (run) run.end = t;
-          else run = { start: t - hopMs, end: t, counted: false };
-          if (run.counted) heard += hopMs;
-          else if (run.end - run.start >= runMs) {
-            run.counted = true;
-            heard += run.end - run.start;
-            if (first == null) first = run.start;
-            else if (!broken && lastEnd != null) longest = Math.max(longest, run.start - lastEnd);
-            broken = false;
-          }
-          if (run.counted) lastEnd = run.end;
-        }
-        return { voiced: !!run?.counted, level: clamp01((f.level - threshold + 12) / 36) };
-      },
-      // Listening again after a pause: the time away is not a pause in speaking.
-      resume() {
-        base = now;
-        run = null;
-        broken = true;
-      },
-      numbers() {
-        if (first == null) return null;
-        return { startMs: Math.round(first), pauseMs: Math.round(longest), heardMs: Math.round(heard) };
-      },
-      get heardMs() {
-        return heard;
-      },
     };
   }
 
@@ -18037,12 +17807,6 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     };
   }
 
-  // How fluent a spoken answer was against a pace target: starting to speak within 1.5 s and pausing at most 1 s
-  // is on target (1); faster is above it. The geometric mean lets neither number hide the other.
-  function fluency(voice) {
-    return Math.sqrt((1500 / Math.max(250, voice.startMs)) * (1000 / Math.max(250, voice.pauseMs)));
-  }
-
   const refusal = (reason) => Object.assign(new Error("microphone " + reason), { reason });
   const why = (error) =>
     ["NotAllowedError", "SecurityError", "PermissionDeniedError"].includes(error?.name)
@@ -18052,7 +17816,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         : "failed";
   const supported = (navigator) => typeof navigator?.mediaDevices?.getUserMedia === "function";
 
-  // Asks for the microphone once, from the tap that switched it on, and lets go of it at once.
+  // Asks for the microphone once, from the tap that chose singing, and lets go of it at once.
   async function ask(navigator) {
     if (!supported(navigator)) throw refusal("unsupported");
     let stream;
@@ -18116,50 +17880,29 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     return { stop, rate: context.sampleRate };
   }
 
-  // Plays a kept answer back once, louder when it was quiet. The samples live only in memory.
-  function play(chunks, rate, AudioContext, done) {
-    let ended = false;
-    const finish = () => {
-      if (ended) return;
-      ended = true;
-      done?.();
-    };
-    const length = chunks.reduce((n, c) => n + c.length, 0);
-    if (!length || typeof AudioContext !== "function") {
-      finish();
-      return () => {};
-    }
-    let peak = 0;
-    for (const c of chunks) for (let i = 0; i < c.length; i++) peak = Math.max(peak, Math.abs(c[i]));
-    const gain = Math.min(8, 0.8 / Math.max(peak, 1e-4));
-    const context = new AudioContext();
-    const buffer = context.createBuffer(1, length, rate);
-    const data = buffer.getChannelData(0);
-    let at = 0;
-    for (const c of chunks) {
-      for (let i = 0; i < c.length; i++) data[at + i] = c[i] * gain;
-      at += c.length;
-    }
-    const source = context.createBufferSource();
-    source.buffer = buffer;
-    source.connect(context.destination);
-    source.onended = () => {
-      context.close().catch(() => {});
-      finish();
-    };
-    source.start();
-    return () => {
-      try {
-        source.stop();
-      } catch {}
-      context.close().catch(() => {});
-      finish();
-    };
-  }
-
   const icon =
-    '<svg class="mic-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>';
-  window.PipVoice = { HEARD_MS, toMidi, pitch, analyser, speech, notes, fluency, supported, ask, capture, play, icon };
+    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>';
+  // What Witmix says about the microphone: what it hears, and why it is not there. The sheet and a question share it.
+  const words = (t) => ({
+    hears: t(
+      "Witmix hears the notes you hum, sing or whistle, in any octave; no sound is saved or sent.",
+      "Witmix počuje tóny, ktoré brumkáš, spievaš alebo pískaš, v ľubovoľnej oktáve; žiadny zvuk sa neukladá ani neodosiela.",
+      "Witmix slyší tóny, které broukáš, zpíváš nebo pískáš, v libovolné oktávě; žádný zvuk se neukládá ani neodesílá.",
+    ),
+    asking: t("Waiting for the microphone…", "Čaká sa na mikrofón…", "Čeká se na mikrofon…"),
+    failed: t("The microphone did not start. Try again later.", "Mikrofón sa nezapol. Skús to neskôr.", "Mikrofon se nezapnul. Zkus to později."),
+    denied: t(
+      "The microphone was not allowed, so you answer with the keys. To sing, allow the microphone for Witmix in Zapli’s permissions for this tool.",
+      "Mikrofón nebol povolený, preto odpovedáš klávesmi. Ak chceš spievať, povoľ mikrofón pre Witmix v povoleniach tohto nástroja v Zapli.",
+      "Mikrofon nebyl povolen, proto odpovídáš klávesami. Pokud chceš zpívat, povol mikrofon pro Witmix v oprávněních tohoto nástroje v Zapli.",
+    ),
+    unsupported: t(
+      "Witmix gets no microphone here, so you answer with the keys.",
+      "Witmix tu nemá prístup k mikrofónu, preto odpovedáš klávesmi.",
+      "Witmix tu nemá přístup k mikrofonu, proto odpovídáš klávesami.",
+    ),
+  });
+  window.PipVoice = { toMidi, pitch, analyser, notes, supported, ask, capture, words, icon };
 })();
 
 </script>
@@ -19643,212 +19386,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     }
   }
 
-  // The listening step with the microphone on: an orb that follows the voice and a ring that fills with about a
-  // second of speech, then the choices open. Skip listening opens them without the answer's bonus and offers to
-  // turn the microphone off. The answer can be heard once;
-  // its samples stay in memory until the step ends or the shell lets go of the microphone. `open(true)` unlocks
-  // the choices.
-  function hearing(ctx, box, open) {
-    const { t, voice } = ctx;
-    const V = window.PipVoice;
-    const listener = V.speech();
-    const clip = [];
-    const limit = 48000 * 30;
-    // Once the choices are open, listening stops by itself after this long without a voice.
-    const QUIET_MS = 4000;
-    const panel = box.querySelector(".vo-listen"),
-      status = panel.querySelector(".vo-status"),
-      note = panel.querySelector(".vo-note"),
-      again = panel.querySelector(".vo-again"),
-      hear = panel.querySelector(".vo-hear"),
-      mute = panel.querySelector(".vo-mute"),
-      orb = panel.querySelector(".vo-orb"),
-      skip = box.querySelector(".vo-skip"),
-      privacy = box.querySelector(".vo-privacy");
-    let capture = null,
-      analyser = null,
-      rate = 48000,
-      kept = 0,
-      opening = false,
-      started = false,
-      unlocked = false,
-      skipped = false,
-      closed = false,
-      level = 0,
-      shown = 0,
-      loop = 0,
-      lastVoice = 0,
-      stopPlay = null;
-    const words = {
-      idle: [t("Tap Listen to me, then speak", "Ťukni na Počúvaj ma a hovor", "Klepni na Poslouchej mě a mluv"), ""],
-      opening: [t("Starting the microphone…", "Zapína sa mikrofón…", "Zapíná se mikrofon…"), ""],
-      listening: [
-        t("Listening…", "Počúvam…", "Poslouchám…"),
-        t("Speak until the ring is full", "Hovor, kým sa kruh nezaplní", "Mluv, dokud se kruh nezaplní"),
-      ],
-      heard: [t("Heard you", "Hlas zachytený", "Hlas zachycen"), t("Now show the choices", "Teraz si zobraz možnosti", "Teď si zobraz možnosti")],
-      skipped: [
-        t("Listening skipped", "Počúvanie vynechané", "Poslech vynechán"),
-        t("This answer earns no speed bonus.", "Odpoveď bude bez bonusu za rýchlosť.", "Odpověď bude bez bonusu za rychlost."),
-      ],
-      muted: [
-        t("The microphone is off", "Mikrofón je vypnutý", "Mikrofon je vypnutý"),
-        t("Turn it on again in Settings.", "Znova ho zapneš v Nastaveniach.", "Znovu ho zapneš v Nastavení."),
-      ],
-      unsupported: [t("No microphone here, so answer with your choices as before.", "Mikrofón tu nie je dostupný, odpovedaj výberom ako doteraz.", "Mikrofon tu není dostupný, odpovídej výběrem jako dosud."), ""],
-      denied: [t("The microphone is not allowed, so answer with your choices as before.", "Mikrofón nie je povolený, odpovedaj výberom ako doteraz.", "Mikrofon není povolený, odpovídej výběrem jako dosud."), ""],
-      failed: [t("The microphone did not start. Try again or go on.", "Mikrofón sa nezapol. Skús to znova alebo pokračuj.", "Mikrofon se nezapnul. Zkus to znovu nebo pokračuj."), ""],
-      ended: [t("The microphone stopped. Try again or go on.", "Mikrofón sa vypol. Skús to znova alebo pokračuj.", "Mikrofon se vypnul. Zkus to znovu nebo pokračuj."), ""],
-      // After the quiet stop or the shell's limit; the note says what comes next.
-      stopped: [t("Stopped listening", "Už nepočúvam", "Už neposlouchám"), ""],
-    };
-    function show(mode) {
-      const off = ["unsupported", "denied", "failed", "ended", "muted"].includes(mode);
-      const waiting = mode === "stopped" && !unlocked;
-      panel.setAttribute("data-state", off ? "off" : mode);
-      status.textContent = words[mode][0];
-      note.textContent = mode === "stopped" ? (unlocked ? words.heard[1] : words.idle[0]) : words[mode][1];
-      note.hidden = !note.textContent;
-      again.hidden = !(mode === "idle" || mode === "failed" || mode === "ended" || waiting);
-      skip.hidden = !(["idle", "opening", "listening"].includes(mode) || waiting);
-      hear.hidden = !(unlocked && kept && voice.play && !skipped);
-      mute.hidden = mode !== "skipped";
-      if (mode === "unsupported" || mode === "denied" || mode === "muted")
-        privacy.textContent = t("No microphone. Only your selections are scored.", "Bez mikrofónu. Hodnotí sa iba tvoj výber.", "Bez mikrofonu. Hodnotí se jen tvůj výběr.");
-    }
-    // The orb breathes with the voice and the ring fills with what was heard. It draws only while listening.
-    function draw() {
-      if (!capture || closed) {
-        loop = 0;
-        return;
-      }
-      shown += (level - shown) * 0.35;
-      orb.style.setProperty("--level", shown.toFixed(3));
-      orb.style.setProperty("--heard", Math.min(1, listener.heardMs / V.HEARD_MS).toFixed(3));
-      loop = requestAnimationFrame(draw);
-    }
-    function receive(data) {
-      if (kept < limit) {
-        const copy = new Float32Array(data);
-        clip.push(copy);
-        kept += copy.length;
-      }
-      for (const f of analyser.push(data)) {
-        const heard = listener.frame(f);
-        level = heard.level;
-        if (heard.voiced) lastVoice = f.t;
-        // Frames carry the capture's own sample time, so the quiet is measured on the sound itself.
-        if (unlocked && f.t - lastVoice >= QUIET_MS) return capture?.stop("limit");
-      }
-      if (!unlocked && listener.heardMs >= V.HEARD_MS) {
-        unlocked = true;
-        orb.style.setProperty("--heard", "1");
-        show("heard");
-        open(true);
-      }
-    }
-    function ended(reason) {
-      capture = null;
-      if (closed || reason === "done") return;
-      // Paused: listening goes on from a tap when the game is back.
-      if (reason === "pause") return show(unlocked ? "heard" : "idle");
-      // Quiet after the choices opened, or the shell's limit on listening: what was kept can still be heard.
-      if (reason === "limit") {
-        level = 0;
-        orb.style.setProperty("--level", "0");
-        return show("stopped");
-      }
-      fail(reason === "ended" ? "ended" : "failed");
-    }
-    // Without a microphone the question works as it does without one, at no cost.
-    function fail(reason) {
-      show(reason);
-      open(true);
-    }
-    // `auto`: listening starts by itself, without a tap on Listen to me, so the orb says it listens from the first
-    // frame and never listens unannounced.
-    function begin(auto = false) {
-      if (opening || capture || closed || skipped) return;
-      opening = true;
-      show(auto ? "listening" : "opening");
-      voice.capture(receive, ended).then(
-        (c) => {
-          opening = false;
-          if (closed || skipped) return c.stop("done");
-          capture = c;
-          rate = c.rate;
-          lastVoice = 0;
-          analyser = V.analyser(rate, { maxHz: 500 });
-          if (started) listener.resume();
-          started = true;
-          show(unlocked ? "heard" : "listening");
-          if (!loop) loop = requestAnimationFrame(draw);
-        },
-        (error) => {
-          opening = false;
-          if (closed) return;
-          // Paused while the microphone opened: it waits for a tap again.
-          if (error?.reason === "pause") return show(unlocked ? "heard" : "idle");
-          fail(error?.reason in words ? error.reason : "failed");
-        },
-      );
-    }
-    again.addEventListener("click", () => begin());
-    skip.addEventListener("click", () => {
-      if (unlocked || skipped || closed) return;
-      skipped = true;
-      ctx.perf?.assisted("unheard");
-      capture?.stop("done");
-      show("skipped");
-      open(true);
-    });
-    // After a skipped listening: the switch, right where it is needed. The next questions come without the orb.
-    mute.addEventListener("click", () => {
-      voice.off();
-      show("muted");
-    });
-    // Stops a playback at once and lets the kept answer go. The shell calls it on pause, on a hidden page, at a
-    // new question and when the game is left; the step's end calls it too.
-    function drop() {
-      stopPlay?.();
-      stopPlay = null;
-      clip.length = kept = 0;
-      hear.hidden = true;
-    }
-    voice.onRelease?.(drop);
-    hear.addEventListener("click", () => {
-      if (hear.disabled || !kept) return;
-      capture?.stop("done");
-      hear.disabled = true;
-      hear.textContent = t("Playing…", "Prehráva sa…", "Přehrává se…");
-      stopPlay = voice.play(clip, rate, () => {
-        stopPlay = null;
-        hear.textContent = t("Played", "Prehrané", "Přehráno");
-      });
-    });
-    // While the page has transient activation from the person's last tap, listening starts at once; otherwise
-    // it waits for Listen to me.
-    if (voice.gesture()) begin(true);
-    else show("idle");
-    return {
-      // The step ends: the microphone goes, the kept answer goes, and a heard answer keeps its three numbers.
-      close() {
-        if (closed) return;
-        capture?.stop("done");
-        closed = true;
-        drop();
-        if (unlocked && !skipped) ctx.perf?.voice(listener.numbers());
-      },
-    };
-  }
-
   function mount(ctx, create) {
     const { root, t } = ctx;
     const p = create(ctx);
     const infer = p.id === "bridge" && ctx.stepped && ctx.rank >= 3;
-    let done = false,
-      ear = null,
-      listened = false;
+    let done = false;
     const prompt = {
       brief: t(
         "Remember this order. The facts disappear when you show the choices.",
@@ -19891,48 +19433,16 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     };
     function rehearse() {
       ctx.perf?.study();
-      // The microphone listens once per question; going back to the facts shows them without it.
-      const listen = !!ctx.voice && !listened;
-      const orb = `<div class="vo-orb" aria-hidden="true"><i class="vo-glow"></i>
-        <svg class="vo-ring" viewBox="0 0 120 120"><circle class="vo-track" cx="60" cy="60" r="52"/><circle class="vo-fill" cx="60" cy="60" r="52" pathLength="100"/></svg>
-        <span class="vo-mic">${window.PipVoice.icon}</span><b class="vo-burst">${range(12)
-          .map((i) => `<i style="--a:${i * 30}deg"></i>`)
-          .join("")}</b></div>`;
       root.innerHTML = `<div class="vo vo-${p.id}">
         <div class="vo-tag">${wave}${t("Speak aloud", "Povedz nahlas", "Řekni nahlas")}</div>
         ${study(p, t, infer)}
         <p class="vo-prompt">${prompt[p.id]}</p>
-        ${
-          listen
-            ? `<div class="vo-listen" data-state="idle">${orb}<div class="vo-heard"><strong class="vo-status" role="status"></strong><small class="vo-note"></small>
-            <div class="vo-tools">${button("vo-again", window.PipVoice.icon + t("Listen to me", "Počúvaj ma", "Poslouchej mě"))}${button("vo-hear", t("Hear yourself", "Vypočuj si seba", "Poslechni si sebe"), "hidden")}${button("vo-mute", t("Turn the microphone off", "Vypnúť mikrofón", "Vypnout mikrofon"), "hidden")}</div></div></div>`
-            : ""
-        }
-        ${button("vo-start", t("Show choices", "Zobraziť možnosti", "Zobrazit možnosti"), listen ? "disabled" : "")}
-        ${listen ? button("vo-skip", t("Skip listening", "Preskočiť počúvanie", "Přeskočit poslech")) : ""}
-        <small class="vo-privacy">${
-          ctx.voice
-            ? t(
-                "Witmix hears that you speak and how fluently. It does not recognise words. No sound is saved or sent.",
-                "Witmix počuje, že hovoríš a ako plynulo. Slová nerozpoznáva. Žiadny zvuk sa neukladá ani neodosiela.",
-                "Witmix slyší, že mluvíš a jak plynule. Slova nerozpoznává. Žádný zvuk se neukládá ani neodesílá.",
-              )
-            : t("No microphone. Only your selections are scored.", "Bez mikrofónu. Hodnotí sa iba tvoj výber.", "Bez mikrofonu. Hodnotí se jen tvůj výběr.")
-        }</small>
+        ${button("vo-start", t("Show choices", "Zobraziť možnosti", "Zobrazit možnosti"))}
+        <small class="vo-privacy">${t("No microphone. Only your selections are scored.", "Bez mikrofónu. Hodnotí sa iba tvoj výber.", "Bez mikrofonu. Hodnotí se jen tvůj výběr.")}</small>
       </div>`;
-      const start = root.querySelector(".vo-start");
-      if (listen) {
-        listened = true;
-        ear = hearing(ctx, root.querySelector(".vo"), () => (start.disabled = false));
-      }
-      start.addEventListener("click", () => {
-        if (start.disabled) return;
-        compose();
-      });
+      root.querySelector(".vo-start").addEventListener("click", compose);
     }
     function compose() {
-      ear?.close();
-      ear = null;
       ctx.perf?.respond();
       if (ctx.hint) ctx.hint.textContent = hint[p.id];
       root.innerHTML = `<div class="vo vo-${p.id}"><div class="vo-stage"></div>
@@ -20715,22 +20225,24 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       finished = false,
       dropAt = -1;
     const choice = notes ? puzzle.keys : puzzle.choices;
-    // Pitch Match sung back: with the microphone on and Sing it back chosen, a hummed, sung or whistled note
-    // lands on its key. `state` is "", "opening", "open", "full", "ended", "denied" or "unsupported".
+    // Pitch Match sung back, where a microphone can be opened: Sing it back listens from its own tap, and each hummed,
+    // sung or whistled note lands on its key. The keys answer too, also while it listens. `chosen` is true once the
+    // player sings their answers, chosen in the game's sheet or on a question. `state` is "", "opening", "open",
+    // "full", "ended", "denied" or "unsupported".
     const singer =
-      notes && ctx.voice && ctx.sing
-        ? { capture: null, tracker: null, analyser: null, at: new Map(), token: 0, loop: 0, live: null, count: 0, state: "" }
+      notes && ctx.voice
+        ? { chosen: !!ctx.sing, capture: null, tracker: null, analyser: null, at: new Map(), token: 0, loop: 0, live: null, count: 0, state: "" }
         : null;
-    const keyMidi = choice.map((id) => V.toMidi(pitches[id][1]));
+    const keyMidi = singer ? choice.map((id) => V.toMidi(pitches[id][1])) : null;
+    const micWords = singer ? V.words(t) : null;
+    const refused = () => singer.state === "denied" || singer.state === "unsupported";
     const singWords = () =>
       ({
-        "": t("Tap Sing, then sing the notes, or tap the keys", "Ťukni na Spievať a zaspievaj tóny, alebo ťukaj na klávesy", "Klepni na Zpívat a zazpívej tóny, nebo klepej na klávesy"),
+        "": t("Tap Sing it back and sing, or tap the keys", "Ťukni na Zaspievať a spievaj, alebo ťukaj na klávesy", "Klepni na Zazpívat a zpívej, nebo klepej na klávesy"),
         opening: t("Starting the microphone…", "Zapína sa mikrofón…", "Zapíná se mikrofon…"),
         open: t("Listening · hum, sing or whistle", "Počúvam · brumkaj, spievaj alebo pískaj", "Poslouchám · broukej, zpívej nebo pískej"),
         full: t("Checking…", "Kontroluje sa…", "Kontroluje se…"),
-        ended: t("The microphone stopped. Tap Sing or the keys.", "Mikrofón sa vypol. Ťukni na Spievať alebo na klávesy.", "Mikrofon se vypnul. Klepni na Zpívat nebo na klávesy."),
-        denied: t("The microphone is not allowed. Tap the keys.", "Mikrofón nie je povolený. Ťukaj na klávesy.", "Mikrofon není povolený. Klepej na klávesy."),
-        unsupported: t("No microphone here. Tap the keys.", "Mikrofón tu nie je dostupný. Ťukaj na klávesy.", "Mikrofon tu není dostupný. Klepej na klávesy."),
+        ended: t("The microphone stopped. Tap Sing it back or the keys.", "Mikrofón sa vypol. Ťukni na Zaspievať alebo na klávesy.", "Mikrofon se vypnul. Klepni na Zazpívat nebo na klávesy."),
       })[singer.state];
     const label = (id) => (notes ? (id === 6 ? t("B", "H", "H") : pitches[id][0]) : names[id]);
     const keys = choice
@@ -20741,13 +20253,14 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
     const columns = Math.ceil(answer.length / Math.ceil(answer.length / 6));
     body.innerHTML = `<div class="ear-tape${notes ? " ear-sequence" : ""}" style="--slots:${columns}" role="status"></div>
       <div class="${notes ? "ear-keys" : "ear-names"}">${keys}${singer ? '<i class="ear-voice" aria-hidden="true" hidden></i>' : ""}</div>
-      <div class="ear-actions">${singer ? button("ear-sing", V.icon + t("Sing", "Spievať", "Zpívat")) : ""}${notes ? button("ear-try", t("Test keys", "Skúsiť tóny", "Vyzkoušet tóny")) : ""}
-      ${button("ear-undo", t("Undo", "Späť", "Zpět"))}${checker(t)}</div>`;
+      <div class="ear-actions">${singer ? button("ear-sing", "") : ""}${notes ? button("ear-try", t("Test keys", "Skúsiť tóny", "Vyzkoušet tóny")) : ""}
+      ${button("ear-undo", t("Undo", "Späť", "Zpět"))}${checker(t)}</div>${singer ? '<small class="ear-mic" role="status" hidden></small>' : ""}`;
     const tape = body.querySelector(".ear-tape"),
       check = body.querySelector(".ear-check");
     const undo = body.querySelector(".ear-undo"),
       test = body.querySelector(".ear-try"),
       sing = body.querySelector(".ear-sing"),
+      mic = body.querySelector(".ear-mic"),
       marker = body.querySelector(".ear-voice"),
       row = body.querySelector(".ear-keys");
     const buttons = body.querySelectorAll(notes ? ".ear-key" : ".ear-name");
@@ -20781,12 +20294,16 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       }
       if (singer) {
         const listening = !!singer.capture;
-        sing.hidden = !active || final || selected.length === answer.length || ["denied", "unsupported"].includes(singer.state);
+        sing.hidden = !active || final || selected.length === answer.length || refused();
         sing.disabled = singer.state === "opening";
-        sing.setAttribute("aria-pressed", String(listening));
-        sing.innerHTML = V.icon + (listening ? t("Stop", "Zastaviť", "Zastavit") : t("Sing", "Spievať", "Zpívat"));
+        sing.classList.toggle("ear-listening", listening);
+        sing.innerHTML = `${V.icon}<span>${listening ? t("Stop listening", "Prestať počúvať", "Přestat poslouchat") : t("Sing it back", "Zaspievať", "Zazpívat")}</span>`;
+        // A sung question says what it hears; a refused or missing microphone says why the keys answer.
+        const note = !active || final ? "" : refused() ? micWords[singer.state] : singer.chosen ? micWords.hears : "";
+        if (mic.textContent !== note) mic.textContent = note;
+        mic.hidden = !note;
       }
-      if (!notes || active) progress(selected.length, audition, singer && active && !final && !audition ? singWords() : "");
+      if (!notes || active) progress(selected.length, audition, singer?.chosen && active && !final && !audition ? singWords() : "");
     }
     // A full tape in a sung answer ends the listening and is checked a moment later; Undo keeps it open.
     function added() {
@@ -20844,6 +20361,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       if (!singer || singer.capture || singer.state === "opening" || !active || finished || selected.length === answer.length)
         return;
       audition = false;
+      singer.chosen = true;
       singer.state = "opening";
       paint();
       ctx.voice.capture(hearNotes, (reason) => {
@@ -20863,12 +20381,11 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
           if (!singer.loop) singer.loop = requestAnimationFrame(follow);
         },
         (error) => {
-          // Without a microphone the keys answer as before and Sing goes away; after a pause it waits for a tap.
-          singer.state = ["denied", "unsupported"].includes(error?.reason)
-            ? error.reason
-            : error?.reason === "pause"
-              ? ""
-              : "ended";
+          // Refused or missing: the keys answer, Sing it back goes and the note says why. After a pause it waits for
+          // a tap again.
+          const reason = error?.reason;
+          if (reason === "denied" || reason === "unsupported") singer.chosen = false;
+          singer.state = reason === "denied" || reason === "unsupported" ? reason : reason === "pause" ? "" : "ended";
           paint();
         },
       );
@@ -20910,7 +20427,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       finished = true;
       if (singer) {
         quiet();
-        if (singer.count) ctx.perf?.voice({ notes: singer.count });
+        ctx.perf?.sung(singer.count);
         // A melody sung right lights its keys in order.
         if (answer.every((id, i) => id === selected[i]) && singer.count)
           answer.forEach((id, i) => {
@@ -28776,8 +28293,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
       relaxed: false,
       // How a game never played starts: "find" searches for the level, "choose" starts at a picked one.
       newGame: "find",
-      // The microphone switch, and Pitch Match answered by singing. Only these settings are kept, never sound.
-      mic: true,
+      // Pitch Match answered by singing. Only this choice is kept, never sound.
       sing: false,
       // The slot ("daily" or a game's id) of the set whose question is on screen, so a page the phone closes in
       // the middle of a set opens again at that question. It goes when the player leaves the game.
@@ -28807,9 +28323,9 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     saved.manual ??= false;
     saved.visual ??= false;
     if (!["find", "choose"].includes(saved.newGame)) saved.newGame = "find";
-    // The microphone is on unless the player turned it off or it was refused.
-    saved.mic = saved.mic !== false;
-    saved.sing = saved.sing === true;
+    // Some 2.5 and 2.6 profiles have a microphone switch. It is gone; singing stays chosen only where it was on.
+    saved.sing = saved.sing === true && saved.mic !== false;
+    delete saved.mic;
     // From 2.6 the set on screen is kept. Older saves, and anything else, start on the home.
     if (saved.onScreen !== "daily" && !ids.includes(saved.onScreen)) saved.onScreen = null;
     for (const field of ["libraryBand", "sessionBand"]) if (!Object.hasOwn(buckets, saved[field])) saved[field] = "all";
@@ -29129,23 +28645,16 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const target = measurement?.targetMs ? measurement.targetMs / 1000 : timing(run.id, ctx);
     // Keep an inclusive round time for continuity with older progress. Award
     // response speed only for comparable attempts. Reading includes the text.
-    // A spoken answer the microphone heard has a pace of its own: how soon the player started
-    // to speak and the longest pause, against 1.5 s and 1 s. It sets the speed bonus and the
-    // answer's pace, which nudges the level as in timed games. Without it speaking stays unpaced.
-    const voice = Number.isFinite(measurement?.voice?.startMs) ? measurement.voice : null;
-    const paced = !unpaced(run.id) || !!voice;
-    const untimed = run.relaxed || !paced || measurement?.assisted || (run.id === "shift" && !round);
+    const untimed = run.relaxed || unpaced(run.id) || measurement?.assisted || (run.id === "shift" && !round);
     const active = measurement && run.id !== "notes" ? measurement.answerMs / 1000 : seconds;
-    const ratio = voice ? window.PipVoice.fluency(voice) : target / Math.max(0.25, active);
+    const ratio = target / Math.max(0.25, active);
     // An answer given after the task or its answer was shown again earns the base 75
     // points only. Games without a clock and speed-free scoring get a fixed half bonus.
     // A preview, an extra test or a question reopened in a game that hides nothing costs
     // the speed bonus, so it never scores more than the same answer on the clock.
     const helped = !!measurement?.reshown;
-    const fixed = !paced || (run.id === "shift" && !round);
-    // Skipping the listening leaves the answer its base points and level, without a bonus, so
-    // it never earns more than the same answer spoken.
-    const speed = helped || measurement?.reason === "unheard"
+    const fixed = unpaced(run.id) || (run.id === "shift" && !round);
+    const speed = helped
       ? 0
       : fixed
         ? 0.5
@@ -29497,28 +29006,17 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
         data.assisted = true;
         data.reason ||= reason || "help";
         // Replaying the study phase, revealing a clue and a reminder of the rule or map show
-        // the task again. Reopening a question starts it again, which shows the task again only
-        // in a game marked hidesTask: its question shows something (a pattern, cards, faces,
-        // motion, a rule, a route, facts, spoken lines or a melody) and hides it before the
-        // answer. Elsewhere it stays an ordinary answer: help on the clock, so a timed game
-        // drops its speed bonus and a game without a clock keeps its fixed bonus. Skipping the
-        // listening the microphone was waiting for shows nothing: it costs the answer's bonus.
-        const shows = ["replay", "clue", "reminder"].includes(reason) || (reason === "resume" && window.PipGames[id]?.hidesTask);
-        if (shows || reason === "unheard") {
-          // The answer's note names the help that cost its bonus, not an earlier reopening that
-          // kept it (a question reopened where nothing hides, then Skip listening or a clue).
-          if (!data.reshown) data.reason = reason;
-          if (shows) data.reshown = true;
-        }
+        // the task again. Reopening a question starts it again, which shows the task again
+        // only in a game marked hidesTask: its question shows something (a pattern, cards,
+        // faces, motion, a rule, a route, facts, spoken lines or a melody) and hides it
+        // before the answer. Elsewhere it stays an ordinary answer: help on the clock, so a
+        // timed game drops its speed bonus and a game without a clock keeps its fixed bonus.
+        if (["replay", "clue", "reminder"].includes(reason) || (reason === "resume" && window.PipGames[id]?.hidesTask))
+          data.reshown = true;
       },
-      // What the microphone measured: when speaking started, the longest pause and the voiced
-      // time of a spoken answer, or the notes sung into Pitch Match. Numbers only.
-      voice(numbers) {
-        if (closed || !numbers) return;
-        const kept = {};
-        for (const field of ["startMs", "pauseMs", "heardMs", "notes"])
-          if (Number.isFinite(numbers[field]) && numbers[field] >= 0) kept[field] = Math.round(numbers[field]);
-        if (Object.keys(kept).length) data.voice = kept;
+      // How many notes of a Pitch Match answer were sung. A number only, never sound.
+      sung(count) {
+        if (!closed && count > 0) data.voice = { notes: count };
       },
     };
     if (resumed) api.assisted("resume");
@@ -29747,12 +29245,6 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const p = answer.performance;
     if (!p) return "";
     const value = short(p.metric, p.value, locale, t);
-    // A spoken answer the microphone heard: how soon speaking started and the longest pause.
-    if (Number.isFinite(p.voice?.startMs))
-      return [
-        t("Started after", "Začiatok po", "Začátek po") + " " + seconds(p.voice.startMs, locale),
-        t("longest pause", "najdlhšia pauza", "nejdelší pauza") + " " + seconds(p.voice.pauseMs, locale),
-      ].join(" · ");
     if (p.targetMs) {
       const hit = p.answerMs <= p.targetMs;
       return [
@@ -29782,7 +29274,6 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
     const response = times.length ? seconds(mean(times), locale) : "—";
     const timed = measures.filter((p) => p.targetMs);
     const decisions = correct.filter((p) => p.target > 0 && p.moves >= p.target);
-    const spoken = measures.filter((p) => Number.isFinite(p.voice?.startMs));
     if (kind === "ms") {
       const spread = times.length >= 2 ? Math.sqrt(mean(times.map((v) => (v - mean(times)) ** 2))) : null;
       fields(t("Avg. reaction", "Priemerná reakcia", "Průměrná reakce"), short("ms", mean(times), locale, t));
@@ -29795,14 +29286,6 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
         : "—";
       fields(t("First read", "Prvé čítanie", "První čtení"), wpm);
       fields(t("Comprehension", "Porozumenie", "Porozumění"), Math.round((100 * correct.length) / valid.length) + "%");
-    } else if (spoken.length) {
-      const right = spoken.filter((p) => correct.includes(p));
-      fields(
-        t("Avg. start", "Priemerný začiatok", "Průměrný začátek"),
-        right.length ? seconds(mean(right.map((p) => p.voice.startMs)), locale) : "—",
-      );
-      fields(t("Longest pause", "Najdlhšia pauza", "Nejdelší pauza"), seconds(Math.max(...spoken.map((p) => p.voice.pauseMs)), locale));
-      fields(avg, response);
     } else if (kind === "recall" || measures.some((p) => p.studyMs)) {
       const label =
         kind === "recall" ? t("Avg. study", "Zapamätanie", "Zapamatování") : t("Avg. rehearsal", "Nácvik", "Nácvik");
@@ -29869,10 +29352,6 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
           stats.push(t("Read", "Čítanie", "Čtení") + " " + seconds(p.studyMs, locale));
           stats.push(t("Answer", "Odpoveď", "Odpověď") + " " + seconds(p.answerMs, locale));
         }
-        if (Number.isFinite(p?.voice?.startMs)) {
-          stats.push(t("Start", "Začiatok", "Začátek") + " " + seconds(p.voice.startMs, locale));
-          stats.push(t("Longest pause", "Najdlhšia pauza", "Nejdelší pauza") + " " + seconds(p.voice.pauseMs, locale));
-        }
         if (p?.voice?.notes) stats.push(t("Sung", "Zaspievané", "Zazpíváno"));
         if (p?.targetMs) stats.push(t("Target", "Cieľ", "Cíl") + " " + seconds(p.targetMs, locale));
         if (p?.targetMs && p.bonus)
@@ -29886,8 +29365,6 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
           stats.push(
             p.reason === "resume"
               ? t("Restarted", "Odznova", "Znovu")
-              : p.reason === "unheard"
-                ? t("Listening skipped", "Bez počúvania", "Bez poslechu")
               : p.reason === "visual"
                 ? t("Visual cue", "Vizuálna ukážka", "Vizuální ukázka")
                 : t("Assisted", "S pomocou", "S pomocí"),
@@ -29919,13 +29396,7 @@ window.PipListening = function PipListening({ lines, done, rate = 1, cue = () =>
             "Tempo čtení se měří do zobrazení otázky. Příliš krátká čtení se vynechají.",
           )
         : "",
-      spoken.length
-        ? t(
-            "Start is the time to your first words, and the longest pause is measured after them. With the microphone on, both set the speed bonus.",
-            "Začiatok je čas do prvých slov, najdlhšia pauza sa meria od nich. So zapnutým mikrofónom z nich vychádza bonus za rýchlosť.",
-            "Začátek je čas do prvních slov, nejdelší pauza se měří od nich. Se zapnutým mikrofonem z nich vychází bonus za rychlost.",
-          )
-        : "",
+
       decisions.length
         ? t(
             "Efficiency compares the useful moves for a solution with the moves you made.",
@@ -30945,6 +30416,12 @@ window.PipExample = function PipExample(id, t) {
     const bar = root.firstElementChild,
       note = bar.firstElementChild,
       toggle = bar.lastElementChild;
+    // Pitch Match answered by singing: this round is answered with the keys, and says so.
+    if (id === "echo" && ctx.sing)
+      root.insertAdjacentHTML(
+        "beforeend",
+        `<small class="coach-mic">${t("Witmix does not listen in this guided round. It does in the game after it.", "V ukážkovom kole Witmix nepočúva, v hre po ňom áno.", "V ukázkovém kole Witmix neposlouchá, ve hře po něm ano.")}</small>`,
+      );
     let board,
       guided = false,
       index,
@@ -31065,9 +30542,7 @@ window.PipExample = function PipExample(id, t) {
       if (reveal) reveal.textContent = t("Reveal", "Riešenie", "Řešení");
       const privacy = stage.querySelector(".vo-privacy");
       if (privacy)
-        privacy.textContent = ctx.listens
-          ? t("Witmix does not listen in this guided round. It does in the game after it.", "V ukážkovom kole Witmix nepočúva, v hre po ňom áno.", "V ukázkovém kole Witmix neposlouchá, ve hře po něm ano.")
-          : t("No microphone is used.", "Mikrofón sa nepoužíva.", "Mikrofon se nepoužívá.");
+        privacy.textContent = t("No microphone is used.", "Mikrofón sa nepoužíva.", "Mikrofon se nepoužívá.");
       paint();
     }
     toggle.addEventListener("click", () => {
@@ -34246,7 +33721,6 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
         ["dark", t("Dark", "Tmavý", "Tmavý")],
       ])}
       ${toggle("quiet", t("Audio and sound effects", "Nahrávky a zvuky", "Nahrávky a zvuky"), !state.quiet)}
-      ${micRow("settings")}
       ${toggle("visual", t("Skip speaking and listening", "Vynechať reč a počúvanie", "Vynechat řeč a poslech"), state.visual)}
       <small>${t("Applies to new sessions, Shuffle in All, and Next game. You can still pick any game.", "Platí pre nové tréningy, náhodný výber vo Všetkých a ďalšiu hru. Ručne môžeš vybrať každú hru.", "Platí pro nové tréninky, náhodný výběr ze všech her a další hru. Ručně si můžeš vybrat kteroukoli hru.")}</small>
       ${toggle("guides", t("Guided first rounds", "Úvodné ukážkové kolá", "Úvodní ukázková kola"), state.guides)}
@@ -34262,87 +33736,57 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       <small>Witmix · 1.2.0</small>`,
     );
   }
+  // Pitch Match can hear a melody sung back where a microphone can be opened. `micNote` is what its sheet says about
+  // the microphone: "asking" while it asks, or why it is not there ("denied", "unsupported" or "failed").
   const micReady = () => window.PipVoice.supported(navigator) && !!(window.AudioContext || window.webkitAudioContext);
-  // The microphone switch. In a speaking game's sheet it comes with the truth about the game in each mode; in
-  // Settings with a sentence on what it does. A missing or refused microphone is said in one sentence.
-  function micRow(place) {
-    const can = micReady(),
-      game = place !== "settings";
-    const note = can ? micNote : "unsupported";
-    const sentence = {
-      unsupported: t("Witmix gets no microphone here, so the games work without it.", "Witmix tu nemá prístup k mikrofónu, hry fungujú bez neho.", "Witmix tu nemá přístup k mikrofonu, hry fungují bez něj."),
-      denied: t("The microphone was not allowed, so the games work without it. To use it, allow the microphone for Witmix in Zapli’s permissions for this tool.", "Mikrofón nebol povolený, hry fungujú bez neho. Ak ho chceš používať, povoľ mikrofón pre Witmix v povoleniach tohto nástroja v Zapli.", "Mikrofon nebyl povolen, hry fungují bez něj. Pokud ho chceš používat, povol mikrofon pro Witmix v oprávněních tohoto nástroje v Zapli."),
-      failed: t("The microphone did not start. Try again later.", "Mikrofón sa nezapol. Skús to neskôr.", "Mikrofon se nezapnul. Zkus to později."),
-      asking: t("Waiting for the microphone…", "Čaká sa na mikrofón…", "Čeká se na mikrofon…"),
-      on: t("Witmix hears that you speak and how fluently. It does not recognise words. You can also sing melodies back. No sound is saved or sent.", "Witmix počuje, že hovoríš a ako plynulo. Slová nerozpoznáva. Melódie môžeš aj zaspievať. Žiadny zvuk sa neukladá ani neodosiela.", "Witmix slyší, že mluvíš a jak plynule. Slova nerozpoznává. Melodie můžeš i zazpívat. Žádný zvuk se neukládá ani neodesílá."),
-      off: t("Turn it on to answer speaking games aloud and sing melodies back. Witmix hears that you speak and how fluently. It does not recognise words. No sound is saved or sent.", "Zapni ho a v hrách na reč odpovedaj nahlas alebo zaspievaj melódiu. Witmix počuje, že hovoríš a ako plynulo. Slová nerozpoznáva. Žiadny zvuk sa neukladá ani neodosiela.", "Zapni ho a ve hrách na řeč odpovídej nahlas nebo zazpívej melodii. Witmix slyší, že mluvíš a jak plynule. Slova nerozpoznává. Žádný zvuk se neukládá ani neodesílá."),
-    }[note || (game ? "" : state.mic ? "on" : "off")];
-    const truth = game
-      ? `<small class="voice-note">${
-          state.mic && can
-            ? t("Say your answer aloud. Witmix hears that you speak and how fluently. It does not recognise words. No sound is saved or sent.", "Povedz odpoveď nahlas. Witmix počuje, že hovoríš a ako plynulo. Slová nerozpoznáva. Žiadny zvuk sa neukladá ani neodosiela.", "Řekni odpověď nahlas. Witmix slyší, že mluvíš a jak plynule. Slova nerozpoznává. Žádný zvuk se neukládá ani neodesílá.")
-            : t("Say your answer aloud. Only your on-screen choices are scored. No microphone is used.", "Povedz odpoveď nahlas. Hodnotí sa iba tvoj výber na obrazovke. Mikrofón sa nepoužíva.", "Řekni odpověď nahlas. Hodnotí se jen tvůj výběr na obrazovce. Mikrofon se nepoužívá.")
-        }</small>`
-      : "";
-    return `<div class="mic-row" data-place="${place}">${truth}<button data-action="mic" role="switch" aria-checked="${state.mic && can}" class="toggle"${can ? "" : " disabled"}>${t("Use the microphone", "Používať mikrofón", "Používat mikrofon")}<i></i></button>${sentence ? `<small class="mic-note" role="status">${sentence}</small>` : ""}</div>`;
-  }
-  // Pitch Match's sheet offers singing the answer while the microphone is on.
+  // Pitch Match's sheet: answer with the keys or sing it back. Without a microphone the choice is not there.
   function singPick() {
-    if (!state.mic || !micReady()) return "";
+    return micReady() ? `<div class="sing-area">${singChoice()}</div>` : "";
+  }
+  function singChoice() {
+    const words = window.PipVoice.words(t);
     const option = (value, label) =>
       `<button data-action="sing-${value}" aria-pressed="${state.sing === (value === "voice")}">${label}</button>`;
     return `<h3>${t("How to answer", "Ako odpovedať", "Jak odpovídat")}</h3><div class="options">${option("keys", t("Tap the keys", "Ťukať na klávesy", "Klepat na klávesy"))}${option("voice", t("Sing it back", "Zaspievať", "Zazpívat"))}</div>
-      <small>${t("Hum, sing or whistle the melody. Each note lands on the nearest key, in any octave.", "Melódiu brumkaj, spievaj alebo pískaj. Každý tón padne na najbližšiu klávesu v ľubovoľnej oktáve.", "Melodii broukej, zpívej nebo pískej. Každý tón padne na nejbližší klávesu v libovolné oktávě.")}</small>`;
+      <small>${words.hears}</small>${micNote ? `<small role="status">${words[micNote]}</small>` : ""}`;
   }
-  function refreshMic() {
-    for (const row of sheet.querySelectorAll?.(".mic-row") || []) row.outerHTML = micRow(row.dataset.place);
+  function showSing() {
     const area = sheet.querySelector?.(".sing-area");
-    if (area) area.innerHTML = singPick();
+    if (area) area.innerHTML = singChoice();
   }
-  // The switch asks for the microphone from its own tap, and lets go of it at once. Turning it off asks nothing.
-  function microphone() {
-    if (state.mic) {
-      state.mic = false;
-      micNote = "";
+  // Sing it back asks for the microphone from its own tap and lets go of it at once; refused, the keys stay chosen.
+  // Tap the keys asks nothing, and an answer that comes after it no longer counts.
+  let asking = 0;
+  function singing(on) {
+    const ask = ++asking;
+    if (!on || state.sing) {
+      if (micNote === "asking") micNote = "";
+      state.sing = on;
       save();
-      return refreshMic();
+      return showSing();
     }
     micNote = "asking";
-    refreshMic();
+    showSing();
     window.PipVoice.ask(navigator)
       .then(
-        () => {
-          state.mic = true;
-          micNote = "";
-        },
-        (error) => {
-          micNote = error?.reason || "failed";
-        },
+        () => "",
+        (error) => error?.reason || "failed",
       )
-      .then(() => {
+      .then((note) => {
+        if (ask !== asking) return;
+        micNote = note;
+        state.sing = !note;
         save();
-        refreshMic();
+        showSing();
       });
   }
-  // What a question gets when the microphone is on: opening it, and playing a kept answer back once.
+  // What a Pitch Match question gets where a microphone can be opened. Sing it back on a question chooses singing for
+  // the following questions too.
   function voiceFor(owner, round) {
     return {
-      // True while the page has transient activation: within a short window after the person's last tap. That
-      // covers the tap that opened the question and an auto-advance that reached it within the window. Listening
-      // then starts by itself and the orb says so from its first frame; otherwise it waits for a tap.
-      gesture: () => !!navigator.userActivation?.isActive,
-      capture: (onChunk, onEnd) => openVoice(owner, round, onChunk, onEnd),
-      play: (clip, rate, done) =>
-        window.PipVoice.play(clip, rate, window.AudioContext || window.webkitAudioContext, done),
-      // The question's kept answer: releaseVoice calls `drop` whenever it lets go of the microphone.
-      onRelease: (drop) => {
-        owner.drop = drop;
-      },
-      // The switch, from the question itself.
-      off() {
-        state.mic = false;
-        micNote = "";
-        save();
+      capture(onChunk, onEnd) {
+        state.sing = true;
+        return openVoice(owner, round, onChunk, onEnd);
       },
     };
   }
@@ -34350,8 +33794,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     modal(
       t("Adaptive training", "Prispôsobivý tréning", "Adaptivní trénink"),
       `<p>${t("Each game has its own level from 1 to 30. A new game starts with Find my level: a right answer jumps several levels ahead, a miss steps back, and the jumps get smaller until your level is clear. A set or two is usually enough.", "Každá hra má vlastnú úroveň od 1 do 30. Nová hra začína voľbou Zistiť moju úroveň: správna odpoveď ťa posunie o niekoľko úrovní vyššie, chyba nižšie a skoky sa zmenšujú, kým sa neukáže tvoja úroveň. Zvyčajne na to stačí jedna či dve série.", "Každá hra má vlastní úroveň od 1 do 30. Nová hra začíná volbou Zjistit mou úroveň: správná odpověď tě posune o několik úrovní výš, chyba níž a skoky se zmenšují, dokud se neukáže tvá úroveň. Obvykle stačí jedna nebo dvě série.")}</p>
-      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down. Help has a price. After Replay, Slow, Step by step, Show clue or a rule or map reminder, a right answer earns only the base 75 points. It does not raise your level, set a record or earn a badge, and a miss counts as usual. The same goes for a puzzle that hides what you must remember, such as a pattern, a melody or a route, when you leave it and come back, because it then shows everything again. Each puzzle allows one Replay or Slow. Any other puzzle you leave and reopen, a preview, an extra test or Skip listening only costs the speed bonus.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú. Pomoc niečo stojí. Po ťuknutí na Znova, Pomaly, Krok za krokom, Zobraziť pomôcku alebo po pripomenutí pravidla či mapy získa správna odpoveď iba základných 75 bodov. Nezvýši úroveň, neprinesie rekord ani odznak a chyba sa počíta ako vždy. Rovnako je to pri úlohe, ktorá skryje, čo si máš zapamätať, napríklad vzor, melódiu alebo trasu, keď ju opustíš a vrátiš sa k nej, lebo ti potom všetko ukáže znova. Každá úloha dovolí jedno Znova alebo Pomaly. Pri inej úlohe, ktorú opustíš a znova otvoríš, pri náhľade, pokuse navyše alebo po ťuknutí na Preskočiť počúvanie prídeš len o bonus za rýchlosť.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují. Pomoc něco stojí. Po klepnutí na Znovu, Pomalu, Krok za krokem, Zobrazit nápovědu nebo po připomenutí pravidla či mapy získá správná odpověď jen základních 75 bodů. Nezvýší úroveň, nepřinese rekord ani odznak a chyba se počítá jako vždy. Stejné je to u úlohy, která skryje, co si máš zapamatovat, například vzor, melodii nebo trasu, když ji opustíš a vrátíš se k ní, protože ti pak vše ukáže znovu. Každá úloha dovolí jedno Znovu nebo Pomalu. U jiné úlohy, kterou opustíš a znovu otevřeš, u náhledu, pokusu navíc nebo po klepnutí na Přeskočit poslech přijdeš jen o bonus za rychlost.")}</p>
-      <p>${t("Earn 75 points plus 5 per level for each hit, with a bonus of up to 25 for speed. There’s no deadline. Speaking, listening, Pulse Trace, Motion Trace, Afterimage, Layers, Standing Orders, Blind Navigator and Shift Plan use a fixed bonus. With the microphone on, a spoken answer earns its speed bonus by how soon you start to speak and how short your longest pause is. You can turn speed scoring off for all games. N-Back updates after the full set.", "Každá správna odpoveď znamená 75 bodov, 5 za každú úroveň a bonus do 25 za rýchlosť. Čas nie je obmedzený. Pevný bonus majú hry na reč a počúvanie, Stopa pulzu, Sledovanie pohybu, Dozvuk obrazu, Vrstvy, Stále pokyny, Navigácia naslepo a Plán rozvozu. So zapnutým mikrofónom získa vyslovená odpoveď bonus za rýchlosť podľa toho, ako skoro začneš hovoriť a aká krátka je tvoja najdlhšia pauza. Hodnotenie rýchlosti môžeš vypnúť pre všetky hry. N-späť upraví úroveň až po sérii.", "Za správnou odpověď získáš 75 bodů, 5 za každou úroveň a bonus až 25 za rychlost. Čas není omezen. Hry na řeč, poslech a vybrané úlohy s pohybem či pamětí mají pevný bonus. Se zapnutým mikrofonem získá vyslovená odpověď bonus za rychlost podle toho, jak brzy začneš mluvit a jak krátká je tvá nejdelší pauza. Hodnocení rychlosti můžeš vypnout pro všechny hry. U hry N zpět se úroveň mění až po celé sérii.")}</p>
+      <p>${t("You can choose a starting level instead. To do either later, open the game and tap Change my level. Then correct answers raise the challenge and misses bring it back down. Help has a price. After Replay, Slow, Step by step, Show clue or a rule or map reminder, a right answer earns only the base 75 points. It does not raise your level, set a record or earn a badge, and a miss counts as usual. The same goes for a puzzle that hides what you must remember, such as a pattern, a melody or a route, when you leave it and come back, because it then shows everything again. Each puzzle allows one Replay or Slow. Any other puzzle you leave and reopen, a preview or an extra test only costs the speed bonus.", "Namiesto toho si môžeš úroveň vybrať. Neskôr to zmeníš, keď otvoríš hru a ťukneš na Zmeniť úroveň. Potom správne odpovede zvyšujú náročnosť a chyby ju znižujú. Pomoc niečo stojí. Po ťuknutí na Znova, Pomaly, Krok za krokom, Zobraziť pomôcku alebo po pripomenutí pravidla či mapy získa správna odpoveď iba základných 75 bodov. Nezvýši úroveň, neprinesie rekord ani odznak a chyba sa počíta ako vždy. Rovnako je to pri úlohe, ktorá skryje, čo si máš zapamätať, napríklad vzor, melódiu alebo trasu, keď ju opustíš a vrátiš sa k nej, lebo ti potom všetko ukáže znova. Každá úloha dovolí jedno Znova alebo Pomaly. Pri inej úlohe, ktorú opustíš a znova otvoríš, pri náhľade alebo pokuse navyše prídeš len o bonus za rýchlosť.", "Místo toho si můžeš úroveň vybrat. Později to změníš, když otevřeš hru a klepneš na Změnit úroveň. Potom správné odpovědi zvyšují obtížnost a chyby ji snižují. Pomoc něco stojí. Po klepnutí na Znovu, Pomalu, Krok za krokem, Zobrazit nápovědu nebo po připomenutí pravidla či mapy získá správná odpověď jen základních 75 bodů. Nezvýší úroveň, nepřinese rekord ani odznak a chyba se počítá jako vždy. Stejné je to u úlohy, která skryje, co si máš zapamatovat, například vzor, melodii nebo trasu, když ji opustíš a vrátíš se k ní, protože ti pak vše ukáže znovu. Každá úloha dovolí jedno Znovu nebo Pomalu. U jiné úlohy, kterou opustíš a znovu otevřeš, u náhledu nebo pokusu navíc přijdeš jen o bonus za rychlost.")}</p>
+      <p>${t("Earn 75 points plus 5 per level for each hit, with a bonus of up to 25 for speed. There’s no deadline. Speaking, listening, Pulse Trace, Motion Trace, Afterimage, Layers, Standing Orders, Blind Navigator and Shift Plan use a fixed bonus. You can turn speed scoring off for all games. N-Back updates after the full set.", "Každá správna odpoveď znamená 75 bodov, 5 za každú úroveň a bonus do 25 za rýchlosť. Čas nie je obmedzený. Pevný bonus majú hry na reč a počúvanie, Stopa pulzu, Sledovanie pohybu, Dozvuk obrazu, Vrstvy, Stále pokyny, Navigácia naslepo a Plán rozvozu. Hodnotenie rýchlosti môžeš vypnúť pre všetky hry. N-späť upraví úroveň až po sérii.", "Za správnou odpověď získáš 75 bodů, 5 za každou úroveň a bonus až 25 za rychlost. Čas není omezen. Hry na řeč, poslech a vybrané úlohy s pohybem či pamětí mají pevný bonus. Hodnocení rychlosti můžeš vypnout pro všechny hry. U hry N zpět se úroveň mění až po celé sérii.")}</p>
       <p>${t("Daily sessions revisit weaker skills and games you haven’t played in a while. A corrected question comes back after 1, 3, 7 and 14 days. Open Progress to review missed questions. Practice and retries leave your level unchanged. Scores measure performance in these games.", "Denné tréningy kombinujú slabšie zručnosti s hrami, ktoré si dlhšie nehral. Opravená úloha sa vráti po 1, 3, 7 a 14 dňoch. Chyby si zopakuješ v časti Pokrok. Opakovanie ani cvičenie nemenia úroveň. Výsledky opisujú výkon v týchto hrách.", "Denní trénink střídá slabší dovednosti s hrami, které už nějakou dobu nehraješ. Opravená úloha se vrací po 1, 3, 7 a 14 dnech. Chyby si můžeš zopakovat v sekci Pokrok. Opakování ani cvičení nemění úroveň. Výsledky popisují výkon v těchto hrách.")}</p>`,
     );
   }
@@ -34448,8 +33892,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       `${window.PipExample(id, t)}
       <div class="meta">${shelf().labels[T.bucket(id)]}<span>•</span>${skill(id)}<span>•</span>${run ? `${set} / ${game.rounds}` : roundsLabel(game.rounds)}</div>
       <p class="game-instructions">${instructions(id, run ? T.context(run, t).rank : r)}</p>
-      ${T.group(id) === "speaking" ? micRow(id) : ""}
-      ${id === "echo" ? `<div class="sing-area">${singPick()}</div>` : ""}
+      ${T.group(id) === "speaking" ? `<small class="voice-note">${t("Say your answer aloud. Only your on-screen choices are scored. No microphone is used.", "Povedz odpoveď nahlas. Hodnotí sa iba tvoj výber na obrazovke. Mikrofón sa nepoužíva.", "Řekni odpověď nahlas. Hodnotí se jen tvůj výběr na obrazovce. Mikrofon se nepoužívá.")}</small>` : ""}
+      ${id === "echo" ? singPick() : ""}
       ${
         run
           ? `<b>${run.practice ? t("Practice", "Cvičenie", "Cvičení") : run.placement ? finding() : t("Adaptive", "Adaptívne", "Adaptivně")} · ${grade(T.context(run, t).rank)}</b>`
@@ -34567,20 +34011,12 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     play.jobs.add(job);
     if (!play.paused) timer(job);
   }
+  // The microphone belongs to one question: it goes when the question ends, on pause and when the game is left.
   function stopCapture(reason) {
     const capture = play?.capture;
     if (!capture) return;
     play.capture = null;
     capture.stop(reason);
-  }
-  // The microphone and a kept answer belong to one question: they go when the question ends, on pause and when
-  // the game is left, and a playback of the kept answer stops at once. After a pause the same question keeps its
-  // `drop`, because listening may start again from a tap.
-  function releaseVoice(reason = "done") {
-    stopCapture(reason);
-    const drop = play?.drop;
-    if (play && reason !== "pause") play.drop = null;
-    drop?.();
   }
   // However the question goes, one capture listens at most this long; its owner hears the end as "limit".
   const LISTEN_MS = 60000;
@@ -34604,14 +34040,16 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
           throw Object.assign(new Error("microphone late"), { reason: "pause" });
         }
         owner.capture = capture;
+        micNote = "";
         // On the round clock, which stops with pause; a later capture of the same question has its own limit.
         after(() => owner.capture === capture && stopCapture("limit"), LISTEN_MS);
         return capture;
       },
       (error) => {
-        // No microphone, or the person said no: the switch turns off and is not asked again.
+        // No microphone, or the person said no: Pitch Match goes back to the keys, and its sheet says where to allow
+        // the microphone. The questions after it no longer offer Sing it back.
         if (error?.reason === "denied" || error?.reason === "unsupported") {
-          state.mic = false;
+          state.sing = false;
           micNote = error.reason;
           save();
         }
@@ -34621,7 +34059,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
   }
   function clearJobs() {
     if (!play) return;
-    releaseVoice();
+    stopCapture("done");
     play.narration?.stop();
     play.narration = null;
     for (const job of play.jobs) clearTimeout(job.handle);
@@ -34646,7 +34084,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     if (!play || play.paused || detail) return;
     stopTime();
     play.paused = true;
-    releaseVoice("pause");
+    stopCapture("pause");
     play.narration?.pause();
     $("#feedback")?.classList.add("paused");
     // The clock stops, so the puzzle hides until play resumes.
@@ -34676,12 +34114,10 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       );
     }
     // What leaving costs in this game: a puzzle that hides its task shows it again when
-    // reopened, a timed one loses its speed bonus, one without a clock loses nothing. With
-    // the microphone on, a speaking game has a clock too: a heard answer is paced by the voice.
-    const voiced = state.mic && micReady() && T.group(id) === "speaking";
+    // reopened, a timed one loses its speed bonus, one without a clock loses nothing.
     const leaving = G[id].hidesTask
       ? t("Your place is saved. This puzzle starts again when reopened and shows you everything again, so a right answer then earns base points only.", "Pozícia je uložená. Po návrate sa táto úloha spustí odznova a všetko ti ukáže ešte raz, preto správna odpoveď získa už len základné body.", "Pozice je uložená. Po návratu se tato úloha spustí znovu a vše ti ukáže ještě jednou, proto správná odpověď získá už jen základní body.")
-      : T.unpaced(id) && !voiced
+      : T.unpaced(id)
         ? t("Your place is saved. A puzzle you leave starts again when reopened.", "Pozícia je uložená. Úloha, ktorú opustíš, sa po návrate spustí odznova.", "Pozice je uložená. Úloha, kterou opustíš, se po návratu spustí znovu.")
         : t("Your place is saved. A puzzle you leave starts again when reopened, without its speed bonus.", "Pozícia je uložená. Úloha, ktorú opustíš, sa po návrate spustí odznova, už bez bonusu za rýchlosť.", "Pozice je uložená. Úloha, kterou opustíš, se po návratu spustí znovu, už bez bonusu za rychlost.");
     modal(
@@ -34929,10 +34365,11 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       return session.stop;
     }
     Object.assign(ctx, { root, hint, tone, finish, after, listen, quiet: !!state.quiet, sound: !!mutedContext && !state.quiet });
-    // The microphone, when it is on and this place has one: never in a guided round, which says so.
-    ctx.listens = state.mic && micReady();
-    ctx.voice = ctx.listens && !lesson ? voiceFor(play, play.round) : null;
-    ctx.sing = !!state.sing;
+    // Only Pitch Match hears an answer sung back, where a microphone can be opened and was not refused. A guided
+    // round never listens, and says so when singing is chosen.
+    ctx.sing = !!state.sing && micReady();
+    ctx.voice =
+      run.id === "echo" && !lesson && micReady() && !["denied", "unsupported"].includes(micNote) ? voiceFor(play, play.round) : null;
     const targetMs = lesson ? 0 : P.target(state, run, ctx);
     const offset = run.elapsed;
     const owner = play;
@@ -35078,14 +34515,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       save();
       return settings();
     }
-    if (action === "mic") return microphone();
-    if (verb === "sing") {
-      state.sing = id === "voice";
-      save();
-      for (const option of sheet.querySelectorAll?.(".sing-area button") || [])
-        option.setAttribute("aria-pressed", String(option.dataset.action === action));
-      return;
-    }
+    if (verb === "sing") return singing(id === "voice");
     if (verb === "toggle") {
       state[id] = !state[id];
       if (id === "visual" && state.visual && ["speaking", "listening"].includes(state.focus)) state.focus = "all";

@@ -241,7 +241,6 @@ for (const [id, stop] of [
   const old = T.profile("sk");
   old.contentVersion = "2.3";
   delete old.newGame;
-  delete old.mic;
   delete old.sing;
   delete old.onScreen;
   const run = T.start(old, "lake", "lake");
@@ -252,11 +251,10 @@ for (const [id, stop] of [
   const restored = T.restore(clone(old));
   assert.equal(restored.newGame, "find");
   assert.equal(restored.contentVersion, "2.6");
-  // 2.5 adds the microphone switch, on, and the singing choice, off; 2.6 the set on screen, none.
-  assert.equal(restored.mic, true);
+  // 2.6 adds the singing choice, off, and the set on screen, none; it has no microphone switch.
+  assert.equal("mic" in restored, false);
   assert.equal(restored.sing, false);
   assert.equal(restored.onScreen, null);
-  delete restored.mic;
   delete restored.sing;
   delete restored.onScreen;
   for (const s of Object.values(restored.skills)) assert.equal(s.placement, null);

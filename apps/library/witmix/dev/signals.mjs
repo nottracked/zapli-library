@@ -1,6 +1,6 @@
 // Generated sounds for the microphone checks and the browser's fake microphone: tones, voice-like tones with a
-// weak fundamental, vibrato, glides, noise, clicks and speech-like bursts. A seeded random source keeps every run
-// the same, so the checks are deterministic.
+// weak fundamental, vibrato, glides, noise, clicks and melodies. A seeded random source keeps every run the same, so
+// the checks are deterministic.
 export const RATE = 48000;
 
 export function random(seed = 1) {
@@ -58,26 +58,6 @@ export function noiseFor(snr, amp = 0.3, harmonics = [1]) {
   return Math.sqrt(power) / 10 ** (snr / 20);
 }
 
-// Speech-like bursts: syllables of a voice with a moving pitch near 120 Hz, short dips between syllables,
-// unvoiced hiss between some of them, and the silences given in `pauses` (ms) between phrases.
-// Returns the sound and what a listener should measure: when speech starts, the longest pause and the voiced time.
-export function speech({ lead = 700, phrases = [4, 5, 3], pauses = [450, 1100], seed = 3, amp = 0.25 } = {}) {
-  const rnd = random(seed);
-  const pieces = [{ ms: lead }];
-  let voiced = 0;
-  phrases.forEach((count, k) => {
-    for (let s = 0; s < count; s++) {
-      const ms = 150 + Math.round(rnd() * 70);
-      const base = 45 + rnd() * 4;
-      pieces.push({ ms, midi: base, to: base + (rnd() - 0.5) * 2, amp, harmonics: VOICE, ramp: 20 });
-      voiced += ms;
-      if (s < count - 1) pieces.push(s % 2 ? { ms: 50, noise: 0.03 } : { ms: 45 + Math.round(rnd() * 25) });
-    }
-    if (k < pauses.length) pieces.push({ ms: pauses[k] });
-  });
-  pieces.push({ ms: 600 });
-  return { sound: render(pieces, { seed }), lead, longest: Math.max(...pauses), voiced };
-}
 
 // A melody of MIDI notes: each note held `ms` with `gap` of silence after it, sung with a voice, hummed purely or
 // whistled; `legato` replaces the silence with a dip in loudness.

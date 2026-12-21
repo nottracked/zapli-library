@@ -14,9 +14,9 @@ const day = T.today();
 
 // A profile with a set of `id` in `slot`, `answered` questions in and some time on the clock. `onScreen` names the
 // set whose question was on screen when the page went away.
-function profile(id, { slot = id, practice = 0, answered = 1, onScreen = slot, mic = false } = {}) {
+function profile(id, { slot = id, practice = 0, answered = 1, onScreen = slot, sing = false } = {}) {
   const state = T.profile("en");
-  Object.assign(state, { guides: false, mic });
+  Object.assign(state, { guides: false, sing });
   T.daily(state, day);
   const run = T.start(state, slot, id, practice);
   while (run.answers.length < answered) T.assess(state, run, T.context(run, t), true, 5);
@@ -50,15 +50,15 @@ const onHome = (p, label) => {
   assert.ok(!p.main.innerHTML.includes("game-shell"), label);
 };
 
-// Every game, the microphone off: the second question of the set, running as Resume leaves it, its clock marked as
-// reopened, and no history entry added without a tap.
+// Every game, on a page without a microphone: the second question of the set, running as Resume leaves it, its clock
+// marked as reopened, and no history entry added without a tap.
 for (const id of T.ids) {
   let seen;
   const p = await page("en", true, profile(id), { hash: "#/game", before: (w) => (seen = watch(w)) });
   onQuestion(p, id, 2);
   assert.equal(p.entries.length, 0, `${id}: an entry was added at start`);
   assert.deepEqual(seen.resumed, [true], `${id}: the reopened question is not marked`);
-  assert.equal(seen.ctx.voice, null, `${id}: the microphone is used while off`);
+  assert.equal(seen.ctx.voice, null, `${id}: a microphone is offered where none can be opened`);
   await tick();
   const stored = p.stored();
   // Opened afresh, the question has no way home behind it. Until the player touches it, it is not kept: leaving
@@ -172,18 +172,23 @@ for (const id of T.ids) {
   assert.equal(exit.stored().onScreen, null, "Exit leaves the marker");
 }
 
-// A speaking game with the microphone on: the reopened question waits for Listen to me and asks for nothing.
+// Where a microphone can be opened, only Pitch Match gets one, and a reopened Pitch Match sung back waits for a tap
+// on Sing it back: nothing asks for the microphone at start, in it or in a speaking game.
 {
   let asks = 0;
   const navigator = {
-    userActivation: { isActive: false },
+    userActivation: { isActive: true },
     mediaDevices: { getUserMedia: async () => (asks++, { getTracks: () => [] }) },
   };
-  const p = await page("en", true, profile("brief", { mic: true }), { navigator, AudioContext: function () {} });
-  onQuestion(p, "brief", 2);
-  await tick();
-  assert.equal(asks, 0, "the reopened question listens before a tap");
-  assert.equal(p.document.querySelector(".vo-status").textContent, "Tap Listen to me, then speak");
+  for (const id of ["echo", "brief", "recall"]) {
+    let seen;
+    const p = await page("en", true, profile(id, { sing: true }), { navigator, AudioContext: function () {}, before: (w) => (seen = watch(w)) });
+    onQuestion(p, id, 2);
+    await tick();
+    assert.equal(!!seen.ctx.voice, id === "echo", `${id}: the microphone is offered`);
+    assert.equal(seen.ctx.sing, true, id);
+  }
+  assert.equal(asks, 0, "a reopened question asks for the microphone before a tap");
 }
 console.log(
   `Passed reopening for all ${T.ids.length} games at their question, daily and practice sets, old profiles, Back without an entry at start and the marker cleared by each way out.`,

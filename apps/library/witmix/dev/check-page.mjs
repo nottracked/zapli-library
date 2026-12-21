@@ -10,15 +10,19 @@ for (const language of ["en", "sk-SK", "cs-CZ"]) {
   tap("settings");
   assert.ok(sheet.open);
   assert.ok(sheet.innerHTML.includes("Witmix · 1.2.0"));
-  // The microphone switch; this stand-in has no microphone, so it says so in one sentence and stays off.
-  assert.match(sheet.innerHTML, /<button data-action="mic" role="switch" aria-checked="false" class="toggle" disabled>/);
-  assert.match(sheet.innerHTML, /class="mic-note" role="status">[^<]+</);
+  // Settings has no microphone row: only Pitch Match uses one, and asks in its own sheet.
+  assert.doesNotMatch(sheet.innerHTML, /data-action="mic"|mic-row|mic-note/);
   const screens = [main.innerHTML, sheet.innerHTML];
-  // The sheet of a new game, with its two ways to start, a speaking game's with its switch, and the help on levels.
+  // The sheet of a new game, with its two ways to start, a speaking game's with its note, Pitch Match's, and the help
+  // on levels. This stand-in has no microphone, so Pitch Match's sheet offers no singing.
   tap("game-lake");
   screens.push(sheet.innerHTML);
   tap("game-brief");
-  assert.match(sheet.innerHTML, /class="voice-note"[\s\S]*data-action="mic"/);
+  assert.match(sheet.innerHTML, /<small class="voice-note">[^<]+<\/small>/);
+  assert.doesNotMatch(sheet.innerHTML, /data-action="mic"/);
+  screens.push(sheet.innerHTML);
+  tap("game-echo");
+  assert.doesNotMatch(sheet.innerHTML, /sing-area|data-action="sing-/);
   screens.push(sheet.innerHTML);
   tap("levels");
   screens.push(sheet.innerHTML);
@@ -134,8 +138,6 @@ assert.match(rule(".options"), /flex-wrap: wrap/);
 assert.match(rule(".sheet-heading"), /flex-wrap: wrap-reverse/);
 assert.match(rule(".sheet-tools"), /margin-inline-start: auto/);
 assert.match(rule(".sheet-heading h2"), /flex: 1 1 0/);
-// The microphone switch spans its row like the other switches, with its switch at the end.
-assert.match(rule(".mic-row"), /flex-direction: column/);
 console.log(
-  "Passed home and settings controls, version, Exit support, readable session numbers, Play pinned in every game sheet, the level slider above it, 48 px targets, whole words in choices and the microphone switch's row.",
+  "Passed home and settings controls, version, Exit support, readable session numbers, Play pinned in every game sheet, the level slider above it, 48 px targets and whole words in choices.",
 );
