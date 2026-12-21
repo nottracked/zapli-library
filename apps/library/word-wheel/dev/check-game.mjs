@@ -206,6 +206,12 @@ const releasedGrowing = (level) => (level < 10 ? 5 : level < 30 ? 6 : 7);
 // Fixed-size endless wheels 1 to 60 as the released game makes them from today's word lists. A rebuilt word list
 // changes them (and every wheel not yet played); then this check prints the new value to put here.
 const FIXED_WHEELS = { sk: "adef0c45a3b28582", en: "f52f4570721415d6", cs: "2974107b8ea93292" };
+// Every wheel of the growing journey of a player who began on it (wheels 1 to N + 1, each from the cursor the wheel
+// before gave), and the daily wheels of the year from the first day, as this version makes them: a change to how
+// wheels are made, or to the word lists, changes these.
+const JOURNEY_WHEELS = { sk: "d13a8c5e1bb60699", en: "099dc1b8af653bc0", cs: "3bd6247f3abceeaa" };
+const DAILY_WHEELS = { sk: "90f3b3f5e0a6d820", en: "13007bc56c3d3d15", cs: "42464902ed214c47" };
+const digest = (puzzles) => createHash("sha256").update(JSON.stringify(puzzles)).digest("hex").slice(0, 16);
 const letterSet = (p) => p.letters.slice().sort().join("|");
 const table = [];
 const walks = [];
@@ -229,6 +235,7 @@ for (const lang of ["sk", "en", "cs"]) {
   const extras = [];
   const hiddens = [];
   const bonuses = [];
+  const dailies = [];
   let worst = 0;
   for (let d = 0; d < DAYS; d++) {
     const day = addDays(FIRST_DAY, d);
@@ -237,6 +244,7 @@ for (const lang of ["sk", "en", "cs"]) {
     worst = Math.max(worst, Date.now() - s);
     const what = `${lang} daily ${day}`;
     checkPuzzle(index, lists, p, what);
+    if (d < 365) dailies.push(p);
     if (!p) continue;
     if (p.size !== DAILY_SIZE) fail(`${what}: size ${p.size}`);
     if (d < 40) solve(p, what);
@@ -246,6 +254,7 @@ for (const lang of ["sk", "en", "cs"]) {
     bonuses.push(p.extra.length - hiddenOf(p).length);
     if (d < 10) eq(dailyPuzzle(index, day), p, `${what} is the same when made again`);
   }
+  if (DAYS >= 365) eq(digest(dailies), DAILY_WHEELS[lang], `${lang} daily wheels of the first year`);
   const fresh = buildIndex(lang, readList(lang));
   eq(dailyPuzzle(fresh, "2026-11-15"), dailyPuzzle(index, "2026-11-15"), `${lang}: the same day from a new index`);
   for (const size of SIZES) {
@@ -275,11 +284,13 @@ for (const lang of ["sk", "en", "cs"]) {
     const n = setting === "grow" ? journey.grow : journeySize(index, setting);
     journey[setting] = n;
     const seen = new Set();
+    const wheels = [];
     let cursor = null;
     for (let level = 0; level <= n; level++) {
       const before = cursor;
       const made = endlessWheel(index, setting, level, cursor);
       const p = made.puzzle;
+      wheels.push(p);
       if (!p) {
         fail(`${lang} ${setting}: no wheel ${level + 1}`);
         break;
@@ -303,6 +314,7 @@ for (const lang of ["sk", "en", "cs"]) {
         }
       }
     }
+    if (setting === "grow") eq(digest(wheels), JOURNEY_WHEELS[lang], `${lang} growing journey, wheel by wheel`);
   }
   if (!(journey.grow > journey[7])) fail(`${lang}: the growing journey (${journey.grow}) is not longer than 7 letters' (${journey[7]})`);
   table.push(`${lang}  grow ${journey.grow}  5: ${journey[5]}  6: ${journey[6]}  7: ${journey[7]}`);
