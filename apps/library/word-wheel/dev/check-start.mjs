@@ -6,6 +6,9 @@
 //    next tap puts the start screen back under it;
 //  - the start screen's cards (js/ui/start-model.mjs) from saved values: Continue shows the true state of the journey
 //    in each language, "Wheel 39 of 430" only once the size is known and never past it, today's wheel and its week;
+//  - the two ways to play by name: a raised plate with a drawn icon and the name on each card (the endless journey
+//    with a line under it, the daily wheel without one), each card's accessible name starting with its name, and the
+//    text on each plate readable (4.5:1 or more) in the light and dark looks and in high contrast;
 //  - the base-forms sentence (js/wheel/refusal.mjs) at most once per wheel, in every language of the game.
 // Run: node dev/check-start.mjs
 import { readFileSync } from "node:fs";
@@ -22,6 +25,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const pkg = join(here, "..", "package");
 const html = readFileSync(join(pkg, "index.html"), "utf8");
 const main = readFileSync(join(pkg, "js", "main.mjs"), "utf8");
+const css = readFileSync(join(pkg, "css", "app.css"), "utf8");
 const problems = [];
 const ok = (cond, what) => {
   if (!cond) problems.push(what);
@@ -280,6 +284,98 @@ const saved = {
   eq(todayCard(kit("en"), today, {}, {}).streak, "", "no streak line without a streak");
 }
 
+// ---- the two ways to play, by name
+{
+  const NAMES = {
+    en: { journeyName: "Endless journey", journeyLine: "Wheel after wheel", daily: "Daily wheel" },
+    sk: { journeyName: "Nekonečná cesta", journeyLine: "Koleso za kolesom", daily: "Koleso dňa" },
+    cs: { journeyName: "Nekonečná cesta", journeyLine: "Kolo za kolem", daily: "Kolo dne" },
+  };
+  for (const [lang, want] of Object.entries(NAMES)) {
+    for (const [key, text] of Object.entries(want)) eq(STRINGS[lang][key], text, `${lang}: the start screen's ${key}`);
+    // The journey's line never says it has no end (it has a size), and the daily wheel has no line at all.
+    for (const [key, text] of Object.entries(STRINGS[lang]))
+      ok(typeof text !== "string" || !/bez konca|bez konce|never[ -]ending/i.test(text), `${lang}: "${key}" says the journey never ends`);
+    ok(!("dailyLine" in STRINGS[lang]) && !("toToday" in STRINGS[lang]), `${lang}: the daily wheel has its name only, no line or old label`);
+  }
+  // The plates: the journey's first in its card, then its line; the daily wheel's first in the card's text, followed
+  // by the date at once. Each icon is a picture for the eye only.
+  const cont = section("btn-continue");
+  const card = section("today-card");
+  const plate = (box, kind) => (new RegExp(`<span class="mode-plate ${kind}"[^>]*>[\\s\\S]*?</span>\\s*</span>`).exec(box) || [""])[0];
+  const jp = plate(cont, "journey-plate");
+  const dp = plate(card, "daily-plate");
+  ok(/data-t="journeyName"/.test(jp), "the journey's card carries its name on a plate");
+  ok(/data-t="daily"/.test(dp) && /id="today-name"/.test(dp), "today's card carries the daily wheel's name on a plate");
+  for (const [what, p, icon] of [["journey", jp, "i-journey"], ["daily", dp, "i-sun"]]) {
+    ok(new RegExp(`<span class="mode-ico" aria-hidden="true"><svg[^>]*><use href="#${icon}" /></svg></span>`).test(p), `the ${what} plate's icon (#${icon}) is decorative`);
+    ok(html.includes(`<symbol id="${icon}"`), `the ${what} plate's icon is drawn in the page`);
+  }
+  ok(cont.indexOf("mode-plate") > 0 && cont.indexOf("mode-plate") < cont.indexOf('id="cont-art"'), "the journey's name comes first in its card");
+  ok(/<\/span>\s*<span class="mode-line" data-t="journeyLine">/.test(cont), "the journey's line follows its plate");
+  ok(!/mode-line|today-eyebrow|toToday/.test(card), "today's card has no line under its name and no old label");
+  ok(/<div class="t-text">\s*<span class="mode-plate daily-plate"[\s\S]*?<\/span>\s*<\/span>\s*<h2 class="card-title sm" id="today-date">/.test(card), "the date follows the daily plate directly");
+  ok(/aria-labelledby="today-name today-date"/.test(tagOf("today-card")), "today's card is named by the daily wheel's name and the date");
+  // The journey's button is named by the code: the mode first, then what Continue says, also with a fixed wheel size
+  // and past the journey's size.
+  for (const lang of ["sk", "en", "cs"]) {
+    const k = kit(lang);
+    const lead = `${NAMES[lang].journeyName}. ${k.t("continue")}: `;
+    const grow = continueCard(k, { level: 20, endless: wheelOf(2, 7), open: {} }, 730);
+    ok(grow.label.startsWith(`${lead}${grow.title} ${grow.of}.`), `${lang}: the journey's name, then Continue: ${grow.label}`);
+    const fixed = continueCard(k, { level: 20, endless: wheelOf(2, 7), open: {} }, 730, "5");
+    ok(fixed.label.startsWith(`${lead}${fixed.title}.`) && !fixed.label.includes("730"), `${lang}: a fixed wheel size: ${fixed.label}`);
+    const past = continueCard(k, { level: 730, endless: wheelOf(0, 7), open: {} }, 730);
+    ok(past.label.startsWith(`${lead}${past.title}.`) && past.label.endsWith(past.round), `${lang}: past the journey's size: ${past.label}`);
+  }
+  const skCard = continueCard(kit("sk"), { level: 20, endless: wheelOf(2, 7), open: {} }, 730);
+  eq(skCard.label, `Nekonečná cesta. Pokračovať: Koleso 21 z 730. ${skCard.meta}`, "the Slovak journey card's name");
+}
+
+// The text on each plate against every colour of its plate, in each look (the light and dark looks share the plates;
+// high contrast has its own), from the style sheet's tokens: 4.5:1 or more.
+{
+  const block = (sel) => {
+    const at = css.indexOf(`\n${sel} {`);
+    if (at < 0) return new Map();
+    const body = css.slice(css.indexOf("{", at) + 1, css.indexOf("\n}", at));
+    return new Map(Array.from(body.matchAll(/(--[\w-]+):\s*([^;]+);/g), (m) => [m[1], m[2].trim()]));
+  };
+  const looks = {
+    light: [block(":root")],
+    dark: [block(":root"), block(':root[data-theme="dark"]')],
+    "contrast light": [block(":root"), block(":root.contrast:not(.dark-now)"), block(":root.contrast")],
+    "contrast dark": [block(":root"), block(':root[data-theme="dark"]'), block(":root.contrast.dark-now"), block(":root.contrast")],
+  };
+  const lum = (hex) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  const report = [];
+  for (const [look, layers] of Object.entries(looks)) {
+    const tokens = new Map(layers.flatMap((m) => [...m]));
+    const value = (name, depth = 0) => {
+      const v = tokens.get(name) || "";
+      const ref = /^var\((--[\w-]+)\)$/.exec(v);
+      return ref && depth < 4 ? value(ref[1], depth + 1) : v;
+    };
+    for (const kind of ["j", "d"]) {
+      const what = kind === "j" ? "journey" : "daily";
+      const ink = value(`--plate-${kind}-ink`);
+      const faces = ["a", "b", "c"].map((s) => value(`--plate-${kind}-${s}`));
+      if (![ink, ...faces].every((c) => /^#[0-9a-f]{6}$/i.test(c))) {
+        problems.push(`${look}: the ${what} plate's colours are not plain #rrggbb: ${[ink, ...faces].join(" ")}`);
+        continue;
+      }
+      const worst = Math.min(...faces.map((f) => ratio(ink, f)));
+      report.push(`${look} ${what} ${worst.toFixed(2)}`);
+      ok(worst >= 4.5, `${look}: the ${what} plate's text is ${worst.toFixed(2)}:1 on its lightest colour`);
+    }
+  }
+  if (report.length) console.log(`plate text contrast (worst colour of each plate): ${report.join(", ")}`);
+}
+
 // ---- the base-forms sentence: once per wheel, in each language of the game
 for (const ui of ["en", "sk", "cs"]) {
   i18n.setLang(ui);
@@ -311,7 +407,6 @@ eq(nextCue({ show: "next", settled: false, still: false }), "", "no pulse on top
 eq(nextCue({ show: "next", settled: true, still: false }), "pulse", "the way on pulses once the finish has settled");
 eq(nextCue({ show: "next", settled: false, still: true }), "steady", "reduced motion: a steady ring, no pulse");
 eq(nextCue({ show: "next", settled: true, still: true }), "steady", "reduced motion: still a steady ring");
-const css = readFileSync(join(pkg, "css", "app.css"), "utf8");
 const pulseRules = css.match(/\.next-btn\.pulse::(?:before|after) \{[^}]*\}/g) || [];
 eq(pulseRules.length, 2, "the pulse draws a ring and a breath");
 ok(pulseRules.every((r) => /animation: cue-\w+ 1800ms \S+ 600ms 8;/.test(r)), "the pulse runs 8 beats of 1.8 s, so it ends");

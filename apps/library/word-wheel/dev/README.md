@@ -121,7 +121,7 @@ node dev/build-lists.mjs sk --check             # fails when the shipped file is
 node dev/check-game.mjs                         # letters, dates, a year of daily wheels, endless wheels, hints
 node dev/check-i18n.mjs                         # English, Czech and Slovak texts complete and alike
 node dev/check-page.mjs                         # ids the code looks up, and the wheel's swipe, taps and corners
-node dev/check-start.mjs                        # the two screens, Back, the start screen's cards, base-forms message
+node dev/check-start.mjs                        # the two screens, Back, the start screen's cards and their names, base-forms message
 node dev/check-taps.mjs                         # when a tapped word counts by itself, and what the next tap does
 node dev/check-meanings.mjs                     # every word that needs a meaning has one, in the right format
 node dev/check-vocabulary.mjs                   # shared guesses, targets and selected meanings
@@ -205,11 +205,17 @@ wheel is swiped and words are found. A desktop browser or an emulator draws on a
 ## The screens
 
 - **The start screen** is where the game opens. At the top, the game's name and the word language; each language keeps
-  its own journey and its own daily wheels, so changing it changes both cards. **Continue** shows the endless wheel the
-  language is on ("Wheel 39 of 377"), how far it is played, the time played when the timer is on, and a line filled to
-  the journey's share. **Today's wheel** shows the date, whether it is played, the streak, the last seven days, **Play
-  today** and **Earlier days** (the calendar). Below them: Word book, Statistics, Help, Settings and Exit (Exit only
-  inside Zapli).
+  its own journey and its own daily wheels, so changing it changes both cards. Each card carries the name of its way to
+  play on a raised plate with a drawn icon: **Endless journey** (copper, an infinity sign, with the line "Wheel after
+  wheel" under it) and **Daily wheel** (gold, a sun, with no line: the date follows it). The plates are painted once
+  with the start screen, and every colour of a plate keeps its text at 4.5:1 or more in the light and dark looks and in
+  high contrast, where the plates are flat with an outline (`dev/check-start.mjs` works the ratios out from the style
+  sheet). The journey's card is named by the mode first ("Endless journey. Continue: Wheel 39 of 377. …"), the daily
+  card by its name and the date. Under its plate the journey's card shows **Continue**: the endless wheel the language is
+  on ("Wheel 39 of 377"), how far it is played, the time played when the timer is on, and a line filled to the
+  journey's share. The daily card shows the date, whether it is played, the streak, the last seven days, **Play today**
+  and **Earlier days** (the calendar). Below them: Word book, Statistics, Help, Settings and Exit (Exit only inside
+  Zapli).
 - **The play screen** only plays: one row with the back arrow, the wheel's name ("Wheel 39", "Today · 21 December"),
   the words found and the timer, with a thin line of one segment per crossword word under it; the crossword; one
   line for the word being made and the messages, which becomes **Next wheel** once the crossword is solved; the wheel

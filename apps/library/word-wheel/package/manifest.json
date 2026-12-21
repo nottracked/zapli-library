@@ -4,7 +4,7 @@
     "id": "library/word-wheel",
     "kind": "web",
     "name": "Word Wheel",
-    "version": "1.5.2",
+    "version": "1.5.3",
     "icon": "menu_book",
     "category": "game_word",
     "ageRating": "everyone",
@@ -23,7 +23,7 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "da21fc050a8669e5508f3abbf29059a4a9f276b3a6a79e60cef84d071800837b", "size": 85795 },
+      "css/app.css": { "sha256": "cb2c3a7416a5845bea291852761cb923f8befe5ab13cf1b4a846b9483a6b254a", "size": 89785 },
       "css/grain-dark.png": {
         "sha256": "be8e2ad68c3f290690689a07aaee8819f6010b9f4e0b01dd027111c23136f909",
         "size": 8364
@@ -56,7 +56,7 @@
         "sha256": "796ee5bc88378586b6cda43c22770f81e87561fcf59d83c52b7240770708fdff",
         "size": 46438
       },
-      "index.html": { "sha256": "588e696abed291d7bb523c180ccdd6873d4cd63ddc67dee1901b1ad6a0e67e0f", "size": 38477 },
+      "index.html": { "sha256": "27b78dc8f52b63d55885f9754e1cf5bf9642f2e98550b67569222ae281731844", "size": 39969 },
       "js/core/dates.mjs": {
         "sha256": "738fac189c229c43f61b84e331d289bdc3eb0bcce43ed34b16edeb7454061358",
         "size": 2516
@@ -102,8 +102,8 @@
         "size": 3616
       },
       "js/ui/start-model.mjs": {
-        "sha256": "9230c7b2e2ea679076d812db0194500e289422d86b2620b8a41cdc653f24267a",
-        "size": 3396
+        "sha256": "fc48c09c1903e7690cf707d1b63d79292ffe9b68c8e5f9cc31642a91eb3af1b5",
+        "size": 3538
       },
       "js/ui/title.mjs": { "sha256": "2983bb1784a6bb3f7a52ef14462bf496be4de078d44705c62e230450a2b9e811", "size": 5048 },
       "js/ui/wheel-view.mjs": {
@@ -131,8 +131,8 @@
         "size": 5875
       },
       "js/wheel/strings.mjs": {
-        "sha256": "2af818f49c6f83ef5e4a4653c07533d48f11872820949274637c52e636a7424b",
-        "size": 32568
+        "sha256": "e71e04ffdc5e550f4d0bb1d9ccc277aa82b82fd3623afdd5d7d1f4db9e26011e",
+        "size": 32812
       },
       "js/wheel/taps.mjs": {
         "sha256": "af205e6221ffc2345bc28f8a8263ccb65d4c22090249bdcbc26ba7ee18fe79d5",

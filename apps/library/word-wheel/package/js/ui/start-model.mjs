@@ -19,7 +19,8 @@ export function journeyText(k, level, size) {
 
 /**
  * The Continue card: the endless wheel a language is on, how far it is played, and the journey's size. Only the
- * growing journey (`setting` "grow") has a size; with a fixed wheel size the card shows the wheel's number alone.
+ * growing journey (`setting` "grow") has a size; with a fixed wheel size the card shows the wheel's number alone. Its
+ * accessible name starts with the name of the way to play ("Endless journey. Continue: Wheel 39 of 430. …").
  */
 export function continueCard(k, progress, size, setting = "grow") {
   const line = journeyText(k, progress.level, setting === "grow" ? size : null);
@@ -32,7 +33,7 @@ export function continueCard(k, progress, size, setting = "grow") {
     if (k.timer && Number.isFinite(wheel.ms) && wheel.ms > 0) meta = `${meta} · ${k.t("contPlayed", { time: k.clock(wheel.ms) })}`;
   }
   const title = line.of ? `${line.title} ${line.of}` : line.title;
-  const label = k.t("continueAria", { title, meta: line.round ? `${meta}. ${line.round}` : meta });
+  const label = k.t("continueAria", { name: k.t("journeyName"), title, meta: line.round ? `${meta}. ${line.round}` : meta });
   return { ...line, meta, label };
 }
 

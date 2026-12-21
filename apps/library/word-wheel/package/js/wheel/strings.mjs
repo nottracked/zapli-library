@@ -28,7 +28,7 @@ export const STRINGS = {
     // the play area
     endlessLabel: "Wheel {n}",
     dailyLabel: "Daily · {date}",
-    toToday: "Today's wheel",
+
     progress: "{found} of {total} words",
     gridLabel: "Crossword: {found} of {total} words found",
     hiddenWord: "{n}-letter word, not found yet",
@@ -177,7 +177,10 @@ export const STRINGS = {
     // the start screen and the play screen's row
     backToStart: "Back to the start screen",
     continue: "Continue",
-    continueAria: "Continue: {title}. {meta}",
+    continueAria: "{name}. Continue: {title}. {meta}",
+    // the start screen's names of the two ways to play (the daily wheel's is "daily")
+    journeyName: "Endless journey",
+    journeyLine: "Wheel after wheel",
     journeyOf: "of {total}",
     journeyRound: "Round {round}: new crosswords on letters met before",
     contNew: "A new wheel",
@@ -221,7 +224,7 @@ export const STRINGS = {
     colEn: "Po anglicky",
     endlessLabel: "Koleso {n}",
     dailyLabel: "Koleso dňa · {date}",
-    toToday: "Dnešné koleso",
+
     progress: "{found} z {total} slov",
     gridLabel: "Krížovka: nájdené {found} z {total} slov",
     hiddenWord: "Slovo s {n} písmenami, ešte nenájdené",
@@ -382,7 +385,9 @@ export const STRINGS = {
       "Keď je krížovka plná, koleso je vyriešené: môžete hľadať skryté slová alebo pokračovať tlačidlom Ďalšie koleso. Keď nájdete aj všetky skryté slová, koleso je hotové a ďalšie príde samo.",
     backToStart: "Späť na úvodnú obrazovku",
     continue: "Pokračovať",
-    continueAria: "Pokračovať: {title}. {meta}",
+    continueAria: "{name}. Pokračovať: {title}. {meta}",
+    journeyName: "Nekonečná cesta",
+    journeyLine: "Koleso za kolesom",
     journeyOf: "z {total}",
     journeyRound: "{round}. kolo: nové krížovky zo známych písmen",
     contNew: "Nové koleso",
@@ -426,7 +431,7 @@ export const STRINGS = {
     colCs: "Česky",
     endlessLabel: "Kolo {n}",
     dailyLabel: "Kolo dne · {date}",
-    toToday: "Dnešní kolo",
+
     progress: "{found} z {total} slov",
     gridLabel: "Křížovka. Nalezeno {found} z {total} slov",
     hiddenWord: "Dosud nenalezené slovo na {n} písmen",
@@ -588,7 +593,9 @@ export const STRINGS = {
       "Vyplněním křížovky kolo vyřešíte. Můžete dál hledat skrytá slova nebo klepnout na Další kolo. Jakmile najdete všechna skrytá slova, začne další kolo samo.",
     backToStart: "Zpět na úvodní obrazovku",
     continue: "Pokračovat",
-    continueAria: "Pokračovat: {title}. {meta}",
+    continueAria: "{name}. Pokračovat: {title}. {meta}",
+    journeyName: "Nekonečná cesta",
+    journeyLine: "Kolo za kolem",
     journeyOf: "z {total}",
     journeyRound: "{round}. okruh: nové křížovky ze známých písmen",
     contNew: "Nové kolo",
