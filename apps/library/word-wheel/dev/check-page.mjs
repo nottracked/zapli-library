@@ -252,6 +252,30 @@ eq(
   "nothing chosen",
 );
 
+// Where the click after a tap goes to the letter itself, quick taps must not count twice: the wait after the first
+// tap ends while the finger is down on the second letter, and that tap's click would take the letter back.
+wheel.clear();
+open = new Set();
+runTimers();
+const tapWithClick = (i, meanwhile = () => {}) => {
+  fire("pointerdown", at(i));
+  meanwhile();
+  fire("pointerup", at(i));
+  fire("click", { target: tiles[i] });
+};
+tapWithClick(1);
+eq(current, ["l"], "a tap followed by its click picks the letter once");
+tapWithClick(2, runTimers);
+eq(current, ["l", "i"], "a quick second tap keeps its letter when the first tap's wait ends under the finger");
+tapWithClick(3, runTimers);
+eq(current, ["l", "i", "e"], "and so does the third");
+// Once the wait after the last tap has passed, a click alone picks a letter again.
+runTimers();
+fire("click", { target: tiles[4] });
+eq(current, ["l", "i", "e", "b"], "a click after the wait picks a letter");
+wheel.clear();
+runTimers();
+
 if (problems.length) {
   for (const p of problems) console.error(`  ${p}`);
   process.exitCode = 1;

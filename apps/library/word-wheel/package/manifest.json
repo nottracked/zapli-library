@@ -4,7 +4,7 @@
     "id": "library/word-wheel",
     "kind": "web",
     "name": "Word Wheel",
-    "version": "1.4.1",
+    "version": "1.4.2",
     "icon": "menu_book",
     "category": "game_word",
     "ageRating": "everyone",
@@ -85,8 +85,8 @@
         "size": 5677
       },
       "js/ui/wheel-view.mjs": {
-        "sha256": "30d1f176bde928231399a58f12ab74447767ee9e9d84692ef8361d0bf393a367",
-        "size": 10925
+        "sha256": "f8f1f6b26d545f275cc20de720dbfc475bb65230c440a2bad6914fcc58b85414",
+        "size": 11196
       },
       "js/wheel/generator.mjs": {
         "sha256": "c36ba64fad8502c06ee9f7e608f207c087d8213a0c6df5dbdc337cae599b6607",
