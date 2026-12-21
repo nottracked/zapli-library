@@ -101,12 +101,17 @@ for (const m of (start + play).matchAll(/<button\b[^>]*>[\s\S]*?<\/button>/g)) {
 }
 
 // ---- the screens and Back
-function fakePage(hash = "") {
+// `reloaded`: the page was loaded again on the play screen it had entered, which keeps the page's history (the start
+// screen's entry under the play screen's, whose state says so); without it a page starts with one entry.
+function fakePage(hash = "", { reloaded = false } = {}) {
   const log = [];
   const location = { pathname: "/index.html", search: "", hash };
-  const entries = [{ state: null, hash }];
-  let at = 0;
+  const entries = reloaded ? [{ state: null, hash: "" }, { state: { screen: "play" }, hash }] : [{ state: null, hash }];
+  let at = entries.length - 1;
   const history = {
+    get length() {
+      return entries.length;
+    },
     get state() {
       return entries[at].state;
     },
@@ -185,6 +190,24 @@ function fakePage(hash = "") {
   p.screens.enter();
   p.screens.leave();
   eq([p.screens.screen, p.location.hash, p.log], ["start", "", ["replace"]], "the back arrow before any tap still reaches the start screen");
+}
+{
+  // A reload on the play screen keeps the page's history: the start screen's entry is still under it, so a tap adds
+  // nothing, Back returns to the start screen and the next Back leaves, with no press that does nothing.
+  const p = fakePage(PLAY_HASH, { reloaded: true });
+  eq(p.screens.initial(), "play", "a reloaded play screen stays there");
+  p.screens.enter();
+  p.screens.tapped();
+  eq([p.log, p.length()], [[], 2], "a reload keeps the start screen's entry: a tap adds none");
+  eq([p.systemBack(), p.screens.screen], ["stays", "start"], "after a reload, Back returns to the start screen");
+  eq(p.systemBack(), "leaves", "and the next Back leaves");
+  const q = fakePage(PLAY_HASH, { reloaded: true });
+  q.screens.initial();
+  q.screens.enter();
+  q.screens.leave();
+  q.settle();
+  eq([q.screens.screen, q.log], ["start", ["back"]], "after a reload, the back arrow goes back in history");
+  eq(q.systemBack(), "leaves", "and Back then leaves");
 }
 
 // ---- the start screen's cards
