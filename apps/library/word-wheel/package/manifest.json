@@ -23,7 +23,7 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "e52099a152432776384b3269ac7b700e4b3d9557dd7f9feea553d47290a40283", "size": 84732 },
+      "css/app.css": { "sha256": "da21fc050a8669e5508f3abbf29059a4a9f276b3a6a79e60cef84d071800837b", "size": 85795 },
       "css/grain-dark.png": {
         "sha256": "be8e2ad68c3f290690689a07aaee8819f6010b9f4e0b01dd027111c23136f909",
         "size": 8364
@@ -94,8 +94,8 @@
       "js/ui/cue.mjs": { "sha256": "5b8167e76593ba072139dd541cd6e1fc17c87d7258a4cd0177bd91d991fc2ec3", "size": 1036 },
       "js/ui/fx.mjs": { "sha256": "bf39364d266e49071da6454ac90f97852a92153abea02b46edd3211e3823f4cf", "size": 9635 },
       "js/ui/grid-view.mjs": {
-        "sha256": "e8a5d5997f6f2a3a0608298dc2edf65bddf10af9a48d9e53e64b91f10c73e91d",
-        "size": 5848
+        "sha256": "8bc4e04a715ae94c66a805cee19df7b6a3623c5e29f18dd76c9d7a4ac43d3d8b",
+        "size": 6685
       },
       "js/ui/screens.mjs": {
         "sha256": "52e5795d18534b0fb721a98d699557b2a2678112b6d0dc629e417ce26e62e45e",

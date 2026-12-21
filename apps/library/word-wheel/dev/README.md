@@ -168,14 +168,20 @@ frames never empties. These rules keep the look and its cost apart:
   the fractal noise of SVG's feTurbulence (the reference code of the SVG 1.1 specification, the same base frequency
   and octaves the page used to work out at paint time), so a phone draws it from its image cache.
 - **What changes during play has a small layer of its own**: the count, the clock and the line of found words, the
-  crossword, the word line, the swipe's trail, each corner button and each letter of the wheel. A timer tick, a letter
-  or a find repaints that layer only, never the page, the wheel or the cards under it.
+  crossword, the word line and each letter tile on it, the swipe's trail, each corner button and each letter of the
+  wheel. A timer tick, a letter or a find repaints that layer only, never the page, the wheel or the cards under it.
+  A found word's squares are layers of their own from when its letters set off until a moment after the last has
+  landed (`.cell.fresh`, set by `js/ui/grid-view.mjs`): their glow, the landing's flip and its ring paint those squares
+  alone, and the crossword is painted again once, when they rejoin it, rather than at every landing and at the end of
+  every flip.
 - **A letter changes by transform and opacity only.** Its lit copper face is `.tile::after`, a second small layer with
   its own copy of the letter (`data-l`, set by `js/ui/wheel-view.mjs`), which fades in over the stone. Choosing,
   lighting and fading a letter never changes a colour, a border or a shadow, so making a word repaints nothing on the
   wheel. Layers stay for the whole game: a layer made for a short animation has to be painted when it appears, and the
   one under it again when it goes. The round buttons change colour at once rather than over 140 ms, and the count's
-  jump moves it without a colour flash, for the same reason.
+  jump moves it without a colour flash, for the same reason. Halfway through a fade the lit face's dark letter and the
+  stone's light one would be about as light as what is around them and the letter would vanish for a moment, so the
+  fades of a tried or lingering word skip those opacities in one frame.
 - **No filter on what play shows.** Glows and shadows that a filter drew (the bulb's filament, the jar's shadow and its
   light, the sparks) are drawn as strokes, box shadows of simple shapes or part of the picture. Only the start
   screen's pictures, painted once when it shows, keep theirs. Animations move transform and opacity. The burst's rays

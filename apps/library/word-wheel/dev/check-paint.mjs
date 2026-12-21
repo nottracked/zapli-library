@@ -6,7 +6,9 @@
 //  - the page's light and grain are drawn by body::before, painted with the page (absolute, no layer of its own: a
 //    full-screen layer under the screens made the phone blend two more screens of pixels in every frame), and body
 //    itself paints one colour;
-//  - what changes during play has its layer (LAYERS), and the layers stay few;
+//  - what changes during play has its layer (LAYERS), and the layers stay few: the word line's letter tiles are
+//    layers, and a found word's squares are layers from when its letters set off until a moment after they land
+//    (js/ui/grid-view.mjs, "fresh"), so neither the word line nor the crossword is painted again for each letter;
 //  - a letter of the wheel is a layer, and its lit face (.tile::after, with its own copy of the letter) is another:
 //    choosing, lighting and fading letters change transform and opacity only, never a colour, a border or a shadow,
 //    so making a word paints nothing (on the phone each such repaint made the next frame wait for the graphics chip,
@@ -14,6 +16,8 @@
 //  - animations move transform and opacity only (and the dash of the swipe's beads, inside its small layer);
 //    transitions never animate a colour on the play screen's buttons, a shadow, a filter, a background picture or a
 //    size;
+//  - the lit face's fades pass the opacities where its dark letter and the stone's light one cancel out (FADE_BAND)
+//    within a frame, so a letter fading back stays readable (a phone showed it gone for about 0.2 s);
 //  - the burst's rays are a small canvas drawn once and grown by the animation, not shapes painted at full size.
 // Run: node dev/check-paint.mjs
 import { readFileSync, readdirSync } from "node:fs";
@@ -27,13 +31,30 @@ const problems = [];
 // Selectors that may carry a CSS filter: pictures of the start screen, painted once when it shows.
 const FILTER_OK = new Set([".brand-art", ".play-orb .ico", ".entry .ico", ".art-arc"]);
 // Selectors that must make a compositor layer (will-change), so a change repaints only them.
-const LAYERS = [".progress", ".clock", ".segs", ".board", ".line", ".wheel svg.lines", ".corner", ".tile", ".tile::after"];
-// Eleven for play (above), six for effects that live a second (flying letters, the burst, the title card).
-const MAX_WILL_CHANGE = 17;
+const LAYERS = [
+  ".progress",
+  ".clock",
+  ".segs",
+  ".board",
+  ".board .cell.fresh",
+  ".line",
+  ".current .cl",
+  ".wheel svg.lines",
+  ".corner",
+  ".tile",
+  ".tile::after",
+];
+// Those of play (above, some in two rules), and those of effects that live a second (flying letters, the burst, the
+// title card).
+const MAX_WILL_CHANGE = 18;
 // Keyframes that may change more than transform and opacity, and what.
 const KEYFRAME_OK = { beads: ["stroke-dashoffset"] };
 // What the states of a letter may change: its stone moves, its lit face fades (css/app.css, .tile).
 const TILE_STATE_OK = new Set(["transform", "animation", "animation-delay", "opacity"]);
+// The lit face's opacities at which its letter and the stone's letter under it are about as light as what is around
+// them, and the longest a fade may take to pass them (one frame).
+const FADE_BAND = [0.4, 0.7];
+const FADE_BAND_MS = 16;
 // What the letters and the round buttons of the play screen may animate in a transition.
 const PLAY_TRANSITION_OK = new Set(["transform", "opacity", "left", "top"]);
 
@@ -70,11 +91,20 @@ for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
   rules.push({ selectors, decls });
 }
 const keyframes = new Map();
+// Each keyframes' opacity stops, [offset 0 to 1, opacity], in order.
+const opacityStops = new Map();
 for (const m of css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)) {
   const props = new Set();
-  for (const b of m[2].matchAll(/\{([^{}]*)\}/g))
-    for (const d of b[1].split(";")) if (d.includes(":")) props.add(d.slice(0, d.indexOf(":")).trim());
+  const stops = [];
+  for (const b of m[2].matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+    for (const d of b[2].split(";")) if (d.includes(":")) props.add(d.slice(0, d.indexOf(":")).trim());
+    const o = b[2].match(/(?:^|;)\s*opacity:\s*([\d.]+)/);
+    if (!o) continue;
+    for (const at of b[1].split(",").map((s) => s.trim()))
+      stops.push([at === "from" ? 0 : at === "to" ? 1 : parseFloat(at) / 100, Number(o[1])]);
+  }
   keyframes.set(m[1], props);
+  opacityStops.set(m[1], stops.sort((a, b) => a[0] - b[0]));
 }
 
 for (const { selectors, decls } of rules) {
@@ -130,6 +160,34 @@ if (!face || face.decls.get("content") !== "attr(data-l)") problems.push(".tile:
 if (!face || face.decls.get("opacity") !== "0") problems.push(".tile::after is not hidden until the letter is chosen");
 if (!/\.dataset\.l\s*=/.test(readFileSync(join(pkg, "js", "ui", "wheel-view.mjs"), "utf8")))
   problems.push("js/ui/wheel-view.mjs does not give each letter its data-l");
+// Its fades: every step of an animation of the lit face that has opacities inside FADE_BAND lasts one frame at most.
+let faceFades = 0;
+for (const { selectors, decls } of rules) {
+  if (!selectors.some((s) => /\.tile\b[^ ]*::after$/.test(s)) || !decls.has("animation")) continue;
+  const [name, duration] = decls.get("animation").split(/\s+/);
+  const ms = duration.endsWith("ms") ? parseFloat(duration) : parseFloat(duration) * 1000;
+  const stops = opacityStops.get(name) || [];
+  faceFades++;
+  for (let i = 1; i < stops.length; i++) {
+    const [[t0, a], [t1, b]] = [stops[i - 1], stops[i]];
+    const lo = Math.min(a, b);
+    const hi = Math.max(a, b);
+    if (lo === hi || hi <= FADE_BAND[0] || lo >= FADE_BAND[1]) continue;
+    const took = (t1 - t0) * ms;
+    if (took > FADE_BAND_MS)
+      problems.push(
+        `${selectors.join(", ")}: @keyframes ${name} fades the lit face from ${a} to ${b} over ${Math.round(took)} ms; ` +
+          `between ${FADE_BAND[0]} and ${FADE_BAND[1]} its letter and the stone's cancel out, pass them within ${FADE_BAND_MS} ms`,
+      );
+  }
+}
+if (faceFades < 2) problems.push(`only ${faceFades} fades of the lit face found (the tried word's and the lingering word's)`);
+// ---- a found word's squares: layers while their letters land, back in the crossword's layer afterwards
+const gridView = readFileSync(join(pkg, "js", "ui", "grid-view.mjs"), "utf8");
+if (!/function hold\([^)]*\)\s*\{[^}]*classList\.add\([^)]*"fresh"/.test(gridView))
+  problems.push("js/ui/grid-view.mjs: hold() does not make the square a layer of its own (fresh)");
+if (!/classList\.remove\("fresh"\)/.test(gridView) || !/settle\(\)/.test(gridView))
+  problems.push("js/ui/grid-view.mjs: the found squares never rejoin the crossword's layer (fresh stays)");
 // ---- the burst's rays: a canvas drawn once
 const fx = readFileSync(join(pkg, "js", "ui", "fx.mjs"), "utf8");
 if (!/createElement\("canvas"\)/.test(fx) || /setAttribute\("class", "rays"\)/.test(fx))

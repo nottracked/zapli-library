@@ -1498,6 +1498,12 @@ input:focus-visible + span,
 .cell.incoming::after {
     content: none;
 }
+/* A found word's squares are layers of their own from when its letters set off until a moment after the last has
+   landed (js/ui/grid-view.mjs): the glow, the landing's flip and ring paint those squares only, and the crossword
+   under them is painted again once, when they rejoin it. */
+.board .cell.fresh {
+    will-change: transform;
+}
 .cell.lit {
     box-shadow: 0 0 0 3px var(--ring);
 }
@@ -1785,8 +1791,10 @@ input:focus-visible + span,
     overflow-wrap: anywhere;
 }
 /* The word being made, as small glossy tiles; the newest one stands up a little. The phone's text size enlarges
-   the letter but not lengths in em, so the tile grows with it (--tz). */
+   the letter but not lengths in em, so the tile grows with it (--tz). Each tile is a small layer of its own, so a
+   letter added or taken paints the tiles only, never the whole word line under them. */
 .current .cl {
+    will-change: transform;
     display: inline-grid;
     place-items: center;
     min-width: calc(1.22em * var(--tz));
@@ -2172,15 +2180,22 @@ input:focus-visible + span,
 .tile.on::after {
     opacity: 1;
 }
-/* The letters of a word just tried fade back as its trail does. */
+/* The letters of a word just tried fade back as its trail does. The lit face skips the opacities at which its dark
+   letter and the stone's light one under it would cancel out, so the letter stays readable all the way. */
 .tile.was::after {
     animation: was-fade 650ms ease-out both;
 }
 @keyframes was-fade {
-    from {
+    0% {
         opacity: 0.85;
     }
-    to {
+    18% {
+        opacity: 0.75;
+    }
+    19% {
+        opacity: 0.35;
+    }
+    100% {
         opacity: 0;
     }
 }
@@ -2203,9 +2218,11 @@ input:focus-visible + span,
 .wheel.linger .tile.on {
     animation: linger-tile 1100ms ease-in both;
 }
-.wheel.linger .tile.on::after,
 .wheel.linger polyline {
     animation: linger-line 1100ms ease-in both;
+}
+.wheel.linger .tile.on::after {
+    animation: linger-face 1100ms ease-in both;
 }
 @keyframes linger-tile {
     100% {
@@ -2216,6 +2233,22 @@ input:focus-visible + span,
     0%,
     45% {
         opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+/* As linger-line, skipping the opacities where the two letters cancel out (as was-fade). */
+@keyframes linger-face {
+    0%,
+    45% {
+        opacity: 1;
+    }
+    62% {
+        opacity: 0.75;
+    }
+    63% {
+        opacity: 0.35;
     }
     100% {
         opacity: 0;

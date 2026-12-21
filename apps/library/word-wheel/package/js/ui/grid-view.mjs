@@ -7,6 +7,9 @@ import { cellsOf } from "../wheel/puzzle.mjs";
 
 const MAX_CELL = 64;
 const GAP = 3; // px between squares, as .board's gap in css/app.css
+// How long after the last landing's flip the found squares stay layers of their own (a following find often lands
+// within it, so the crossword is painted again once for a run of finds).
+const SETTLE_MS = 900;
 
 export function createGrid(root, { onCellTap, onWordTap, t }) {
   const board = root.querySelector(".board");
@@ -93,10 +96,23 @@ export function createGrid(root, { onCellTap, onWordTap, t }) {
     return cells.get(key) || null;
   }
 
-  /** Keeps a square's letter out of sight until its flying letter lands, then pops it in. */
+  /**
+   * Keeps a square's letter out of sight until its flying letter lands, then pops it in. Until a moment after the
+   * last landing the square is a layer of its own (css/app.css, .cell.fresh), so the landing repaints it alone.
+   */
   function hold(key) {
     const el = cells.get(key);
-    if (el) el.classList.add("incoming");
+    if (el) el.classList.add("incoming", "fresh");
+  }
+
+  // The squares of the words found rejoin the crossword's layer once nothing lands or flips any more.
+  let settleTimer = 0;
+  function settle() {
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => {
+      if (board.querySelector(".cell.incoming, .cell.pop")) return;
+      for (const el of board.querySelectorAll(".cell.fresh")) el.classList.remove("fresh");
+    }, SETTLE_MS);
   }
 
   function land(key) {
@@ -145,6 +161,7 @@ export function createGrid(root, { onCellTap, onWordTap, t }) {
   board.addEventListener("animationend", (e) => {
     e.target.classList.remove("pop", "again", "wave");
     e.target.style.animationDelay = "";
+    if (e.target.classList.contains("fresh")) settle();
   });
 
   return {
