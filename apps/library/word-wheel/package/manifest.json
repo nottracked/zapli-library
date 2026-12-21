@@ -23,7 +23,7 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "32d9c0c4ac473e5ada30bb657c3d53271d0280e468142d63c58339bb86bc41d1", "size": 83292 },
+      "css/app.css": { "sha256": "0fa93750896245adeaf15460927635bcb3aa4cc00d73c8539300253ee49cca2d", "size": 83367 },
       "data/meanings-cs.txt": {
         "sha256": "374a605ffa5f202309c8631c0c196c82ad68beac818cfdc0704860bfef55e6b7",
         "size": 175762

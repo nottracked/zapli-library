@@ -332,6 +332,15 @@ ok(/on\("btn-next", \(\) => \{\s*showCue\(""\);/.test(main), "a tap on Next whee
   ok(quiet && quiet.index > ring, "focus the page moved shows no ring, over the ring rule");
 }
 
+// At a large text size a number or a time in Statistics never breaks inside, and the word book's search field
+// shrinks to its line instead of running past the screen's edge.
+{
+  // A rule whose selector stands alone (not one of a group).
+  const rule = (sel) => (css.match(new RegExp(`\\}\\n${sel.replace(/\./g, "\\.")} \\{([^}]*)\\}`)) || [])[1] || "";
+  ok(/white-space: nowrap/.test(rule(".stats td")), "a number or a time in Statistics stays on one line");
+  ok(/min-width: 0/.test(rule(".search")) && /min-width: 0/.test(rule(".search input")), "the word book's search field fits its line");
+}
+
 // The loading panel fills the play screen while a wheel is made and after it could not be made; the back arrow stays
 // on top of it, so it still leads to the start screen (a phone without a Back key has no other way out).
 {
