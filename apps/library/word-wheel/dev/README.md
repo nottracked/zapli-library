@@ -120,7 +120,7 @@ node dev/build-lists.mjs en --enable <enable1.txt> --esl <3esl.txt> --core <2of5
 node dev/build-lists.mjs sk --check             # fails when the shipped file is not what the sources build
 node dev/check-game.mjs                         # letters, dates, a year of daily wheels, endless wheels, hints
 node dev/check-i18n.mjs                         # English, Czech and Slovak texts complete and alike
-node dev/check-page.mjs                         # ids the code looks up, and the wheel's swipe, taps and corners
+node dev/check-page.mjs                         # ids the code looks up, the wheel's swipe, taps and corners, the squares' outline
 node dev/check-start.mjs                        # the two screens, Back, the start screen's cards and their names, base-forms message
 node dev/check-taps.mjs                         # when a tapped word counts by itself, and what the next tap does
 node dev/check-meanings.mjs                     # every word that needs a meaning has one, in the right format
@@ -182,6 +182,12 @@ frames never empties. These rules keep the look and its cost apart:
   jump moves it without a colour flash, for the same reason. Halfway through a fade the lit face's dark letter and the
   stone's light one would be about as light as what is around them and the letter would vanish for a moment, so the
   fades of a tried or lingering word skip those opacities in one frame.
+- **An empty square is a flat fill and a sharp outline.** It is an almost clear square in a 2 px amber ring, drawn as
+  an inset box shadow without blur; a hint's square is the same with the accent colour's ring. A blurred shadow inside
+  every empty square was the dearest thing the crossword painted, and the crossword's layer is painted again whenever a
+  found word rejoins it. The ring stands out from the board by 3:1 or more in the light and dark looks wherever the
+  crossword sits on the page (`dev/check-page.mjs` works it out from the style sheet). Only a square waiting for its
+  flying letter keeps a soft glow, gold and brighter than the ring, on its own layer while it waits.
 - **No filter on what play shows.** Glows and shadows that a filter drew (the bulb's filament, the jar's shadow and its
   light, the sparks) are drawn as strokes, box shadows of simple shapes or part of the picture. Only the start
   screen's pictures, painted once when it shows, keep theirs. Animations move transform and opacity. The burst's rays

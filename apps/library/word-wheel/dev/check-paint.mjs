@@ -18,7 +18,11 @@
 //    size;
 //  - the lit face's fades pass the opacities where its dark letter and the stone's light one cancel out (FADE_BAND)
 //    within a frame, so a letter fading back stays readable (a phone showed it gone for about 0.2 s);
-//  - the burst's rays are a small canvas drawn once and grown by the animation, not shapes painted at full size.
+//  - the burst's rays are a small canvas drawn once and grown by the animation, not shapes painted at full size;
+//  - an empty square of the crossword (and a hint's square, which stays one) is a flat fill and a sharp outline: no
+//    blurred inset shadow, no gradient and no filter (a blurred shadow inside every empty square was the dearest thing
+//    the crossword painted). A square waiting for its flying letter (.incoming) keeps its glow: it is a layer of its
+//    own while it waits (.fresh).
 // Run: node dev/check-paint.mjs
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -134,6 +138,41 @@ for (const { selectors, decls } of rules) {
   }
 }
 
+// ---- an empty square: a flat fill and a sharp outline
+{
+  // The parts of a box-shadow list, and the lengths of one part (offset x and y, blur, spread).
+  const parts = (value) => {
+    const out = [];
+    let depth = 0;
+    let from = 0;
+    for (let i = 0; i < value.length; i++) {
+      if (value[i] === "(") depth++;
+      else if (value[i] === ")") depth--;
+      else if (value[i] === "," && depth === 0) out.push(value.slice(from, i)), (from = i + 1);
+    }
+    return [...out, value.slice(from)].map((p) => p.trim()).filter(Boolean);
+  };
+  const lengths = (part) =>
+    part
+      .replace(/\w[\w-]*\([^()]*(?:\([^()]*\)[^()]*)*\)/g, " ")
+      .split(/\s+/)
+      .filter((t) => /^-?[\d.]+(px|em|rem)?$/.test(t))
+      .map(parseFloat);
+  for (const sel of [".cell", ".cell.shown.hinted"]) {
+    const own = rules.filter((r) => r.selectors.includes(sel));
+    if (!own.some((r) => r.decls.has("box-shadow") || r.decls.has("border")))
+      problems.push(`${sel}: no outline found (a box-shadow ring or a border)`);
+    for (const { decls } of own) {
+      for (const part of parts(decls.get("box-shadow") || ""))
+        if (/\binset\b/.test(part) && (lengths(part)[2] || 0) > 0)
+          problems.push(`${sel}: blurred inset shadow "${part}"; an empty square is a flat fill and a sharp outline`);
+      if (/gradient\(/.test(decls.get("background") || decls.get("background-image") || ""))
+        problems.push(`${sel}: a gradient fill; an empty square is one flat colour`);
+      if (decls.has("filter")) problems.push(`${sel}: filter ${decls.get("filter")}`);
+    }
+  }
+}
+
 // ---- keyframes: transform and opacity
 for (const [name, props] of keyframes) {
   for (const p of props) {
@@ -216,6 +255,7 @@ if (problems.length) {
   console.log(
     `paint: no noise filter, filters only on ${FILTER_OK.size} start-screen pictures, ${count} layer selectors, ` +
       `${keyframes.size} keyframes on transform and opacity, letters that change by transform and opacity only, ` +
+      `empty squares a flat fill and a sharp outline, ` +
       `the page's light painted with the page, the rays a canvas, grain pictures in place`,
   );
 }

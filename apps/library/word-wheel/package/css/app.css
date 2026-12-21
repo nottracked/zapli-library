@@ -95,11 +95,14 @@
     --plate-d-disc: rgba(255, 255, 255, 0.4);
     --plate-d-ico: #a85f00;
     --track: rgba(120, 60, 20, 0.13);
-    --well-a: #ead9c7;
-    --well-b: #f7ede2;
+    /* An empty square of the crossword: an almost clear fill and an amber outline, 3:1 or more against the board
+       wherever it sits (dev/check-page.mjs). */
+    --well-fill: rgba(255, 255, 255, 0.55);
+    --well-edge: #8f6443;
+    /* The ring of a square waiting for its flying letter: gold, brighter than the outline it replaces. */
+    --in-ring: #d9970f;
     --well-line: #d2b9a2;
     --well-shadow: rgba(110, 60, 25, 0.3);
-    --well-hi: rgba(255, 255, 255, 0.85);
     --sq-a: #c8641f;
     --sq-b: #b3521a;
     --sq-c: #923e0d;
@@ -236,11 +239,11 @@
         --t-c: #1b130d;
         --t-glow: rgba(255, 197, 49, 0.3);
         --track: rgba(255, 236, 220, 0.12);
-        --well-a: #120d0a;
-        --well-b: #1e1611;
+        --well-fill: rgba(255, 214, 170, 0.06);
+        --well-edge: #c8935f;
+        --in-ring: #ffd36b;
         --well-line: #4d3a2d;
         --well-shadow: rgba(0, 0, 0, 0.7);
-        --well-hi: rgba(255, 236, 220, 0.07);
         --sq-a: #ffc196;
         --sq-b: #f19a60;
         --sq-c: #de7d40;
@@ -375,11 +378,11 @@
     --t-c: #1b130d;
     --t-glow: rgba(255, 197, 49, 0.3);
     --track: rgba(255, 236, 220, 0.12);
-    --well-a: #120d0a;
-    --well-b: #1e1611;
+    --well-fill: rgba(255, 214, 170, 0.06);
+    --well-edge: #c8935f;
+    --in-ring: #ffd36b;
     --well-line: #4d3a2d;
     --well-shadow: rgba(0, 0, 0, 0.7);
-    --well-hi: rgba(255, 236, 220, 0.07);
     --sq-a: #ffc196;
     --sq-b: #f19a60;
     --sq-c: #de7d40;
@@ -529,8 +532,8 @@
     --j-glow: transparent;
     --t-glow: transparent;
     --card-line: var(--paper-ink);
-    --well-a: var(--cell);
-    --well-b: var(--cell);
+    --well-fill: var(--cell);
+    --well-edge: var(--cell-line);
     --well-line: var(--cell-line);
     --sq-a: var(--cell-found);
     --sq-b: var(--cell-found);
@@ -1538,8 +1541,9 @@ input:focus-visible + span,
     background: linear-gradient(90deg, var(--ok-c), var(--ok-a));
     box-shadow: 0 0 6px var(--ok-glow);
 }
-/* The crossword: a soft light behind it; the squares are sunken wells until their word is found, then raised
-   glossy tiles. */
+/* The crossword: a soft light behind it; an empty square is an almost clear fill in an amber outline until its word is
+   found, then a raised glossy tile. The empty squares are a flat fill and a sharp ring, no blurred shadow: they cover
+   much of the board, and the crossword's layer is painted again whenever a found word rejoins it. */
 .grid {
     position: relative;
     flex: 1 1 0;
@@ -1565,11 +1569,8 @@ input:focus-visible + span,
     padding: 0;
     border: 0;
     border-radius: calc(var(--cell) * 0.22);
-    background: linear-gradient(180deg, var(--well-a), var(--well-b));
-    box-shadow:
-        inset 0 2px 5px var(--well-shadow),
-        inset 0 0 0 1.5px var(--well-line),
-        0 1px 0 var(--well-hi);
+    background: var(--well-fill);
+    box-shadow: inset 0 0 0 2px var(--well-edge);
     color: var(--paper-ink);
     font-weight: 800;
     font-size: calc(var(--cell) * 0.54 / var(--tz));
@@ -1596,14 +1597,14 @@ input:focus-visible + span,
     background: linear-gradient(180deg, rgba(255, 255, 255, var(--gloss)), rgba(255, 255, 255, 0));
     pointer-events: none;
 }
-/* A square shown by a hint: still a well, outlined and glowing, with its letter in the accent colour. */
+/* A square shown by a hint: still an empty square, outlined in the accent colour and glowing, with its letter in the
+   accent colour. */
 .cell.shown.hinted {
-    background: linear-gradient(180deg, var(--well-a), var(--well-b));
+    background: var(--well-fill);
     color: var(--cell-hint-ink);
     text-shadow: none;
     box-shadow:
         inset 0 0 0 2px var(--primary-bg),
-        inset 0 2px 6px var(--well-shadow),
         0 0 10px var(--on-ring);
 }
 .cell.shown.hinted::after {
@@ -1616,12 +1617,13 @@ input:focus-visible + span,
 .cell.shown:not(:disabled) {
     cursor: pointer;
 }
-/* A square whose flying letter is still on its way: a well that glows, waiting for it. */
+/* A square whose flying letter is still on its way: an empty square that glows, waiting for it (a layer of its own
+   meanwhile, .fresh). */
 .cell.incoming,
 .grid.solved .cell.incoming {
-    background: linear-gradient(180deg, var(--well-a), var(--well-b));
+    background: var(--well-fill);
     box-shadow:
-        inset 0 0 0 2px rgba(255, 211, 107, 0.75),
+        inset 0 0 0 2px var(--in-ring),
         inset 0 0 12px rgba(255, 197, 49, 0.25),
         0 0 16px rgba(255, 197, 49, 0.45);
     color: transparent;

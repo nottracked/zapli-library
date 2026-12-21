@@ -5,7 +5,9 @@
 //    by letter, a tap on the last letter takes it back, a tapped answer is taken at once and stays lit for a moment,
 //    a longer word through it and the next word need no extra tap, a screen reader's click picks a letter, a
 //    keyboard's "c" picks CH on a wheel without C, a swipe that ends beyond the disc (on a corner button) still tries
-//    its word, and a touch that starts there starts none.
+//    its word, and a touch that starts there starts none;
+//  - the crossword's empty squares: their outline stands out from the board by 3:1 or more in the light and dark
+//    looks, worked out from the style sheet's colours wherever the crossword can sit on the page.
 // Run: node dev/check-page.mjs
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -293,7 +295,67 @@ eq(current, [], "a touch that starts on a corner button starts no word");
 fire("pointerup", at(3));
 runTimers();
 
+// ---- the empty squares' outline against the board
+// The board has no colour of its own: under it lie the page's light (body::before: the top, middle or bottom of its
+// gradient, as the crossword stands above the wheel or, sideways, beside it), the crossword's own glow (.grid) or not,
+// and at most one of the page's three glows. The outline must stand out by 3:1 or more from each of these.
+let squares = "";
+{
+  const css = readFileSync(join(pkg, "css", "app.css"), "utf8");
+  const block = (start) => {
+    const at = css.indexOf(start);
+    if (at < 0) return new Map();
+    const body = css.slice(css.indexOf("{", at + start.length - 1) + 1, css.indexOf("\n}", at));
+    return new Map(Array.from(body.matchAll(/(--[\w-]+):\s*([^;]+);/g), (m) => [m[1], m[2].trim()]));
+  };
+  const light = block("\n:root {");
+  const dark = block('\n:root[data-theme="dark"] {');
+  const media = block("\n@media (prefers-color-scheme: dark) {");
+  const colour = (v = "") => {
+    const h = /^#([0-9a-f]{6})$/i.exec(v);
+    if (h) return [0, 2, 4].map((i) => parseInt(h[1].slice(i, i + 2), 16)).concat(1);
+    const m = /^rgba\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)\s*\)$/.exec(v);
+    return m ? m.slice(1).map(Number) : null;
+  };
+  const over = (base, [r, g, b, a]) => base.map((v, i) => v * (1 - a) + [r, g, b][i] * a);
+  const lin = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  const report = [];
+  for (const [look, tokens] of [["light", light], ["dark", new Map([...light, ...dark])]]) {
+    const get = (name) => colour(tokens.get(name));
+    const edge = get("--well-edge");
+    const fill = get("--well-fill");
+    const bands = ["--bg-top", "--bg-mid", "--bg-bot"].map(get);
+    const glows = ["--glow-a", "--glow-b", "--glow-c"].map(get);
+    const disc = get("--disc-glow");
+    if (!edge || edge[3] !== 1 || !fill || [...bands, ...glows, disc].some((c) => !c)) {
+      problems.push(`${look}: the empty squares' colours or the page's light are missing or not plain colours`);
+      continue;
+    }
+    const boards = [];
+    for (const band of bands)
+      for (const lit of [false, true])
+        for (const glow of [null, ...glows]) {
+          let c = band.slice(0, 3);
+          if (lit) c = over(c, disc);
+          if (glow) c = over(c, glow);
+          boards.push(c);
+        }
+    const worst = Math.min(...boards.map((b) => ratio(edge, b)));
+    const centre = over(bands[0].slice(0, 3), disc);
+    report.push(
+      `${look}: outline ${worst.toFixed(2)}:1 at worst, ${ratio(edge, centre).toFixed(2)}:1 at the crossword's centre, ` +
+        `fill ${ratio(over(centre, fill), centre).toFixed(2)}:1`,
+    );
+    if (worst < 3) problems.push(`${look}: the empty squares' outline is ${worst.toFixed(2)}:1 against the board at worst; 3:1 or more`);
+  }
+  for (const name of ["--well-edge", "--well-fill"])
+    if (media.get(name) !== dark.get(name)) problems.push(`${name}: the dark look under the media query and data-theme="dark" differ`);
+  squares = report.join("; ");
+}
+
 if (problems.length) {
   for (const p of problems) console.error(`  ${p}`);
   process.exitCode = 1;
-} else console.log(`ids: ${ids.size} in index.html, all found; wheel gestures: all checks passed`);
+} else console.log(`ids: ${ids.size} in index.html, all found; wheel gestures: all checks passed; empty squares: ${squares}`);

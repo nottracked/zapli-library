@@ -23,7 +23,7 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "cb2c3a7416a5845bea291852761cb923f8befe5ab13cf1b4a846b9483a6b254a", "size": 89785 },
+      "css/app.css": { "sha256": "2c846aab942931fa310376da798f02aefb6bb6e04865feaaa5c8faa3f0426a68", "size": 90127 },
       "css/grain-dark.png": {
         "sha256": "be8e2ad68c3f290690689a07aaee8819f6010b9f4e0b01dd027111c23136f909",
         "size": 8364
