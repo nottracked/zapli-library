@@ -1,0 +1,334 @@
+// Checks the page's flows without a browser (Node 22): the real js/main.mjs runs on a stand-in page (elements that
+// take any call, the page's history, timers the check runs by hand, localStorage) with a puzzle worker the check
+// answers when it chooses, with the real generator. So a wheel can arrive late, after the player has moved on:
+//  - Next wheel tapped twice, or after the player went back while the next wheel was being made, moves on once.
+// Run: node dev/check-flow.mjs
+import { readFileSync } from "node:fs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { dirname, join } from "node:path";
+import { parseWordList } from "../package/js/core/wordlist.mjs";
+import { buildIndex, endlessWheel, dailyPuzzle } from "../package/js/wheel/generator.mjs";
+import { newState } from "../package/js/wheel/puzzle.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const pkg = join(here, "..", "package");
+const problems = [];
+const ok = (cond, what) => {
+  if (!cond) problems.push(what);
+};
+const eq = (a, b, what) => {
+  if (JSON.stringify(a) !== JSON.stringify(b)) problems.push(`${what}: got ${JSON.stringify(a)}, expected ${JSON.stringify(b)}`);
+};
+
+// ---- the real puzzles, as the worker makes them
+const indexes = {};
+const indexOf = (lang) =>
+  (indexes[lang] ||= buildIndex(lang, parseWordList(readFileSync(join(pkg, "data", `words-${lang}.txt`), "utf8"))));
+function made(msg) {
+  const index = indexOf(msg.lang);
+  if (msg.type === "endless") return endlessWheel(index, msg.size, msg.level, msg.cursor, msg.from);
+  if (msg.type === "daily") return dailyPuzzle(index, msg.day);
+  if (msg.type === "journey") return { key: "check", n: 999 };
+  return null;
+}
+const failing = () => {
+  throw new Error("word list 404");
+};
+
+// ---- the stand-in page
+const NOTHING = function () {};
+
+function createPage({ saved = {} } = {}) {
+  const els = new Map();
+  const listeners = { document: {}, window: {} };
+  const timers = [];
+  let now = 0;
+  let timerId = 0;
+  const on = (map, type, fn) => (map[type] || (map[type] = [])).push(fn);
+  const fire = (map, type, event = {}) => {
+    for (const fn of (map[type] || []).slice()) fn({ type, target: null, preventDefault: NOTHING, ...event });
+  };
+
+  // An element: what the checks read is real; any other property is a function that gives another element.
+  function element(tag, id = "") {
+    const t = { tagName: tag.toUpperCase(), id, hidden: false, disabled: false, open: false, textContent: "", value: "" };
+    Object.assign(t, { className: "", dataset: {}, attrs: {}, listeners: {}, classes: new Set(), parts: new Map() });
+    t.style = { setProperty() {}, removeProperty() {} };
+    const known = {
+      classList: {
+        add: (...c) => c.forEach((x) => t.classes.add(x)),
+        remove: (...c) => c.forEach((x) => t.classes.delete(x)),
+        toggle: (c, want = !t.classes.has(c)) => (want ? t.classes.add(c) : t.classes.delete(c), Boolean(want)),
+        contains: (c) => t.classes.has(c),
+      },
+      addEventListener: (type, fn) => on(t.listeners, type, fn),
+      removeEventListener() {},
+      dispatchEvent: (e) => fire(t.listeners, e.type, e),
+      setAttribute: (k, v) => (t.attrs[k] = String(v)),
+      getAttribute: (k) => (k in t.attrs ? t.attrs[k] : null),
+      removeAttribute: (k) => delete t.attrs[k],
+      hasAttribute: (k) => k in t.attrs,
+      // Parts inside an element exist, but for the ones whose absence the page tests (a letter chip, a word button).
+      querySelector: (sel) => {
+        if ([".cl", ".word"].includes(sel)) return null;
+        if (!t.parts.has(sel)) t.parts.set(sel, element("div"));
+        return t.parts.get(sel);
+      },
+      querySelectorAll: () => [],
+      closest: () => null,
+      contains: () => false,
+      getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0, x: 0, y: 0 }),
+      animate: () => ({ cancel() {}, finish() {}, finished: Promise.resolve(), onfinish: null }),
+      showModal: () => (t.open = true),
+      close: () => {
+        if (!t.open) return;
+        t.open = false;
+        fire(t.listeners, "close");
+      },
+      click: () => fire(t.listeners, "click", { target: proxy }),
+    };
+    const proxy = new Proxy(t, {
+      get(target, prop) {
+        if (prop in known) return known[prop];
+        if (prop in target) return target[prop];
+        return anything(prop);
+      },
+      set(target, prop, v) {
+        target[prop] = v;
+        return true;
+      },
+    });
+    return proxy;
+  }
+  // A value of any kind: callable, a number 0 or an empty text where one is needed, and every property another one.
+  function anything(prop) {
+    if (prop === Symbol.toPrimitive) return (hint) => (hint === "number" ? 0 : "");
+    if (prop === Symbol.iterator) return [][Symbol.iterator];
+    if (typeof prop === "symbol" || prop === "then") return undefined;
+    return new Proxy(NOTHING, { get: (_, p) => anything(p), apply: () => element("div") });
+  }
+  const byId = (id) => {
+    if (!els.has(id)) els.set(id, element(id.startsWith("dlg-") ? "dialog" : "div", id));
+    return els.get(id);
+  };
+  const langRows = ["sk", "en", "cs"].map((lang) => {
+    const row = element("button");
+    row.dataset.lang = lang;
+    return row;
+  });
+  const openDialogs = () => [...els.values()].filter((e) => e.tagName === "DIALOG" && e.open);
+
+  const storage = new Map(Object.entries(saved).map(([k, v]) => [`word-wheel/${k}`, JSON.stringify({ at: 1, ...v })]));
+  const location = { pathname: "/index.html", search: "", hash: "" };
+  const entries = [{ state: null, hash: "" }];
+  let at = 0;
+  let left = false;
+  const history = {
+    get length() {
+      return entries.length;
+    },
+    get state() {
+      return entries[at].state;
+    },
+    pushState(state, _, url) {
+      entries.splice(at + 1);
+      entries.push({ state, hash: url.startsWith("#") ? url : "" });
+      at++;
+      location.hash = entries[at].hash;
+    },
+    replaceState(state, _, url) {
+      entries[at] = { state, hash: url.includes("#") ? url.slice(url.indexOf("#")) : "" };
+      location.hash = entries[at].hash;
+    },
+    back() {
+      if (at === 0) {
+        left = true;
+        return;
+      }
+      at--;
+      location.hash = entries[at].hash;
+      timers.push({ id: ++timerId, at: now, fn: () => fire(listeners.window, "popstate") });
+    },
+  };
+
+  // The puzzle worker: each request waits until the check answers it.
+  const requests = [];
+  let worker = null;
+  class StandInWorker {
+    constructor() {
+      worker = this;
+    }
+    postMessage(msg) {
+      requests.push({ msg, answered: false });
+    }
+    terminate() {}
+  }
+
+  const document = {
+    getElementById: byId,
+    querySelector: (sel) => (sel === "dialog[open]" ? openDialogs()[0] || null : null),
+    querySelectorAll: (sel) => (sel === ".lang-row" ? langRows : sel === "dialog[open]" ? openDialogs() : []),
+    createElement: (tag) => element(tag),
+    createElementNS: (_, tag) => element(tag),
+    createDocumentFragment: () => element("fragment"),
+    addEventListener: (type, fn) => on(listeners.document, type, fn),
+    removeEventListener() {},
+    documentElement: element("html"),
+    activeElement: element("body"),
+    hidden: false,
+    title: "",
+  };
+  const window = {
+    document,
+    location,
+    history,
+    localStorage: {
+      getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: (k) => storage.delete(k),
+    },
+    innerWidth: 412,
+    innerHeight: 915,
+    setTimeout: (fn, ms = 0) => (timers.push({ id: ++timerId, at: now + Math.max(0, ms || 0), fn }), timerId),
+    clearTimeout: (id) => {
+      const i = timers.findIndex((x) => x.id === id);
+      if (i >= 0) timers.splice(i, 1);
+    },
+    setInterval: () => 0,
+    clearInterval() {},
+    requestAnimationFrame: (fn) => window.setTimeout(() => fn(now), 16),
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    getComputedStyle: () => ({}),
+    addEventListener: (type, fn) => on(listeners.window, type, fn),
+    removeEventListener() {},
+  };
+
+  const settle = async () => {
+    for (let i = 0; i < 30; i++) await new Promise((r) => setImmediate(r));
+  };
+
+  const page = {
+    $: byId,
+    get left() {
+      return left;
+    },
+    get screen() {
+      return byId("app").dataset.screen || "start";
+    },
+    saved: (name) => (storage.has(`word-wheel/${name}`) ? JSON.parse(storage.get(`word-wheel/${name}`)) : null),
+    langRow: (lang) => langRows.find((row) => row.dataset.lang === lang),
+    /** A language's saved progress, or an empty one. */
+    progress: (lang) => page.saved(`progress-${lang}`) || { open: {} },
+    /** The requests the worker has not answered yet. */
+    open: () => requests.filter((r) => !r.answered).map((r) => r.msg),
+    /** All requests of a type, answered or not. */
+    asked: (type) => requests.filter((r) => r.msg.type === type).map((r) => r.msg),
+    async start() {
+      Object.assign(globalThis, { window, document, localStorage: window.localStorage, Worker: StandInWorker });
+      globalThis.fetch = async (url) => {
+        try {
+          return new Response(readFileSync(join(pkg, String(url)), "utf8"));
+        } catch (e) {
+          return new Response("", { status: 404 });
+        }
+      };
+      const url = pathToFileURL(join(pkg, "js", "main.mjs"));
+      url.search = `?page=${++pages}`; // a page of its own: main.mjs runs again
+      await import(url.href);
+      await settle();
+    },
+    /** Lets `ms` pass: every timer due runs, in order, and what it started settles. */
+    async advance(ms) {
+      const until = now + ms;
+      for (;;) {
+        timers.sort((a, b) => a.at - b.at || a.id - b.id);
+        if (!timers.length || timers[0].at > until) break;
+        const next = timers.shift();
+        now = next.at;
+        next.fn();
+        await settle();
+      }
+      now = until;
+      await settle();
+    },
+    /** A tap: the page's capture listeners, then the element's click, and what it started settles. */
+    async tap(target, { wait = true } = {}) {
+      const el = typeof target === "string" ? byId(target) : target;
+      fire(listeners.document, "pointerup", { target: el });
+      el.click();
+      if (wait) await settle();
+    },
+    /** The phone's Back: back in the page's history, or out of the game from its first entry. */
+    async back() {
+      history.back();
+      await page.advance(0);
+    },
+    /** Answers the oldest open request that `pick` takes, with what `make(msg)` gives or throws. */
+    async answer(make = made, pick = () => true) {
+      const r = requests.find((x) => !x.answered && pick(x.msg));
+      if (!r) {
+        problems.push(`the page asked for no such wheel (open: ${JSON.stringify(page.open().map((m) => m.type))})`);
+        return null;
+      }
+      r.answered = true;
+      let data;
+      try {
+        data = { id: r.msg.id, ok: true, result: make(r.msg) };
+      } catch (e) {
+        data = { id: r.msg.id, ok: false, error: String(e.message || e) };
+      }
+      worker.onmessage({ data });
+      await settle();
+      return r.msg;
+    },
+  };
+  return page;
+}
+let pages = 0;
+const endless = (m) => m.type === "endless";
+const daily = (m) => m.type === "daily";
+const settings = (words) => ({ ui: "en", words, size: "grow", taught: true });
+
+// A solved endless wheel kept from the last time, at `level`.
+function solvedAt(lang, level) {
+  const { puzzle } = endlessWheel(indexOf(lang), "grow", level, null);
+  const state = { ...newState(puzzle), found: puzzle.words.map((w) => w.w), done: true };
+  return { level, endless: { puzzle, state, ms: 60000 }, open: {}, active: "endless" };
+}
+
+// ---- Next wheel moves a finished wheel on once
+{
+  const page = createPage({ saved: { settings: settings("en"), "progress-en": solvedAt("en", 40) } });
+  await page.start();
+  await page.tap("btn-continue");
+  eq([page.screen, page.$("mode-label").textContent], ["play", "Wheel 41"], "Continue shows the solved wheel kept");
+  // Two taps at the same moment, as a quick double tap on the wide button gives.
+  await page.tap("btn-next", { wait: false });
+  await page.tap("btn-next");
+  eq(page.asked("endless").map((m) => m.level), [41], "two taps on Next wheel ask for the next wheel once");
+  while (page.open().some(endless)) await page.answer(made, endless);
+  eq(page.saved("progress-en").level, 41, "two taps on Next wheel move on one wheel");
+  eq(page.$("mode-label").textContent, "Wheel 42", "and show the next wheel");
+}
+{
+  // A tap on Next wheel, the back arrow before the next wheel shows, then Continue: the solved wheel is behind the
+  // player, so Continue brings the next one, and its Next wheel cannot move on a second time.
+  const page = createPage({ saved: { settings: settings("en"), "progress-en": solvedAt("en", 40) } });
+  await page.start();
+  await page.tap("btn-continue");
+  await page.tap("btn-next");
+  await page.tap("btn-back");
+  await page.advance(0);
+  eq(page.screen, "start", "the back arrow leaves while the next wheel is made");
+  await page.tap("btn-continue");
+  await page.tap("btn-next"); // a tap where Next wheel was
+  while (page.open().some(endless)) await page.answer(made, endless);
+  eq([page.saved("progress-en").level, page.$("mode-label").textContent], [41, "Wheel 42"], "Continue then brings the next wheel, not the solved one");
+  ok(page.asked("endless").every((m) => m.level === 41), "and the solved wheel never moves on twice");
+}
+
+if (problems.length) {
+  for (const p of problems) console.error(`  ${p}`);
+  console.error(`${problems.length} problems`);
+  process.exitCode = 1;
+} else console.log("flows with late wheels: Next wheel: all checks passed");

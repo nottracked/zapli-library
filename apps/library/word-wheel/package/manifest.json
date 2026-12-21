@@ -74,7 +74,7 @@
         "sha256": "f221e9f90ffdd35172306acdbc6fdcf0a1026aa622f3abb711fab488da0c0892",
         "size": 1673
       },
-      "js/main.mjs": { "sha256": "cd4c37b7ec79b0c468f3154e9b1276801051c5f70d94ed276eac45695bec9010", "size": 67483 },
+      "js/main.mjs": { "sha256": "2731b41adc79632823d68c12638dc8ef243ce69bb9ad6d8b2712f318669b8146", "size": 67739 },
       "js/ui/calendar-view.mjs": {
         "sha256": "bacdc7ebc30f1e8574bb26aa47e873f26fe638e969ce8c115b2dd37589bc73d3",
         "size": 2535

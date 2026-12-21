@@ -884,6 +884,10 @@ async function nextWheel() {
     p.level += 1;
     p.endless = null;
   }
+  // The wheel left is behind the player now: a second tap, the move after "Wheel complete!" or a save while the next
+  // wheel is made finds no wheel to move on or keep. (Its time is saved above, so its count stops here.)
+  game = null;
+  clockFrom = 0;
   p.active = "endless";
   pruneOpen(lang, p);
   saveProgress(lang, p, true);
