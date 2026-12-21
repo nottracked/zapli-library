@@ -1452,7 +1452,6 @@ dialog[open],
     border-left: 3px solid var(--speech);
     padding-left: 12px;
 }
-
 [data-theme="dark"] #feedback.no {
     background: #41272a;
     color: #ffb19b;
@@ -20243,6 +20242,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         open: t("Listening · hum, sing or whistle", "Počúvam · brumkaj, spievaj alebo pískaj", "Poslouchám · broukej, zpívej nebo pískej"),
         full: t("Checking…", "Kontroluje sa…", "Kontroluje se…"),
         ended: t("The microphone stopped. Tap Sing it back or the keys.", "Mikrofón sa vypol. Ťukni na Zaspievať alebo na klávesy.", "Mikrofon se vypnul. Klepni na Zazpívat nebo na klávesy."),
+        failed: t("The microphone did not start. Tap Sing it back or the keys.", "Mikrofón sa nezapol. Ťukni na Zaspievať alebo na klávesy.", "Mikrofon se nezapnul. Klepni na Zazpívat nebo na klávesy."),
       })[singer.state];
     const label = (id) => (notes ? (id === 6 ? t("B", "H", "H") : pitches[id][0]) : names[id]);
     const keys = choice
@@ -20305,9 +20305,10 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
       }
       if (!notes || active) progress(selected.length, audition, singer?.chosen && active && !final && !audition ? singWords() : "");
     }
-    // A full tape in a sung answer ends the listening and is checked a moment later; Undo keeps it open.
+    // A full tape in an answer Witmix listened to ends the listening and is checked a moment later; Undo keeps it
+    // open. A tape filled with the keys alone waits for Check answer.
     function added() {
-      if (!singer || selected.length !== answer.length) return;
+      if (!singer?.sung || selected.length !== answer.length) return;
       singer.capture?.stop("done");
       singer.state = "full";
       const token = ++singer.token;
@@ -20373,6 +20374,7 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
         (capture) => {
           if (finished || !active || selected.length === answer.length) return capture.stop("done");
           singer.capture = capture;
+          singer.sung = true;
           singer.analyser = V.analyser(capture.rate);
           if (singer.tracker) singer.tracker.resume();
           else singer.tracker = V.notes(keyMidi);
@@ -20385,12 +20387,17 @@ independence|Freedom to act without outside control|nezávislosť|Možnosť rozh
           // a tap again.
           const reason = error?.reason;
           if (reason === "denied" || reason === "unsupported") singer.chosen = false;
-          singer.state = reason === "denied" || reason === "unsupported" ? reason : reason === "pause" ? "" : "ended";
+          singer.state = reason === "denied" || reason === "unsupported" ? reason : reason === "pause" ? "" : "failed";
           paint();
         },
       );
     }
-    sing?.addEventListener("click", () => (singer.capture ? quiet() : listen()));
+    // Stop listening goes back to the keys: the tape then waits for Check answer again.
+    sing?.addEventListener("click", () => {
+      if (!singer.capture) return listen();
+      singer.sung = false;
+      quiet();
+    });
     buttons.forEach((b, i) =>
       b.addEventListener("click", () => {
         ctx.tone(notes ? pitches[choice[i]][1] : "tap");
@@ -30420,7 +30427,7 @@ window.PipExample = function PipExample(id, t) {
     if (id === "echo" && ctx.sing)
       root.insertAdjacentHTML(
         "beforeend",
-        `<small class="coach-mic">${t("Witmix does not listen in this guided round. It does in the game after it.", "V ukážkovom kole Witmix nepočúva, v hre po ňom áno.", "V ukázkovém kole Witmix neposlouchá, ve hře po něm ano.")}</small>`,
+        `<small class="coach-mic">${t("Witmix does not listen in this guided round. In the game after it, tap Sing it back to sing.", "V ukážkovom kole Witmix nepočúva. V hre po ňom ťukni na Zaspievať a spievaj.", "V ukázkovém kole Witmix neposlouchá. Ve hře po něm klepni na Zazpívat a zpívej.")}</small>`,
       );
     let board,
       guided = false,
@@ -34026,6 +34033,8 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     stopCapture("done");
     stopTime();
     save();
+    // A pause while the microphone opens ends this try for good, also when the game is back before it opened.
+    const pauses = owner.pauses;
     const silence = new Float32Array(4096);
     return window.PipVoice.capture({
       navigator,
@@ -34035,7 +34044,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
       onEnd,
     }).then(
       (capture) => {
-        if (play !== owner || owner.round !== round || owner.paused || owner.answered || document.hidden) {
+        if (play !== owner || owner.round !== round || owner.paused || owner.pauses !== pauses || owner.answered || document.hidden) {
           capture.stop("pause");
           throw Object.assign(new Error("microphone late"), { reason: "pause" });
         }
@@ -34084,6 +34093,7 @@ window.PipShelves = function ({ T, A, state, t, icon, name, skill, grade, rounds
     if (!play || play.paused || detail) return;
     stopTime();
     play.paused = true;
+    play.pauses = (play.pauses ?? 0) + 1;
     stopCapture("pause");
     play.narration?.pause();
     $("#feedback")?.classList.add("paused");

@@ -348,6 +348,19 @@ const shown = (g, selector) => !!g.$(selector) && !g.$(selector).hidden;
   mixed.$$(".ear-key")[p.keys.indexOf(p.answer.at(-1))].click();
   mixed.flush();
   assert.equal(mixed.result.ok, true);
+  // A tape filled with the keys alone waits for Check answer, as it does where there is no microphone.
+  const tapped = echo({ voice: browser().voice, sing: false });
+  for (const id of p.answer) tapped.$$(".ear-key")[p.keys.indexOf(id)].click();
+  tapped.flush();
+  assert.equal(tapped.result.done, undefined, "a tape filled with the keys is checked by itself");
+  // A microphone that never starts says so, and Sing it back can be tried again.
+  const broken = browser();
+  broken.voice.capture = () => Promise.reject(Object.assign(new Error("busy"), { reason: "failed" }));
+  const f = echo({ voice: broken.voice, sing: true });
+  f.$(".ear-sing").click();
+  await tick();
+  assert.equal(status(f), "The microphone did not start. Tap Sing it back or the keys.");
+  assert.ok(shown(f, ".ear-sing") && !f.$(".ear-sing").disabled);
   // Back to the keys: Stop listening, then the keys, earns what the keys alone earn.
   const keysOnly = echo({ voice: browser().voice, sing: false });
   const stopped = browser();
@@ -359,6 +372,9 @@ const shown = (g, selector) => !!g.$(selector) && !g.$(selector).hidden;
   assert.match(back.$(".ear-sing").textContent, /^Sing it back$/);
   for (const g of [keysOnly, back]) {
     for (const id of p.answer) g.$$(".ear-key")[p.keys.indexOf(id)].click();
+    g.flush();
+    assert.equal(g.result.done, undefined, "after the keys alone or Stop listening the tape is checked by itself");
+    g.$(".ear-check").click();
     g.flush();
     assert.equal(g.result.ok, true);
   }
@@ -382,6 +398,7 @@ const shown = (g, selector) => !!g.$(selector) && !g.$(selector).hidden;
     assert.equal(g.$(".ear-mic").textContent, words, refuse);
     assert.equal(status(g), "Tap the keys in order", refuse);
     for (const id of p.answer) g.$$(".ear-key")[p.keys.indexOf(id)].click();
+    g.$(".ear-check").click();
     g.flush();
     assert.equal(g.result.ok, true, `${refuse}: the keys stop answering`);
     assert.ok(!g.measure().assisted, `${refuse}: a refused microphone counts as help`);
@@ -542,6 +559,7 @@ for (const [label, leave] of leaving) {
 // A capture that opens after a pause, a new question or leaving the game stops at once and reaches no one.
 for (const [label, move] of [
   ["a pause", (s) => s.context.pause()],
+  ["a pause and a resume", (s) => (s.context.pause(), s.context.resume())],
   ["a new question", (s) => (s.context.clearJobs(), (s.owner.round = 2))],
   ["leaving the game", (s) => s.context.detach()],
 ]) {
@@ -837,7 +855,7 @@ function settle(p) {
   p.tap("begin");
   await tick(2);
   assert.match(p.main.innerHTML, /Guided round/);
-  assert.equal(p.document.querySelector(".coach-mic")?.textContent, "Witmix does not listen in this guided round. It does in the game after it.");
+  assert.equal(p.document.querySelector(".coach-mic")?.textContent, "Witmix does not listen in this guided round. In the game after it, tap Sing it back to sing.");
   assert.equal(p.document.querySelector(".ear-sing"), null, "the guided round offers Sing it back");
   p.tap("skip");
   await tick(2);
