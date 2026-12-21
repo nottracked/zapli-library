@@ -3,9 +3,11 @@
 
 import { LANGS } from "../core/letters.mjs";
 import { parseWordList } from "../core/wordlist.mjs";
-import { buildIndex, dailyPuzzle, endlessPuzzle, journeySize } from "./generator.mjs";
+import { buildIndex, dailyPuzzle, endlessWheel, journeyInSteps } from "./generator.mjs";
 
 const ANSWER_MS = 20000;
+// The journey's size may take a while on a phone: the worker walks it in steps between puzzles.
+const JOURNEY_MS = 180000;
 
 function pageList(lang) {
   // Relative to the page (index.html), named in full like the worker's.
@@ -69,20 +71,24 @@ export function createSource() {
     }
     const index = await local[lang];
     if (request.type === "load") return null;
-    if (request.type === "journey") return journeySize(index, request.size);
-    const puzzle =
-      request.type === "daily" ? dailyPuzzle(index, request.day) : endlessPuzzle(index, request.size, request.level);
+    if (request.type === "journey") return journeyInSteps(index, request.size, request.known);
+    if (request.type === "endless") {
+      const made = endlessWheel(index, request.size, request.level, request.cursor);
+      if (!made.puzzle) throw new Error("no puzzle");
+      return made;
+    }
+    const puzzle = dailyPuzzle(index, request.day);
     if (!puzzle) throw new Error("no puzzle");
     return puzzle;
   }
 
-  function ask(request) {
+  function ask(request, ms = ANSWER_MS) {
     if (failed || !worker) return onPage(request);
     return new Promise((resolve, reject) => {
       const id = nextId++;
       const timer = window.setTimeout(() => {
         if (waiting.delete(id)) onPage(request).then(resolve, reject);
-      }, ANSWER_MS);
+      }, ms);
       waiting.set(id, { resolve, reject, timer, request });
       worker.postMessage({ ...request, id });
     });
@@ -92,9 +98,15 @@ export function createSource() {
     /** Starts reading a language's list in the background. */
     preload: (lang) => ask({ type: "load", lang }).catch(() => null),
     daily: (lang, day) => ask({ type: "daily", lang, day }),
-    /** Endless wheel `level` under a wheel-size setting: "grow", or 5, 6 or 7 letters. */
-    endless: (lang, size, level) => ask({ type: "endless", lang, size, level }),
-    /** How many endless wheels come before a set of letters comes round again (generator.mjs, journeySize). */
-    journey: (lang, size) => ask({ type: "journey", lang, size }),
+    /**
+     * Endless wheel `level` under a wheel-size setting ("grow", or 5, 6 or 7 letters): { puzzle, cursor }, where the
+     * cursor ("grow" only) saves the next wheel walking the journey (generator.mjs, endlessWheel).
+     */
+    endless: (lang, size, level, cursor) => ask({ type: "endless", lang, size, level, cursor: cursor || null }),
+    /**
+     * How many endless wheels come before a set of letters comes round again: { key, n }; `known` ({ key, n }, kept
+     * with the progress) answers at once when its key still fits (generator.mjs, journeyInSteps).
+     */
+    journey: (lang, size, known) => ask({ type: "journey", lang, size, known: known || null }, JOURNEY_MS),
   };
 }

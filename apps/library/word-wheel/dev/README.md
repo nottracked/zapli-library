@@ -175,14 +175,36 @@ date (`rng.mjs`); a new word list changes the wheels of days not yet played.
 ## The journey's size
 
 The endless journey has no last wheel, but it has a size: how many wheels come before a set of letters comes round
-again, for the language and the wheel-size setting. `journeySize` in `package/js/wheel/generator.mjs` walks the wheels
-with the same seeds the puzzles use, retries included, and the start screen shows it as "Wheel 39 of N" once the
-worker has it; past N the card shows the wheel's number alone and which round of letters it is on.
-`node dev/check-game.mjs` prints the sizes and proves each: no set of letters repeats within N, and wheel N + 1
-repeats one.
+again, for the language and the wheel-size setting. `journeySize` in `package/js/wheel/generator.mjs` walks the
+journey with the same rules that make the wheels. The worker walks it in short steps between puzzles, so the first
+puzzle never waits; the start screen shows "Wheel 39" until the size is known, then "Wheel 39 of N", and past N the
+wheel's number alone and which round of letters it is on. The size is kept with the progress (`journey`) under a key
+made of the word list's fingerprint, the setting and the journey's rules, so a new list or setting works it out again.
 
-With **Growing**, wheels 1 to 10 have 5 letters and 11 to 30 have 6, as they always had, and from wheel 31 the
-pattern 7, 6, 7, 7, 6, 7, 5 repeats. Each size takes its places in its order one after another, starting where the
-first 30 wheels left off (5 letters at place 10, 6 and 7 letters at place 30), so wheels 1 to 31 stay the ones the
-game always made. A fixed size takes place `level`, as before. The journey ends where a wheel whose seed made no good
-grid fell back 37 places ahead, onto a place a later wheel of its size takes.
+A **fixed size** takes place `level` of its order, and a seed that makes no grid passes the wheel on 37 places, as it
+always did.
+
+With **Growing**, wheels 1 to 10 have 5 letters and 11 to 30 have 6, and wheels 1 to 31 are made exactly as the game
+always made them, retries included. From wheel 31 the pattern 7, 6, 7, 7, 6, 7, 5 repeats, and from wheel 32 each
+size takes the next free seed of its order, going on after the places wheels 1 to 31 started from (5 letters at place
+10, 6 at 30, 7 at 31):
+
+- On the first pass through an order it passes over the places wheels 1 to 31 took and, for English, every seed whose
+  letters a wheel of the easy part (the first 500 wheels, which use the easy order) already used.
+- Whether a seed makes a grid depends on the seed alone (a salt of the language, the size and its letters, up to 24
+  tries): a seed that makes none is passed over for good, and a seed always makes the same puzzle.
+- Only when an order is used up do its letters come round again (round 2); N is the wheel before that.
+- `progress-<lang>` keeps a `cursor`: where each order's pass stands for the next wheel, sealed with the list's
+  fingerprint and a checksum. It only saves walking the journey from wheel 32; a missing or wrong one gives the same
+  wheels.
+
+`node dev/check-game.mjs` prints the sizes and the time of the growing walk, and checks: wheels 1 to 31 and the fixed
+sizes are the ones the released game made; every wheel up to N + 1 made from the cursor of the wheel before, the same
+as from a rebuilt, a wrong and another index's cursor; no set of letters repeats within N and wheel N + 1 repeats one;
+the growing N is larger than the fixed 7-letter one. From today's lists:
+
+| Language | Growing | 5 letters | 6 letters | 7 letters |
+| -------- | ------: | --------: | --------: | --------: |
+| Slovak   |     730 |       126 |       129 |       400 |
+| Czech    |     700 |       107 |        93 |       383 |
+| English  |   3,551 |       316 |       136 |       502 |

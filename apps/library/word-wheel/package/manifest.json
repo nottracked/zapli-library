@@ -23,7 +23,7 @@
     "entry": "index.html",
     "orientation": "any",
     "files": {
-      "css/app.css": { "sha256": "984075bd31ce0c932843806f357eee4e3d8db21611d2bc7496e52fc1c9c40df8", "size": 43988 },
+      "css/app.css": { "sha256": "fda113d86af3ebc3fb8e62a4ee4d441930bc2a83111203fe66e7f0eb811e648f", "size": 44124 },
       "data/meanings-cs.txt": {
         "sha256": "374a605ffa5f202309c8631c0c196c82ad68beac818cfdc0704860bfef55e6b7",
         "size": 175762
@@ -74,7 +74,7 @@
         "sha256": "f221e9f90ffdd35172306acdbc6fdcf0a1026aa622f3abb711fab488da0c0892",
         "size": 1673
       },
-      "js/main.mjs": { "sha256": "27a1294003860dae97cdf982943f5c65258dfd2ef0802842bf733ccc3915f4d9", "size": 59759 },
+      "js/main.mjs": { "sha256": "4dbaffb766e22481ebe0416c72e5cc77069a4bd03535e6778f4caad1d58c9b3b", "size": 61071 },
       "js/ui/calendar-view.mjs": {
         "sha256": "bacdc7ebc30f1e8574bb26aa47e873f26fe638e969ce8c115b2dd37589bc73d3",
         "size": 2535
@@ -97,8 +97,8 @@
         "size": 11196
       },
       "js/wheel/generator.mjs": {
-        "sha256": "128840fb4fd3a2d9e3c6284e872ef7eb7dbaa8f494a679de9d81545356d7e175",
-        "size": 13595
+        "sha256": "48d5da909e49ec2bd83de406e914e113ed6e7b37b4f7eb7d878196b7420fad4c",
+        "size": 23210
       },
       "js/wheel/layout.mjs": {
         "sha256": "72f1b575688013a8bcb5436580de552e1bae7a8890d11686737e55627040f31d",
@@ -113,8 +113,8 @@
         "size": 1659
       },
       "js/wheel/source.mjs": {
-        "sha256": "fb44c88fadf26919a58ff788035e71ff82a37f76d2e068981bef5b03c53f6284",
-        "size": 3556
+        "sha256": "d476cf3a4f40b88722139f403cc9f39681a090f6744a66fb352e94369ff4f8e4",
+        "size": 4162
       },
       "js/wheel/strings.mjs": {
         "sha256": "2af818f49c6f83ef5e4a4653c07533d48f11872820949274637c52e636a7424b",
@@ -125,8 +125,8 @@
         "size": 4156
       },
       "workers/puzzles.mjs": {
-        "sha256": "d8674682d8cb6436d79b5999db7948e92174006b422f98d0ce84653b0db7b17f",
-        "size": 2134
+        "sha256": "7bf9157a7d940b90cb932161fc02c924ddecb66c3e15e0761ddf95b1b7f3f3c4",
+        "size": 2424
       }
     }
   }

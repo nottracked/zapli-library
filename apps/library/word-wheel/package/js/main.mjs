@@ -5,7 +5,9 @@
 //   settings          the player's choices
 //   progress-<lang>   the endless wheel's number, the wheel in play and the daily wheels started; each saved wheel is
 //                     { puzzle, state, ms, told }, where `told` (only when true) says the wheel has had the sentence
-//                     about base forms (js/wheel/refusal.mjs)
+//                     about base forms (js/wheel/refusal.mjs). Two caches, which the game can always work out again:
+//                     `cursor`, where the growing journey stands for the next endless wheel (generator.mjs,
+//                     endlessWheel), and `journey`, the journey's size { key, n } for the word list and setting in key
 //   book-<lang>       the word book: every extra word found, with the day it was first found
 //   stats-<lang>      wheels solved, grid words found, hints used
 //   daily-<lang>      the daily wheels solved, by date
@@ -124,6 +126,8 @@ function progressOf(lang) {
     endless: isGame(p.endless) ? p.endless : null,
     open,
     active: p.active === "endless" || isDay(p.active) ? p.active : "endless",
+    cursor: p.cursor && typeof p.cursor === "object" ? p.cursor : null,
+    journey: p.journey && typeof p.journey.key === "string" && Number.isInteger(p.journey.n) ? p.journey : null,
   };
 }
 
@@ -254,9 +258,11 @@ function sizeWheel() {
   }
   const least = h < 560 ? WHEEL_MIN_SHORT : WHEEL_MIN;
   size = Math.max(least, Math.min(420, Math.floor(size)));
-  size = clearOfCorners(size, zoneW, corners, Math.min(least, size));
+  const clear = clearOfCorners(size, zoneW, corners, Math.min(least, size));
+  size = clear.size;
   // On the play area, so the sideways layout can size the wheel's column from it too (css/app.css).
   play.style.setProperty("--size", `${size}px`);
+  play.style.setProperty("--zone-pad", `${clear.pad}px`);
   play.style.setProperty("--zone-w", `${Math.ceil(zoneW)}px`);
   grid.fit();
 }
@@ -289,12 +295,16 @@ function cornerParts() {
   });
 }
 
-/** The largest wheel size up to `size` at which every corner button stands clear of the disc's rim. */
+/**
+ * The largest wheel size up to `size`, not below `least` (where its letters are still 48 px), at which every corner
+ * button stands clear of the disc's rim; where even that is too large, the zone grows taller (`pad`) instead, which
+ * moves the corners away from the disc and leaves the crossword a little less room.
+ */
 function clearOfCorners(size, zoneW, corners, least) {
-  const fits = (s) => {
+  const fits = (s, pad) => {
     // Seen from each corner, the disc's centre is half the zone across and half the zone down.
     const cx = zoneW / 2;
-    const cy = (s + ZONE_PAD) / 2;
+    const cy = (s + pad) / 2;
     const reach = s / 2 + RIM_CLEAR;
     return corners.every(({ orb, label }) => {
       if (Math.hypot(cx - orb.x, cy - orb.y) - orb.r < reach) return false;
@@ -305,8 +315,10 @@ function clearOfCorners(size, zoneW, corners, least) {
     });
   };
   let s = size;
-  while (s > least && !fits(s)) s -= 2;
-  return s;
+  while (s > least && !fits(s, ZONE_PAD)) s -= 2;
+  let pad = ZONE_PAD;
+  while (pad < ZONE_PAD + 96 && !fits(s, pad)) pad += 4;
+  return { size: s, pad };
 }
 
 // ---- the views
@@ -537,9 +549,16 @@ function askJourney(lang) {
   if (key in journeys) return;
   journeys[key] = null;
   source
-    .journey(lang, settings.size)
-    .then((n) => {
-      journeys[key] = Number.isInteger(n) && n > 0 ? n : null;
+    .journey(lang, settings.size, progressOf(lang).journey)
+    .then((r) => {
+      const n = r && Number.isInteger(r.n) && r.n > 0 ? r.n : null;
+      journeys[key] = n;
+      // Kept with the progress, so the next start shows it as soon as the word list is read.
+      const p = progressOf(lang);
+      if (n && !(p.journey && p.journey.key === r.key && p.journey.n === n)) {
+        p.journey = { key: r.key, n };
+        saveProgress(lang, p);
+      }
       if (screens.screen === "start") renderStart();
     })
     .catch(() => {
@@ -708,7 +727,7 @@ async function addHiddenWords(g) {
   let again = null;
   try {
     if (g.kind === "daily") again = await source.daily(g.lang, g.day);
-    else if (Number.isInteger(g.puzzle.level)) again = await source.endless(g.lang, g.puzzle.size, g.puzzle.level);
+    else if (Number.isInteger(g.puzzle.level)) again = (await source.endless(g.lang, g.puzzle.size, g.puzzle.level)).puzzle;
   } catch (e) {
     again = null;
   }
@@ -741,10 +760,12 @@ async function openEndless(lang) {
     return;
   }
   // The setting decides the wheel's size: "grow" (generator.mjs, growingSize) or 5, 6 or 7 letters.
-  const puzzle = await load(lang, () => source.endless(lang, settings.size, p.level));
-  if (!puzzle) return;
+  const made = await load(lang, () => source.endless(lang, settings.size, p.level, p.cursor));
+  if (!made) return;
+  const { puzzle } = made;
   const fresh = progressOf(lang);
   fresh.endless = { puzzle, state: newState(puzzle), ms: 0 };
+  if (made.cursor) fresh.cursor = made.cursor;
   fresh.active = "endless";
   saveProgress(lang, fresh, true);
   show({ lang, kind: "endless", puzzle, state: fresh.endless.state, ms: 0 });

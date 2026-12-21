@@ -1,13 +1,15 @@
 // The puzzle worker: reads a language's word list from the app's own files once, then makes the puzzles the page
 // asks for, so the page never waits on the list or the crossword layout. Messages:
-//   page -> worker  { id, type: "daily", lang, day } | { id, type: "endless", lang, size, level }
-//                   | { id, type: "journey", lang, size } | { id, type: "load", lang }
-//   worker -> page  { id, ok: true, result } (a puzzle, or the journey's size) | { id, ok: false, error }
-// `size` is the wheel-size setting: "grow", or 5, 6 or 7 letters.
+//   page -> worker  { id, type: "daily", lang, day } | { id, type: "endless", lang, size, level, cursor }
+//                   | { id, type: "journey", lang, size, known } | { id, type: "load", lang }
+//   worker -> page  { id, ok: true, result } | { id, ok: false, error }, where result is a daily puzzle, an endless
+//                   wheel's { puzzle, cursor } or the journey's { key, n }
+// `size` is the wheel-size setting: "grow", or 5, 6 or 7 letters. The journey is walked in steps with pauses, so
+// puzzles asked for meanwhile are answered between them.
 
 import { LANGS } from "../js/core/letters.mjs";
 import { parseWordList } from "../js/core/wordlist.mjs";
-import { buildIndex, dailyPuzzle, endlessPuzzle, journeySize } from "../js/wheel/generator.mjs";
+import { buildIndex, dailyPuzzle, endlessWheel, journeyInSteps } from "../js/wheel/generator.mjs";
 
 const loading = {};
 
@@ -41,8 +43,10 @@ self.onmessage = async (event) => {
     const index = await load(lang);
     let result = null;
     if (msg.type === "daily") result = dailyPuzzle(index, msg.day);
-    else if (msg.type === "endless") result = endlessPuzzle(index, msg.size, msg.level);
-    else if (msg.type === "journey") result = journeySize(index, msg.size);
+    else if (msg.type === "endless") {
+      result = endlessWheel(index, msg.size, msg.level, msg.cursor);
+      if (!result.puzzle) result = null;
+    } else if (msg.type === "journey") result = await journeyInSteps(index, msg.size, msg.known);
     if (msg.type !== "load" && !result) throw new Error("no puzzle");
     self.postMessage({ id: msg.id, ok: true, result });
   } catch (e) {

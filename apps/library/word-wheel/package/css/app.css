@@ -938,7 +938,8 @@ input:focus-visible + span,
     flex: none;
     display: grid;
     place-items: center;
-    height: calc(var(--size) + 16px);
+    /* --zone-pad: the room above and below the disc, more where the corners need it (js/main.mjs, clearOfCorners). */
+    height: calc(var(--size) + var(--zone-pad, 16px));
     margin-bottom: 2px;
 }
 .wheel {

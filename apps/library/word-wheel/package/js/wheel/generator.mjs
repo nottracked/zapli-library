@@ -72,7 +72,8 @@ export function buildIndex(lang, lists) {
   }
   // Hidden words are the answer words the list marks as common, or every answer word when it marks none.
   const common = lists.common && lists.common.length ? new Set(lists.common) : null;
-  return { lang, answers, all, common, words: seen, alphabet: ALPHABETS[lang].length, seeds: {}, orders: {} };
+  // seeds and orders by size, each seed's grid try (tries), and wheels 1 to 31 of the growing journey (head).
+  return { lang, answers, all, common, words: seen, alphabet: ALPHABETS[lang].length, seeds: {}, orders: {}, tries: new Map(), head: null };
 }
 
 function countsOf(index, entry) {
@@ -291,14 +292,39 @@ export const EASY_LEVELS = 500;
 function easyIndex(index) {
   if (!index.common) return null;
   if (!index.easy) {
+    // Its own caches: a seed's grid depends on the answer words, which differ here.
     index.easy = {
       ...index,
       answers: index.answers.filter((e) => index.common.has(e.word)),
       seeds: {},
       orders: {},
+      tries: new Map(),
+      head: null,
+      places: {},
     };
   }
   return index.easy;
+}
+
+// The order a wheel of `size` letters number `level` takes its seed from: the easy order for the first EASY_LEVELS
+// wheels of a list with common words, else the full one. `key` names it ("e7", "f6"); `salt` is a fixed size's salt.
+function orderFor(index, size, level) {
+  const easy = level < EASY_LEVELS ? easyIndex(index) : null;
+  const from = easy || index;
+  const name = easy ? "easy" : "endless";
+  return {
+    from,
+    key: `${easy ? "e" : "f"}${size}`,
+    order: orderOf(from, name, size),
+    salt: `${name}|${index.lang}|${size}|${level}`,
+  };
+}
+
+// A fixed size: wheel `level` starts from place `level` of its order, and a seed that makes no grid passes the wheel
+// on 37 places.
+function fixedPuzzle(index, size, level) {
+  const o = orderFor(index, size, level);
+  return fromOrder(o.from, o.order, level, o.salt, { id: `e:${index.lang}:${size}:${level}`, kind: "endless", level });
 }
 
 /**
@@ -315,60 +341,250 @@ export function growingSize(level) {
   return GROWING_PATTERN[(level - PATTERN_FROM) % GROWING_PATTERN.length];
 }
 
-// Where growing wheel `level` starts in its size's order. The first 30 wheels take place `level`, as they always did
-// (5 letters places 0 to 9, 6 letters 10 to 29). From wheel 31 each size counts on from where it stood, so no set of
-// letters comes back before its size's order is used up; the 7-letter count starts at 30, where wheel 31 always was.
-function growingPlace(level) {
-  if (level < PATTERN_FROM) return level;
-  const size = growingSize(level);
-  const before = level - PATTERN_FROM;
-  const len = GROWING_PATTERN.length;
-  const perRound = GROWING_PATTERN.filter((s) => s === size).length;
-  let count = Math.floor(before / len) * perRound;
-  for (let i = 0; i < before % len; i++) if (GROWING_PATTERN[i] === size) count++;
-  return (size === 5 ? 10 : 30) + count;
+// Growing wheels 1 to 31 (levels 0 to 30) are made as they always were, the way a fixed size makes them. From wheel
+// 32 each size takes the next free seed of its order: on the first pass through the order, a seed not taken by
+// wheels 1 to 31 and, in the full order after an easy part, one whose letters the easy part did not use; on every
+// pass, a seed that makes a grid. Only when an order is used up do its letters come round again (round 2).
+const HEAD = 31;
+// Where each size goes on in the order wheels 1 to 31 took from: after the places those wheels started from.
+const GO_ON = { 5: 10, 6: 30, 7: 31 };
+// The journey's rules; a cursor or a size kept under other rules is never used.
+const JOURNEY_RULES = 1;
+
+// The places wheels 1 to 31 took, by order (their retries included), and their sets of letters; once per word list.
+function headOf(index) {
+  if (index.head) return index.head;
+  const taken = {};
+  const used = new Set();
+  for (let level = 0; level < HEAD; level++) {
+    const o = orderFor(index, growingSize(level), level);
+    const n = o.order.length;
+    for (let k = 0; k < SEED_TRIES && n; k++) {
+      const place = (level + k * 37) % n;
+      if (gridFor(o.from, o.order[place], rngFor(`${o.salt}|${k}`))) {
+        (taken[o.key] || (taken[o.key] = new Set())).add(place);
+        used.add(letterKey(o.order[place]));
+        break;
+      }
+    }
+  }
+  index.head = { taken, used };
+  return index.head;
 }
 
-// What endless wheel `level` is made from under a setting ("grow", or 5, 6 or 7 letters): the index and order it
-// takes its seed from, its place there, its size and the salt of its random numbers.
-function endlessSource(index, setting, level) {
-  const grow = setting === "grow";
-  const size = grow ? growingSize(level) : setting;
-  const easy = level < EASY_LEVELS ? easyIndex(index) : null;
-  const from = easy || index;
-  const name = easy ? "easy" : "endless";
-  return {
-    from,
-    size,
-    order: orderOf(from, name, size),
-    place: grow ? growingPlace(level) : level,
-    salt: `${name}|${index.lang}|${size}|${level}`,
-  };
+const startOf = (index, key, size) => (headOf(index).taken[key] ? GO_ON[size] : 0);
+
+// Whether a seed makes a good grid, and with which try (-1: none, and the journey passes over it for good). It
+// depends on the seed alone, so its puzzle is the same whichever wheel takes it.
+const seedSalt = (index, seed, k) => `seed|${index.lang}|${seed.len}|${letterKey(seed)}|${k}`;
+
+function seedTry(index, seed) {
+  let k = index.tries.get(seed);
+  if (k === undefined) {
+    k = -1;
+    for (let t = 0; t < SEED_TRIES && k < 0; t++) if (gridFor(index, seed, rngFor(seedSalt(index, seed, t)))) k = t;
+    index.tries.set(seed, k);
+  }
+  return k;
 }
 
-/** Endless puzzle number `level` (from 0) under a wheel-size setting: "grow", or 5, 6 or 7 letters on every wheel. */
-export function endlessPuzzle(index, setting, level) {
-  const s = endlessSource(index, setting, level);
-  return fromOrder(s.from, s.order, s.place, s.salt, {
-    id: `e:${index.lang}:${s.size}:${level}`,
-    kind: "endless",
-    level,
-  });
+// Whether the easy part (wheels 1 to EASY_LEVELS of a list with common words) used a seed's letters: wheels 1 to 31
+// did, or the easy seed with the same letters makes a grid and comes before `easyAt`, where the easy part's pass
+// through its order stopped (all of it once that pass came round).
+function usedEarly(index, seed, easyAt) {
+  const key = letterKey(seed);
+  if (headOf(index).used.has(key)) return true;
+  const easy = easyIndex(index);
+  const order = orderOf(easy, "easy", seed.len);
+  if (!easy.places[seed.len]) easy.places[seed.len] = new Map(order.map((e, i) => [letterKey(e), i]));
+  const place = easy.places[seed.len].get(key);
+  if (place === undefined) return false;
+  const n = order.length;
+  const at = (place - startOf(index, `e${seed.len}`, seed.len) + n) % n;
+  return (easyAt >= n || at < easyAt) && seedTry(easy, order[place]) >= 0;
+}
+
+// The next seed of an order from scan position `pos` (0 is the order's starting place, n its next pass), the scan
+// position after it and its round, or null when the order has no seed that makes a grid. `state` holds where each
+// order's pass stands (for the easy part's).
+function nextSeed(index, o, size, pos, state) {
+  const n = o.order.length;
+  const start = startOf(index, o.key, size);
+  const taken = headOf(index).taken[o.key];
+  const early = o.key[0] === "f" && Boolean(index.common);
+  const easyAt = early ? (state[`e${size}`] || [0, 0])[1] : 0;
+  for (const end = pos + 2 * n; pos < end; pos++) {
+    const place = (start + pos) % n;
+    const seed = o.order[place];
+    if (pos < n && taken && taken.has(place)) continue;
+    if (pos < n && early && usedEarly(index, seed, easyAt)) continue;
+    if (seedTry(o.from, seed) < 0) continue;
+    return { seed, pos: pos + 1, round: Math.floor(pos / n) + 1 };
+  }
+  return null;
+}
+
+// How many growing wheels from wheel 32 up to (not including) `level` took their seed from each order.
+function patternCounts(index, level) {
+  const counts = {};
+  for (let l = HEAD; l < level; l++) {
+    const key = `${l < EASY_LEVELS && index.common ? "e" : "f"}${growingSize(l)}`;
+    counts[key] = (counts[key] || 0) + 1;
+  }
+  return counts;
+}
+
+/** The word list's fingerprint, so a cursor or a journey's size kept from another list is never used. */
+export function listId(index) {
+  if (!index.listId) {
+    const words = index.all.map((e) => `${e.answer ? "+" : "-"}${e.word}`);
+    if (index.common) words.push(...[...index.common].sort().map((w) => `*${w}`));
+    index.listId = `${index.lang}${index.all.length}-${fnv(words.join("\n"))}`;
+  }
+  return index.listId;
+}
+
+function fnv(text) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+  return h.toString(36);
+}
+
+// A cursor: where each order's pass stands before growing wheel `level` ({ "f7": [wheels taken, scan position] }),
+// sealed with the word list and a checksum.
+function seal(index, level, state) {
+  const at = {};
+  for (const key of Object.keys(state).sort()) at[key] = state[key];
+  const body = { v: JOURNEY_RULES, list: listId(index), level, at };
+  return { ...body, sum: fnv(JSON.stringify(body)) };
+}
+
+// The state a cursor holds, when it is the one for wheel `level` of this word list: sealed, with the pattern's own
+// counts, and each order's last seed one the journey takes. Else null, and the journey is walked from wheel 32.
+function cursorState(index, level, cursor) {
+  if (!cursor || typeof cursor !== "object" || cursor.v !== JOURNEY_RULES || cursor.level !== level) return null;
+  if (cursor.list !== listId(index) || !cursor.at || typeof cursor.at !== "object") return null;
+  const at = {};
+  for (const key of Object.keys(cursor.at).sort()) at[key] = cursor.at[key];
+  if (cursor.sum !== fnv(JSON.stringify({ v: cursor.v, list: cursor.list, level, at }))) return null;
+  const counts = patternCounts(index, level);
+  if (Object.keys(at).join() !== Object.keys(counts).sort().join()) return null;
+  for (const [key, [c, pos]] of Object.entries(at)) {
+    const size = Number(key.slice(1));
+    const o = orderFor(index, size, key[0] === "e" ? 0 : EASY_LEVELS);
+    const n = o.order.length;
+    if (c !== counts[key] || !Number.isInteger(pos) || pos < c || !n) return null;
+    if (seedTry(o.from, o.order[(startOf(index, key, size) + pos - 1) % n]) < 0) return null;
+  }
+  return Object.fromEntries(Object.entries(at).map(([key, [c, pos]]) => [key, [c, pos]]));
+}
+
+// Where each order's pass stands before growing wheel `level` (from HEAD), from a cursor that fits or walked.
+function stateBefore(index, level, cursor) {
+  const kept = cursorState(index, level, cursor);
+  if (kept) return kept;
+  const state = {};
+  for (let l = HEAD; l < level; l++) {
+    const size = growingSize(l);
+    const o = orderFor(index, size, l);
+    const [c, pos] = state[o.key] || [0, 0];
+    const next = nextSeed(index, o, size, pos, state);
+    if (!next) return null;
+    state[o.key] = [c + 1, next.pos];
+  }
+  return state;
 }
 
 /**
- * How many endless wheels come, under a wheel-size setting, before a set of letters comes round again: the wheels
- * from the first up to the first repeat, walked with the same seeds the puzzles use. Later wheels are new crosswords
- * on letters met before.
+ * Endless wheel `level` (from 0) under a wheel-size setting ("grow", or 5, 6 or 7 letters on every wheel), and with
+ * "grow" the cursor for the next wheel. The cursor only saves walking the journey from wheel 32: a missing or wrong
+ * one gives the same wheel.
  */
-export function journeySize(index, setting) {
+export function endlessWheel(index, setting, level, cursor) {
+  if (setting !== "grow") return { puzzle: fixedPuzzle(index, setting, level), cursor: null };
+  if (level < HEAD) return { puzzle: fixedPuzzle(index, growingSize(level), level), cursor: seal(index, level + 1, {}) };
+  const state = stateBefore(index, level, cursor);
+  const size = growingSize(level);
+  const o = orderFor(index, size, level);
+  const [c, pos] = (state && state[o.key]) || [0, 0];
+  const next = state && nextSeed(index, o, size, pos, state);
+  if (!next) return { puzzle: null, cursor: null };
+  const k = seedTry(o.from, next.seed);
+  const puzzle = makePuzzle(o.from, next.seed, rngFor(seedSalt(o.from, next.seed, k)), {
+    id: `e:${index.lang}:${size}:${level}`,
+    kind: "endless",
+    level,
+  });
+  return { puzzle, cursor: seal(index, level + 1, { ...state, [o.key]: [c + 1, next.pos] }) };
+}
+
+/** Endless puzzle number `level` (from 0) under a wheel-size setting; see endlessWheel. */
+export function endlessPuzzle(index, setting, level, cursor) {
+  return endlessWheel(index, setting, level, cursor).puzzle;
+}
+
+/**
+ * The journey's size walked in steps: `step(wheels)` walks that many more wheels and gives the size once it is known,
+ * else null. The size is how many wheels come before a set of letters comes round again, under a wheel-size setting.
+ */
+export function journeyWalk(index, setting) {
   const seen = new Set();
-  for (let level = 0; ; level++) {
-    const s = endlessSource(index, setting, level);
-    const wheel = seedFromOrder(s.from, s.order, s.place, s.salt);
-    if (!wheel) return level;
-    const key = letterKey(wheel);
-    if (seen.has(key)) return level;
-    seen.add(key);
+  const state = {};
+  let level = 0;
+  let size = null;
+  return {
+    step(wheels) {
+      for (let i = 0; i < wheels && size === null; i++) {
+        let key = null;
+        if (setting !== "grow" || level < HEAD) {
+          const o = orderFor(index, setting === "grow" ? growingSize(level) : setting, level);
+          const wheel = seedFromOrder(o.from, o.order, level, o.salt);
+          key = wheel && letterKey(wheel);
+        } else {
+          const o = orderFor(index, growingSize(level), level);
+          const [c, pos] = state[o.key] || [0, 0];
+          const next = nextSeed(index, o, growingSize(level), pos, state);
+          if (next && next.round === 1) {
+            state[o.key] = [c + 1, next.pos];
+            key = letterKey(next.seed);
+          }
+        }
+        if (key === null || seen.has(key)) size = level;
+        else {
+          seen.add(key);
+          level++;
+        }
+      }
+      return size;
+    },
+  };
+}
+
+/** The journey's size under a wheel-size setting, walked at once (dev/check-game.mjs). */
+export function journeySize(index, setting) {
+  const walk = journeyWalk(index, setting);
+  let size = null;
+  while (size === null) size = walk.step(1000);
+  return size;
+}
+
+/** What a journey's size is kept under: it changes with the word list, the setting and the journey's rules. */
+export function journeyKey(index, setting) {
+  return `${listId(index)}|${setting}|${JOURNEY_RULES}`;
+}
+
+/**
+ * The journey's size for a worker or a page that must stay free for puzzles: walked in short steps with a pause
+ * between them, or `known.n` when `known.key` fits. Resolves to { key, n }.
+ */
+export async function journeyInSteps(index, setting, known) {
+  const key = journeyKey(index, setting);
+  if (known && known.key === key && Number.isInteger(known.n) && known.n > 0) return { key, n: known.n };
+  const walk = journeyWalk(index, setting);
+  let n = null;
+  while (n === null) {
+    n = walk.step(25);
+    if (n === null) await new Promise((resolve) => setTimeout(resolve, 0));
   }
+  return { key, n };
 }
