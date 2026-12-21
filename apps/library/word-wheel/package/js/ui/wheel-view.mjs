@@ -28,7 +28,8 @@ export function createWheel(root, { onChange, onSubmit, onLetter, letterLabel, a
   let taps = EMPTY; // the word made by taps
   let path = []; // positions of the chosen letters, in order: a swipe's, or the taps' word
   let drag = null; // { pointerId, rects, start, moved }
-  let pointerTap = false;
+  let pointerTap = false; // a pointer's tap is under way or just ended: its click must not count again
+  let tapTimer = 0;
   let lingerTimer = 0;
 
   const later = (fn, ms) => window.setTimeout(fn, ms);
@@ -246,6 +247,8 @@ export function createWheel(root, { onChange, onSubmit, onLetter, letterLabel, a
       return;
     }
     e.preventDefault();
+    // An earlier tap's wait must not end while this finger is down, or this tap's click would count as a second tap.
+    cancel(tapTimer);
     pointerTap = true;
     try {
       root.setPointerCapture(e.pointerId);
@@ -297,7 +300,8 @@ export function createWheel(root, { onChange, onSubmit, onLetter, letterLabel, a
     const d = drag;
     drag = null;
     // The click that follows this pointer's tap must not count twice.
-    later(() => {
+    cancel(tapTimer);
+    tapTimer = later(() => {
       pointerTap = false;
     }, 400);
     if (d.moved) {
