@@ -7,7 +7,10 @@
 //                     { puzzle, state, ms, told }, where `told` (only when true) says the wheel has had the sentence
 //                     about base forms (js/wheel/refusal.mjs). Two caches, which the game can always work out again:
 //                     `cursor`, where the growing journey stands for the next endless wheel (generator.mjs,
-//                     endlessWheel), and `journey`, the journey's size { key, n } for the word list and setting in key
+//                     endlessWheel), and `journey`, the journey's size { key, n } for the word list and setting in key.
+//                     `from`: where this player's growing journey begins (generator.mjs, journeyFrom), set the first
+//                     time this version saves the progress; 0 unless the save came from the release before the
+//                     journey with wheels past its fixed start, which that release then gave the player
 //   book-<lang>       the word book: every extra word found, with the day it was first found
 //   stats-<lang>      wheels solved, grid words found, hints used
 //   daily-<lang>      the daily wheels solved, by date
@@ -34,7 +37,7 @@ import {
   EXTRAS_PER_HINT,
   MIN_WORD,
 } from "./wheel/puzzle.mjs";
-import { SIZES } from "./wheel/generator.mjs";
+import { SIZES, journeyFrom } from "./wheel/generator.mjs";
 import { createWheel } from "./ui/wheel-view.mjs";
 import { createGrid } from "./ui/grid-view.mjs";
 import { createCalendar } from "./ui/calendar-view.mjs";
@@ -129,13 +132,19 @@ function progressOf(lang) {
   if (p.open && typeof p.open === "object") {
     for (const [day, g] of Object.entries(p.open)) if (isDay(day) && isGame(g)) open[day] = g;
   }
+  const level = Number.isInteger(p.level) && p.level >= 0 ? p.level : 0;
+  const endless = isGame(p.endless) ? p.endless : null;
+  // A save without `from`, `cursor` or `journey` comes from the release before the journey: where the journey begins
+  // for that player follows from the wheels that release gave them, and is kept from the first save on.
+  const earlier = !p.cursor && !p.journey;
   return {
-    level: Number.isInteger(p.level) && p.level >= 0 ? p.level : 0,
-    endless: isGame(p.endless) ? p.endless : null,
+    level,
+    endless,
     open,
     active: p.active === "endless" || isDay(p.active) ? p.active : "endless",
     cursor: p.cursor && typeof p.cursor === "object" ? p.cursor : null,
     journey: p.journey && typeof p.journey.key === "string" && Number.isInteger(p.journey.n) ? p.journey : null,
+    from: Number.isInteger(p.from) && p.from >= 0 ? p.from : earlier ? journeyFrom(level, Boolean(endless)) : 0,
   };
 }
 
@@ -536,7 +545,7 @@ function renderStart() {
   showLang();
   const k = { t, tn, number: formatNumber, clock: clockText, timer: settings.timer, longDate: fullDate, shortDay };
   const p = progressOf(lang);
-  const c = continueCard(k, p, journeys[`${lang}:${settings.size}`] || null, settings.size);
+  const c = continueCard(k, p, journeys[`${lang}:${settings.size}:${p.from}`] || null, settings.size);
   $("cont-title").textContent = c.title;
   $("cont-of").textContent = c.of;
   $("cont-meta").textContent = c.meta;
@@ -578,11 +587,12 @@ function renderStart() {
 /** Asks the puzzle source once how big a language's growing journey is, for "of N"; fixed sizes show no total. */
 function askJourney(lang) {
   if (settings.size !== "grow") return;
-  const key = `${lang}:${settings.size}`;
+  const { from, journey } = progressOf(lang);
+  const key = `${lang}:${settings.size}:${from}`;
   if (key in journeys) return;
   journeys[key] = null;
   source
-    .journey(lang, settings.size, progressOf(lang).journey)
+    .journey(lang, settings.size, journey, from)
     .then((r) => {
       const n = r && Number.isInteger(r.n) && r.n > 0 ? r.n : null;
       journeys[key] = n;
@@ -834,7 +844,7 @@ async function openEndless(lang) {
     return;
   }
   // The setting decides the wheel's size: "grow" (generator.mjs, growingSize) or 5, 6 or 7 letters.
-  const made = await load(lang, () => source.endless(lang, settings.size, p.level, p.cursor));
+  const made = await load(lang, () => source.endless(lang, settings.size, p.level, p.cursor, p.from));
   if (!made) return;
   const { puzzle } = made;
   const fresh = progressOf(lang);

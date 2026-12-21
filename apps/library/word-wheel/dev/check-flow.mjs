@@ -14,7 +14,7 @@ import { monitorEventLoopDelay } from "node:perf_hooks";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 import { parseWordList } from "../package/js/core/wordlist.mjs";
-import { buildIndex, endlessWheel, dailyPuzzle } from "../package/js/wheel/generator.mjs";
+import { buildIndex, endlessWheel, endlessPuzzle, dailyPuzzle, journeySize } from "../package/js/wheel/generator.mjs";
 import { newState } from "../package/js/wheel/puzzle.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -434,6 +434,38 @@ function solvedAt(lang, level) {
   eq([page.screen, page.$("mode-label").textContent, page.$("loading").hidden], ["play", "Wheel 41", true], "Continue then plays the wheel");
 }
 
+// ---- a save from the release before the growing journey: where it came from is kept, and the page asks for its own
+// journey; a save inside wheels 1 to 31, or one this version wrote, is the journey as it is
+{
+  // Wheel 121 of the earlier release open and solved: its wheels past 31 were 7 letters, each from its own place.
+  const earlier = (level) => {
+    const puzzle = endlessPuzzle(indexOf("en"), 7, level);
+    return { puzzle, state: { ...newState(puzzle), found: puzzle.words.map((w) => w.w), done: true }, ms: 60000 };
+  };
+  const page = createPage({ saved: { settings: settings("en"), "progress-en": { level: 120, endless: earlier(120), open: {}, active: "endless" } } });
+  await page.start();
+  eq(page.asked("journey").map((m) => m.from), [121], "the journey's size is asked for the player's own journey");
+  await page.tap("btn-continue");
+  eq(page.$("mode-label").textContent, "Wheel 121", "Continue shows the wheel kept from the earlier release");
+  await page.tap("btn-next");
+  eq(page.open().filter(endless).map((m) => [m.level, m.from]), [[121, 121]], "the next wheel is asked for the player's own journey");
+  const msg = await page.answer(made, endless);
+  const p = page.progress("en");
+  eq([p.level, p.from, p.cursor && p.cursor.from], [121, 121, 121], "the save keeps where it came from, and so does its cursor");
+  eq(p.endless.puzzle, endlessPuzzle(indexOf("en"), "grow", 121, null, 121), "and the wheel is that journey's");
+  ok(msg && msg.cursor === null, "a save from the earlier release has no cursor to give");
+}
+for (const [what, progress, from] of [
+  ["a save inside wheels 1 to 31", { level: 30, endless: null, open: {}, active: "endless" }, 0],
+  ["a save this version wrote", { level: 120, open: {}, active: "endless", cursor: { v: 1 }, journey: { key: "k", n: 3 } }, 0],
+  ["a save that kept where it came from", { level: 200, open: {}, active: "endless", from: 121 }, 121],
+]) {
+  const page = createPage({ saved: { settings: settings("en"), "progress-en": progress } });
+  await page.start();
+  await page.tap("btn-continue");
+  eq(page.open().filter(endless).map((m) => m.from), [from], `${what}: its journey begins at ${from || "the journey's own start"}`);
+}
+
 // ---- focus the page moves itself: a ring only while keys move around the page
 {
   const page = createPage({ saved: { settings: settings("en"), "progress-en": solvedAt("en", 40) } });
@@ -454,7 +486,8 @@ function solvedAt(lang, level) {
   eq([page.focused().id, quiet("btn-continue")], ["btn-continue", true], "a touch again: no ring");
 }
 
-// ---- a page whose worker cannot start: English wheel 600 with no cursor, while the journey is counted on the page
+// ---- a page whose worker cannot start: English wheel 600 of a save from the earlier release (no cursor, the sets of
+// letters it had to find first), while that player's journey is counted on the page
 {
   const page = createPage({
     worker: false,
@@ -469,7 +502,7 @@ function solvedAt(lang, level) {
   ok(!page.progress("en").journey, "Continue does not wait for the journey's count");
   for (let i = 0; i < 1000000 && !page.progress("en").journey; i++) if (!(await page.step())) break;
   blocked.disable();
-  eq(page.progress("en").journey && page.progress("en").journey.n, 3551, "the count still arrives");
+  eq(page.progress("en").journey && page.progress("en").journey.n, journeySize(indexOf("en"), "grow", 599), "the count still arrives");
   const longest = Math.round(blocked.max / 1e6);
   ok(longest < 40, `without a worker the page is never blocked for long: its longest stretch was ${longest} ms`);
   console.log(`without a worker: the page's longest stretch ${longest} ms, 99 % within ${Math.round(blocked.percentile(99) / 1e6)} ms`);

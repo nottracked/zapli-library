@@ -104,9 +104,10 @@ export function createSource() {
     }
     const index = await local[lang];
     if (request.type === "load") return null;
-    if (request.type === "journey") return journeyInSteps(index, request.size, request.known, afterWheels);
+    if (request.type === "journey") return journeyInSteps(index, request.size, request.known, request.from, afterWheels);
     if (request.type === "endless") {
-      const made = await inSlices(endlessSteps(index, request.size, request.level, request.cursor), breathe);
+      const steps = endlessSteps(index, request.size, request.level, request.cursor, request.from);
+      const made = await inSlices(steps, breathe);
       if (!made.puzzle) throw new Error("no puzzle");
       return made;
     }
@@ -137,13 +138,16 @@ export function createSource() {
     daily: (lang, day) => ask({ type: "daily", lang, day }),
     /**
      * Endless wheel `level` under a wheel-size setting ("grow", or 5, 6 or 7 letters): { puzzle, cursor }, where the
-     * cursor ("grow" only) saves the next wheel walking the journey (generator.mjs, endlessWheel).
+     * cursor ("grow" only) saves the next wheel walking the journey, and `from` is where the player's growing journey
+     * begins (generator.mjs, endlessWheel).
      */
-    endless: (lang, size, level, cursor) => ask({ type: "endless", lang, size, level, cursor: cursor || null }),
+    endless: (lang, size, level, cursor, from) =>
+      ask({ type: "endless", lang, size, level, cursor: cursor || null, from: from || 0 }),
     /**
      * How many endless wheels come before a set of letters comes round again: { key, n }; `known` ({ key, n }, kept
      * with the progress) answers at once when its key still fits (generator.mjs, journeyInSteps).
      */
-    journey: (lang, size, known) => ask({ type: "journey", lang, size, known: known || null }, JOURNEY_MS),
+    journey: (lang, size, known, from) =>
+      ask({ type: "journey", lang, size, known: known || null, from: from || 0 }, JOURNEY_MS),
   };
 }

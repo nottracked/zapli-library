@@ -19,6 +19,9 @@ import {
   endlessSteps,
   inSlices,
   journeyInSteps,
+  journeyFrom,
+  journeyKey,
+  listId,
   growingSize,
   journeySize,
   EASY_LEVELS,
@@ -208,6 +211,12 @@ eq(
 );
 // The released game's growing wheels before the pattern: 5 letters up to wheel 10, 6 up to 30, then 7.
 const releasedGrowing = (level) => (level < 10 ? 5 : level < 30 ? 6 : 7);
+// Where the journey begins for a player whose saves come from it: as it is while their wheels are within 1 to 31.
+eq(
+  [[0, false], [30, false], [30, true], [31, false], [31, true], [38, true], [600, false]].map(([l, open]) => journeyFrom(l, open)),
+  [0, 0, 0, 0, 32, 39, 600],
+  "where the journey begins for a player who updates",
+);
 // Fixed-size endless wheels 1 to 60 as the released game makes them from today's word lists. A rebuilt word list
 // changes them (and every wheel not yet played); then this check prints the new value to put here.
 const FIXED_WHEELS = { sk: "adef0c45a3b28582", en: "f52f4570721415d6", cs: "2974107b8ea93292" };
@@ -322,6 +331,63 @@ for (const lang of ["sk", "en", "cs"]) {
     if (setting === "grow") eq(digest(wheels), JOURNEY_WHEELS[lang], `${lang} growing journey, wheel by wheel`);
   }
   if (!(journey.grow > journey[7])) fail(`${lang}: the growing journey (${journey.grow}) is not longer than 7 letters' (${journey[7]})`);
+  // A player who updates from the release before the journey, whose Growing wheels past wheel 31 each took the next
+  // place of the 7-letter order (as a fixed 7 does on every wheel), and who has wheel `level` open: the journey goes
+  // on from the wheel after it and never gives a set of letters either rule gave that player, until its own size
+  // for them, which its walk says.
+  {
+    const steps = lang === "en" ? [39, 120, 300, 600, 1200] : [39, 120, 300, 600];
+    const lines = [];
+    for (const level of steps) {
+      const from = level + 1;
+      const had = new Set();
+      for (let l = 0; l < from; l++) {
+        had.add(letterSet(endlessPuzzle(index, releasedGrowing(l), l)));
+        had.add(letterSet(endlessPuzzle(index, 7, l)));
+      }
+      const n = journeySize(index, "grow", from);
+      const what = `${lang}, a Growing player from wheel ${level + 1}`;
+      if (!(n >= from)) fail(`${what}: the journey's size ${n} is below the wheels they had`);
+      const seen = new Set();
+      let cursor = null;
+      let again = 0;
+      for (let l = from; l <= Math.max(n, from); l++) {
+        const made = endlessWheel(index, "grow", l, cursor, from);
+        const p = made.puzzle;
+        if (!p) {
+          fail(`${what}: no wheel ${l + 1}`);
+          break;
+        }
+        cursor = made.cursor;
+        const set = letterSet(p);
+        if (p.size !== growingSize(l)) fail(`${what}: wheel ${l + 1} has ${p.size} letters`);
+        if (l < n && (had.has(set) || seen.has(set))) again++;
+        if (l === n && !had.has(set) && !seen.has(set)) fail(`${what}: wheel ${n + 1} is new, so ${n} is short`);
+        seen.add(set);
+        if (l === from || l === n || l % 211 === 0) eq(endlessPuzzle(index, "grow", l, null, from), p, `${what}: wheel ${l + 1} without a cursor`);
+      }
+      if (again) fail(`${what}: ${again} wheels before ${n} give a set of letters the player had`);
+      lines.push(`${level + 1}: ${n}`);
+    }
+    report.push(`${lang}: the journey's size for a Growing player who updates on wheel ${lines.join(", ")}`);
+    // Kept apart: the journey's size and cursors of a player who updates are never taken for those of a player who
+    // began on the journey, nor the other way round; a player who updates within wheels 1 to 31 has today's journey.
+    const from = 121;
+    eq(journeyKey(index, "grow", 0), `${listId(index)}|grow|1`, `${lang}: the journey's key of a player who began on it`);
+    eq(journeyKey(index, "grow", 31), journeyKey(index, "grow", 0), `${lang}: a player who updates within wheels 1 to 31`);
+    if (journeyKey(index, "grow", from) === journeyKey(index, "grow", 0)) fail(`${lang}: a player who updates has no key of their own`);
+    eq(journeyKey(index, 6, from), journeyKey(index, 6, 0), `${lang}: a fixed size has no journey of its own`);
+    let fresh = null;
+    let own = null;
+    for (let l = 0; l < 130; l++) {
+      if (l < 125) fresh = endlessWheel(index, "grow", l, fresh).cursor;
+      if (l >= from && l < 125) own = endlessWheel(index, "grow", l, own, from).cursor;
+    }
+    eq(endlessPuzzle(index, "grow", 125, fresh, from), endlessPuzzle(index, "grow", 125, null, from), `${lang}: a fresh player's cursor is not taken for one who updates`);
+    eq(endlessPuzzle(index, "grow", 125, own), endlessPuzzle(index, "grow", 125, fresh), `${lang}: an updating player's cursor is not taken for a fresh one`);
+    for (const l of [31, 40, 125]) eq(endlessPuzzle(index, "grow", l, null, 31), endlessPuzzle(index, "grow", l), `${lang}: wheel ${l + 1} of a player who updates within wheels 1 to 31`);
+    for (const l of [0, 12, 30, 31]) eq(endlessPuzzle(index, 7, l, null, from), endlessPuzzle(index, 7, l), `${lang}: a fixed size is the same for every player`);
+  }
   // Made in slices, as a page without a worker makes them, on an index made in slices: the same wheels and sizes.
   {
     const pause = () => new Promise((resolve) => setImmediate(resolve));
@@ -335,7 +401,8 @@ for (const lang of ["sk", "en", "cs"]) {
     }
     for (const size of SIZES) eq((await inSlices(endlessSteps(sliced, size, 77, null), pause, 1)).puzzle, endlessPuzzle(index, size, 77), `${lang}: ${size} letters, wheel 78 made in slices`);
     eq(await inSlices(dailySteps(sliced, "2026-12-24"), pause, 1), dailyPuzzle(index, "2026-12-24"), `${lang}: a daily wheel made in slices`);
-    eq((await journeyInSteps(buildIndex(lang, lists), "grow", null, pause)).n, journey.grow, `${lang}: the journey's size counted in slices`);
+    eq((await journeyInSteps(buildIndex(lang, lists), "grow", null, 0, pause)).n, journey.grow, `${lang}: the journey's size counted in slices`);
+    eq((await journeyInSteps(buildIndex(lang, lists), "grow", null, 301, pause)).n, journeySize(index, "grow", 301), `${lang}: an updating player's size counted in slices`);
   }
   table.push(`${lang}  grow ${journey.grow}  5: ${journey[5]}  6: ${journey[6]}  7: ${journey[7]}`);
   // The last easy wheels and the first ones after them.

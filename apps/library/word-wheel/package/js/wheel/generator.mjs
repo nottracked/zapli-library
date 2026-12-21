@@ -422,6 +422,46 @@ const GO_ON = { 5: 10, 6: 30, 7: 31 };
 // The journey's rules; a cursor or a size kept under other rules is never used.
 const JOURNEY_RULES = 1;
 
+// A player whose saves come from the release before the journey had growing wheels made the way fixed sizes make
+// them: 5 letters for wheels 1 to 10, 6 for 11 to 30 and 7 from wheel 31 on, each from its own place in its order.
+// Wheels 1 to 31 are the journey's own. Past them, the journey begins for that player at the first wheel the earlier
+// release did not give them (`from`), and on its first pass through each order it never gives a set of letters the
+// earlier release's 7-letter rule gave any of their wheels (a fixed 7 had that rule on every wheel, so a player who
+// chose it then and Growing now is covered too). Their journey's size and cursors are kept under `from`.
+
+/**
+ * Where the growing journey begins for a player whose saves come from the release before it: 0, the journey as it
+ * is, while the wheels that release gave them (`level` played, and one more when a wheel is `open`) are within
+ * wheels 1 to 31; else the number of those wheels.
+ */
+export function journeyFrom(level, open) {
+  const had = level + (open ? 1 : 0);
+  return had > HEAD ? had : 0;
+}
+
+// The earlier release's size for growing wheel `level` (the same as growingSize for wheels 1 to 31).
+const earlierSize = (level) => (level < 10 ? 5 : level < 30 ? 6 : 7);
+
+// The sets of letters the earlier release's 7-letter rule gave wheels 1 to `from`, kept per player once found; null
+// when the journey is as it is (`from` within wheels 1 to 31). In steps.
+function* pastSteps(index, from) {
+  if (!(from > HEAD)) return null;
+  if (!index.past) index.past = new Map();
+  if (!index.past.has(from)) {
+    const keys = new Set();
+    for (let level = 0; level < from; level++) {
+      const o = yield* orderSteps(index, 7, level);
+      const wheel = yield* seedFromOrderSteps(o.from, o.order, level, o.salt);
+      if (wheel) keys.add(letterKey(wheel));
+    }
+    if (!index.past.has(from)) index.past.set(from, { from, keys });
+  }
+  return index.past.get(from);
+}
+
+// The first wheel (level) the journey makes: wheel 32, or for a player from the earlier release the one after theirs.
+const firstOf = (past) => (past ? past.from : HEAD);
+
 // The places wheels 1 to 31 took, by order (their retries included), and their sets of letters; once per word list.
 // The steps that need them find them first (headSteps), so headOf only reads what is kept.
 const headOf = (index) => index.head || finish(headSteps(index));
@@ -485,8 +525,9 @@ function* usedEarlySteps(index, seed, easyAt) {
 
 // The next seed of an order from scan position `pos` (0 is the order's starting place, n its next pass), the scan
 // position after it and its round, or null when the order has no seed that makes a grid. `state` holds where each
-// order's pass stands (for the easy part's). In steps.
-function* nextSteps(index, o, size, pos, state) {
+// order's pass stands (for the easy part's); `past` (pastSteps), the sets of letters a player from the earlier
+// release had, which the first pass passes over. In steps.
+function* nextSteps(index, o, size, pos, state, past) {
   const n = o.order.length;
   yield* headSteps(index);
   const start = startOf(index, o.key, size);
@@ -497,6 +538,7 @@ function* nextSteps(index, o, size, pos, state) {
     const place = (start + pos) % n;
     const seed = o.order[place];
     if (pos < n && taken && taken.has(place)) continue;
+    if (pos < n && past && past.keys.has(letterKey(seed))) continue;
     if (pos < n && early && (yield* usedEarlySteps(index, seed, easyAt))) continue;
     if ((yield* trySteps(o.from, seed)) < 0) continue;
     return { seed, pos: pos + 1, round: Math.floor(pos / n) + 1 };
@@ -504,10 +546,11 @@ function* nextSteps(index, o, size, pos, state) {
   return null;
 }
 
-// How many growing wheels from wheel 32 up to (not including) `level` took their seed from each order.
-function patternCounts(index, level) {
+// How many growing wheels from the journey's first (`first`) up to (not including) `level` took their seed from each
+// order.
+function patternCounts(index, level, first) {
   const counts = {};
-  for (let l = HEAD; l < level; l++) {
+  for (let l = first; l < level; l++) {
     const key = `${l < EASY_LEVELS && index.common ? "e" : "f"}${growingSize(l)}`;
     counts[key] = (counts[key] || 0) + 1;
   }
@@ -531,23 +574,29 @@ function fnv(text) {
 }
 
 // A cursor: where each order's pass stands before growing wheel `level` ({ "f7": [wheels taken, scan position] }),
-// sealed with the word list and a checksum.
-function seal(index, level, state) {
+// sealed with the word list, for a player from the earlier release with the wheel their journey began at (`from`),
+// and a checksum.
+function seal(index, level, state, past) {
   const at = {};
   for (const key of Object.keys(state).sort()) at[key] = state[key];
   const body = { v: JOURNEY_RULES, list: listId(index), level, at };
+  if (past) body.from = past.from;
   return { ...body, sum: fnv(JSON.stringify(body)) };
 }
 
-// The state a cursor holds, when it is the one for wheel `level` of this word list: sealed, with the pattern's own
-// counts, and each order's last seed one the journey takes. Else null, and the journey is walked from wheel 32.
-function* cursorSteps(index, level, cursor) {
+// The state a cursor holds, when it is the one for wheel `level` of this word list and this player's journey: sealed,
+// with the pattern's own counts, and each order's last seed one the journey takes. Else null, and the journey is
+// walked from its first wheel.
+function* cursorSteps(index, level, cursor, past) {
   if (!cursor || typeof cursor !== "object" || cursor.v !== JOURNEY_RULES || cursor.level !== level) return null;
   if (cursor.list !== listId(index) || !cursor.at || typeof cursor.at !== "object") return null;
+  if ((cursor.from === undefined ? null : cursor.from) !== (past ? past.from : null)) return null;
   const at = {};
   for (const key of Object.keys(cursor.at).sort()) at[key] = cursor.at[key];
-  if (cursor.sum !== fnv(JSON.stringify({ v: cursor.v, list: cursor.list, level, at }))) return null;
-  const counts = patternCounts(index, level);
+  const body = { v: cursor.v, list: cursor.list, level, at };
+  if (past) body.from = past.from;
+  if (cursor.sum !== fnv(JSON.stringify(body))) return null;
+  const counts = patternCounts(index, level, firstOf(past));
   if (Object.keys(at).join() !== Object.keys(counts).sort().join()) return null;
   yield* headSteps(index);
   for (const [key, [c, pos]] of Object.entries(at)) {
@@ -560,16 +609,17 @@ function* cursorSteps(index, level, cursor) {
   return Object.fromEntries(Object.entries(at).map(([key, [c, pos]]) => [key, [c, pos]]));
 }
 
-// Where each order's pass stands before growing wheel `level` (from HEAD), from a cursor that fits or walked.
-function* stateSteps(index, level, cursor) {
-  const kept = yield* cursorSteps(index, level, cursor);
+// Where each order's pass stands before growing wheel `level` (from the journey's first), from a cursor that fits or
+// walked.
+function* stateSteps(index, level, cursor, past) {
+  const kept = yield* cursorSteps(index, level, cursor, past);
   if (kept) return kept;
   const state = {};
-  for (let l = HEAD; l < level; l++) {
+  for (let l = firstOf(past); l < level; l++) {
     const size = growingSize(l);
     const o = yield* orderSteps(index, size, l);
     const [c, pos] = state[o.key] || [0, 0];
-    const next = yield* nextSteps(index, o, size, pos, state);
+    const next = yield* nextSteps(index, o, size, pos, state, past);
     if (!next) return null;
     state[o.key] = [c + 1, next.pos];
   }
@@ -578,22 +628,26 @@ function* stateSteps(index, level, cursor) {
 
 /**
  * Endless wheel `level` (from 0) under a wheel-size setting ("grow", or 5, 6 or 7 letters on every wheel), and with
- * "grow" the cursor for the next wheel. The cursor only saves walking the journey from wheel 32: a missing or wrong
- * one gives the same wheel.
+ * "grow" the cursor for the next wheel. The cursor only saves walking the journey from its first wheel: a missing or
+ * wrong one gives the same wheel. `from` is where a player's journey begins (journeyFrom; 0 for a player who began
+ * on it).
  */
-export function endlessWheel(index, setting, level, cursor) {
-  return finish(endlessSteps(index, setting, level, cursor));
+export function endlessWheel(index, setting, level, cursor, from = 0) {
+  return finish(endlessSteps(index, setting, level, cursor, from));
 }
 
 /** endlessWheel in steps. */
-export function* endlessSteps(index, setting, level, cursor) {
+export function* endlessSteps(index, setting, level, cursor, from = 0) {
   if (setting !== "grow") return { puzzle: yield* fixedSteps(index, setting, level), cursor: null };
-  if (level < HEAD) return { puzzle: yield* fixedSteps(index, growingSize(level), level), cursor: seal(index, level + 1, {}) };
-  const state = yield* stateSteps(index, level, cursor);
+  const past = yield* pastSteps(index, from);
+  if (level < firstOf(past)) {
+    return { puzzle: yield* fixedSteps(index, earlierSize(level), level), cursor: seal(index, level + 1, {}, past) };
+  }
+  const state = yield* stateSteps(index, level, cursor, past);
   const size = growingSize(level);
   const o = yield* orderSteps(index, size, level);
   const [c, pos] = (state && state[o.key]) || [0, 0];
-  const next = state && (yield* nextSteps(index, o, size, pos, state));
+  const next = state && (yield* nextSteps(index, o, size, pos, state, past));
   if (!next) return { puzzle: null, cursor: null };
   const k = yield* trySteps(o.from, next.seed);
   const puzzle = yield* puzzleSteps(o.from, next.seed, rngFor(seedSalt(o.from, next.seed, k)), {
@@ -601,22 +655,25 @@ export function* endlessSteps(index, setting, level, cursor) {
     kind: "endless",
     level,
   });
-  return { puzzle, cursor: seal(index, level + 1, { ...state, [o.key]: [c + 1, next.pos] }) };
+  return { puzzle, cursor: seal(index, level + 1, { ...state, [o.key]: [c + 1, next.pos] }, past) };
 }
 
 /** Endless puzzle number `level` (from 0) under a wheel-size setting; see endlessWheel. */
-export function endlessPuzzle(index, setting, level, cursor) {
-  return endlessWheel(index, setting, level, cursor).puzzle;
+export function endlessPuzzle(index, setting, level, cursor, from = 0) {
+  return endlessWheel(index, setting, level, cursor, from).puzzle;
 }
 
 /**
  * The journey's size walked in steps: how many wheels come before a set of letters comes round again, under a
- * wheel-size setting.
+ * wheel-size setting. For a player from the earlier release (`from`), the wheels they had count as wheels played,
+ * and their sets of letters as sets they have seen.
  */
-function* journeySteps(index, setting) {
-  const seen = new Set();
+function* journeySteps(index, setting, from) {
+  const past = setting === "grow" ? yield* pastSteps(index, from) : null;
+  const seen = new Set(past ? past.keys : []);
+  if (past) for (const key of (yield* headSteps(index)).used) seen.add(key);
   const state = {};
-  for (let level = 0; ; level++) {
+  for (let level = past ? past.from : 0; ; level++) {
     let key = null;
     if (setting !== "grow" || level < HEAD) {
       const o = yield* orderSteps(index, setting === "grow" ? growingSize(level) : setting, level);
@@ -625,7 +682,7 @@ function* journeySteps(index, setting) {
     } else {
       const o = yield* orderSteps(index, growingSize(level), level);
       const [c, pos] = state[o.key] || [0, 0];
-      const next = yield* nextSteps(index, o, growingSize(level), pos, state);
+      const next = yield* nextSteps(index, o, growingSize(level), pos, state, past);
       if (next && next.round === 1) {
         state[o.key] = [c + 1, next.pos];
         key = letterKey(next.seed);
@@ -637,13 +694,17 @@ function* journeySteps(index, setting) {
 }
 
 /** The journey's size under a wheel-size setting, walked at once (dev/check-game.mjs). */
-export function journeySize(index, setting) {
-  return finish(journeySteps(index, setting));
+export function journeySize(index, setting, from = 0) {
+  return finish(journeySteps(index, setting, from));
 }
 
-/** What a journey's size is kept under: it changes with the word list, the setting and the journey's rules. */
-export function journeyKey(index, setting) {
-  return `${listId(index)}|${setting}|${JOURNEY_RULES}`;
+/**
+ * What a journey's size is kept under: it changes with the word list, the setting, the journey's rules and, for a
+ * player from the earlier release, the wheel their journey began at.
+ */
+export function journeyKey(index, setting, from = 0) {
+  const own = setting === "grow" && from > HEAD ? `|${from}` : "";
+  return `${listId(index)}|${setting}|${JOURNEY_RULES}${own}`;
 }
 
 /**
@@ -651,10 +712,10 @@ export function journeyKey(index, setting) {
  * between them (by default the next turn of the event loop), or `known.n` when `known.key` fits. Resolves to
  * { key, n }.
  */
-export async function journeyInSteps(index, setting, known, pause = nextTurn) {
-  const key = journeyKey(index, setting);
+export async function journeyInSteps(index, setting, known, from = 0, pause = nextTurn) {
+  const key = journeyKey(index, setting, from);
   if (known && known.key === key && Number.isInteger(known.n) && known.n > 0) return { key, n: known.n };
-  return { key, n: await inSlices(journeySteps(index, setting), pause) };
+  return { key, n: await inSlices(journeySteps(index, setting, from), pause) };
 }
 
 const nextTurn = () => new Promise((resolve) => setTimeout(resolve, 0));
